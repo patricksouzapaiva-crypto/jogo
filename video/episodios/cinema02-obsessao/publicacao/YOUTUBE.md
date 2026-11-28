@@ -64,9 +64,11 @@ CAPÍTULOS
 
 📷 Imagens históricas (domínio público / licenças abertas, Wikimedia Commons e acervos):
 - Papiro mágico grego, feitiço de amor — BNU de Estrasburgo
-- Tábuas de maldição (defixiones) romanas — Museu Nacional Romano (CC BY 2.5); Termas Romanas de Bath (CC BY-SA 4.0)
+- Tábua de maldição contra Rhodine, Museu Nacional Romano — foto: Marie-Lan Nguyen (CC BY 2.5)
+- Tábuas de maldição das Termas Romanas de Bath — foto: Joyofmuseums (CC BY-SA 4.0)
 - A execução de Mary Blandy (1752) — Wellcome Collection (CC BY 4.0); gravuras do séc. XVIII
-- O Dibuk — Teatro Habima, 1922 (CC BY-SA 3.0); S. Ansky, c. 1910
+- Hanna Rovina como Leah em O Dibuk — relevo de David (Duda) Edelstein, Teatro Habima; foto: Yair Talmor (CC BY-SA 3.0)
+- S. Ansky, c. 1910
 - O Pescador e o Gênio — J. D. Batten e Albert Letchford, Mil e Uma Noites
 - W. W. Jacobs, The Lady of the Barge (1902)
 - J. W. Waterhouse, Tristão e Isolda com a poção (1916); manuscrito do séc. XV
@@ -81,9 +83,8 @@ CAPÍTULOS
 
 #obsessao #finalexplicado #terror
 ```
-⚠️ Antes de publicar: as 3 imagens CC BY / CC BY-SA (tábua do Museu Nacional Romano, tábuas de Bath, Teatro Habima)
-pedem o nome do autor. A API do Commons está bloqueando (429); se der, abrir a página de cada arquivo e pôr o autor
-depois da licença.
+Autores das 3 imagens CC conferidos no Wikimedia Commons em 28/11 (Defixio_Rhodine_Faustus_Terme_n2.jpg,
+The_Curse_Tablets_-_Roman_Baths_(Bath).jpg, Habima_art_001-2.jpg).
 
 ## Tags (≈ 480 caracteres)
 ```
