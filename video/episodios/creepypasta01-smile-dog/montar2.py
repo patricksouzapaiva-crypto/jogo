@@ -157,6 +157,67 @@ def lampejos(tt, a, src_list, quando):
     return vhs(im, f, 1.5)
 
 
+# ============================== INTEGRAÇÃO (28/11: "as aparições nunca devem parecer montagem") ==============================
+def integrar(fundo, p, cx, base, altura, escuro=None, opac=1.0, borrar=None, frio=None, sombra=True, rel=1.0, luz_lado=0.0):
+    """põe o recorte DENTRO da cena: a cor e o contraste copiados do fundo em volta, a mesma resolução/maciez do vídeo,
+    luz que cai de cima e de um lado, a borda 'molhada' pela luz do fundo (light wrap) e a sombra de contato no chão.
+    luz_lado: -1 = luz vem da esquerda, +1 = da direita."""
+    cor, al = M.rgba(p, altura); h, w = al.shape[:2]
+    x0, y0 = int(cx - w / 2), int(base - h)
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if xa >= xb or ya >= yb or opac <= 0.001: return fundo
+    c = cor[ya - y0:yb - y0, xa - x0:xb - x0].copy(); a = al[ya - y0:yb - y0, xa - x0:xb - x0, 0].copy()
+    hh, ww = a.shape
+    # 1) a mesma maciez do vídeo (o recorte é nítido demais): desce de resolução e volta
+    fs = max(0.25, min(1.0, 0.55 * 720 / max(H, 1) * 1.0))
+    c = cv2.resize(cv2.resize(c, (max(2, int(ww * fs)), max(2, int(hh * fs))), interpolation=cv2.INTER_AREA), (ww, hh), interpolation=cv2.INTER_LINEAR)
+    a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 1.3)
+    # 2) cor e contraste do fundo em volta (transferência no Lab, só onde há bicho)
+    mx, my = int(ww * 0.6), int(hh * 0.4)
+    reg = fundo[max(0, ya - my):min(H, yb + my), max(0, xa - mx):min(W, xb + mx)]
+    lab_b = cv2.cvtColor(np.clip(reg, 0, 1).astype(np.float32), cv2.COLOR_BGR2Lab)
+    lab_c = cv2.cvtColor(np.clip(c, 0, 1).astype(np.float32), cv2.COLOR_BGR2Lab)
+    m = a > 0.5
+    if m.sum() > 20:
+        for k, (forca_m, forca_s) in enumerate([(1.0, 1.0), (0.85, 0.6), (0.85, 0.6)]):
+            mc, sc = lab_c[..., k][m].mean(), lab_c[..., k][m].std() + 1e-3
+            mb, sb = lab_b[..., k].mean(), lab_b[..., k].std() + 1e-3
+            if k == 0:   # o bicho fica um pouco acima do fundo (senão some), com o contraste do fundo
+                alvo_m = mb * 1.15 * rel + 4; alvo_s = max(sb * 1.1, sc * 0.45)
+            else:
+                alvo_m = mc + (mb - mc) * forca_m; alvo_s = sc + (sb - sc) * forca_s
+            lab_c[..., k] = (lab_c[..., k] - mc) / sc * alvo_s + alvo_m
+        lab_c[..., 0] = np.clip(lab_c[..., 0], 0, 100)
+        c = np.clip(cv2.cvtColor(lab_c, cv2.COLOR_Lab2BGR), 0, 1)
+    # 3) luz: de cima para baixo cai (o chão escurece as patas) e de um lado para o outro
+    vy = np.linspace(1.08, 0.72, hh, dtype=np.float32)[:, None]
+    vx = (1 + 0.22 * luz_lado * np.linspace(-1, 1, ww, dtype=np.float32))[None, :]
+    c = c * (vy * vx)[..., None]
+    # 4) light wrap: a luz do fundo invade a borda
+    borda = np.clip(cv2.GaussianBlur(a, (0, 0), 3) - cv2.erode(a, np.ones((7, 7), np.uint8)), 0, 1)[..., None]
+    fb = cv2.GaussianBlur(fundo[ya:yb, xa:xb], (0, 0), 6)
+    c = c * (1 - borda * 0.6) + fb * borda * 0.6
+    out = fundo.copy()
+    # 5) sombra de contato e oclusão no chão
+    if sombra:
+        sh = np.zeros((H, W), np.float32)
+        cv2.ellipse(sh, (int(cx), int(base - hh * 0.02)), (int(ww * 0.42), max(3, int(hh * 0.05))), 0, 0, 360, 1.0, -1)
+        sh = cv2.GaussianBlur(sh, (0, 0), max(2, hh * 0.03))
+        amb = np.zeros((H, W), np.float32)
+        cv2.ellipse(amb, (int(cx), int(base)), (int(ww * 0.7), max(4, int(hh * 0.12))), 0, 0, 360, 1.0, -1)
+        amb = cv2.GaussianBlur(amb, (0, 0), max(4, hh * 0.08))
+        out = out * (1 - (sh * 0.55 + amb * 0.25) * opac)[..., None]
+    a = (a * opac)[..., None]
+    out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - a) + c * a
+    # 6) o mesmo grão por cima (o recorte não pode ser mais limpo que o vídeo)
+    g = rng.normal(0, 0.018, (yb - ya, xb - xa, 1)).astype(np.float32)
+    out[ya:yb, xa:xb] += g * a
+    return np.clip(out, 0, 1)
+
+
+por = integrar
+
+
 # ============================== CARTÕES E TELAS ==============================
 def cartao(linhas, fundo=(0, 0, 0), cor=(230, 230, 230), vermelha=None, prog=1.0, tam=40):
     img = Image.new("RGB", (W, H), fundo); d = ImageDraw.Draw(img)
@@ -348,7 +409,7 @@ def montar_plano():
         return vhs(im, f, 1.1, osd("FEB 07 2001", "3:12 AM"))
     def ano4(tt, f, a=anos + 3 * passo):  # a mão chega perto dela
         im = noturno(pv(8486623, 6.0, 8.0, tt - a), 0.42)
-        p = suave((tt - a) / 5); im = por(im, REC / "04_mao_chamando.png", -300 + 430 * p, 420, 300, escuro=0.45, borrar=0.8)
+        p = suave((tt - a) / 5); im = por(im, REC / "04_mao_chamando.png", -300 + 430 * p, 420, 300, sombra=False, luz_lado=1.0, rel=1.25)
         return vhs(im, f, 1.2, osd("AUG 23 2004", "3:12 AM"))
     def ano5(tt, f, a=anos + 4 * passo):  # 2007: o rosto inteiro
         im = detalhe(S / "parte_02.png", (520, 180, 900), (690, 260, 560), (tt - a) / 8)
@@ -462,13 +523,16 @@ def montar_plano():
     a_toda, a_pens, a_forte, a_esc4 = A("e toda vez"), A("eu pensei na mary"), A("eu nao sei se"), A("o escritor que")
     a_ass, a_anexo, a_term = A("o assunto era"), A("e um anexo"), A("ele termina")
     plano(t, lambda tt, f, a=t: M.vigia(tt, "c_sussurrando", 3, a, f)); P.fita.append((t, a_esc4))
-    def canto(tt, f, a=a_toda):   # o canto esquerdo do quarto: escuro, e ele espiando pela borda
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        im = np.ones((H, W, 3), np.float32) * 0.05 * np.exp(-(((xx - W * 0.6) / 500) ** 2 + ((yy - H * 0.6) / 400) ** 2))[..., None]
-        chao = np.clip((yy - H * 0.72) / (H * 0.28), 0, 1)[..., None] * 0.07; im = im + chao * np.array([0.8, 0.85, 0.9], np.float32)
-        im = zoom(im, 1.0 + 0.08 * suave((tt - a) / 12), 0.2, 0.5)
+    def canto(tt, f, a=a_toda):   # o canto esquerdo do quarto: ele espiando de trás do batente da porta
+        im = noturno(pv(19217895, 0.0, 10.0, 4.0), 0.35)
+        im = cv2.GaussianBlur(im, (0, 0), 2.0)
+        im = zoom(im, 1.0 + 0.08 * suave((tt - a) / 12), 0.25, 0.5)
         op = suave((tt - a - 2.5) / 5)
-        im = por(im, REC / "03_husky_espiando.png", 260, H + 40, 560, escuro=0.28, opac=op, borrar=1.0)
+        im = por(im, REC / "03_husky_espiando.png", 250, H + 40, 560, opac=op, sombra=False, luz_lado=1.0, rel=1.0)
+        # o batente (escuro, com um fio de luz na quina) esconde o corte do recorte e é o que ele segura
+        x0 = 505; im[:, x0:x0 + 110] = im[:, x0:x0 + 110] * 0.12
+        quina = np.exp(-((np.arange(W) - x0) / 2.5) ** 2).astype(np.float32)[None, :, None]
+        im = im + quina * 0.07
         return vhs(im, f, 1.3)
     plano(a_toda - 0.4, canto); P.sfx.append((a_toda + 2.0, "o_canto_do_quarto", 0.5, -0.85))
     plano(a_pens - 0.3, lambda tt, f, a=a_pens: vhs(rosto_escondido(noturno(pv(39949398, 0.0, 15.0, tt - a), 0.8), 620, 120, 140, 0.13),
@@ -509,8 +573,8 @@ def montar_plano():
     def fecho(tt, f, a=t):
         pose = "s_sorriso_sombrio" if tt >= a_boa - 0.2 else "s_encarando"
         im = M.vigia(tt, pose, 0, a, f)
-        p = suave((tt - a - 4) / 6)   # a mão pálida entra pela esquerda, ao lado dele
-        return vhs(por(im, REC / "04_mao_chamando.png", -420 + 560 * p, H * 0.62, 260, escuro=0.5, borrar=0.8), f, 0.3)
+        # atrás dele, no escuro à esquerda, os olhos e o sorriso surgem devagar (nada colado: só onde há escuro)
+        return vhs(rosto_escondido(im, 175, 250, 300, 0.05 + 0.25 * suave((tt - a - 4) / 8)), f, 0.3)
     plano(t, fecho); P.fita.append((t, fim + 1))
     P.trilha.append(("fecho", t + 0.5, fim + 2.5))
     t_fim = fim + 2.0
