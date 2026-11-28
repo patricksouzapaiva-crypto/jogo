@@ -52,6 +52,31 @@ def q(arq, ini, dur, trel, lento=1.0):
     return cv2.imread(str(fs[i])).astype(np.float32) / 255
 
 
+PX = Path("/tmp/claude-0/sd/pexels")
+
+
+def pv(vid, ini, dur, trel, lento=1.0, cx=0.5, cy=0.5):
+    """vídeo do Pexels (licença Pexels: uso livre, sem crédito obrigatório), recortado em 4:3"""
+    k = ("px", vid, ini, dur, cx, cy)
+    if k not in _clips:
+        d = SD / f"px_{vid}_{ini}_{dur}_{cx}_{cy}"
+        if not d.exists():
+            d.mkdir(parents=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ini), "-t", str(dur), "-i", str(PX / f"{vid}.mp4"), "-vf",
+                            f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{cx}:(ih-{H})*{cy}",
+                            str(d / "q%04d.png")], check=True)
+        _clips[k] = sorted(d.glob("q*.png"))
+    fs = _clips[k]; i = min(len(fs) - 1, max(0, int(trel * FPS * lento)))
+    return cv2.imread(str(fs[i])).astype(np.float32) / 255
+
+
+def noturno(im, exp=0.6, sat=0.35):
+    """vídeo de hoje passado para uma fita velha: menos cor, mais frio, mais escuro"""
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
+    im = im * sat + g * (1 - sat)
+    return np.clip(im * np.array([1.12, 1.0, 0.85], np.float32) * exp, 0, 1)
+
+
 def velho(im, exp=0.8, sat=0.5):
     """filme velho passado para fita: escurece, tira cor, esfria um pouco"""
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
@@ -223,7 +248,7 @@ def analisador(t, a, dur):
 # ---- a sala escura (28/11, usuário: "não gostei desse cenário do porão com esses blocos atrás") ----
 # agora é um quarto de casa de verdade (Who's Boss?, 1950, domínio público): papel de parede, a porta, o canto escuro
 def sala(t, z0=1.0, z1=1.12, luz=0.5):
-    im = velho(q("WhosBoss1950.mpeg", 119.0, 6.0, 2.0), 0.9, 0.3)
+    im = noturno(pv(19217895, 0.0, 10.0, 3.0), 0.9)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     flash = np.exp(-(((xx - W * 0.55) / 460) ** 2 + ((yy - H * 0.55) / 360) ** 2))[..., None]
     return im * (0.22 + luz * 1.1 * flash)
@@ -280,7 +305,7 @@ def montar_plano():
     a_voltou, a_quinze, a_2007 = A("e ele voltou"), A("por 15 anos"), A("um escritor que") - 1.2
     a_tranc, a_meses, a_mes = A("no dia a mary"), A("mes depois"), A("naquele mesmo")
     a_morreu, a_ter, a_chiou = A("tinha morrido", fim=True), A("o terence achou") - 1.0, A("chiou")
-    plano(t, lambda tt, f, a=t: vhs(velho(q("CTA98222.mp4", 36.0, 16.0, tt - a), 0.75), f, 1.0, osd("MAR 13 1992", "11:47 PM")))
+    plano(t, lambda tt, f, a=t: vhs(noturno(pv(16657010, 0.0, 6.0, tt - a, 0.6), 0.85), f, 1.0, osd("MAR 13 1992", "11:47 PM")))
     P.fita.append((t, a_antes))
     plano(a_antes - 0.3, lambda tt, f, a=a_antes: crt(bbs_entrada(tt, a), f)); P.sfx.append((a_antes + 1.0, "modem", 0.4, 0.3))
     plano(a_noite_ - 0.3, lambda tt, f, a=a_noite_: crt(bbs_mensagens(tt, a), f))
@@ -305,25 +330,25 @@ def montar_plano():
                                                           W * 0.5, H * 0.63, 170, 70, 0.45 * suave((tt - a_falava) / 6)), f, 1.1))
     P.sfx.append((a_falava - 0.4, "sussurro_invertido", 0.6, 0.0))
     plano(a_espalhar - 0.2, lambda tt, f, a=a_espalhar: vhs(cartao(["ESPALHE A PALAVRA."], vermelha={"ESPALHE A PALAVRA."}, prog=(tt - a) * 2.5), f, 0.4))
-    plano(a_nao - 0.3, lambda tt, f, a=a_nao: vhs(rosto_escondido(velho(q("AngryBoy1950_2.mpeg", 0.0, 18.0, tt - a), 0.7), 90, 90, 130, 0.12),
+    plano(a_nao - 0.3, lambda tt, f, a=a_nao: vhs(rosto_escondido(noturno(pv(8486623, 2.0, 12.0, tt - a), 0.45), 90, 90, 130, 0.12),
                                                   f, 1.0, osd("MAR 14 1992", "3:12 AM")))
     # 15 anos: ele volta, cada vez mais perto (respiro de 10 s depois de "por quinze anos")
     anos = a_voltou - 0.3; passo = (a_2007 - anos) / 5
     def ano1(tt, f, a=anos):      # o sofá: ele sentado no canto
-        im = velho(q("WhosBoss1950.mpeg", 366.0, 8.0, tt - a), 0.7)
-        im = por(im, REC / "02_husky_corpo_inteiro.png", 150, 640, 280, escuro=0.25, borrar=1.2)
+        im = noturno(pv(6944075, 95.0, 8.0, tt - a), 0.7)
+        im = por(im, REC / "02_husky_corpo_inteiro.png", 190, 705, 300, escuro=0.22, borrar=1.2)
         return vhs(im, f, 1.0, osd("JUN 02 1994", "3:12 AM"))
     def ano2(tt, f, a=anos + passo):   # a TV
-        im = velho(q("Televisi1961.mpeg", 246.0, 10.0, tt - a), 0.8, 0.6)
+        im = noturno(pv(40652213, 8.0, 8.0, tt - a), 0.55)
         src = foto(S / "parte_02.png") if (tt - a) > 1.2 else estatica(f)
-        im = tv(im, (611, 112, 837, 317), src, 0.95)
+        im = tv(im, (556, 18, 958, 238), src, 0.95)
         return vhs(im, f, 1.0, osd("OCT 19 1998", "3:12 AM"))
     def ano3(tt, f, a=anos + 2 * passo):   # 2001: no escuro, a foto (o chão, o flash)
         im = detalhe(V / "03_plano_aberto.png", (300, 80, 1100), (560, 140, 800), (tt - a) / 6) * 0.8
         return vhs(im, f, 1.1, osd("FEB 07 2001", "3:12 AM"))
     def ano4(tt, f, a=anos + 3 * passo):  # a mão chega perto dela
-        im = velho(q("AngryBoy1950_2.mpeg", 198.0, 8.0, tt - a), 0.7)
-        p = suave((tt - a) / 5); im = por(im, REC / "04_mao_chamando.png", -300 + 420 * p, 300, 260, escuro=0.45, borrar=0.8)
+        im = noturno(pv(8486623, 6.0, 8.0, tt - a), 0.42)
+        p = suave((tt - a) / 5); im = por(im, REC / "04_mao_chamando.png", -300 + 430 * p, 420, 300, escuro=0.45, borrar=0.8)
         return vhs(im, f, 1.2, osd("AUG 23 2004", "3:12 AM"))
     def ano5(tt, f, a=anos + 4 * passo):  # 2007: o rosto inteiro
         im = detalhe(S / "parte_02.png", (520, 180, 900), (690, 260, 560), (tt - a) / 8)
@@ -333,12 +358,12 @@ def montar_plano():
     P.fita.append((a_sonho - 0.3, a_2007 + 20))
     P.trilha.append(("mary15", a_voltou - 0.5, a_morreu))
     def cena_2007(tt, f, a=a_2007):
-        im = velho(q("CTA98222.mp4", 405.0, 14.0, tt - a), 0.75); im = rosto_escondido(im, 120, 250, 150, 0.16)
+        im = noturno(pv(13633622, 0.0, 7.2, tt - a, 0.55), 0.8); im = rosto_escondido(im, 80, 200, 150, 0.16)
         return vhs(im, f, 1.0, osd("NOV 09 2007", "8:15 PM"))
     plano(a_2007, cena_2007)
     def porta(tt, f, a=a_tranc):   # ela se trancou: a porta, e por baixo dela, um par de olhos
-        im = velho(q("WhosBoss1950.mpeg", 30.0, 8.0, tt - a, 0.25), 0.65); im = zoom(im, 1.05 + 0.12 * suave((tt - a) / 12), 0.3, 0.5)
-        im = rosto_escondido(im, 200, 470, 110, 0.10 + 0.1 * suave((tt - a - 4) / 6))
+        im = noturno(pv(19217898, 0.0, 10.0, tt - a), 0.75); im = zoom(im, 1.0 + 0.15 * suave((tt - a) / 12), 0.48, 0.42)
+        im = por(im, REC / "02_husky_corpo_inteiro.png", 470, 340, 100, escuro=0.3, opac=suave((tt - a - 4) / 4), borrar=0.8)
         return vhs(im, f, 1.0, osd("NOV 09 2007", "8:41 PM"))
     plano(a_tranc - 0.3, porta)
     CORPO = ("Eu podia mostrar pra qualquer um. Um estranho. Um colega de trabalho. Ate pro Terence.\n"
@@ -348,7 +373,7 @@ def montar_plano():
     a_ment, a_outra = A("mas e se ele mentisse"), A("e tinha outra coisa")
     plano(a_ment - 0.3, lambda tt, f, a=a_ment: vhs(sorriso_largo(detalhe(S / "parte_02.png", (600, 220, 760), (680, 280, 600), (tt - a) / 8) * 0.55,
                                                                    W * 0.5, H * 0.62, 190, 80, 0.25 * suave((tt - a) / 6)), f, 1.0))
-    plano(a_outra - 0.3, lambda tt, f, a=a_outra: vhs(velho(q("AngryBoy1950_2.mpeg", 196.0, 12.0, tt - a, 0.5), 0.65), f, 1.0, osd("MAR 2008", "3:12 AM")))
+    plano(a_outra - 0.3, lambda tt, f, a=a_outra: vhs(noturno(pv(8487739, 25.0, 12.0, tt - a), 0.6), f, 1.0, osd("MAR 2008", "3:12 AM")))
     plano(a_mes - 0.3, lambda tt, f, a=a_mes: crt(pil2cv(E.txt_img(W, H, ["De: terence", "", "a mary morreu."[:max(0, int((tt - a - 3) * 9))]],
                                                                    M.MONO, 26, (190, 192, 190), x=120, y=280)), f))
     P.mudos.append((a_morreu + 0.1, 2.6))
@@ -369,21 +394,20 @@ def montar_plano():
     P.sfx.append((a_reg - 0.6, "tom_alerta", 0.35, 0.0))
     P.sfx.append((a_noite + 0.3, "caixinha_desafinada", 0.7, 0.0)); P.mudos.append((a_noite + 2.1, 0.9))
     def propaganda(tt, f, a=a_rep):   # a propaganda alegre de 1961... e a TV liga sozinha nele
-        im = velho(q("Televisi1961.mpeg", 100.0, 12.0, tt - a), 0.95, 0.75)
+        im = noturno(pv(20063221, 0.0, 11.0, tt - a), 0.85, 0.6)
         if tt - a > 5.0:
-            src = estatica(f) if tt - a < 5.8 else foto(S / "parte_03.webp")
-            im = tv(im, (349, 387, 556, 571), src, 0.9)
+            im = tv(im, (175, 95, 805, 625), foto(S / "parte_03.webp"), 0.85)
         return vhs(im, f, 0.8)
     plano(a_rep - 0.4, propaganda); P.sfx.append((a_rep + 4.6, "estatica", 0.4, 0.0))
     def controle(tt, f, a=a_nin):
-        im = velho(q("Televisi1961.mpeg", 268.0, 10.0, tt - a), 0.9, 0.7)
-        return vhs(tv(im, (600, 93, 840, 301), foto(V / "03_plano_aberto.png"), 0.9), f, 0.9)
+        im = noturno(pv(8888818, 0.0, 11.0, tt - a), 0.6)
+        return vhs(im, f, 0.9)
     plano(a_nin - 0.3, controle)
     FW = [("tia_cris", "FW: FW: FW: REPASSE PRA 10 PESSOAS"), ("joao.p", "FW: FW: nao quebre a corrente!!!"),
           ("sandra.m", "FW: FW: FW: FW: leia ate o fim"), ("desconhecido", "FW: se voce nao repassar..."),
           ("marcos", "FW: FW: isso aconteceu de verdade"), ("elzahir82", "smile")]
     plano(a_log - 0.3, lambda tt, f, a=a_log: crt(pil2cv(M.email_janela(None, None, "", lista=FW[:min(6, 1 + int((tt - a) * 1.4))])), f))
-    plano(a_ent - 0.3, lambda tt, f, a=a_ent: vhs(velho(q("AngryBoy1950_2.mpeg", 8.0, 10.0, tt - a), 0.65), f, 1.0, osd("MAR 1992", None)))
+    plano(a_ent - 0.3, lambda tt, f, a=a_ent: vhs(noturno(pv(4458918, 0.0, 9.9, tt - a), 0.8), f, 1.0, osd("MAR 1992", None)))
     t = noite(fim + 1.5, 3)
     t = cartao_instr(t, ["SE ELE APARECER", "NA SUA TELA,", "NÃO SORRIA DE VOLTA."], vermelha={"NÃO SORRIA DE VOLTA."})
 
@@ -404,8 +428,7 @@ def montar_plano():
            "uma criatura.\nparecida com um husky.\n\nautor: desconhecido\n2008")
     plano(a_texto - 0.3, lambda tt, f, a=a_texto: crt(pil2cv(M.bloco_notas("ORIGEM.TXT", TXT, (tt - a) * 24)), f))
     def desenho(tt, f, a=a_gente):   # um desenho de criança (o filme) → e o cachorro sendo desenhado
-        if tt - a < 3.5: return vhs(velho(q("AngryBoy1950_2.mpeg", 300.5, 6.0, tt - a), 0.85), f, 0.9)
-        return vhs(esboco((tt - a - 3.5) / 7), f, 0.8)
+        return vhs(esboco((tt - a) / 8), f, 0.8)
     plano(a_gente - 0.3, desenho)
     plano(a_cada - 0.2, lambda tt, f, a=a_cada: crt(M.pasta_versoes(tt, a - 30, zoom_out=suave((tt - a) / 9)), f))
     P.trilha.append(("coracao", a_voce, None)); t = fim + 1.2
@@ -448,7 +471,7 @@ def montar_plano():
         im = por(im, REC / "03_husky_espiando.png", 260, H + 40, 560, escuro=0.28, opac=op, borrar=1.0)
         return vhs(im, f, 1.3)
     plano(a_toda - 0.4, canto); P.sfx.append((a_toda + 2.0, "o_canto_do_quarto", 0.5, -0.85))
-    plano(a_pens - 0.3, lambda tt, f, a=a_pens: vhs(rosto_escondido(velho(q("AngryBoy1950_2.mpeg", 2.0, 10.0, tt - a), 0.6), 620, 120, 140, 0.13),
+    plano(a_pens - 0.3, lambda tt, f, a=a_pens: vhs(rosto_escondido(noturno(pv(39949398, 0.0, 15.0, tt - a), 0.8), 620, 120, 140, 0.13),
                                                     f, 1.0, osd("NOV 09 2007", "3:12 AM")))
     def atras(tt, f, a=a_forte):  # o Vigia... e atrás dele, à esquerda, os olhos
         im = M.vigia(tt, "c_preocupado", 3, a, f)

@@ -294,3 +294,8 @@ Fontes: [Backstage — analog horror](https://www.backstage.com/magazine/article
 [Splice — tom de Shepard](https://splice.com/blog/how-shepard-tone-works) ·
 [Atlas Obscura — sons escondidos no terror](https://www.atlasobscura.com/articles/how-the-hidden-sounds-of-horror-movie-soundtracks-freak-you-out) ·
 [No Film School — infrassom](https://nofilmschool.com/2017/06/disquieting-uses-infrasound)
+
+## Imagens de cena (28/11, rascunho 2)
+Vídeos do Pexels (licença Pexels: uso livre, inclusive comercial, sem crédito obrigatório), baixados fora do git em
+/tmp/claude-0/sd/pexels: 16657010, 13633622, 6944075, 40652213, 8486623, 8487739, 19217895, 19217898, 20063221,
+8888818, 4458918, 39949398. Os filmes antigos da Prelinger saíram (usuário: "esquisito, nada a ver").
