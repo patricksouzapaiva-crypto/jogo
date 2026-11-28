@@ -256,3 +256,41 @@ mais o Lumina quando servir. Nenhuma voz de IA nova: as vozes distorcidas são a
 | NOITE 4 — o canto esquerdo do quarto | um grave quase inaudível (18–30 Hz) + batidas de unha no chão | sub-grave + estalos secos |
 | SMILE.JPG carregando | o HD trabalhando e, no meio, uma fração de segundo de dentes rangendo | estalos ásperos filtrados |
 | Fecho — último quadro | o chiado do disquete cortado no meio | já no roteiro |
+
+---
+
+## DESENHO DE SOM v2 — efeitos + trilha que entra em momentos certos (28/11, depois da pesquisa)
+O que a pesquisa trouxe (fontes no fim):
+- **O silêncio assusta mais que música o tempo todo.** Música constante vira muleta; ela funciona quando ENTRA num
+  momento e SAI. Por isso: o episódio corre só com o ruído da máquina, e a trilha aparece em 5 momentos.
+- **Grave abaixo do que se ouve (infrassom, 18–30 Hz)** dá mal-estar sem a pessoa saber por quê.
+- **Tom de Shepard** (camadas de oitavas que parecem subir para sempre): tensão que não resolve — perfeito para o
+  SMILE.JPG carregando linha por linha.
+- **Caixinha de música desafinada / dois semitons vizinhos juntos**: dissonância "infantil".
+- **Som não linear** (como o grito de um animal em sofrimento) — o ganido do disquete.
+- **Som segue a lógica da história**: a mão sai da ESQUERDA, o Vigia olha pro canto ESQUERDO → esses sons vêm do lado
+  esquerdo do fone.
+- **Narrador calmo demais** assusta mais que narrador assustado: o Vigia não dramatiza, ele fica mais lento.
+
+### Trilha (tema próprio, orquestra VSCO-2 CE em domínio público + sintetizador; nada de música pronta)
+O tema é a **caixinha de 4 notas** (a do som 4). Ela é o "leitmotiv" do cachorro e piora a cada noite.
+| Momento | Entra | Sai |
+|---|---|---|
+| Abertura → "Eu ainda não abri." | só a máquina (como no exemplo aprovado) | — |
+| MARY_E.LOG — "E ele voltou na noite seguinte… Por quinze anos." | violoncelos graves em nota presa + o tema na caixinha, afinada | **corta seco** em "A Mary tinha morrido." → 3 s só do zumbido |
+| REGRA.TXT — "OU ELE VEM." | o tema de novo, desafinado (som 4), para no meio | silêncio de 1 s |
+| VERSOES\ → ATAQUE.HTM | pulsação grave e lenta (como um coração a 50 bpm), cada vez mais perto | some quando a página recarrega |
+| NOITE 4 — "Eu não sei se eu sou forte assim." | cordas em dois semitons colados + infrassom, só no lado esquerdo | some no e-mail do elzahir82 |
+| SMILE.JPG carregando | **tom de Shepard** subindo enquanto a imagem desce linha por linha | **silêncio total** (nem o zumbido) no último quadro da imagem; o HD para |
+| Fecho — "Eu dormi bem essa noite." | o tema da caixinha, afinado e lento, quase bonito (o pior momento) | o chiado do disquete cortado no meio |
+
+### Efeitos (os 8 já feitos) — continuam valendo, com o lado do fone:
+1 sussurro (centro, longe) · 2 ganido (centro) · 3 ofego (ESQUERDA, perto) · 4 caixinha (centro) · 5 modem (direita,
+dentro do monitor) · 6 sorriso no espectrograma (centro) · 7 canto do quarto (ESQUERDA) · 8 dentes (ESQUERDA, perto).
+
+Fontes: [Backstage — analog horror](https://www.backstage.com/magazine/article/analog-horror-explained-examples-78326/) ·
+[Wayline — o silêncio nos jogos de terror](https://www.wayline.io/blog/silence-is-scary-sound-design-horror-games) ·
+[Typecast — pausas e direção de voz](https://typecast.ai/learn/horror-narration-scripts-pauses-voice-direction/) ·
+[Splice — tom de Shepard](https://splice.com/blog/how-shepard-tone-works) ·
+[Atlas Obscura — sons escondidos no terror](https://www.atlasobscura.com/articles/how-the-hidden-sounds-of-horror-movie-soundtracks-freak-you-out) ·
+[No Film School — infrassom](https://nofilmschool.com/2017/06/disquieting-uses-infrasound)
