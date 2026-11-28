@@ -522,7 +522,7 @@ def montar_plano():
         im = rosto_escondido(im, 150, 300, 230, 0.10 + 0.08 * suave((tt - a - 6) / 10))   # 3º, no canto esquerdo
         return vhs(im, f, 1.3)
     P.plano(a_toda - 0.5, cena_canto); P.fita.append((a_toda - 0.5, a_esc4))
-    P.sfx.append((a_toda + 2.0, "o_canto_do_quarto", 0.8, -0.85))
+    P.sfx.append((a_toda + 2.0, "o_canto_do_quarto", 0.5, -0.85))
     P.trilha.append(("cordas", a_forte - 0.5, a_ass))
     CX = [("tia_cris", "FW: FW: FW: REPASSE PRA 10 PESSOAS"), ("revista.lendas", "sua entrevista"), ("elzahir82", "smile")]
     CORPO2 = ("hello\n\nachei seu email numa lista seu perfil diz que voce se interessa por smiledog. eu vi nao e tao ruim "
@@ -596,7 +596,7 @@ def sfx_audio(nome):
     if nome == "clique_duplo": return ler(SD / "sons" / "sd-mouse-dupla.wav")
     if nome == "ejetar":
         n = int(0.6 * SR); x = np.zeros(n, np.float32); x[:600] = rng.normal(0, 1, 600) * np.exp(-np.arange(600) / 80)
-        return SP.pico(x, 1200, 2) + E.drive_passos(0.4)[:n] * 0.6
+        d = E.drive_passos(0.6)[:n]; d = np.pad(d, (0, n - len(d))); return SP.pico(x, 1200, 2) + d * 0.6
     if nome == "chiado_cortado":
         x = ler(SPT / "chiado_que_vira_ganido.wav")[:int(1.7 * SR)].copy(); x[-200:] *= np.linspace(1, 0, 200); return x
     return ler(SPT / f"{nome}.wav")
@@ -617,7 +617,7 @@ def trilha(dur):
         elif nome == "coracao":
             k = a
             while k < b:
-                o.golpe("bumbo", k, 0.25 + 0.35 * (k - a) / max(1, b - a)); o.golpe("bumbo", k + 0.28, 0.15 + 0.2 * (k - a) / max(1, b - a))
+                o.golpe("bumbo", k, 0.12 + 0.18 * (k - a) / max(1, b - a)); o.golpe("bumbo", k + 0.28, 0.07 + 0.1 * (k - a) / max(1, b - a))
                 k += 1.2
         elif nome == "cordas":
             o.cresc("vlns", "F4", a, b - a + 1, 0.02, 0.22, pan=-0.8); o.cresc("vlns", "F#4", a + 0.7, b - a + 0.3, 0.02, 0.18, pan=-0.6)
