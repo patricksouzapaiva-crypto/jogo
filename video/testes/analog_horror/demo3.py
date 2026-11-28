@@ -171,6 +171,37 @@ def plano_filme(arq, a, b, crop, exp, fig, chao, cam_z=(1.0, 1.06), neb=True, sa
     return quadro_em
 
 
+# ---------------- 3b. o porão (fotomontagem parada com luz viva) ----------------
+WALT = "202522_Walt_Builds_a_Family_Fallout_Shelter.mp4"   # "Walt Builds a Family Fallout Shelter", 1960 (domínio público)
+_P = limpar_bordas(quadro(WALT, 762.0), 30, 30, 24, 28)
+_g = cv2.cvtColor(_P, cv2.COLOR_BGR2GRAY)[..., None]
+PORAO = np.clip((_g + (_P - _g) * 0.55) * 0.82 * np.array([0.78, 0.92, 1.12], np.float32), 0, 1)   # lâmpada amarela, sem sol
+_YY, _XX = np.mgrid[0:H, 0:W].astype(np.float32)
+
+
+def porao(t, dur):
+    p = t / dur
+    im = PORAO.copy()
+    apagada = 0.70 <= p < 0.80
+    if p < 0.70:
+        im = por_criatura(im, "agachado", 205 + 3 * math.sin(t * 0.6), 470, 170 * (1 + 0.015 * math.sin(t * 1.6)),
+                          escuro=0.75, borrar=0.6)
+    elif p >= 0.80:   # a luz volta e ele está perto, saindo da sombra dos blocos
+        im = por_criatura(im, "agachado", 300, 560, 360, escuro=0.7, borrar=0.4)
+    # a lâmpada pendurada balança: a luz vai e vem, as sombras andam
+    lx = W * 0.52 + 150 * math.sin(2 * math.pi * t / 3.4); ly = 30
+    d2 = (_XX - lx) ** 2 + ((_YY - ly) * 0.8) ** 2
+    luz = 0.22 + 1.05 * np.exp(-d2 / (2 * 240 ** 2))
+    cint = 1.0 + rng.normal(0, 0.04) + (-0.5 if rng.random() < 0.03 else 0)   # a lâmpada falha de leve
+    if apagada:
+        luz = luz * 0.0 + 0.05; cint = 1.0
+        if 0.745 < p < 0.755:   # um estalo de luz no meio do escuro
+            luz = luz + 0.5
+    im = im * (luz * cint)[..., None]
+    im = camera(im, p, z0=1.0, z1=1.12, cx=(0.5, 0.5), cx1=(0.4, 0.6))
+    return pelicula(im, 0)
+
+
 # ---------------- 4. câmera de segurança ----------------
 CASA = pb(limpar_bordas(quadro(MAINE, 820), 4, 4), 0.5)
 K_BARRIL = None
@@ -254,18 +285,17 @@ def secretaria(t, dur, linhas):
 
 
 # ---------------- linha do tempo ----------------
-SEG = [("barras", 5.0), ("t", 0.6), ("emerg", 25.0), ("t", 0.9), ("filmeA", 7.5), ("t", 0.6), ("filmeB", 11.0),
+SEG = [("barras", 5.0), ("t", 0.6), ("emerg", 25.0), ("t", 0.9), ("filmeA", 10.0), ("t", 0.6), ("filmeB", 11.0),
        ("t", 0.8), ("cctv", 15.0), ("t", 0.8), ("slides", 16.5), ("t", 0.8), ("maquina", 28.0), ("t", 1.0),
        ("regra", 8.0), ("flash", 0.14), ("regra2", 3.0), ("barras2", 4.0), ("fim", 3.0)]
 
-FILME_A = plano_filme(DIXIE, 156.0, 163.6, (64, 64, 48, 66), 0.6, fig=(620, 470, 135), chao=(300, 480), cam_z=(1.0, 1.05),
-                      cria="agachado")
+FILME_A = porao
 FILME_B = plano_filme(DIXIE, 100.0, 106.0, (64, 64, 48, 66), 0.62, fig=(640, 318, 84), chao=(250, 470), cam_z=(1.0, 1.10), cria="frente2",
                       salto=(0.70, 0.70 + 5 / (11 * 30)), sumir=0.86)
 MAQ = [(0.0, ""), (1.2, "\"Você ligou para a casa da família Willard...\""), (9.5, "\"Mãe... sou eu.\""),
        (12.5, "\"Tem um homem parado no quintal.\""), (15.0, "\"Olhando pra janela do quarto da Bia.\""),
        (19.5, "\"Ele não mexe, mãe. Ele não mexe...\""), (23.0, "\"Mãe, tão batendo na porta.\""), (25.5, "")]
-CONT = {"filmeA": "1:02:17", "filmeB": "1:03:40"}
+CONT = {"filmeA": "0:58:09", "filmeB": "1:03:40"}
 
 
 def render():
@@ -348,7 +378,22 @@ def som(total, marcas):
             v = fx_ffmpeg(ler_wav(VOZ / "eas.wav"), "highpass=f=300,lowpass=f=3400,acrusher=bits=10:mix=0.4,aecho=0.6:0.4:40:0.25,volume=2.2")
             por(v, a + 3.8, -6)
             por(np.sin(2 * np.pi * 43 * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / 7)), a, -26)
-        elif nome in ("filmeA", "filmeB"):
+        elif nome == "filmeA":
+            cl = (np.sin(2 * np.pi * 18 * tt) > 0.95).astype(float)
+            por(np.convolve(cl * ruido[i:j], np.ones(60) / 60, "same"), a, -30)        # projetor
+            zum = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.3 + np.sin(2 * np.pi * 240 * tt) * 0.2
+            liga = ((tt / d < 0.70) | (tt / d >= 0.80)).astype(float)
+            por(zum * liga, a, -34)                                                     # lâmpada zumbindo
+            for k in range(int(d / 1.7)):                                               # a corrente rangendo no balanço
+                c0 = int(k * 1.7 * SR); m = int(0.5 * SR)
+                rr = np.sin(2 * np.pi * (700 + 300 * np.sin(np.arange(m) / SR * 9)) * np.arange(m) / SR) * np.hanning(m)
+                por(rr * 0.15, a + k * 1.7 + 0.4, -30)
+            por(ruido[:2400] * np.exp(-np.arange(2400) / 300), a + d * 0.70, -10)      # estalo: a luz apaga
+            por(ruido[:2400] * np.exp(-np.arange(2400) / 300), a + d * 0.80, -12)      # e volta
+            k = int(2.0 * SR); tk = t[:k]
+            por(np.sin(2 * np.pi * 34 * tk) * np.exp(-tk * 1.6), a + d * 0.80, -7)      # ele está perto
+            por(np.convolve(ruido[i:j], np.ones(40) / 40, "same") * np.clip((tt / d - 0.4) * 2, 0, 1), a, -30)   # respiração
+        elif nome == "filmeB":
             cl = (np.sin(2 * np.pi * 18 * tt) > 0.95).astype(float)
             por(np.convolve(cl * ruido[i:j], np.ones(60) / 60, "same"), a, -30)        # projetor
             por(np.convolve(ruido[i:j], np.ones(400) / 400, "same") * 6, a, -24)      # vento
