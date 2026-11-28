@@ -237,3 +237,22 @@ Eu sou o Vigia. Boa noite.
 | Michael Lutz no 4chan em 2008, com certeza | Autoria incerta; 2008 é a data mais aceita | "ninguém sabe ao certo quem escreveu" |
 | Boiled One / Wyoming Incident / "convulsões, internados, mortos" | Não está no original | cortado (o episódio fica só no que o texto diz) |
 | CTA "espalhe ou ela vai atrás de você" | — | o Vigia é quem está na corrente; quem assiste, não |
+
+---
+
+## SONS PERTURBADORES (28/11, usuário: "sons sem sentido e perturbadores, não o vídeo todo, em momentos específicos")
+Regra: no máximo **um por arquivo**, curto (2–6 s), sempre entrando por baixo do zumbido do CRT e saindo por fusão.
+Nunca um susto de volume: o desconforto vem do som estranho, não do alto. Feitos em código (`sons_perturbadores.py`),
+mais o Lumina quando servir. Nenhuma voz de IA nova: as vozes distorcidas são a do próprio Vigia, transformada.
+
+| Onde | Som | Como |
+|---|---|---|
+| MARY_E.LOG — "Ele falava com ela." | "espalhe a palavra" sussurrado, ao contrário, por baixo da narração | a frase do Vigia invertida, grave −7 semitons, filtro de telefone |
+| MARY_E.LOG — o disquete chia ao derreter | um chiado que vira um ganido de cachorro | ruído + glissando descendente, com eco curto |
+| fim da NOITE 1 → NOITE 2 (a miniatura muda) | respiração ofegante de cachorro, lenta demais | ofego sintético esticado 3×, perto do ouvido |
+| REGRA.TXT — "OU ELE VEM." | caixinha de música desafinada, 4 notas, e para no meio | senoides com sino, cada nota um pouco fora do tom |
+| VERSOES\ — as miniaturas passando | um modem que "fala" (o apito de conexão com a cadência de uma risada) | tons de modem modulados pelo envelope de uma risada |
+| ATAQUE.HTM — a página recarrega | estática que forma um sorriso no espectrograma (escondido; quem achar, comenta) | imagem → som (síntese por espectrograma) |
+| NOITE 4 — o canto esquerdo do quarto | um grave quase inaudível (18–30 Hz) + batidas de unha no chão | sub-grave + estalos secos |
+| SMILE.JPG carregando | o HD trabalhando e, no meio, uma fração de segundo de dentes rangendo | estalos ásperos filtrados |
+| Fecho — último quadro | o chiado do disquete cortado no meio | já no roteiro |
