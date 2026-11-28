@@ -4,7 +4,8 @@ Demonstração 2 (28/11): analog horror com as melhorias — "TV Vale Verde, Can
 Formatos: barras de cor → aviso de emergência (voz eSpeak, robótica, sem IA) → filme caseiro de 8 mm EM MOVIMENTO com
 a figura presa ao chão por rastreamento (fluxo óptico) e a cabeça que inclina → câmera de segurança a 4 q/s → slides de
 projetor → secretária eletrônica (vozes Gemini, tratadas como fita/telefone) → regra final e fim da transmissão.
-Filmes: Prelinger Archives (domínio público). Uso: AH_PD=<pasta> python3 demo2.py <pasta das vozes> <saida.mp4>"""
+Filmes: Prelinger Archives (domínio público). Sons gravados: Lumina SFX (LuminaBench, gravações CC0 — créditos em /tmp/claude-0/ah/sons/creditos.jsonl).
+Uso: AH_PD=<pasta> python3 demo2.py <pasta das vozes> <saida.mp4>"""
 import math, os, subprocess, sys, wave
 from pathlib import Path
 import cv2, numpy as np
@@ -353,6 +354,23 @@ def fx_ffmpeg(x, af):
     return np.frombuffer(r.stdout, np.float64)
 
 
+SONS = Path(os.environ.get("AH_SONS", "/tmp/claude-0/ah/sons"))   # Lumina SFX (gravações CC0), gerados por remix.mjs
+
+
+def sfx(nome, dur=None):
+    """um som do Lumina; com dur, o loop é repetido até cobrir dur s (com cruzamento curto)"""
+    x = ler_wav(SONS / f"{nome}.wav")
+    if dur:
+        n = int(dur * SR); out = np.zeros(n); c = int(0.05 * SR); i = 0
+        while i < n:
+            k = min(len(x), n - i); seg = x[:k].copy()
+            if i:
+                seg[:c] *= np.linspace(0, 1, c)[:len(seg[:c])]
+            out[i:i + k] += seg; i += len(x) - c
+        x = out
+    return x
+
+
 def batida(sr=SR):
     k = int(0.35 * sr); t = np.arange(k) / sr; r = np.random.default_rng(int(sr)).normal(0, 1, k)
     corpo = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 22) + 0.6 * np.sin(2 * np.pi * 180 * t) * np.exp(-t * 30)
@@ -379,23 +397,22 @@ def som(total, marcas):
             por(v, a + 3.8, -6)
             por(np.sin(2 * np.pi * 43 * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / 7)), a, -26)
         elif nome == "filmeA":
-            cl = (np.sin(2 * np.pi * 18 * tt) > 0.95).astype(float)
-            por(np.convolve(cl * ruido[i:j], np.ones(60) / 60, "same"), a, -30)        # projetor
+            por(sfx("projetor", d), a, -26)
             zum = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.3 + np.sin(2 * np.pi * 240 * tt) * 0.2
             liga = ((tt / d < 0.70) | (tt / d >= 0.80)).astype(float)
-            por(zum * liga, a, -34)                                                     # lâmpada zumbindo
-            for k in range(int(d / 1.7)):                                               # a corrente rangendo no balanço
-                c0 = int(k * 1.7 * SR); m = int(0.5 * SR)
-                rr = np.sin(2 * np.pi * (700 + 300 * np.sin(np.arange(m) / SR * 9)) * np.arange(m) / SR) * np.hanning(m)
-                por(rr * 0.15, a + k * 1.7 + 0.4, -30)
-            por(ruido[:2400] * np.exp(-np.arange(2400) / 300), a + d * 0.70, -10)      # estalo: a luz apaga
-            por(ruido[:2400] * np.exp(-np.arange(2400) / 300), a + d * 0.80, -12)      # e volta
+            por(zum * liga, a, -36)                                                     # lâmpada zumbindo
+            por(sfx("ar-porao", d), a, -20)                                             # o ar parado do porão
+            for k in range(int(d / 3.4)):                                               # o fio da lâmpada range a cada balanço
+                por(sfx("rangido-lento"), a + k * 3.4 + 0.6, -20)
+            por(sfx("escada"), a + d * 0.35, -14)                                       # alguém desce a escada lá em cima?
+            por(sfx("interruptor"), a + d * 0.70, -4)                                   # a luz apaga
+            por(sfx("interruptor"), a + d * 0.80, -6)                                   # e volta
             k = int(2.0 * SR); tk = t[:k]
             por(np.sin(2 * np.pi * 34 * tk) * np.exp(-tk * 1.6), a + d * 0.80, -7)      # ele está perto
             por(np.convolve(ruido[i:j], np.ones(40) / 40, "same") * np.clip((tt / d - 0.4) * 2, 0, 1), a, -30)   # respiração
         elif nome == "filmeB":
-            cl = (np.sin(2 * np.pi * 18 * tt) > 0.95).astype(float)
-            por(np.convolve(cl * ruido[i:j], np.ones(60) / 60, "same"), a, -30)        # projetor
+            por(sfx("projetor", d), a, -22)                                             # projetor de 8 mm (gravação)
+            por(sfx("grilos", d), a, -28)
             por(np.convolve(ruido[i:j], np.ones(400) / 400, "same") * 6, a, -24)      # vento
             por((np.sin(2 * np.pi * 41 * tt) + 0.7 * np.sin(2 * np.pi * 55 * tt)) * np.clip(tt / d * 1.5, 0, 1), a, -22)
             if nome == "filmeB":
@@ -407,10 +424,13 @@ def som(total, marcas):
             for k in range(int(d * 4)):
                 por(ruido[:300] * np.exp(-np.arange(300) / 60), a + k / 4, -38)              # tique de quadro
             por(np.sin(2 * np.pi * 50 * tt) * np.clip((tt / d - 0.5) * 3, 0, 1), a, -20)
+            por(sfx("grilos", d * 0.86), a, -30)
+            for k in range(9):                                                          # passos na neve, cada vez mais perto
+                por(sfx("passo-neve"), a + d * (0.40 + k * 0.05), -26 + k * 2.2)
         elif nome == "slides":
             por(np.convolve(ruido[i:j], np.ones(30) / 30, "same") * 3, a, -34)             # ventoinha
             for k in range(3):
-                c = batida() * 0.4; por(fx_ffmpeg(c, "highpass=f=900"), a + k * d / 3, -10)   # clique do carrossel
+                por(sfx("carrossel"), a + k * d / 3, -6)                                   # o carrossel do projetor
             por(np.sin(2 * np.pi * 47 * tt) * np.clip((tt / d - 0.6) * 3, 0, 1), a, -18)
         elif nome == "maquina":
             bip = np.sin(2 * np.pi * 1400 * t[:int(0.6 * SR)]) * 0.5
@@ -422,8 +442,11 @@ def som(total, marcas):
             por(rec, a + 9.4, -4)
             por(ruido[i:j] * 0.3, a + 9.0, -30)                                                 # linha de telefone
             for k in range(3):
-                por(batida(), a + 24.2 + k * 0.55, -3)                                          # três batidas
+                por(sfx("batida-porta")[:int(0.28 * SR)], a + 24.2 + k * 0.62, -1)              # três batidas na porta
+            por(sfx("fim-fita"), a + d - 0.9, -4)
             por(np.sin(2 * np.pi * 38 * tt) * np.clip((tt - 16) / 8, 0, 1), a, -16)
+        elif nome == "regra":
+            por(sfx("trovao"), a + 0.5, -14)
         elif nome == "flash":
             por(ruido[:int(0.3 * SR)] * np.exp(-t[:int(0.3 * SR)] * 10), a, -6)
             por(np.sin(2 * np.pi * 32 * t[:SR * 2]) * np.exp(-t[:SR * 2] * 1.5), a, -6)
