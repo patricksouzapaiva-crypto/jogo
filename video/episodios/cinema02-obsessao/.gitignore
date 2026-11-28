@@ -21,3 +21,6 @@ filmes_prontos/*.mp4
 filmes_prontos/*.wav
 filmes_prontos/*.jpg
 reais_prontos/
+publicacao/quadros/
+publicacao/*.jpg
+publicacao/*.png
