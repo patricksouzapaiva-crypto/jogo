@@ -125,15 +125,91 @@ def salvar(p, y):
 _cache = {}
 
 
+L2 = JH / "lote2"
+
+
+def _ler(nome):
+    for d in (L2, N, V):
+        if (d / nome).exists(): return cv2.imread(str(d / nome), cv2.IMREAD_COLOR)
+    raise FileNotFoundError(nome)
+
+
+def recorte(nome):
+    """objeto em fundo verde → (BGR float, alfa float); tira o verde que vaza na borda"""
+    im = _ler(nome).astype(np.float32) / 255
+    hsv = cv2.cvtColor((im * 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+    verde = ((np.abs(hsv[..., 0] - 60) < 22) & (hsv[..., 1] > 90) & (hsv[..., 2] > 70)).astype(np.float32)
+    a = cv2.GaussianBlur(1 - verde, (0, 0), 1.2); a = cv2.erode(a, np.ones((3, 3), np.uint8)); a = np.clip((a - 0.15) / 0.7, 0, 1)
+    b, g, r = im[..., 0], im[..., 1], im[..., 2]
+    im[..., 1] = np.minimum(g, (r + b) / 2 + 0.04)         # tira o verde que respinga
+    return im, a[..., None]
+
+
+def evidencia(obj, escala=0.62):
+    """o objeto sobre a mesa da câmara escura (luz vermelha à esquerda), com sombra"""
+    fundo = _ler("17_mesa_camera_escura.png").astype(np.float32) / 255
+    fundo = cv2.resize(fundo, (int(W * 1.12), int(H * 1.12)), interpolation=cv2.INTER_CUBIC)
+    fh, fw = fundo.shape[:2]
+    im, a = recorte(obj); h, w = im.shape[:2]; s = min(fh * escala / h, fw * 0.62 / w)
+    im = cv2.resize(im, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (int(w * s), int(h * s)))[..., None]
+    h, w = im.shape[:2]; x, y = (fw - w) // 2 + int(fw * 0.02), (fh - h) // 2
+    # luz: quente/vermelha vinda do canto superior esquerdo, cai para a direita
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    luz = (1.15 - 0.55 * (xx / w) - 0.25 * (yy / h))[..., None]
+    im = im * luz * np.float32([0.78, 0.86, 1.08])
+    sombra = cv2.GaussianBlur(a[..., 0], (0, 0), 18)
+    out = fundo.copy(); sx, sy = x + 26, y + 34
+    out[sy:sy + h, sx:sx + w] *= (1 - 0.7 * sombra[:fh - sy, :fw - sx])[..., None][:out[sy:sy + h, sx:sx + w].shape[0], :out[sy:sy + h, sx:sx + w].shape[1]]
+    out[y:y + h, x:x + w] = out[y:y + h, x:x + w] * (1 - a) + im * a
+    return out
+
+
 def img(nome):
     if nome not in _cache:
-        p = N / nome if (N / nome).exists() else V / nome
-        im = cv2.imread(str(p), cv2.IMREAD_COLOR)
-        h, w = im.shape[:2]
-        # tira a moldura de papel queimado das bordas (corta 2,5 %) e põe em 16:9 com folga para a câmera
-        m = int(0.025 * w); im = im[m:h - m, m:w - m]
-        _cache[nome] = cv2.resize(im, (int(W * 1.12), int(H * 1.12)), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+        if nome.startswith("ev:"):
+            _cache[nome] = evidencia(nome[3:]); return _cache[nome]
+        im = _ler(nome); h, w = im.shape[:2]
+        # tira a moldura (daguerreótipos têm borda queimada larga) e corta em 16:9 sem esticar
+        DAG = ("32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44")
+        m = int((0.075 if (L2 / nome).exists() and nome[:2] in DAG else 0.025) * w)
+        im = im[m:h - m, m:w - m]; h, w = im.shape[:2]
+        if w / h > 16 / 9: nw = int(h * 16 / 9); im = im[:, (w - nw) // 2:(w - nw) // 2 + nw]
+        else: nh = int(w * 9 / 16); y0 = int((h - nh) * 0.45); im = im[y0:y0 + nh]
+        im = cv2.resize(im, (int(W * 1.12), int(H * 1.12)), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+        if (L2 / nome).exists() and nome[:2] in ("11", "12", "13", "14", "15", "16"):   # foto realista → sépia do episódio
+            g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
+            im = im * 0.35 + g * np.float32([0.55, 0.72, 0.92]) * 0.75
+        _cache[nome] = im
     return _cache[nome]
+
+
+def revelar(t, t0, retrato="25_retrato_final.png", dur=7.0):
+    """câmara escura: a placa na bandeja, sob a luz vermelha; o rosto do Juiz aparece devagar na placa"""
+    if "_rev" not in _cache:
+        fundo = img("ev:20_bandeja_revelacao.png").copy(); fh, fw = fundo.shape[:2]
+        pl, pa = recorte("21_placa_fotografica.png"); ys, xs = np.where(pa[..., 0] > 0.5)
+        pl = pl[ys.min():ys.max(), xs.min():xs.max()]; pa = pa[ys.min():ys.max(), xs.min():xs.max()]
+        pw = int(fw * 0.36); ph = int(pw * pl.shape[0] / pl.shape[1])
+        pl = cv2.resize(pl, (pw, ph)); pa = cv2.resize(pa, (pw, ph))[..., None]
+        x, y = (fw - pw) // 2 + int(fw * 0.02), (fh - ph) // 2 - int(fh * 0.02)
+        r = _ler(retrato).astype(np.float32) / 255; rh, rw = r.shape[:2]
+        r = r[int(rh * 0.05):int(rh * 0.85), int(rw * 0.2):int(rw * 0.8)]
+        r = cv2.resize(r, (int(pw * 0.88), int(ph * 0.84)))
+        _cache["_rev"] = (fundo, pl, pa, x, y, r)
+    fundo, pl, pa, x, y, r = _cache["_rev"]
+    p = suave((t - t0 - 0.8) / dur)
+    placa = pl * 0.85
+    g = cv2.cvtColor(r, cv2.COLOR_BGR2GRAY)
+    imagem = (1 - g) * 0.9                                     # negativo de vidro: escurece onde há luz
+    ry, rx = (pl.shape[0] - r.shape[0]) // 2, (pl.shape[1] - r.shape[1]) // 2
+    placa[ry:ry + r.shape[0], rx:rx + r.shape[1]] *= (1 - p * imagem[..., None] * 0.92)
+    # ondinha do líquido
+    off = int(2 * math.sin(t * 2.3)); out = fundo.copy(); ph_, pw_ = placa.shape[:2]
+    out[y + off:y + off + ph_, x:x + pw_] = out[y + off:y + off + ph_, x:x + pw_] * (1 - pa) + placa * np.float32([0.62, 0.7, 1.0]) * pa
+    fh, fw = out.shape[:2]; z = 1.0 + 0.18 * suave((t - t0) / (dur + 3))
+    vw, vh = fw / 1.12 / z, fh / 1.12 / z; cx, cy = x + pw_ / 2, y + ph_ / 2; s = W / vw
+    M = np.float32([[s, 0, -(cx - vw / 2) * s], [0, s, -(cy - vh / 2) * s]])
+    return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
 def camera(nome, p, z0, z1, c0, c1, tremor=0.0, t=0.0):
@@ -272,42 +348,45 @@ J = {"juiz": True}
 PLANO = [
     # GANCHO
     ("Texas. Mil oitocentos", "img", ("02_tenda_na_tempestade.png", 1.0, 1.18, (0.5, 0.5), (0.56, 0.6), {"chuva": 1.0})),
-    ("Aí a lona da entrada", "img", ("03_entrada_do_juiz.png", 1.05, 1.12, (0.55, 0.78), (0.55, 0.38), {"chuva": 0.6, "escuro": 6.0, **J})),
-    ("Enorme. Mais de dois", "img", ("14_retrato_sem_chapeu.png", 1.0, 1.35, (0.5, 0.75), (0.5, 0.36), J)),
-    ("Ele levanta a mão", "img", ("05_multidao_na_tenda.png", 1.0, 1.15, (0.5, 0.5), (0.4, 0.45), {})),
+    ("Aí a lona da entrada", "img", ("15_entrada_tenda_v4.png", 1.0, 1.3, (0.5, 0.55), (0.66, 0.35), {"chuva": 0.4, "escuro": 5.0, **J})),
+    ("Enorme. Mais de dois", "img", ("14_estatura_juiz.png", 1.0, 1.25, (0.55, 0.55), (0.62, 0.12), J)),
+    ("Ele levanta a mão", "img", ("12_entrada_tenda_v2.png", 1.0, 1.15, (0.6, 0.5), (0.45, 0.45), {})),
     ("Alguém grita para enforcar", "img", ("05_multidao_na_tenda.png", 1.25, 1.45, (0.75, 0.4), (0.65, 0.35), {"tremor": 3.0})),
     ("Minutos depois", "img", ("07_juiz_no_salao.png", 1.1, 1.25, (0.5, 0.65), (0.55, 0.35), J)),
     ("E ele responde que nunca", "img", ("23_sorriso_do_juiz.png", 1.0, 1.4, (0.5, 0.6), (0.55, 0.5), {"mudo": True, **J})),
-    ("Repara. Ele não ganhou", "img", ("06_lanterna.png", 1.0, 1.15, (0.55, 0.45), (0.58, 0.5), {})),
-    ("Ele entrou numa sala", "img", ("05_multidao_na_tenda.png", 1.15, 1.0, (0.3, 0.5), (0.5, 0.5), {})),
+    ("Repara. Ele não ganhou", "img", ("36_pulpito_abandonado.png", 1.0, 1.2, (0.5, 0.55), (0.52, 0.5), {})),
+    ("Ele entrou numa sala", "img", ("11_entrada_tenda_v1.png", 1.15, 1.0, (0.35, 0.5), (0.5, 0.5), {})),
     ("Esse é o Juiz Holden", "img", ("25_retrato_final.png", 1.0, 1.2, (0.5, 0.7), (0.5, 0.42), {"titulo": "JUIZ HOLDEN", **J})),
-    ("O crítico Harold Bloom", "cartao", (["“A figura mais assustadora de toda a literatura americana.”"], "HAROLD BLOOM", "25_retrato_final.png")),
+    ("O crítico Harold Bloom", "cartao", (["“A figura mais assustadora de toda a literatura americana.”"], "HAROLD BLOOM", "10_meridiano_de_sangue.png")),
     ("E, até o fim deste", "img", ("15_arconte_no_trono.png", 1.0, 1.2, (0.5, 0.65), (0.5, 0.3), {})),
-    ("Mas a pior parte", "img", ("22_mapa_e_diario.png", 1.15, 1.35, (0.35, 0.5), (0.2, 0.4), {})),
+    ("Mas a pior parte", "revelar", ("25_retrato_final.png",)),
     # O VIGIA
     ("Boa noite. Eu sou o Vigia", "vigia", ("c_falando",)),
     ("Hoje é sobre uma coisa", "vigia", ("s_encarando",)),
     # 1
-    ("Em mil oitocentos e quarenta e nove, um jovem", "img", ("22_mapa_e_diario.png", 1.0, 1.2, (0.55, 0.5), (0.6, 0.55), {})),
-    ("Anos depois, ele escreveu", "img", ("Cena_22A_Mesa_Documental.jpg", 1.0, 1.25, (0.4, 0.5), (0.25, 0.45), {})),
+    ("Em mil oitocentos e quarenta e nove, um jovem", "img", ("07_mapa_fronteira.png", 1.0, 1.25, (0.6, 0.5), (0.45, 0.55), {})),
+    ("Anos depois, ele escreveu", "img", ("02_my_confession.png", 1.0, 1.25, (0.5, 0.5), (0.52, 0.4), {})),
     ("Um homem de tamanho gigantesco", "cartao", (["“a man of gigantic size… destitute of hair and all expression”",
-                                                    "um homem de tamanho gigantesco… sem pelo e sem expressão nenhuma"], "SAMUEL CHAMBERLAIN, MY CONFESSION", "22_mapa_e_diario.png")),
+                                                    "um homem de tamanho gigantesco… sem pelo e sem expressão nenhuma"], "SAMUEL CHAMBERLAIN, MY CONFESSION", "02_my_confession.png")),
     ("E Chamberlain escreveu", "img", ("14_retrato_sem_chapeu.png", 1.1, 1.3, (0.5, 0.45), (0.5, 0.33), J)),
     ("E tem mais uma coisa no relato", "img", ("06_lanterna.png", 1.25, 1.05, (0.6, 0.5), (0.55, 0.45), {})),
-    ("Essa é a única fonte", "img", ("01_silhueta_no_deserto.png", 1.0, 1.15, (0.45, 0.5), (0.65, 0.4), {})),
-    ("Cento e trinta anos", "img", ("04_rosto_do_juiz_na_tenda.png", 1.0, 1.3, (0.5, 0.8), (0.5, 0.35), J)),
+    ("Perto de uma cidade chamada", "img", ("42_mapa_alfinetes_adaga.png", 1.0, 1.3, (0.5, 0.5), (0.4, 0.42), {})),
+    ("Essa é a única fonte", "img", ("01_deserto_fogueira.png", 1.0, 1.15, (0.45, 0.5), (0.4, 0.4), {})),
+    ("Cento e trinta anos", "img", ("10_meridiano_de_sangue.png", 1.0, 1.2, (0.5, 0.5), (0.5, 0.6), {})),
     # 2
     ("No livro, o bando conhece", "img", ("13_pegadas_no_deserto.png", 1.0, 1.15, (0.3, 0.6), (0.6, 0.4), {})),
-    ("E, no meio do nada", "img", ("10_encontro_com_cavaleiros.png", 1.0, 1.45, (0.45, 0.55), (0.75, 0.3), J)),
+    ("E, no meio do nada", "img", ("43_rocha_deserto.png", 1.0, 1.25, (0.5, 0.5), (0.5, 0.55), {})),
+    ("Sem cavalo. Sem água", "img", ("33_juiz_sentado_rocha.png", 1.0, 1.5, (0.5, 0.5), (0.55, 0.45), J)),
     ("Ele se junta a eles", "img", ("10_encontro_com_cavaleiros.png", 1.25, 1.05, (0.3, 0.5), (0.5, 0.5), {})),
     ("E ali, no meio do deserto", "img", ("11_desfiladeiro_vulcanico.png", 1.0, 1.2, (0.5, 0.55), (0.45, 0.4), {"brasas": 30})),
+    ("E com essa pólvora", "img", ("ev:27_esfera_chumbo_enxofre.png", 1.0, 1.25, (0.5, 0.5), (0.45, 0.5), {})),
     ("Quem conta essa história", "img", ("16_fossil_na_fogueira.png", 1.2, 1.05, (0.25, 0.75), (0.5, 0.6), {"brasas": 40})),
-    ("Ninguém sabe de onde ele veio", "img", ("01_silhueta_no_deserto.png", 1.0, 1.8, (0.6, 0.5), (0.74, 0.18), J)),
+    ("Ninguém sabe de onde ele veio", "img", ("32_juiz_de_costas_deserto.png", 1.0, 1.35, (0.5, 0.55), (0.55, 0.35), J)),
     ("Repara no que aconteceu", "img", ("25_retrato_final.png", 1.0, 1.25, (0.5, 0.6), (0.5, 0.42), {})),
     # 3
     ("O Juiz carrega um caderno", "img", ("18_caderno_e_passaro.png", 1.0, 1.2, (0.35, 0.4), (0.3, 0.35), {})),
     ("Ele copia com uma precisão", "img", ("Cena_18B_Caderno_Artefato.jpg", 1.0, 1.25, (0.5, 0.5), (0.68, 0.4), {})),
-    ("Um dos homens do bando pergunta", "img", ("16_fossil_na_fogueira.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.4), {"brasas": 40})),
+    ("Um dos homens do bando pergunta", "img", ("34_juiz_fogueira.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.45), {"brasas": 40})),
     ("Tudo o que existe na criação", "cartao", (["“Tudo o que existe na criação sem o meu conhecimento… existe sem o meu consentimento.”"], "O JUIZ", "14_retrato_sem_chapeu.png", {"mudo": True, **J})),
     ("Lê de novo", "img", ("14_retrato_sem_chapeu.png", 1.3, 1.65, (0.5, 0.33), (0.5, 0.3), {})),
     ("A liberdade dos pássaros", "cartao", (["“A liberdade dos pássaros é um insulto para mim.”"], "O JUIZ", "18_caderno_e_passaro.png", {"mudo": True})),
@@ -315,55 +394,58 @@ PLANO = [
     ("Pensa nisso", "img", ("24_juiz_na_cidade_em_chamas.png", 1.0, 1.3, (0.5, 0.45), (0.5, 0.0), {"brasas": 70, **J})),
     ("E o que não cabe no caderno", "img", ("18_caderno_e_passaro.png", 1.4, 1.6, (0.55, 0.65), (0.55, 0.62), {})),
     # 4
-    ("À noite, em volta da fogueira", "img", ("16_fossil_na_fogueira.png", 1.0, 1.2, (0.5, 0.75), (0.5, 0.35), {"brasas": 60, **J})),
+    ("À noite, em volta da fogueira", "img", ("34_juiz_fogueira.png", 1.15, 1.4, (0.5, 0.55), (0.55, 0.4), {"brasas": 60, **J})),
     ("Não faz diferença o que", "cartao", (["“Não faz diferença o que os homens pensam da guerra. A guerra perdura.”",
-                                           "“É o mesmo que perguntar o que os homens pensam da pedra.”"], "O JUIZ", "16_fossil_na_fogueira.png", {"mudo": True})),
+                                           "“É o mesmo que perguntar o que os homens pensam da pedra.”"], "O JUIZ", "34_juiz_fogueira.png", {"mudo": True})),
     ("A guerra sempre esteve aqui", "cartao", (["“A guerra sempre esteve aqui. Antes do homem existir, a guerra já esperava por ele.”"], "O JUIZ", "16_fossil_na_fogueira.png", {"mudo": True})),
     ("E o McCarthy deixou", "img", ("17_cranio_fossil.png", 1.0, 1.15, (0.45, 0.5), (0.4, 0.5), {})),
-    ("Trezentos mil anos. Antes", "img", ("17_cranio_fossil.png", 1.2, 1.55, (0.35, 0.45), (0.33, 0.45), {})),
+    ("Trezentos mil anos. Antes", "img", ("09_cranio.png", 1.0, 1.35, (0.55, 0.5), (0.6, 0.45), {})),
     ("E então o Juiz diz", "img", ("15_arconte_no_trono.png", 1.0, 1.1, (0.5, 0.6), (0.5, 0.5), {})),
     ("A guerra é Deus", "cartao", (["A GUERRA É DEUS."], None, "15_arconte_no_trono.png", {"mudo": True, "grande": True, **J})),
-    ("E ele completa", "img", ("09_vila_em_chamas.png", 1.0, 1.2, (0.6, 0.5), (0.7, 0.45), {"brasas": 40})),
+    ("E ele completa", "img", ("37_balanca_quebrada.png", 1.0, 1.25, (0.5, 0.55), (0.48, 0.5), {})),
     ("Repara. Ele não está dizendo", "img", ("04_rosto_do_juiz_na_tenda.png", 1.1, 1.3, (0.5, 0.5), (0.52, 0.32), {})),
-    ("Ele não está pregando", "img", ("16_fossil_na_fogueira.png", 1.3, 1.6, (0.65, 0.3), (0.72, 0.2), {"brasas": 30})),
+    ("Ele não está pregando", "img", ("08_martelo_e_biblia.png", 1.0, 1.25, (0.45, 0.5), (0.5, 0.55), {})),
+    ("E quem sabe ler esses ossos", "img", ("04_montagem_cranio_v2.png", 1.0, 1.25, (0.5, 0.5), (0.6, 0.4), {})),
     ("É por isso que o bando segue", "img", ("09_vila_em_chamas.png", 1.25, 1.05, (0.25, 0.4), (0.4, 0.45), {"brasas": 50})),
     ("Ele não é um homem que faz", "img", ("24_juiz_na_cidade_em_chamas.png", 1.0, 1.4, (0.5, 0.5), (0.5, 0.0), {"brasas": 90, **J})),
     # 5
     ("Tem uma cena no livro", "img", ("12_ponte_na_neblina.png", 1.0, 1.15, (0.5, 0.5), (0.6, 0.45), {})),
     ("Numa cidade do México", "img", ("Cena_12A_Ponte_Silhueta.jpg", 1.0, 1.2, (0.5, 0.5), (0.55, 0.45), {})),
+    ("Paga mais do que valem", "img", ("ev:28_sapato_moeda.png", 1.05, 1.3, (0.6, 0.5), (0.68, 0.55), {})),
     ("Aí o Juiz caminha", "img", ("12_ponte_na_neblina.png", 1.2, 1.5, (0.65, 0.5), (0.3, 0.7), {})),
     ("Ele não ganha nada com isso", "img", ("23_sorriso_do_juiz.png", 1.2, 1.5, (0.52, 0.4), (0.52, 0.32), J)),
     ("E, nessa mesma cidade", "img", ("13_pegadas_no_deserto.png", 1.0, 1.2, (0.4, 0.6), (0.3, 0.75), {})),
-    ("O livro nunca diz", "img", ("13_pegadas_no_deserto.png", 1.25, 1.5, (0.75, 0.3), (0.82, 0.2), {})),
+    ("No dia seguinte, uma menina", "img", ("41_sapato_rio.png", 1.0, 1.3, (0.5, 0.5), (0.6, 0.6), {})),
     # 6
-    ("O bando de Glanton", "img", ("19_campo_de_batalha.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.5), {"brasas": 40})),
+    ("O bando de Glanton", "img", ("40_campo_batalha_v3.png", 1.0, 1.2, (0.5, 0.55), (0.45, 0.5), {})),
     ("O Juiz… sobrevive", "img", ("19_campo_de_batalha.png", 1.4, 2.0, (0.5, 0.5), (0.505, 0.48), J)),
+    ("E ele vai atrás dos que restaram", "img", ("42_mapa_alfinetes_adaga.png", 1.2, 1.0, (0.6, 0.55), (0.5, 0.5), {})),
     ("O Kid, o garoto", "img", ("01_silhueta_no_deserto.png", 1.2, 1.0, (0.3, 0.55), (0.45, 0.5), {})),
     ("Mais tarde, o Kid acaba preso", "img", ("06_lanterna.png", 1.0, 1.2, (0.5, 0.5), (0.58, 0.5), {})),
     ("O Juiz. Sorrindo", "img", ("23_sorriso_do_juiz.png", 1.0, 1.25, (0.5, 0.65), (0.5, 0.45), J)),
     ("Mil oitocentos e setenta e oito", "img", ("20_salao_porta_entreaberta.png", 1.0, 1.15, (0.5, 0.5), (0.5, 0.45), {})),
     ("E, encostado no balcão", "img", ("07_juiz_no_salao.png", 1.0, 1.3, (0.5, 0.7), (0.55, 0.3), J)),
-    ("O Kid envelheceu trinta", "img", ("25_retrato_final.png", 1.1, 1.35, (0.5, 0.5), (0.5, 0.38), {})),
-    ("E o Juiz fala com ele", "img", ("21_danca_do_juiz.png", 1.3, 1.1, (0.5, 0.25), (0.5, 0.45), {})),
-    ("E aqui o livro empilha", "img", ("14_retrato_sem_chapeu.png", 1.0, 1.25, (0.5, 0.6), (0.5, 0.4), {})),
+    ("O Kid envelheceu trinta", "img", ("ev:30_relogio_ampulheta.png", 1.0, 1.3, (0.5, 0.5), (0.62, 0.5), {})),
+    ("E o Juiz fala com ele", "img", ("21_danca_do_juiz.png", 1.0, 1.15, (0.5, 0.5), (0.5, 0.42), {})),
+    ("E aqui o livro empilha", "img", ("ev:31_violino_garrafa.png", 1.0, 1.25, (0.45, 0.5), (0.4, 0.45), {})),
     ("Os estudiosos têm três", "img", ("04_rosto_do_juiz_na_tenda.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.45), {})),
-    ("Pra outros, ele é uma ideia", "img", ("09_vila_em_chamas.png", 1.0, 1.2, (0.7, 0.5), (0.75, 0.45), {"brasas": 40})),
+    ("Pra outros, ele é uma ideia", "img", ("ev:29_mapa_adaga.png", 1.0, 1.3, (0.5, 0.5), (0.52, 0.4), {})),
     ("E pra outros… ele é outra", "img", ("15_arconte_no_trono.png", 1.0, 1.6, (0.5, 0.7), (0.5, 0.18), J)),
     ("E é por isso que ele assusta", "img", ("24_juiz_na_cidade_em_chamas.png", 1.2, 1.0, (0.5, 0.3), (0.5, 0.5), {"brasas": 60})),
     # 7
-    ("Naquela noite, o Kid sai", "img", ("20_salao_porta_entreaberta.png", 1.0, 1.5, (0.5, 0.5), (0.56, 0.42), {})),
+    ("Naquela noite, o Kid sai", "img", ("44_porta_meteoro.png", 1.0, 1.3, (0.45, 0.5), (0.38, 0.5), {})),
     ("E o Juiz está lá dentro", "img", ("04_rosto_do_juiz_na_tenda.png", 1.15, 1.35, (0.5, 0.5), (0.53, 0.3), {"escuro": 3.0, **J})),
-    ("Mais tarde, dois homens", "img", ("20_salao_porta_entreaberta.png", 1.6, 2.6, (0.55, 0.42), (0.565, 0.42), {})),
-    ("A última página", "img", ("21_danca_do_juiz.png", 1.0, 1.2, (0.5, 0.6), (0.5, 0.4), {"tema": True})),
+    ("Mais tarde, dois homens", "img", ("44_porta_meteoro.png", 1.15, 1.5, (0.42, 0.5), (0.42, 0.5), {})),
+    ("A última página", "img", ("35_juiz_dancando.png", 1.0, 1.25, (0.5, 0.5), (0.55, 0.42), {"tema": True})),
     ("Ele nunca dorme, ele diz", "cartao", (["“Ele nunca dorme, ele diz. Ele diz que nunca vai morrer.",
-                                            "Ele dança na luz e na sombra, e é um grande favorito.”"], "CORMAC McCARTHY, MERIDIANO DE SANGUE", "21_danca_do_juiz.png", {"mudo": True})),
-    ("Ele não foi punido", "img", ("21_danca_do_juiz.png", 1.4, 1.8, (0.52, 0.2), (0.52, 0.15), J)),
+                                            "Ele dança na luz e na sombra, e é um grande favorito.”"], "CORMAC McCARTHY, MERIDIANO DE SANGUE", "35_juiz_dancando.png", {"mudo": True})),
+    ("Ele não foi punido", "img", ("21_danca_do_juiz.png", 1.0, 1.2, (0.5, 0.55), (0.5, 0.5), J)),
     # FECHO
     ("Eu te disse no começo", "vigia", ("s_encarando",)),
-    ("Mas o relato do Chamberlain", "img", ("Cena_22A_Mesa_Documental.jpg", 1.1, 1.3, (0.3, 0.5), (0.25, 0.4), {})),
+    ("Mas o relato do Chamberlain", "img", ("02_my_confession.png", 1.1, 1.35, (0.5, 0.45), (0.55, 0.42), {})),
     ("O livro só deu a ele", "img", ("25_retrato_final.png", 1.0, 1.25, (0.5, 0.65), (0.5, 0.4), J)),
     ("O Juiz Holden não assusta", "vigia", ("c_falando",)),
-    ("Tudo o que existe sem o conhecimento", "img", ("22_mapa_e_diario.png", 1.2, 1.0, (0.3, 0.45), (0.4, 0.5), {})),
+    ("Tudo o que existe sem o conhecimento", "img", ("06_montagem_mapa_v4.png", 1.0, 1.2, (0.5, 0.5), (0.45, 0.45), {})),
     ("Inclusive você", "img", ("14_retrato_sem_chapeu.png", 1.6, 2.4, (0.5, 0.31), (0.5, 0.3), {"mudo": True, **J})),
     ("Eu sou o Vigia. Boa noite", "vigia", ("s_sorriso_sombrio",)),
 ]
@@ -407,6 +489,8 @@ def render_plano(p, t, f):
         return im
     if tipo == "vigia":
         return vigia(t, par[0], p["t"])
+    if tipo == "revelar":
+        return revelar(t, p["t"], par[0])
     if tipo == "cartao":
         linhas, autor, fundo = par[:3]; ex = par[3] if len(par) > 3 else {}
         pr = (t - p["l_ini"]) / max(0.5, p["l_fim"] - p["l_ini"])
@@ -535,7 +619,7 @@ if __name__ == "__main__":
     args = [(k * passo, min(nq, (k + 1) * passo), JH / f"_parte{k}.mp4") for k in range(partes)]
     with Pool(partes) as pool: feitos = pool.map(render_trecho, args)
     (JH / "_partes.txt").write_text("".join(f"file '{a}'\n" for a in feitos))
-    saida = JH / "JuizHolden_rascunho1.mp4"
+    saida = JH / "JuizHolden_rascunho2.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(JH / "_partes.txt"), "-i", str(wav),
                     "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-shortest", "-movflags", "+faststart", str(saida)], check=True)
