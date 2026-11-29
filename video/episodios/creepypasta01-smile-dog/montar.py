@@ -5,7 +5,7 @@ em domínio público (Prelinger) com noite americana e VHS, as imagens do cachor
 (sons_perturbadores.py) e a trilha em 5 momentos (orquestra VSCO-2 CE, CC0 + síntese).
 Cada troca de plano é uma fusão de 1 s. Saída: SD/SmileDog_rascunho1.mp4 (1920x1080, H.264 yuv420p).
 Uso: python3 montar.py [--so-som] [--quadros t1,t2,...]"""
-import json, math, os, re, subprocess, sys, unicodedata, wave
+import json, os, math, os, re, subprocess, sys, unicodedata, wave
 from multiprocessing import Pool
 from pathlib import Path
 import cv2, numpy as np
@@ -653,22 +653,29 @@ def trilha(dur):
     return out
 
 
+SFX_GANHO = 0.55
+
+
 def som(dur):
     n = int(dur * SR); mix = np.zeros((n, 2), np.float32)
     ab = ler(SD / "exemplo_gancho.wav")                                         # a abertura aprovada (com a narração)
     mix[:len(ab), 0] += ab[:n]; mix[:len(ab), 1] += ab[:n]
     # o zumbido da máquina, do fim da abertura até o fim (nunca silêncio)
     z = E.zumbido_crt(n - int(ABERTURA * SR)) * 1.0
-    z = z * SP.env(len(z), 1.0, 1.0); mix[int(ABERTURA * SR):, 0] += z; mix[int(ABERTURA * SR):, 1] += z
+    # 29/11 (usuário: "os sons de efeito, discagem, chiado… estão muito altos… cobrem a narração"): zumbido, fita e
+    # efeitos vão para um barramento de FUNDO que abaixa ~14 dB sempre que o Vigia fala e volta devagar nas pausas;
+    # os efeitos entram a SFX_GANHO do valor antigo.
+    fundo = np.zeros((n, 2), np.float32)
+    z = z * SP.env(len(z), 1.0, 1.0); fundo[int(ABERTURA * SR):, 0] += z; fundo[int(ABERTURA * SR):, 1] += z
     def faixa(x, a, b, g):
         i, j = int(a * SR), min(n, int(b * SR)); k = j - i
         if k <= 0: return
-        y = np.resize(x, k) * SP.env(k, min(1.0, k / SR / 3), min(1.0, k / SR / 3)) * g; mix[i:j] += y[:, None]
-    for a, b in P.fita: faixa(E.fita(int(20 * SR)), a, b, 1.0)
+        y = np.resize(x, k) * SP.env(k, min(1.0, k / SR / 3), min(1.0, k / SR / 3)) * g; fundo[i:j] += y[:, None]
+    for a, b in P.fita: faixa(E.fita(int(20 * SR)), a, b, 0.6)
     # sons perturbadores e de cena
     for a, nome, g, pan in P.sfx:
-        x = pan_st(sfx_audio(nome) * g, pan); i = int(a * SR); k = min(len(x), n - i)
-        if k > 0: mix[i:i + k] += x[:k]
+        x = pan_st(sfx_audio(nome) * g * SFX_GANHO, pan); i = int(a * SR); k = min(len(x), n - i)
+        if k > 0: fundo[i:i + k] += x[:k]
     # trilha (abaixa um pouco embaixo da voz)
     tr = trilha(dur)
     voz = np.zeros(n, np.float32)
@@ -676,14 +683,27 @@ def som(dur):
         i = int(a * SR); k = min(len(y), n - i); voz[i:i + k] += y[:k]
     voz = voz / (np.abs(voz).max() + 1e-9) * 0.72
     env = np.abs(voz); env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
-    duck = 1 - 0.45 * np.clip(env / 0.08, 0, 1)
+    duck = 1 - 0.8 * np.clip(env / 0.05, 0, 1)   # 29/11: a trilha também cobria a voz (era 0,45)
+    # fundo: sobe rápido para baixo (0,05 s) e volta devagar (0,6 s), para não "bombear" entre as palavras
+    alvo = 1 - 0.8 * np.clip(env / 0.05, 0, 1); dk = np.empty_like(alvo); g_ = 1.0
+    a_at, a_rel = np.exp(-1 / (0.05 * SR)), np.exp(-1 / (0.6 * SR))
+    for i in range(0, n, 64):
+        v = alvo[i:i + 64].min(); c = a_at if v < g_ else a_rel; g_ = v + (g_ - v) * c ** 64; dk[i:i + 64] = g_
+    if ABERTURA: dk[:int(ABERTURA * SR)] = 1.0
+    # a trilha usa o mesmo abaixamento suave (ataque rápido, volta lenta)
+    dk_tr = np.empty_like(duck); g_ = 1.0
+    for i in range(0, n, 64):
+        v = duck[i:i + 64].min(); c = a_at if v < g_ else a_rel; g_ = v + (g_ - v) * c ** 64; dk_tr[i:i + 64] = g_
+    mix += fundo * dk[:, None]
     for a_, d_ in P.fades:   # a trilha desce devagar até sumir
         i, j = int(a_ * SR), int((a_ + d_) * SR); k = min(len(tr), j) - i
         if k > 0:
             tr[i:i + k] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, k)))[:, None]; tr[i + k:] *= 0.0 if False else 1.0
             tr[j:j + int(1.0 * SR)] *= 0.0
-    mix += tr * duck[:, None] * 0.9
+    mix += tr * dk_tr[:, None] * 0.45
     mix += voz[:, None]
+    if os.environ.get("STEMS"):   # para medir: voz × resto
+        import soundfile as _sf; _sf.write(str(SD / "_tr.wav"), (tr * dk_tr[:, None] * 0.45).mean(1), SR); _sf.write(str(SD / "_fundo.wav"), (fundo * dk[:, None]).mean(1), SR); _sf.write(str(SD / "_voz.wav"), voz, SR); _sf.write(str(SD / "_resto.wav"), (mix - voz[:, None]).mean(1), SR)
     # os silêncios (só o zumbido, ou nada)
     for m in P.mudos:
         a, d = m[0], m[1]; i, j = int(a * SR), int((a + d) * SR); f = int(min(0.5, d / 2) * SR)

@@ -389,7 +389,7 @@ def montar_plano():
     plano(a_noite_ - 0.3, lambda tt, f, a=a_noite_: crt(bbs_mensagens(tt, a), f))
     dentes = [foto(V / "01_plano_medio.png"), foto(S / "parte_04.png"), foto(V / "02_close.png")]
     plano(a_viram - 0.2, lambda tt, f, a=a_viram: lampejos(tt, a, [zoom(d_, 1.8, 0.62, 0.62) for d_ in dentes], [2.2, 4.4, 6.3]))
-    P.sfx.append((a_viram, "estatica_longa", 0.35, 0.0))
+    P.sfx.append((a_viram, "estatica_curta", 0.3, 0.0))   # 29/11: era 7,5 s de chiado por cima da voz
     # a criatura descrita, parte por parte, na foto (mostrar o que a voz diz)
     plano(a_criat - 0.3, lambda tt, f, a=a_criat: vhs(detalhe(V / "02_close.png", (500, 0, 948), (720, 90, 560), (tt - a) / 9) *
                                                     (0.25 + 0.75 * suave((tt - a) / 3)), f, 0.8))
@@ -525,7 +525,7 @@ def montar_plano():
     P.trilha[-1] = ("coracao", P.trilha[-1][1], a_diz)
     a_esp = a_diz + 4.2
     plano(a_esp, lambda tt, f, a=a_esp: crt(analisador(tt, a, 3.0), f)); P.sfx.append((a_esp, "sorriso_no_espectrograma", 0.7, 0.0))
-    P.sfx.append((a_diz, "estatica_longa", 0.18, 0.0))
+    P.sfx.append((a_diz, "estatica_curta", 0.2, 0.0))
     plano(a_assim - 0.4, lambda tt, f, a=a_assim: M.vigia(tt, "c_desconfiado_lado", 2, a, f)); P.fita.append((a_assim - 0.4, fim + 1))
     t = noite(fim + 1.4, 4)
     t = cartao_instr(t, ["VOCÊ JÁ ABRIU."], vermelha={"VOCÊ JÁ ABRIU."}, dur=4.0)
@@ -597,11 +597,11 @@ _sfx_antigo = M.sfx_audio
 def sfx_audio(nome):
     n_ = lambda d: int(d * SR)
     if nome == "bip":
-        t = np.arange(n_(0.5)) / SR; return (np.sin(2 * np.pi * 1000 * t) * 0.25 * M.SP.env(n_(0.5), 0.01, 0.05)).astype(np.float32)
+        t = np.arange(n_(0.5)) / SR; return (np.sin(2 * np.pi * 1000 * t) * 0.12 * M.SP.env(n_(0.5), 0.01, 0.05)).astype(np.float32)
     if nome == "tom_alerta":   # o tom de alerta de emergência (853 + 960 Hz)
-        t = np.arange(n_(2.2)) / SR; return ((np.sin(2 * np.pi * 853 * t) + np.sin(2 * np.pi * 960 * t)) * 0.18 * M.SP.env(n_(2.2), 0.02, 0.1)).astype(np.float32)
-    if nome in ("estatica", "estatica_longa"):
-        d = 1.2 if nome == "estatica" else 7.5
+        t = np.arange(n_(2.2)) / SR; return ((np.sin(2 * np.pi * 853 * t) + np.sin(2 * np.pi * 960 * t)) * 0.09 * M.SP.env(n_(2.2), 0.02, 0.1)).astype(np.float32)
+    if nome in ("estatica", "estatica_longa", "estatica_curta"):
+        d = {"estatica": 1.2, "estatica_longa": 7.5, "estatica_curta": 2.0}[nome]
         x = M.SP.bp(rng.normal(0, 1, n_(d)).astype(np.float32), 400, 9000) * 0.5
         return x * M.SP.env(len(x), 0.02, 0.3)
     if nome == "estalo_fita":
