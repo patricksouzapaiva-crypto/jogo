@@ -12,7 +12,7 @@ Poste **um por dia**, entre 12h–14h ou 19h–21h, a partir do dia seguinte ao 
 | 2 — A praia (37 s) | `shorts_final/s2_praia.mp4` | `shorts_final/s2_praia.srt` | `capa_short2_praia.jpg` |
 | 3 — A pedra que mata (53 s) | `shorts_final/s3_pedra.mp4` | `shorts_final/s3_pedra.srt` | `capa_short3_pedra.jpg` |
 
-**Capa:** no app do YouTube (celular), ao enviar o Short, toque no lápis da miniatura → escolher imagem da galeria.
+**Capa** (1080×1920; `gerar_capas_shorts.py EP12.mp4 SAIDA` tira os quadros do episódio completo, fora do git): no app do YouTube (celular), ao enviar o Short, toque no lápis da miniatura → escolher imagem da galeria.
 
 ---
 
