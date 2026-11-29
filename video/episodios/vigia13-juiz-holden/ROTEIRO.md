@@ -37,6 +37,8 @@ O pedido: mostrar quão grandioso, tenebroso e aterrorizante ele é, para que o 
 | Fecho | um homem nasce, envelhece e morre; no livro, o Juiz não faz nenhuma das três coisas |
 
 **Linguagem do Juiz na tela:** sempre de baixo para cima, ocupando o quadro, sem nunca piscar. Nunca inteiro no gancho (mão, sombra, contraluz, só depois o rosto). Cada aparição tem um tremor grave (sub) e o "tema do Juiz": um violino grave numa nota só, que desafina devagar. Quando ele fala, a música para.
+**Imagens conferidas (47 do Drive antigo):** fora do vídeo a Cena_08A/08B (Trindade com AM e o Qu, de outro episódio) e a Cena_19A (batalha com canhões e exército: o bando de Glanton foi destruído pelos iumas na travessia do rio Colorado, não numa batalha assim).
+**Problema:** o Juiz muda de rosto entre as cenas (barba na 03A; gordo e simpático na 04A, 06A, 06B e 14B; com sobrancelhas e chapéu em quase todas). No livro ele é careca, sem sobrancelha, sem pelo, pálido e gigante. As que mais se aproximam: 10B, 11B, 14A, 21A e 21B. Proposta: editar com IA as cenas do Juiz para um rosto só, fiel ao livro.
 **Narração:** mais lenta e mais baixa sempre que descreve o Juiz.
 
 ---
@@ -163,7 +165,7 @@ E ele completa: a lei moral é uma invenção da humanidade, pra tirar o poder d
 Repara. Ele não está dizendo "eu sou mau". Ele está dizendo que o mal não existe. Que a moral que você aprendeu é uma mentira que os fracos inventaram pra se proteger.
 E que só uma coisa é real: quem sobrevive.
 `[pausa]`
-`[IMG: Cena_08A_Trindade_do_Mal]`
+`[IMG: Cena_16B_Fogueira_Ombros → Cena_14A_Retrato_Sem_Chapeu, zoom lento]`
 Ele não está pregando o ateísmo. Ele está fundando uma religião. Ele diz que Deus não mente. Que Deus fala em pedras e árvores, nos ossos das coisas.
 E quem sabe ler esses ossos… é ele.
 É por isso que o bando segue o Juiz. Não porque ele é o mais forte. Porque ele dá um sentido pra matança. E é muito mais fácil matar quando alguém te diz que você está obedecendo a Deus.
@@ -188,7 +190,7 @@ No dia seguinte, uma menina desaparece.
 O livro nunca diz o que aconteceu. Ele deixa o vazio. E o vazio é pior, porque quem preenche é você.
 
 ## 6. O QUE ELE É (11:20–14:00)
-`[IMG: Cena_19A_Batalha_Tempestade → Cena_19B_Planicie_Devastada]`
+`[IMG: Cena_10A_Vilarejo_Chamas → Cena_19B_Planicie_Devastada]`
 O bando de Glanton é destruído. Quase todos morrem. Os sobreviventes se espalham pelo deserto.
 O Juiz… sobrevive. Como sempre.
 E ele vai atrás dos que restaram.
