@@ -1,0 +1,16 @@
+# mídia fora do repo público
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.tif
+*.tiff
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.npy
