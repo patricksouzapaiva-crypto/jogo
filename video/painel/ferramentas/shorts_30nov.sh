@@ -13,7 +13,7 @@ $C $JH $JHL 0.5 66.0 $O/jh1_tenda.mp4 --titulo "ELE MENTIU,|A MULTIDÃO|MATOU" -
 $C $JH $JHL 120.3 171.0 $O/jh2_existiu.mp4 --titulo "O JUIZ HOLDEN|PODE TER|EXISTIDO" --amarela 3
 $C $JH $JHL 319.2 375.0 $O/jh3_frase.mp4 --titulo "A FRASE MAIS|ASSUSTADORA DA|LITERATURA" --amarela 3
 $C $JH $JHL 769.7 812.5 $O/jh4_nunca_dorme.mp4 --titulo "ELE NUNCA|DORME" --amarela 2
-$C $OB $OBL 653.0 706.5 $O/ob1_mary_blandy.mp4 --titulo "ELA ACHOU QUE|ERA UM FEITIÇO|DE AMOR" --amarela 3
-$C $OB $OBL 1057.5 1111.0 $O/ob2_boneca.mp4 --titulo "UMA BONECA|FURADA COM|AGULHAS" --amarela 3
-$C $OB $OBL 386.5 448.5 $O/ob3_amarracao.mp4 --titulo "COMO OBRIGAR|ALGUÉM|A TE AMAR" --amarela 3
+$C $OB $OBL 653.0 706.5 $O/ob1_mary_blandy.mp4 --titulo "ELA ACHOU QUE|ERA UM FEITIÇO|DE AMOR" --amarela 3 --sem-baixo 0.18
+$C $OB $OBL 1057.5 1111.0 $O/ob2_boneca.mp4 --titulo "UMA BONECA|FURADA COM|AGULHAS" --amarela 3 --sem-baixo 0.18
+$C $OB $OBL 386.5 448.5 $O/ob3_amarracao.mp4 --titulo "COMO OBRIGAR|ALGUÉM|A TE AMAR" --amarela 3 --sem-baixo 0.18
 echo FIM

@@ -58,6 +58,8 @@ def main():
     ap.add_argument("video"); ap.add_argument("srt"); ap.add_argument("ini", type=float); ap.add_argument("fim", type=float)
     ap.add_argument("saida"); ap.add_argument("--titulo", required=True); ap.add_argument("--cx", type=float, default=0.5)
     ap.add_argument("--amarela", type=int, default=2)
+    ap.add_argument("--sem-baixo", type=float, default=0.0,
+                    help="fração de baixo do quadro a descartar (legenda já queimada no episódio, ex.: 0.18)")
     a = ap.parse_args(); dur = a.fim - a.ini
     tmp = Path(tempfile.mkdtemp())
     png_titulo(a.titulo.split("|"), a.amarela, tmp / "titulo.png"); png_chamada(tmp / "chamada.png")
@@ -79,12 +81,13 @@ Style: L,Anton,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(ev) + "\n", encoding="utf-8")
     # o miolo: 4:3 do quadro 16:9 (75% da largura), centro em cx
-    cw = 1440; cx = int(min(max(0, 1920 * a.cx - cw / 2), 1920 - cw))     # o episódio é 1920×1080
+    ch = int(1080 * (1 - a.sem_baixo)) // 2 * 2; cw = ch * 4 // 3 // 2 * 2   # o episódio é 1920×1080
+    cx = int(min(max(0, 1920 * a.cx - cw / 2), 1920 - cw))
     fg_y = 560
     filt = (f"[0:v]split=2[a][b];"
             f"[a]scale=-2:{H},crop={W}:{H},gblur=sigma=28,eq=brightness=-0.28:saturation=0.8,"
             f"drawbox=x=0:y=0:w={W}:h={fg_y}:color=black@0.62:t=fill,drawbox=x=0:y={fg_y + 810}:w={W}:h={H - fg_y - 810}:color=black@0.62:t=fill[bg];"
-            f"[b]crop={cw}:1080:{cx}:0,scale={W}:-2[fg];"
+            f"[b]crop={cw}:{ch}:{cx}:0,scale={W}:810[fg];"
             f"[bg][fg]overlay=0:{fg_y}[v1];"
             f"[v1]drawbox=x=0:y={fg_y - 6}:w={W}:h=6:color=black@0.9:t=fill,drawbox=x=0:y={fg_y + 810}:w={W}:h=6:color=black@0.9:t=fill[v2];"
             f"[v2][1:v]overlay=0:90[v3];"
