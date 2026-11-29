@@ -1,5 +1,5 @@
 # Shorts do O QUE É A CRIATURA? #2 — Obsessão (30/11) — cortados do episódio final (`painel/ferramentas/shorts_30nov.sh`)
-Vídeos em `/tmp/claude-0/shorts/` (fora do git). Legenda já vem queimada. Os 3 trechos foram escolhidos **sem cenas do
+Vídeos em `/tmp/claude-0/shorts/` (fora do git). Capas (1080×1920, com gancho): `painel/ferramentas/capas_shorts_30nov.py`; envie pelo app do YouTube no celular → lápis da miniatura → galeria. Legenda já vem queimada. Os 3 trechos foram escolhidos **sem cenas do
 filme** (só a nossa narração e ilustrações), pra não levar bloqueio.
 **Em todos:** YouTube Studio → Detalhes → **Vídeo relacionado → o episódio do Obsessão**. **Conteúdo alterado ou sintético: Sim.**
 Poste um por dia, na ordem 1 → 2 → 3.

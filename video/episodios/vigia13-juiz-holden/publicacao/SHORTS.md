@@ -1,5 +1,5 @@
 # Shorts do Juiz Holden (30/11) — cortados do episódio final (`painel/ferramentas/shorts_30nov.sh`)
-Vídeos em `/tmp/claude-0/shorts/` (fora do git). Legenda já vem queimada no vídeo.
+Vídeos em `/tmp/claude-0/shorts/` (fora do git). Capas (1080×1920, com gancho): `painel/ferramentas/capas_shorts_30nov.py`; envie pelo app do YouTube no celular → lápis da miniatura → galeria. Legenda já vem queimada no vídeo.
 **Em todos:** YouTube Studio → Detalhes → **Vídeo relacionado → o episódio do Juiz Holden**. **Conteúdo alterado ou sintético: Sim.**
 Poste um por dia, na ordem 1 → 3 → 2 → 4.
 

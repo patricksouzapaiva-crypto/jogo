@@ -1,5 +1,5 @@
 # Shorts do Smile Dog (30/11) — cortados do episódio final (`painel/ferramentas/shorts_30nov.sh`)
-Vídeos em `/tmp/claude-0/shorts/` (fora do git). Legenda já vem queimada no vídeo; não precisa enviar .srt.
+Vídeos em `/tmp/claude-0/shorts/` (fora do git). Capas (1080×1920, com gancho): `painel/ferramentas/capas_shorts_30nov.py`; envie pelo app do YouTube no celular → lápis da miniatura → galeria. Legenda já vem queimada no vídeo; não precisa enviar .srt.
 **Em todos:** YouTube Studio → Detalhes → **Vídeo relacionado → "A primeira maldição da internet: Smile Dog"**.
 **Conteúdo alterado ou sintético: Sim.** Poste um por dia (12h–14h ou 19h–21h), na ordem 1 → 3 → 2.
 
