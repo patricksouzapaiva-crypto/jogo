@@ -633,5 +633,5 @@ if __name__ == "__main__":
     (SD / "_partes.txt").write_text("".join(f"file '{a}'\n" for a in feitos))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(SD / "_partes.txt"), "-i", str(wav),
                     "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-                    "-shortest", "-movflags", "+faststart", str(SD / "SmileDog_rascunho2.mp4")], check=True)
-    print("FIM", SD / "SmileDog_rascunho2.mp4")
+                    "-shortest", "-movflags", "+faststart", str(SD / "SmileDog_rascunho3.mp4")], check=True)
+    print("FIM", SD / "SmileDog_rascunho3.mp4")

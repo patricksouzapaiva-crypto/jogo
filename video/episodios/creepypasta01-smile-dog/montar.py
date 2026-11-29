@@ -41,13 +41,7 @@ def ler(p):
 def esticar(sec):
     """corta a seção em frases e põe as pausas do roteiro; devolve (áudio 48k, palavras com tempo novo)"""
     x = ler(NAR / f"{sec}.wav"); ws = json.load(open(NAR / f"{sec}.json"))
-    if sec == "mary":   # a última frase regravada ("o disquete chiou" saiu mal pronunciado)
-        i = max(k for k, w in enumerate(ws) if norm(w[0]) == "enquanto")
-        x = x[:int((ws[i][1] - 0.05) * SR)]
-        ch = ler(NAR / "chiou.wav"); cw = [("Enquanto", 0.0, 0.98), ("derretia", 0.98, 2.06), ("o", 2.06, 2.48),
-                                           ("disquete", 2.48, 3.16), ("chiou.", 3.16, 3.66)]
-        base = len(x) / SR + 0.9; x = np.concatenate([x, np.zeros(int(0.9 * SR), np.float32), ch])
-        ws = ws[:i] + [(a, b + base, c + base) for a, b, c in cw]
+    # 29/11: a narração inteira foi regravada numa chamada só (mesma voz do começo ao fim); o remendo do "chiou" saiu.
     frases, atual = [], []
     for k, w in enumerate(ws):
         atual.append(w)
