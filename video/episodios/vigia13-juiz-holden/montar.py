@@ -900,6 +900,14 @@ def som(voz, L, planos, dur):
     faixa = sosfilt(butter(2, [700, 3800], "bp", fs=SR, output="sos"), tr, axis=0).astype(np.float32)
     dk_m = 1 - (1 - dk) * (0.55 / 0.7); dk_f = 1 - (1 - dk) * (0.85 / 0.7)
     tr = (tr - faixa) * dk_m[:, None] + faixa * dk_f[:, None]
+    # teto: enquanto o Vigia fala, a orquestra nunca passa de 6 dB abaixo da voz (os golpes e o tutti iam por cima)
+    jan = int(0.4 * SR); ker = np.ones(jan) / jan
+    ev = np.sqrt(np.convolve(vz ** 2, ker, "same")) + 1e-6; em = np.sqrt(np.convolve(tr.mean(1) ** 2, ker, "same")) + 1e-6
+    g = np.where(ev > 0.02, np.minimum(1.0, ev * 0.5 / em), 1.0).astype(np.float32)
+    gs = np.empty_like(g); g_ = 1.0
+    for i in range(0, n, 64):
+        v = g[i:i + 64].min(); c = at if v < g_ else rl; g_ = v + (g_ - v) * c ** 64; gs[i:i + 64] = g_
+    tr = tr * gs[:, None]
     mix = fundo * dk[:, None] * 0.8 + tr + vz[:, None]
     mix *= np.clip((dur - t) / 0.8, 0, 1)[:, None]
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
