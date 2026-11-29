@@ -1,7 +1,7 @@
 # O VIGIA — "O JUIZ" (Juiz Holden, *Meridiano de Sangue*) — roteiro v1 (29/11)
 
 **Livro:** *Meridiano de Sangue; ou, O Crepúsculo Vermelho no Oeste* (Blood Meridian, Cormac McCarthy, 1985; no Brasil, Alfaguara).
-**Duração-alvo:** ~2.150 palavras ≈ 15 min. O esboço do DeepSeek tinha ~2.850 (19–20 min) e repetia a tese em cada bloco.
+**Duração-alvo:** ~1.600 palavras de narração ≈ 12–13 min com as pausas (o esboço do DeepSeek tinha ~2.850 e repetia a tese em cada bloco). Dá para crescer com a cena do Juiz julgando o Kid na prisão, se quiser passar de 15 min.
 **Fatos conferidos** (Wikipedia: Judge Holden, Blood Meridian, Samuel Chamberlain; Wikiquote; LitCharts). As falas do
 Juiz estão traduzidas por nós a partir do inglês conferido.
 
@@ -79,7 +79,7 @@ Sem cavalo. Sem água. Sem explicação. Só sentado. Como quem espera.
 `[IMG: Cena_09A_Cavaleiros_Deserto]`
 Ele se junta a eles. E leva os homens até umas cavernas, onde há montanhas de guano, excremento de morcego.
 `[IMG: Cena_11A_Polvora_Penhasco → Cena_11B_Polvora_Rocha]`
-E ali, no meio do deserto, ele ensina os homens a fazer pólvora. Com o guano. Com carvão. E com a urina deles mesmos.
+E ali, no meio do deserto, ele ensina os homens a fazer pólvora. Com o guano. E com a urina deles mesmos.
 Os homens urinam no buraco, rindo, enquanto ele mexe a massa com as mãos nuas.
 E com essa pólvora eles massacram os apaches que vinham atrás deles.
 `[pausa]`
