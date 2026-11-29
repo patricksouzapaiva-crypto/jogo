@@ -245,3 +245,7 @@ juntar (o `lista.txt` com as partes na ordem + o comando do ffmpeg concat, Windo
 CRIATURA?), capas do episódio e dos Shorts usam um quadro do filme (o mais forte: rosto, sangue, olhar pra câmera),
 clareado se o filme for escuro. Ferramenta: `painel/ferramentas/capas_shorts_30nov.py` (lista CAPAS, vídeo FILME).
 O texto da capa é sempre um GANCHO, nunca um resumo.
+
+## Agenda de publicação (usuário, 29/11)
+Tudo agendado no YouTube pelo usuário: **vídeos longos até 11/12**, **Shorts até 14/12** (Smile Dog, Juiz Holden,
+Obsessão, Ep. 12 e anteriores). O próximo episódio precisa estar pronto antes de 11/12 pra não abrir buraco.
