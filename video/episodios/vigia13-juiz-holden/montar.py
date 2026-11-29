@@ -40,15 +40,15 @@ def suave(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 def linhas_roteiro():
     t = (AQUI / "ROTEIRO.md").read_text()
     c = t.split("## GANCHO", 1)[1].split("## Títulos", 1)[0]
-    out, pre = [], 0.0
+    out, pre, sec = [], 0.0, "GANCHO"
     for l in c.split("\n")[1:]:
         s = l.strip()
-        if s.startswith("## "): pre = max(pre, 1.2); continue
+        if s.startswith("## "): pre = max(pre, 1.2); sec = s[3:].split(" (")[0]; continue
         if not s or s.startswith("---"): continue
         if s.startswith("`[pausa longa"): pre = max(pre, 2.4); continue
         if s.startswith("`[pausa"): pre = max(pre, 0.9); continue
         if s.startswith("`"): continue
-        out.append({"txt": s, "pre": pre}); pre = 0.0
+        out.append({"txt": s, "pre": pre, "sec": sec}); sec = None; pre = 0.0
     return out
 
 
@@ -1005,12 +1005,61 @@ def som(voz, L, planos, dur):
     arq = JH / os.environ.get("SOM_ARQ", "_som.wav"); salvar(arq, mix); return arq
 
 
+def _tempos(ws, pal, ini, fim):
+    """tempo de cada palavra do roteiro: casa com as reconhecidas (números por extenso, como a legenda do Smile Dog);
+    as que não casam são interpoladas entre as vizinhas"""
+    sys.path.insert(0, str(AQUI.parent / "creepypasta01-smile-dog")); import legendas as LG
+    pe = LG.expandir([p for p in pal if p[0]]) or [("", ini, fim)]
+    A, B = [LG.norm(w) for w in ws], [LG.norm(p[0]) for p in pe]
+    t = [None] * len(ws)
+    for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+        for k in range(blk.size): t[blk.a + k] = (pe[blk.b + k][1], pe[blk.b + k][2])
+    for i in range(len(ws)):
+        if t[i] is None:
+            j = i - 1
+            while j >= 0 and t[j] is None: j -= 1
+            k = i + 1
+            while k < len(ws) and t[k] is None: k += 1
+            t0 = t[j][1] if j >= 0 else ini; t1 = t[k][0] if k < len(ws) else fim
+            n = k - j; f = (i - j) / n; t[i] = (t0 + (t1 - t0) * f, t0 + (t1 - t0) * (f + 1 / n))
+    return t
+
+
 def srt(L, arq):
-    def ts(x): return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(x * 1000 % 1000):03d}"
-    out = []
-    for i, l in enumerate(L, 1):
-        out.append(f"{i}\n{ts(l['ini'])} --> {ts(l['fim'] + 0.2)}\n{l['txt']}\n")
-    Path(arq).write_text("\n".join(out))
+    """30/11: legenda por frase (não por linha do roteiro): até 84 caracteres em 2 linhas de ~42, corta em fim de frase,
+    vírgula longa ou pausa; o tempo de cada palavra vem das palavras reconhecidas da linha (l["pal"])"""
+    def ts(x):
+        ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    cues = []
+    for l in L:
+        ws = l["txt"].split(); pal = l["pal"] or [("", l["ini"], l["fim"])]
+        tw = _tempos(ws, pal, l["ini"], l["fim"])
+        cur = []
+        for w, tt in zip(ws, tw):
+            if cur:
+                at = " ".join(x for x, _ in cur); ult = cur[-1][0]
+                if re.search(r"[.!?…][\"\u201d]?$", ult) or len(at) + len(w) + 1 > 84 or (re.search(r"[,;:]$", ult) and len(at) > 40) \
+                        or tt[0] - cur[-1][1][1] > 0.7 or tt[1] - cur[0][1][0] > 6.5:
+                    cues.append(cur); cur = []
+            cur.append((w, tt))
+        if cur: cues.append(cur)
+    out, fim_ant = [], 0.0
+    for n, c in enumerate(cues):
+        pal = [w for w, _ in c]; a = max(c[0][1][0], fim_ant + 0.02); b = max(c[-1][1][1] + 0.3, a + 1.2)
+        if n + 1 < len(cues): b = min(b, cues[n + 1][0][1][0] - 0.05)
+        b = max(b, a + 0.8); fim_ant = b
+        linha = " ".join(pal)
+        if len(linha) > 42:
+            meio = min(range(1, len(pal)), key=lambda k: abs(len(" ".join(pal[:k])) - len(" ".join(pal[k:]))))
+            linha = " ".join(pal[:meio]) + "\n" + " ".join(pal[meio:])
+        out.append(f"{n + 1}\n{ts(a)} --> {ts(b)}\n{linha}\n")
+    Path(arq).write_text("\n".join(out), encoding="utf-8")
+    for l in L:                                            # capítulos (para a descrição)
+        if l.get("sec"): print(f"CAP {int(l['ini'] // 60):02d}:{int(l['ini'] % 60):02d} {l['sec']}")
+
+
+if "--srt" in sys.argv and __name__ == "__main__":
+    _V, _L, _P, _D = construir(); srt(_L, JH / "JuizHolden.srt"); print("srt ok"); sys.exit()
 
 
 if __name__ == "__main__":
