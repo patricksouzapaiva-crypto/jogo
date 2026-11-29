@@ -52,6 +52,8 @@ E no fim você vai entender por que eu não abri a porta quando bateram aqui, h�
 Pra você entender os cartões, você precisa saber o que é isso.
 Nas montanhas da Áustria, ele tem nome. Krampus. Vem de uma palavra velha: garra.
 Ele chega numa noite só. Cinco de dezembro. A véspera de São Nicolau.
+Lá, o Natal começa antes. No dia seis, o santo traz os primeiros presentes, vinte dias antes da ceia. E na noite
+anterior… vem ele.
 O santo entra nas casas e dá presente pras crianças boas.
 Ele entra junto.
 Coberto de pelo preto. Chifres. A língua comprida, vermelha, pra fora da boca. E os pés não são iguais. Um é de homem.
@@ -161,10 +163,14 @@ Só que o cesto está vazio.
 E a letra, de novo, é de criança.
 A mesma letra do primeiro cartão.
 "Eu nunca cresci. Ele me deixou escrever pra quem lê os cartões."
+"Este ano ele não vem no dia cinco."
 "Este ano ele não vai ao Tirol."
 "Ele vai onde é verão no Natal."
 *(sino, longe)*
-Eu vi a data do carimbo. Vinte e cinco de dezembro. Hoje.
+Eu vi a data do carimbo.
+Todos os outros cartões tinham sido postados no começo de dezembro. Antes da noite dele.
+Este não.
+Vinte e cinco de dezembro. Hoje.
 Quando eu terminei de ler, há uma hora…
 *(três batidas)*
 …bateram aqui.
