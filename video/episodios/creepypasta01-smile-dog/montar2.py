@@ -336,7 +336,7 @@ M.sala = sala
 
 
 # ============================== O PLANO ==============================
-P = M.Plano(); M.P = P
+P = M.Plano(); M.P = P; P.secoes = {}
 
 
 def montar_plano():
@@ -345,7 +345,7 @@ def montar_plano():
 
     def voz(s, inicio, respiros=()):
         """põe a narração; 'respiros' = [(frase, segundos)] abre um silêncio de narração antes da frase"""
-        y, ws = sec[s]; cortes = []
+        y, ws = sec[s]; cortes = []; P.secoes[s] = inicio
         for fr, ex in respiros:
             cortes.append((achar(ws, fr) - 0.08, ex))
         cortes.sort(); pos = 0.0; desl = 0.0; novas = []

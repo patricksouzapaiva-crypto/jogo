@@ -654,6 +654,7 @@ def trilha(dur):
 
 
 SFX_GANHO = 0.55
+FUNDO_GANHO = 0.9
 
 
 def som(dur):
@@ -686,7 +687,7 @@ def som(dur):
     duck = 1 - 0.8 * np.clip(env / 0.05, 0, 1)   # 29/11: a trilha também cobria a voz (era 0,45)
     # fundo: sobe rápido para baixo (0,05 s) e volta devagar (0,6 s), para não "bombear" entre as palavras
     alvo = 1 - 0.8 * np.clip(env / 0.05, 0, 1); dk = np.empty_like(alvo); g_ = 1.0
-    a_at, a_rel = np.exp(-1 / (0.05 * SR)), np.exp(-1 / (0.6 * SR))
+    a_at, a_rel = np.exp(-1 / (0.05 * SR)), np.exp(-1 / (1.2 * SR))
     for i in range(0, n, 64):
         v = alvo[i:i + 64].min(); c = a_at if v < g_ else a_rel; g_ = v + (g_ - v) * c ** 64; dk[i:i + 64] = g_
     if ABERTURA: dk[:int(ABERTURA * SR)] = 1.0
@@ -700,6 +701,9 @@ def som(dur):
         if k > 0:
             tr[i:i + k] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, k)))[:, None]; tr[i + k:] *= 0.0 if False else 1.0
             tr[j:j + int(1.0 * SR)] *= 0.0
+    if getattr(P, "secoes", None):   # 29/11: o fundo sinistro contínuo (fundo_sinistro.py), por baixo de tudo
+        import fundo_sinistro as FS
+        tr = tr + FS.compor(dur, P.secoes, ABERTURA, SD)[:len(tr)] * FUNDO_GANHO
     mix += tr * dk_tr[:, None] * 0.45
     mix += voz[:, None]
     if os.environ.get("STEMS"):   # para medir: voz × resto
