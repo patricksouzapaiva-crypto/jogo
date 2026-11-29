@@ -615,6 +615,135 @@ def bp(x, lo, hi):
     return sosfilt(butter(2, [lo, hi], "bp", fs=SR, output="sos"), x).astype(np.float32)
 
 
+def sinfonia(o, L, dur):
+    """29/11 (usuário: "quase uma orquestra… algo bem elaborado, como se fosse uma sinfonia profana que transmite a
+    grandeza e a perversidade do personagem ao mesmo tempo").
+    Forma: uma VALSA profana em Mi menor (o Juiz dança na última página do livro), 3/4 a 54 bpm, compasso de 3,33 s.
+    Progressão de 16 compassos: Mi m – Fá – Mi m – Si♭ – Lá m – Fá – Si – Mi m (o Fá = meio tom "errado"; o Si♭ = trítono).
+    HINO DO JUIZ (melodia de 16 compassos) nas trompas; nos ápices, trompetes dobram e o órgão de igreja toca os acordes
+    (a religião dele: grandeza de catedral para uma moral podre).
+    Camadas por INTENSIDADE (0..4), lida do roteiro: 0 pedal grave · 1 cordas + pizzicato da valsa · 2 trompas, fagote,
+    spiccato · 3 trombones/tuba, órgão, tímpano, o hino · 4 tutti: trompetes, violinos agudos em trêmulo, pratos e gongo."""
+    def T(frase, fim=False):
+        f = norm(frase)
+        for l in L:
+            if norm(l["txt"]).startswith(f): return l["fim"] if fim else l["ini"]
+        for l in L:
+            if f in norm(l["txt"]): return l["fim"] if fim else l["ini"]
+        raise KeyError(frase)
+    MAPA = [("Texas. Mil oitocentos", 0), ("Aí a lona da entrada", 1), ("Ele levanta a mão", 2), ("Alguém grita para enforcar", 3),
+            ("Minutos depois", 2), ("E ele responde que nunca", 1), ("Repara. Ele não ganhou", 2), ("Ele entrou numa sala", 3),
+            ("Esse é o Juiz Holden", 4), ("O crítico Harold Bloom", 3), ("Mas a pior parte", 2), ("A pior parte é que ele pode", 3),
+            ("Boa noite. Eu sou o Vigia", 1),
+            ("Em mil oitocentos e quarenta e nove, um jovem", 1), ("E Chamberlain escreveu", 2), ("Perto de uma cidade", 1), ("Cento e trinta anos", 3),
+            ("No livro, o bando conhece", 1), ("E, no meio do nada", 2), ("Ele se junta a eles", 3), ("Quem conta essa história", 2),
+            ("Ninguém sabe de onde ele veio", 3), ("Repara no que aconteceu", 3),
+            ("O Juiz carrega um caderno", 1), ("Um dos homens do bando pergunta", 2), ("Tudo o que existe na criação", 1),
+            ("Ele diz que o homem só", 2), ("Pensa nisso", 4), ("E o que não cabe no caderno", 2),
+            ("À noite, em volta da fogueira", 2), ("Não faz diferença o que", 3), ("E o McCarthy deixou", 2), ("Trezentos mil anos", 3),
+            ("A guerra é Deus", 4), ("E ele completa", 2), ("Repara. Ele não está dizendo", 3), ("Ele não está pregando", 2),
+            ("É por isso que o bando segue", 3), ("Ele não é um homem que faz", 4),
+            ("Tem uma cena no livro", 0),
+            ("O bando de Glanton", 3), ("O Kid, o garoto", 2), ("O Juiz. Sorrindo", 3), ("Mil oitocentos e setenta e oito", 2),
+            ("E, encostado no balcão", 3), ("E o Juiz fala com ele", 2), ("Os estudiosos têm três", 1), ("E pra outros… ele é outra", 4),
+            ("E é por isso que ele assusta", 3),
+            ("Naquela noite, o Kid sai", 1), ("E o Juiz está lá dentro", 4), ("Mais tarde, dois homens", 0), ("A última página", 0),
+            ("Ele não foi punido", 3), ("Eu te disse no começo", 2), ("O Juiz Holden não assusta", 3), ("Inclusive você", 4),
+            ("Eu sou o Vigia. Boa noite", 1)]
+    marcos = sorted((T(f), n) for f, n in MAPA)
+    def nivel(x):
+        v = 0
+        for a, n in marcos:
+            if a <= x + 0.5: v = n
+        return v
+    bat = 60 / 54; barra = 3 * bat
+    AC = {"Em": ("E1", ["E2", "B2"], ["G3", "B3", "E4"]), "F": ("F1", ["F2", "C3"], ["A3", "C4", "F4"]),
+          "Bb": ("A#0", ["A#1", "F2"], ["D4", "F4", "A#4"]), "Am": ("A0", ["A1", "E2"], ["C4", "E4", "A4"]),
+          "B": ("B0", ["B1", "F#2"], ["D#4", "F#4", "B4"])}
+    PROG = ["Em", "Em", "F", "F", "Em", "Em", "Bb", "Bb", "Am", "Am", "F", "F", "B", "B", "Em", "Em"]
+    # o hino: (nota, tempos) por compasso
+    HINO = [[("E4", 2), ("G4", 1)], [("B4", 3)], [("A4", 2), ("G4", 1)], [("F4", 3)], [("G4", 1), ("F4", 1), ("E4", 1)], [("B3", 3)],
+            [("A#3", 2), ("D4", 1)], [("F4", 2), ("E4", 1)], [("C5", 2), ("B4", 1)], [("A4", 3)], [("A4", 1), ("G4", 1), ("F4", 1)],
+            [("C4", 3)], [("D#4", 2), ("F#4", 1)], [("B4", 2), ("A4", 1)], [("G4", 2), ("F4", 1)], [("E4", 3)]]
+    def oit(n, k): m = OQ_midi(n) + 12 * k; return m
+    k = 1.0; c = 0; fim = dur - 3.0; t_danca = T("A última página"); t_pun = T("Ele não foi punido")
+    while k < fim:
+        nv = nivel(k + 0.1)
+        if t_danca - 1 < k < t_pun - 1: nv = 0                            # a última página: só o violino do fecho
+        ac = AC[PROG[c % 16]]; raiz, baixo, alto = ac; fr = PROG[c % 16] != PROG[(c - 1) % 16]   # mudou de acorde
+        d = barra * (2 if fr else 1)
+        # 0: pedal grave (órgão de pedal + contrabaixo), sempre
+        if fr:
+            o.nota("cb", baixo[0], k, barra * 2 + 0.6, vel=0.22 + 0.05 * nv, ataque=0.5, solta=1.2, pan=-0.25)
+            o.nota("orgao_ped", baixo[0] if OQ_midi(baixo[0]) >= 36 else baixo[1], k, barra * 2 + 0.4, vel=0.1 + 0.05 * nv, ataque=0.3, solta=1.0)
+        if nv >= 1:
+            if fr:
+                for j, nt in enumerate(baixo[1:] + alto[:1]):
+                    o.nota("vc" if j == 0 else "vla", nt, k, barra * 2 + 0.6, vel=0.11 + 0.03 * nv, ataque=0.8, solta=1.4, pan=0.3 - 0.5 * j)
+            o.toque("cb_pizz", raiz if OQ_midi(raiz) >= 28 else baixo[0], k, 0.3 + 0.08 * nv, pan=-0.2)
+            o.toque("vc_pizz", baixo[1], k + bat, 0.2 + 0.05 * nv, pan=0.25); o.toque("vla_pizz", alto[0], k + bat, 0.16 + 0.04 * nv, pan=-0.3)
+            o.toque("vc_pizz", baixo[1], k + 2 * bat, 0.18 + 0.05 * nv, pan=0.25); o.toque("vla_pizz", alto[1], k + 2 * bat, 0.14 + 0.04 * nv, pan=-0.3)
+        if nv >= 2:
+            if fr:
+                o.nota("trompa", alto[0], k, barra * 2, vel=0.1 + 0.04 * nv, ataque=0.6, solta=1.2, pan=-0.35, din="p" if nv < 4 else "f")
+                o.nota("trompa", alto[1], k, barra * 2, vel=0.09 + 0.04 * nv, ataque=0.6, solta=1.2, pan=-0.15, din="p" if nv < 4 else "f")
+                o.nota("fagote", baixo[0] if OQ_midi(baixo[0]) >= 23 else baixo[1], k, barra * 2, vel=0.12 + 0.03 * nv, ataque=0.3, solta=1.0, pan=0.15)
+            for e in range(6):                                             # spiccato em colcheias: o motor da valsa
+                nt = baixo[1] if e % 2 == 0 else alto[0]
+                o.toque("vc_spic", nt, k + e * bat / 2, (0.13 if e % 2 == 0 else 0.09) + 0.03 * nv, pan=0.35 if e % 2 else 0.1, din="m" if nv >= 3 else "p")
+            o.golpe("timp", k, 0.12 + 0.06 * nv, k=c % 3, transp=-7 if raiz.startswith("E") else -6)
+        if nv >= 3:
+            if fr:
+                o.nota("trombone", baixo[1], k, barra * 2, vel=0.1 + 0.05 * nv, ataque=0.5, solta=1.2, pan=0.3)
+                o.nota("tuba", baixo[0] if OQ_midi(baixo[0]) >= 28 else baixo[1], k, barra * 2, vel=0.12 + 0.05 * nv, ataque=0.5, solta=1.2)
+                for j, nt in enumerate(alto): o.nota("orgao", nt, k, barra * 2, vel=0.05 + 0.025 * nv, ataque=0.25, solta=1.5, pan=-0.4 + 0.4 * j)
+            for e in range(6):
+                o.toque("vlns_spic", alto[(e + 1) % 3], k + e * bat / 2, 0.07 + 0.025 * nv, pan=-0.45, din="m" if nv >= 4 else "p")
+            # o hino nas trompas (uma oitava abaixo), legato
+            pos = 0.0
+            for nt, b_ in HINO[c % 16]:
+                o.nota("trompa", OQ_midi(nt) - 12, k + pos * bat, b_ * bat + 0.15, vel=0.2 + 0.06 * nv, ataque=0.12, solta=0.5, din="f" if nv >= 4 else "m")
+                o.nota("clarinete", nt, k + pos * bat, b_ * bat + 0.1, vel=0.08 + 0.03 * nv, ataque=0.1, solta=0.4, pan=0.4)
+                pos += b_
+        if nv >= 4:
+            pos = 0.0
+            for nt, b_ in HINO[c % 16]:
+                o.nota("trompete", nt, k + pos * bat, b_ * bat + 0.1, vel=0.22, ataque=0.06, solta=0.5, pan=0.15, din="f")
+                o.nota("oboe", OQ_midi(nt) + 12 if OQ_midi(nt) + 12 <= 77 else nt, k + pos * bat, b_ * bat, vel=0.08, ataque=0.08, solta=0.4, pan=-0.3)
+                pos += b_
+            if fr:
+                for j, nt in enumerate(alto): o.nota("vlns_trem", OQ_midi(nt) + 12, k, barra * 2, vel=0.13, ataque=0.3, solta=1.0, pan=-0.6 + 0.3 * j)
+                o.golpe("prato", k, 0.25, k=c % 5); o.nota("tuba_stac", baixo[0] if OQ_midi(baixo[0]) >= 22 else baixo[1], k, 0.6, vel=0.3)
+            o.golpe("bumbo", k, 0.25); o.golpe("timp", k + 2 * bat, 0.2, k=(c + 1) % 3, transp=-7)
+        k += barra; c += 1
+    # as revelações: subida de cordas (8 s) + golpe de tutti (tímpano, bumbo, gongo, metais, órgão)
+    def golpe(a, v=0.6):
+        for nt, pn in (("E4", -0.6), ("F4", -0.2), ("A#4", 0.2), ("B4", 0.6)): o.cresc("vlns_trem", nt, a - 7, 7, 0.005, 0.26, pan=pn)
+        o.cresc("vc_trem", "F2", a - 7, 7, 0.01, 0.3); o.golpe("rufo", a - 3.5, 0.25, k=1, transp=-6)
+        o.golpe("timp", a, v, k=1, transp=-8); o.golpe("bumbo", a, v); o.golpe("gongo", a, v * 0.8, k=1); o.golpe("prato", a, v * 0.6, k=0)
+        for g, nt, vv in (("tuba", "E1", 1.0), ("trombone", "E2", 0.9), ("trombone", "A#2", 0.7), ("trompa", "E3", 0.8), ("trompa", "F3", 0.6),
+                          ("trompete", "B3", 0.6), ("orgao_ped", "E2", 0.6), ("orgao", "E3", 0.5), ("orgao", "A#3", 0.5), ("orgao", "B3", 0.5)):
+            o.nota(g, nt, a, 3.5, vel=v * vv * 0.5, ataque=0.03, solta=2.5, din="f")
+    for frase in ("Esse é o Juiz Holden", "Pensa nisso", "A guerra é Deus", "Ele não é um homem que faz", "E pra outros… ele é outra",
+                  "E o Juiz está lá dentro", "Inclusive você"):
+        golpe(T(frase))
+    # os filhotes: quase vazio — piano grave e um harmônico fino
+    a5, b5 = T("Tem uma cena no livro"), T("O bando de Glanton")
+    for kk in np.arange(a5 + 2, b5 - 4, 9.0):
+        for nt in ("E1", "F1"): o.toque("piano", nt, kk, 0.22, din="p")
+    o.cresc("vlns", "E6", a5 + 5, b5 - a5 - 6, 0.005, 0.05, pan=-0.6)
+    # o coração: bumbo duplo acelerando no linchamento e na porta
+    for a, b in ((T("Ele levanta a mão"), T("Alguém grita para enforcar", True) + 1), (T("Naquela noite, o Kid sai"), T("E o Juiz está lá dentro"))):
+        kk = a
+        while kk < b:
+            f = (kk - a) / max(1, b - a); o.golpe("bumbo", kk, 0.14 + 0.25 * f); o.golpe("bumbo", kk + 0.26, (0.14 + 0.25 * f) * 0.6); kk += 1.25 - 0.6 * f
+
+
+def OQ_midi(n):
+    import orquestra as OQ
+    return OQ.midi(n)
+
+
 def trilha_pesada(o, L, dur):
     """29/11 (usuário: "uma trilha sonora bem tensa e pesada representando o personagem").
     Tudo em Mi com as duas notas "erradas" do Juiz: Fá (meio tom acima) e Si bemol (o trítono).
@@ -723,26 +852,18 @@ def som(voz, L, planos, dur):
     fundo += np.stack([ch * env, np.roll(ch, 3000) * env], 1)
     # 2) orquestra: cama de contrabaixo/cellos em Mi; o tema do Juiz (violino numa nota) e o golpe grave a cada aparição
     o = OQ.Orquestra(dur + 10)
-    k = 1.0; i = 0
-    while k < dur:
-        o.cresc("cb", "E1", k, 26, 0.10, 0.3 if i % 2 else 0.2, pan=-0.2); o.cresc("vc", "E2", k + 12, 26, 0.05, 0.18, pan=0.25)
-        k += 24; i += 1
     juiz = [p["t"] for p in planos if (p["tipo"] == "img" and p["par"][5].get("juiz")) or
             (p["tipo"] == "cartao" and len(p["par"]) > 3 and p["par"][3].get("juiz"))]
-    for j, tj in enumerate(juiz):
-        o.golpe("timp", tj, 0.35, k=j % 3, transp=-7)
-        o.nota("vln", "E5" if j % 3 else "F5", tj + 0.3, 6.0, vel=0.16, ataque=1.5, solta=2.5, pan=0.2 if j % 2 else -0.2)
-        o.cresc("vc_trem", "F2", tj, 7.0, 0.01, 0.12, pan=-0.3)
-    trilha_pesada(o, L, dur)
+    sinfonia(o, L, dur)
     # a dança (a última página): violino sozinho, desafinado, até depois do preto
     t_danca = next(p["t"] for p in planos if p["tipo"] == "img" and p["par"][5].get("tema"))
     for q in range(6):
         o.toque("vln", ["E5", "F5", "E5", "D#5", "E5", "F5"][q], t_danca + 2 + q * 1.6, 0.12, din="p")
     o.nota("vln", "E4", dur - 5.5, 4.5, vel=0.2, ataque=0.4, solta=1.5)
-    arq = JH / "_orq.wav"; o.salvar(str(arq), rev=0.42, corte=dur)
+    arq = JH / "_orq.wav"; o.salvar(str(arq), rev=0.36, corte=dur)
     x = subprocess.run(["ffmpeg", "-v", "error", "-i", str(arq), "-ar", str(SR), "-f", "f32le", "-ac", "2", "-"],
                        capture_output=True, check=True).stdout
-    orq = np.frombuffer(x, np.float32).reshape(-1, 2).copy(); tr = np.zeros((n, 2), np.float32); tr[:min(n, len(orq))] = orq[:n] * 0.5
+    orq = np.frombuffer(x, np.float32).reshape(-1, 2).copy(); tr = np.zeros((n, 2), np.float32); tr[:min(n, len(orq))] = orq[:n] / (np.sqrt((orq[int(80 * SR):] ** 2).mean()) + 1e-9) * 0.11
     # o tremor grave (sub) em cada aparição
     for tj in juiz:
         m_ = int(2.5 * SR); tt = np.arange(m_) / SR
@@ -765,7 +886,7 @@ def som(voz, L, planos, dur):
         ex = exs(p)
         if ex.get("mudo"):
             a, b = int((p["l_ini"] - 0.6) * SR), int((p["l_fim"] + 0.8) * SR); f = int(0.6 * SR)
-            g = np.ones(n, np.float32); g[a:b] = 0.12; g[a:a + f] = np.linspace(1, 0.12, f); g[b - f:b] = np.linspace(0.12, 1, f)
+            g = np.ones(n, np.float32); g[a:b] = 0.4; g[a:a + f] = np.linspace(1, 0.4, f); g[b - f:b] = np.linspace(0.4, 1, f)
             tr *= g[:, None]
     # voz e abaixamento suave do fundo sob a voz
     vz = np.zeros(n, np.float32); vz[:min(n, len(voz))] = voz[:n]; vz = vz / (np.abs(vz).max() + 1e-9) * 0.75
@@ -774,7 +895,12 @@ def som(voz, L, planos, dur):
     at, rl = math.exp(-1 / (0.05 * SR)), math.exp(-1 / (1.2 * SR))
     for i in range(0, n, 64):
         v = alvo[i:i + 64].min(); c = at if v < g_ else rl; g_ = v + (g_ - v) * c ** 64; dk[i:i + 64] = g_
-    mix = (fundo + tr) * dk[:, None] * 0.8 + vz[:, None]
+    # a música abaixa menos (é uma sinfonia), mas abre espaço na faixa da voz
+    from scipy.signal import butter, sosfilt
+    faixa = sosfilt(butter(2, [700, 3800], "bp", fs=SR, output="sos"), tr, axis=0).astype(np.float32)
+    dk_m = 1 - (1 - dk) * (0.55 / 0.7); dk_f = 1 - (1 - dk) * (0.85 / 0.7)
+    tr = (tr - faixa) * dk_m[:, None] + faixa * dk_f[:, None]
+    mix = fundo * dk[:, None] * 0.8 + tr + vz[:, None]
     mix *= np.clip((dur - t) / 0.8, 0, 1)[:, None]
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     arq = JH / os.environ.get("SOM_ARQ", "_som.wav"); salvar(arq, mix); return arq

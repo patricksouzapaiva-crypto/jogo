@@ -40,7 +40,23 @@ GRUPOS = {   # nome → (padrão de arquivos, regex que tira a nota e a dinâmic
     "glock": ("Percussion/Glock/*.wav", r"glock_medium_([A-G]#?\d)"),
     "tuba": ("Brass/Tuba/sus/*.wav", r"sus_([A-G]#?\d)_"),
     "trombone": ("Brass/Tenor Trombone/sus/*.wav", r"sus_([A-G]#?\d)_"),
+    # 29/11 (Juiz Holden: "quase uma orquestra… uma sinfonia profana"): trompas, trompetes, madeiras, spiccato, órgão
+    # (dinâmica: v1 = p, v2 = m, v3 = f)
+    "trompa": ("Brass/F Horn/sus/*.wav", r"sus_([A-G]#?\d)_v(\d)"),
+    "trompa_stac": ("Brass/F Horn/stac/*.wav", r"stac_([A-G]#?\d)_v(\d)"),
+    "trompete": ("Brass/Trumpet/sus/*.wav", r"sus_([A-G]#?\d)_v(\d)"),
+    "tuba_stac": ("Brass/Tuba/stac/*.wav", r"stac_([A-G]#?\d)_v(\d)"),
+    "trombone_stac": ("Brass/Tenor Trombone/stac/*.wav", r"stac_([A-G]#?\d)_v(\d)"),
+    "fagote": ("Woodwinds/Bassoon/sus/*.wav", r"PSBassoon_([A-G]#?\d)_v(\d)"),
+    "clarinete": ("Woodwinds/Clarinet/susLong/*.wav", r"susLong_([A-G]#?\d)_v(\d)"),
+    "oboe": ("Woodwinds/Oboe/Sus/*.wav", r"Sus_([A-G]#?\d)_v(\d)"),
+    "flauta": ("Woodwinds/Flute/susNV/*.wav", r"susNV_([A-G]#?\d)_v(\d)"),
+    "vlns_spic": ("Strings/Violin Section/Spic/*.wav", r"Spic_([A-G]#?\d)_v(\d)"),
+    "vla_spic": ("Strings/Viola Section/spic/*.wav", r"spic_([A-G]#?\d)_v(\d)"),
+    "vc_spic": ("Strings/Cello Section/spic/*.wav", r"spic_([A-G]#?\d)_v(\d)"),
+    "cb_spic": ("Strings/Solo Contrabass/Spic/*.wav", r"Spic_([A-G]#?\d)_v(\d)"),
 }
+DINV = {"1": "p", "2": "m", "3": "f"}
 _cache = {}
 
 
@@ -67,20 +83,32 @@ class Orquestra:
         for g, (pad, rx) in GRUPOS.items():
             for f in glob.glob(str(BASE / pad)):
                 m = re.search(rx, Path(f).name)
-                if m: self.tab.setdefault(g, []).append((midi(m.group(1)), m.group(2) if m.lastindex > 1 else "p", f))
+                if m: self.tab.setdefault(g, []).append((midi(m.group(1)), DINV.get(m.group(2), m.group(2)) if m.lastindex > 1 else "p", f))
+        # órgão de tubos (manual e pedaleira): Rode_Man3Open_NN / Rode_Pedal_NN, NN = tecla − 35 (01 = Dó2, MIDI 36)
+        for f in glob.glob(str(BASE / "Keys/Organ/Loud/Rode_*.wav")):
+            m = re.search(r"Rode_(Man3Open|Pedal)_(\d+)", Path(f).name)
+            if m: self.tab.setdefault("orgao" if m.group(1) == "Man3Open" else "orgao_ped", []).append((35 + int(m.group(2)), "p", f))
         # piano de armário: arquivos numerados (MappingChart: índice k → tecla MIDI 21 + 2k), 3 dinâmicas
         for f in glob.glob(str(BASE / "Keys/Upright Piano/Player_dyn*_rr1_*.wav")):
             m = re.search(r"dyn(\d)_rr1_(\d+)", Path(f).name)
             if m: self.tab.setdefault("piano", []).append((21 + 2 * int(m.group(2)), {"1": "p", "2": "m", "3": "f"}[m.group(1)], f))
         self.perc = {"bumbo": sorted(glob.glob(str(BASE / "Percussion/BDrumNewhit_*.wav"))),
                      "timp": sorted(glob.glob(str(BASE / "Percussion/Timpani/Timpani*_Hit_*.wav"))),
-                     "rufo": sorted(glob.glob(str(BASE / "Percussion/Timpani/Rolls/*.wav")))}
+                     "rufo": sorted(glob.glob(str(BASE / "Percussion/Timpani/Rolls/*.wav"))),
+                     "gongo": sorted(glob.glob(str(BASE / "VSCO 1 Percussion/varMetal/Gong/gong/hit_full*.mp3"))),
+                     "prato": sorted(glob.glob(str(BASE / "VSCO 1 Percussion/varMetal/Cymbals/clash/crash_hit_f*.wav"))),
+                     "prato_susp": sorted(glob.glob(str(BASE / "VSCO 1 Percussion/varMetal/Cymbals/susp/*.wav"))),
+                     "caixa": sorted(glob.glob(str(BASE / "VSCO 1 Percussion/drums/snare/OldSnare/*.wav")))}
+        self._transp = {}
 
     def _amostra(self, g, alvo, din):
         cand = [c for c in self.tab[g] if c[1] == din] or self.tab[g]
         m, _, f = min(cand, key=lambda c: (abs(c[0] - alvo), c[0] < alvo))
         x = carregar(f)
-        return reamostrar(x, 2 ** ((m - alvo) / 12)) if abs(m - alvo) > 1e-6 else x
+        if abs(m - alvo) <= 1e-6: return x
+        ch = (f, round(m - alvo, 3))                  # 29/11: guarda a transposição (milhares de notas por trilha)
+        if ch not in self._transp: self._transp[ch] = reamostrar(x, 2 ** ((m - alvo) / 12))
+        return self._transp[ch]
 
     def _por(self, x, t, vel, pan, molhado=1.0):
         i = int(t * SR)
