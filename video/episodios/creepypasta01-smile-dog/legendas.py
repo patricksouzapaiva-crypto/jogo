@@ -66,11 +66,18 @@ def main():
     # a abertura é a mixagem aprovada (fora da trilha de voz): transcrita à parte
     ws = [w for w in json.load(open(FIN / "voz_gancho.json")) if w[1] < ABERTURA] + \
          [w for w in json.load(open(FIN / "voz_final.json")) if w[1] >= ABERTURA]
-    ws = [(w, a, min(b, a + 1.2)) for w, a, b in expandir(ws)]       # o reconhecimento estica palavras sobre o silêncio
+    # 30/11: onde a voz distorcida confunde o reconhecimento, uma palavra "engole" 10 s e a seguinte cai grudada no fim
+    # dela (2:28–2:45): a grudada é descartada e o trecho inteiro é interpolado
+    limpo = []
+    for i, w in enumerate(ws):
+        if i and ws[i - 1][2] - ws[i - 1][1] > 3.0 and abs(w[1] - ws[i - 1][2]) < 0.05: continue
+        limpo.append(w)
+    ws = [(w, a, min(b, a + 1.2)) for w, a, b in expandir(limpo)]    # o reconhecimento estica palavras sobre o silêncio
     A, B = [norm(w) for w in rot], [norm(w[0]) for w in ws]
     blocos = difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks()
     tempo = [None] * len(rot)
-    for blk in blocos:
+    for blk in blocos:          # 30/11: casamento de 1 palavra solta não vale (a voz distorcida em 2:28–2:45 casava um
+        if blk.size < 2: continue   # "muito" fora do lugar e espremia 15 palavras em 1 s); a run inteira é interpolada
         for k in range(blk.size): tempo[blk.a + k] = (ws[blk.b + k][1], ws[blk.b + k][2])
     for i in range(len(rot)):            # palavras que o reconhecimento errou: interpola entre as vizinhas
         if tempo[i] is None:
