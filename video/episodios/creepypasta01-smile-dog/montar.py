@@ -55,14 +55,29 @@ def esticar(sec):
         fim_frase = w[0].rstrip().endswith((".", "?", "!", "…"))
         if prox is None or fim_frase or prox - w[2] > 0.6:
             frases.append((atual, prox - w[2] if prox else 0, fim_frase)); atual = []
+    # 29/11 (usuário: "corta frase, repete parte como se fosse um erro"): antes cada pedaço ia de (1ª palavra − 0,06 s)
+    # a (última + 0,14 s) e, com pausa curta, um pedaço invadia o outro (sílaba repetida) ou cortava o fim da palavra.
+    # Agora o corte cai no ponto de MENOR energia entre o fim de uma frase e o começo da seguinte: pedaços contíguos,
+    # sem sobreposição e sem perder nada.
+    env = np.convolve(np.abs(x), np.ones(int(0.02 * SR)) / int(0.02 * SR), "same")
+    def vale(a, b):
+        i, j = int(max(0, a) * SR), int(min(len(x) / SR, b) * SR)
+        if j - i < 4: return (a + b) / 2
+        return (i + int(np.argmin(env[i:j]))) / SR
+    cortes = [0.0]
+    for k in range(len(frases) - 1):
+        fim_k, ini_k1 = frases[k][0][-1][2], frases[k + 1][0][0][1]
+        cortes.append(vale(fim_k - 0.04, max(ini_k1, fim_k) + 0.04))
+    cortes.append(len(x) / SR)
     out, novas, t = [], [], 0.0
-    for pal, gap, fim in frases:
-        a, b = max(0, pal[0][1] - 0.06), pal[-1][2] + 0.14
+    for k, (pal, gap, fim) in enumerate(frases):
+        a, b = cortes[k], cortes[k + 1]
         seg = x[int(a * SR):int(b * SR)].copy()
-        r = min(len(seg), int(0.01 * SR)); seg[:r] *= np.linspace(0, 1, r); seg[-r:] *= np.linspace(1, 0, r)
+        r = min(len(seg) // 2, int(0.008 * SR))
+        if r: seg[:r] *= np.linspace(0, 1, r); seg[-r:] *= np.linspace(1, 0, r)
         for w in pal: novas.append((w[0], t + w[1] - a, t + w[2] - a))
         out.append(seg); t += len(seg) / SR
-        pausa = 1.7 if gap > 0.9 else (0.8 if fim else 0.4)
+        pausa = 1.4 if gap > 0.9 else (0.6 if fim else 0.2)
         out.append(np.zeros(int(pausa * SR), np.float32)); t += pausa
     y = np.concatenate(out)
     # um pouco mais devagar (o Vigia calmo demais): 0.94 sem mudar o tom
@@ -392,6 +407,7 @@ class Plano:
         self.mudos = []         # (inicio, dur) : só o zumbido (ou nada)
         self.fita = []          # (inicio, fim) : chiado de fita (planos de VHS)
         self.cidade = []
+        self.fades = []         # (inicio, dur): a trilha some devagar (sem corte seco)
 
     def plano(self, t, fn): self.planos.append((t, fn))
 
@@ -667,14 +683,20 @@ def som(dur):
     voz = voz / (np.abs(voz).max() + 1e-9) * 0.72
     env = np.abs(voz); env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     duck = 1 - 0.45 * np.clip(env / 0.08, 0, 1)
+    for a_, d_ in P.fades:   # a trilha desce devagar até sumir
+        i, j = int(a_ * SR), int((a_ + d_) * SR); k = min(len(tr), j) - i
+        if k > 0:
+            tr[i:i + k] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, k)))[:, None]; tr[i + k:] *= 0.0 if False else 1.0
+            tr[j:j + int(1.0 * SR)] *= 0.0
     mix += tr * duck[:, None] * 0.9
     mix += voz[:, None]
     # os silêncios (só o zumbido, ou nada)
     for m in P.mudos:
-        a, d = m[0], m[1]; i, j = int(a * SR), int((a + d) * SR); f = int(0.03 * SR)
+        a, d = m[0], m[1]; i, j = int(a * SR), int((a + d) * SR); f = int(min(0.5, d / 2) * SR)
         alvo = z[i - int(ABERTURA * SR):j - int(ABERTURA * SR)] if m[2:] != ("tudo",) else np.zeros(j - i, np.float32)
         keep = mix[i:j].copy(); mix[i:j] = alvo[:, None] if len(alvo) == j - i else 0
         mix[i:i + f] = keep[:f] * np.linspace(1, 0, f)[:, None] + mix[i:i + f] * np.linspace(0, 1, f)[:, None]
+        mix[j - f:j] = mix[j - f:j] * np.linspace(1, 0, f)[:, None] + keep[-f:] * np.linspace(0, 1, f)[:, None]
     mix *= SP.env(n, 0.0, 1.5)[:, None]
     mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1)
     arq = SD / "rascunho_som.wav"

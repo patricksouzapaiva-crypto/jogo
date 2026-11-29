@@ -70,6 +70,23 @@ def pv(vid, ini, dur, trel, lento=1.0, cx=0.5, cy=0.5):
     return cv2.imread(str(fs[i])).astype(np.float32) / 255
 
 
+IA = Path("/tmp/claude-0/sd/ia")
+
+
+def cena(nome, prog, z0=1.0, z1=1.12, cx=0.5, cy=0.5, corte=0.5):
+    """cena editada (o cachorro já dentro da foto, com luz e sombra de verdade): recorte 4:3 + câmera lenta + tremor de mão"""
+    k = ("ia", nome, corte)
+    if k not in _img:
+        im = cv2.imread(str(IA / f"ia_{nome}.jpg")).astype(np.float32) / 255
+        h, w = im.shape[:2]; cw = int(h * 4 / 3); x0 = int((w - cw) * corte)
+        _img[k] = cv2.resize(im[:, x0:x0 + cw], (W, H), interpolation=cv2.INTER_AREA)
+    im = _img[k]; p = suave(prog)
+    z = z0 + (z1 - z0) * p
+    dx = math.sin(prog * 7.1) * 1.6 + math.sin(prog * 2.3) * 2.4; dy = math.cos(prog * 5.3) * 1.2
+    M_ = np.float32([[z, 0, W / 2 - z * cx * W + dx], [0, z, H / 2 - z * cy * H + dy]])
+    return cv2.warpAffine(im, M_, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
 def noturno(im, exp=0.6, sat=0.35):
     """vídeo de hoje passado para uma fita velha: menos cor, mais frio, mais escuro"""
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
@@ -368,7 +385,7 @@ def montar_plano():
     a_morreu, a_ter, a_chiou = A("tinha morrido", fim=True), A("o terence achou") - 1.0, A("chiou")
     plano(t, lambda tt, f, a=t: vhs(noturno(pv(16657010, 0.0, 6.0, tt - a, 0.6), 0.85), f, 1.0, osd("MAR 13 1992", "11:47 PM")))
     P.fita.append((t, a_antes))
-    plano(a_antes - 0.3, lambda tt, f, a=a_antes: crt(bbs_entrada(tt, a), f)); P.sfx.append((a_antes + 1.0, "modem", 0.4, 0.3))
+    plano(a_antes - 0.3, lambda tt, f, a=a_antes: crt(bbs_entrada(tt, a), f)); 
     plano(a_noite_ - 0.3, lambda tt, f, a=a_noite_: crt(bbs_mensagens(tt, a), f))
     dentes = [foto(V / "01_plano_medio.png"), foto(S / "parte_04.png"), foto(V / "02_close.png")]
     plano(a_viram - 0.2, lambda tt, f, a=a_viram: lampejos(tt, a, [zoom(d_, 1.8, 0.62, 0.62) for d_ in dentes], [2.2, 4.4, 6.3]))
@@ -396,20 +413,16 @@ def montar_plano():
     # 15 anos: ele volta, cada vez mais perto (respiro de 10 s depois de "por quinze anos")
     anos = a_voltou - 0.3; passo = (a_2007 - anos) / 5
     def ano1(tt, f, a=anos):      # o sofá: ele sentado no canto
-        im = noturno(pv(6944075, 95.0, 8.0, tt - a), 0.7)
-        im = por(im, REC / "02_husky_corpo_inteiro.png", 190, 705, 300, escuro=0.22, borrar=1.2)
+        im = noturno(cena("quarto", (tt - a) / 6, 1.0, 1.18, 0.3, 0.6, corte=0.0), 0.85, 0.5)
         return vhs(im, f, 1.0, osd("JUN 02 1994", "3:12 AM"))
     def ano2(tt, f, a=anos + passo):   # a TV
-        im = noturno(pv(40652213, 8.0, 8.0, tt - a), 0.55)
-        src = foto(S / "parte_02.png") if (tt - a) > 1.2 else estatica(f)
-        im = tv(im, (556, 18, 958, 238), src, 0.95)
+        im = noturno(cena("tv", (tt - a) / 6, 1.0, 1.15, 0.62, 0.4, corte=1.0), 0.85, 0.5)
         return vhs(im, f, 1.0, osd("OCT 19 1998", "3:12 AM"))
     def ano3(tt, f, a=anos + 2 * passo):   # 2001: no escuro, a foto (o chão, o flash)
         im = detalhe(V / "03_plano_aberto.png", (300, 80, 1100), (560, 140, 800), (tt - a) / 6) * 0.8
         return vhs(im, f, 1.1, osd("FEB 07 2001", "3:12 AM"))
     def ano4(tt, f, a=anos + 3 * passo):  # a mão chega perto dela
         im = noturno(pv(8486623, 6.0, 8.0, tt - a), 0.42)
-        p = suave((tt - a) / 5); im = por(im, REC / "04_mao_chamando.png", -300 + 430 * p, 420, 300, sombra=False, luz_lado=1.0, rel=1.25)
         return vhs(im, f, 1.2, osd("AUG 23 2004", "3:12 AM"))
     def ano5(tt, f, a=anos + 4 * passo):  # 2007: o rosto inteiro
         im = detalhe(S / "parte_02.png", (520, 180, 900), (690, 260, 560), (tt - a) / 8)
@@ -417,14 +430,13 @@ def montar_plano():
     for i, fn in enumerate([ano1, ano2, ano3, ano4, ano5]):
         plano(anos + passo * i, fn); P.sfx.append((anos + passo * i - 0.3, "estalo_fita", 0.4, 0.0))
     P.fita.append((a_sonho - 0.3, a_2007 + 20))
-    P.trilha.append(("mary15", a_voltou - 0.5, a_morreu))
+    P.trilha.append(("mary15", a_voltou - 0.5, a_morreu + 2.6))
     def cena_2007(tt, f, a=a_2007):
         im = noturno(pv(13633622, 0.0, 7.2, tt - a, 0.55), 0.8); im = rosto_escondido(im, 80, 200, 150, 0.16)
         return vhs(im, f, 1.0, osd("NOV 09 2007", "8:15 PM"))
     plano(a_2007, cena_2007)
     def porta(tt, f, a=a_tranc):   # ela se trancou: a porta, e por baixo dela, um par de olhos
-        im = noturno(pv(19217898, 0.0, 10.0, tt - a), 0.75); im = zoom(im, 1.0 + 0.15 * suave((tt - a) / 12), 0.48, 0.42)
-        im = por(im, REC / "02_husky_corpo_inteiro.png", 470, 340, 100, escuro=0.3, opac=suave((tt - a - 4) / 4), borrar=0.8)
+        im = noturno(cena("corredor", (tt - a) / 13, 1.0, 1.35, 0.47, 0.5, corte=0.5), 0.85, 0.5)
         return vhs(im, f, 1.0, osd("NOV 09 2007", "8:41 PM"))
     plano(a_tranc - 0.3, porta)
     CORPO = ("Eu podia mostrar pra qualquer um. Um estranho. Um colega de trabalho. Ate pro Terence.\n"
@@ -437,7 +449,7 @@ def montar_plano():
     plano(a_outra - 0.3, lambda tt, f, a=a_outra: vhs(noturno(pv(8487739, 25.0, 12.0, tt - a), 0.6), f, 1.0, osd("MAR 2008", "3:12 AM")))
     plano(a_mes - 0.3, lambda tt, f, a=a_mes: crt(pil2cv(E.txt_img(W, H, ["De: terence", "", "a mary morreu."[:max(0, int((tt - a - 3) * 9))]],
                                                                    M.MONO, 26, (190, 192, 190), x=120, y=280)), f))
-    P.mudos.append((a_morreu + 0.1, 2.6))
+    P.fades.append((a_morreu - 0.4, 3.0))
     plano(a_ter, lambda tt, f, a=a_ter: vhs(M.disquete_queimando(tt, a), f, 0.9))
     P.sfx.append((a_chiou - 0.4, "chiado_que_vira_ganido", 0.75, 0.0)); P.fita.append((a_ter, fim + 1))
     t = noite(fim + 1.4, 2)
@@ -456,8 +468,9 @@ def montar_plano():
     P.sfx.append((a_noite + 0.3, "caixinha_desafinada", 0.7, 0.0)); P.mudos.append((a_noite + 2.1, 0.9))
     def propaganda(tt, f, a=a_rep):   # a propaganda alegre de 1961... e a TV liga sozinha nele
         im = noturno(pv(20063221, 0.0, 11.0, tt - a), 0.85, 0.6)
-        if tt - a > 5.0:
-            im = tv(im, (175, 95, 805, 625), foto(S / "parte_03.webp"), 0.85)
+        if tt - a > 4.0:
+            k = suave((tt - a - 4.0) / 2.0)
+            im = im * (1 - k) + noturno(cena("crt", (tt - a - 4) / 8, 1.0, 1.06), 0.9, 0.6) * k
         return vhs(im, f, 0.8)
     plano(a_rep - 0.4, propaganda); P.sfx.append((a_rep + 4.6, "estatica", 0.4, 0.0))
     def controle(tt, f, a=a_nin):
@@ -484,7 +497,6 @@ def montar_plano():
     plano(a_outras - 0.2, lambda tt, f, a=a_outras: vhs(sorriso_largo(zoom(foto(S / "parte_04.png"), 1.0 + 0.2 * suave((tt - a) / 6), 0.68, 0.5),
                                                                         655, 365, 210, 120, 0.3 * suave((tt - a) / 5)), f, 1.2))
     plano(a_todasf - 0.2, lambda tt, f, a=a_todasf: crt(M.pasta_versoes(tt, a - 20), f))
-    P.sfx.append((a_todasf + 1.0, "modem_que_ri", 0.45, 0.35))
     TXT = ('"...dog-like creature, usually described as appearing similar to a Siberian husky..."\n\n'
            "uma criatura.\nparecida com um husky.\n\nautor: desconhecido\n2008")
     plano(a_texto - 0.3, lambda tt, f, a=a_texto: crt(pil2cv(M.bloco_notas("ORIGEM.TXT", TXT, (tt - a) * 24)), f))
@@ -495,7 +507,7 @@ def montar_plano():
     P.trilha.append(("coracao", a_voce, None)); t = fim + 1.2
 
     # ---------- ATAQUE.HTM ----------
-    ws, fim = voz("ataque", t + 0.8, respiros=[("e diz logo embaixo", 1.0), ("e e exatamente", 7.0)])
+    ws, fim = voz("ataque", t + 0.8, respiros=[("e diz logo embaixo", 1.0), ("e e exatamente", 3.0)])
     A = lambda fr, **k: achar(ws, fr, **k)
     a_pag, a_diz, a_assim = A("a pagina diz"), A("e diz logo embaixo"), A("e e exatamente")
     plano(t, lambda tt, f: crt(M.navegador(tt, None), f))
@@ -512,7 +524,8 @@ def montar_plano():
     plano(a_diz - 0.3, lambda tt, f: crt(M.navegador(tt, a_diz), f))
     P.trilha[-1] = ("coracao", P.trilha[-1][1], a_diz)
     a_esp = a_diz + 4.2
-    plano(a_esp, lambda tt, f, a=a_esp: crt(analisador(tt, a, 4.0), f)); P.sfx.append((a_esp, "sorriso_no_espectrograma", 0.45, 0.0))
+    plano(a_esp, lambda tt, f, a=a_esp: crt(analisador(tt, a, 3.0), f)); P.sfx.append((a_esp, "sorriso_no_espectrograma", 0.7, 0.0))
+    P.sfx.append((a_diz, "estatica_longa", 0.18, 0.0))
     plano(a_assim - 0.4, lambda tt, f, a=a_assim: M.vigia(tt, "c_desconfiado_lado", 2, a, f)); P.fita.append((a_assim - 0.4, fim + 1))
     t = noite(fim + 1.4, 4)
     t = cartao_instr(t, ["VOCÊ JÁ ABRIU."], vermelha={"VOCÊ JÁ ABRIU."}, dur=4.0)
@@ -523,17 +536,8 @@ def montar_plano():
     a_toda, a_pens, a_forte, a_esc4 = A("e toda vez"), A("eu pensei na mary"), A("eu nao sei se"), A("o escritor que")
     a_ass, a_anexo, a_term = A("o assunto era"), A("e um anexo"), A("ele termina")
     plano(t, lambda tt, f, a=t: M.vigia(tt, "c_sussurrando", 3, a, f)); P.fita.append((t, a_esc4))
-    def canto(tt, f, a=a_toda):   # o canto esquerdo do quarto: ele espiando de trás do batente da porta
-        im = noturno(pv(19217895, 0.0, 10.0, 4.0), 0.35)
-        im = cv2.GaussianBlur(im, (0, 0), 2.0)
-        im = zoom(im, 1.0 + 0.08 * suave((tt - a) / 12), 0.25, 0.5)
-        op = suave((tt - a - 2.5) / 5)
-        im = por(im, REC / "03_husky_espiando.png", 250, H + 40, 560, opac=op, sombra=False, luz_lado=1.0, rel=1.0)
-        # o batente (escuro, com um fio de luz na quina) esconde o corte do recorte e é o que ele segura
-        x0 = 505; im[:, x0:x0 + 110] = im[:, x0:x0 + 110] * 0.12
-        quina = np.exp(-((np.arange(W) - x0) / 2.5) ** 2).astype(np.float32)[None, :, None]
-        im = im + quina * 0.07
-        return vhs(im, f, 1.3)
+    def canto(tt, f, a=a_toda):   # o canto do quarto escuro: ele espiando de trás da parede
+        return vhs(noturno(cena("canto", (tt - a) / 14, 1.0, 1.45, 0.24, 0.45, corte=0.5), 1.45, 0.6), f, 1.3)
     plano(a_toda - 0.4, canto); P.sfx.append((a_toda + 2.0, "o_canto_do_quarto", 0.5, -0.85))
     plano(a_pens - 0.3, lambda tt, f, a=a_pens: vhs(rosto_escondido(noturno(pv(39949398, 0.0, 15.0, tt - a), 0.8), 620, 120, 140, 0.13),
                                                     f, 1.0, osd("NOV 09 2007", "3:12 AM")))
@@ -546,7 +550,9 @@ def montar_plano():
               "quanto todo mundo diz eu mandei pra voce aqui\n\nso espalhando a palavra.\n(:")
     plano(a_esc4 - 0.4, lambda tt, f, a=a_esc4: crt(pil2cv(M.email_janela(None, None, "", lista=CX, sel=2 if tt > a + 3 else None)), f))
     plano(a_ass - 0.4, lambda tt, f, a=a_ass: crt(pil2cv(M.email_janela("elzahir82", "smile", CORPO2, (tt - a) * 13, anexo=tt > a_anexo, lista=CX, sel=2)), f))
-    plano(a_term - 0.3, lambda tt, f, a=a_term: crt(zoom(pil2cv(M.email_janela("elzahir82", "smile", CORPO2, 999, True, CX, 2)), 1 + 0.9 * suave((tt - a) / 10), 0.2, 0.86), f))
+    FIMTXT = ("SMILE.TXT — o texto do escritor (o final)\n\n...uma pergunta ficou na minha cabeca.\n\n"
+              "Eu poderia espalhar a palavra?\n\nSim.\nSim, eu poderia.")
+    plano(a_term - 0.3, lambda tt, f, a=a_term: crt(pil2cv(M.bloco_notas("SMILE.TXT", FIMTXT, (tt - a) * 16, destaque="poderia")), f))
     t = fim + 1.6
 
     # ---------- SMILE.JPG ----------
