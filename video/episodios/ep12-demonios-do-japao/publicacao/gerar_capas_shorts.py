@@ -18,7 +18,9 @@ VERM, BRANCO = (232, 18, 26), (252, 248, 240)
 CAPAS = [
     ("capa_short1_matsudo", 13.0, 0.40, (0.0, 0.85), "呪", ["NÃO SEJA", "VISTO."]),
     ("capa_short2_praia", 926.0, 0.34, (0.05, 0.81), "牛鬼", ["NÃO", "SEGURE."]),
-    ("capa_short3_pedra", 1055.0, 0.55, (0.07, 0.80), "殺生石", ["ELA", "RACHOU."]),
+    # 29/11: "ELA RACHOU." ficou fraco, sem gancho (usuário); duas versões com pergunta aberta
+    ("capa_short3_pedra_saiu", 1055.0, 0.55, (0.07, 0.80), "殺生石", ["A PEDRA RACHOU.", "ELA SAIU."]),
+    ("capa_short3_pedra_encosta", 1055.0, 0.55, (0.07, 0.80), "殺生石", ["QUEM ENCOSTA", "MORRE."]),
 ]
 TOPO = 560     # a imagem ocupa de TOPO até o fim; em cima, o preto do texto
 
