@@ -3,12 +3,13 @@
 Vídeo final: 1080p24, H.264 yuv420p, 12:36 (`/tmp/claude-0/sd/final/SmileDog_final_1080p.mp4`, fora do git; backup no Drive).
 
 ## Título (vidIQ, 29/11; escolher um)
-**Escolhido (usuário, 29/11):** A primeira maldição da internet: Smile.jpg (Smile Dog) (85)
+**Escolhido (usuário, 29/11):** A primeira maldição da internet: Smile Dog (84)
 
 | Título | Nota |
 |---|---|
 | A primeira maldição da internet: Smile.jpg (Smile Dog) | 85 |
 | A primeira maldição da internet: Smile.Jpg | 84 |
+| A primeira maldição da internet: Smile Dog | 84 |
 | Nunca abra o arquivo SMILE.JPG (Smile Dog) | 83 |
 | Smile Dog: a foto que você não deveria abrir | 82 |
 | O disquete do Smile Dog: a creepypasta que não deixa dormir | 82 |
