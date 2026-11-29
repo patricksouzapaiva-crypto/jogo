@@ -615,6 +615,88 @@ def bp(x, lo, hi):
     return sosfilt(butter(2, [lo, hi], "bp", fs=SR, output="sos"), x).astype(np.float32)
 
 
+def trilha_pesada(o, L, dur):
+    """29/11 (usuário: "uma trilha sonora bem tensa e pesada representando o personagem").
+    Tudo em Mi com as duas notas "erradas" do Juiz: Fá (meio tom acima) e Si bemol (o trítono).
+    - A VALSA DO JUIZ: ele dança no fim do livro, então o tema dele é uma valsa lenta (3/4, ~54 bpm) de pizzicato grave
+      — contrabaixo no tempo 1, cellos (Fá + Si bemol) no 2 e no 3. Volta em cada bloco, cada vez mais pesada.
+    - METAIS: tuba e trombone incham por baixo nos blocos de maior peso; golpe de metal + tímpano nas revelações.
+    - CORAÇÃO: bumbo duplo que acelera nas subidas (o linchamento, a guerra, a porta).
+    - SUBIDAS: trêmulo de cordas em cluster que cresce 8 s antes de cada revelação e corta seco nela.
+    - O bloco dos filhotes fica quase vazio: piano grave e um harmônico agudo (o pavor é o silêncio)."""
+    def T(frase, fim=False):
+        f = norm(frase)
+        for l in L:
+            if norm(l["txt"]).startswith(f): return l["fim"] if fim else l["ini"]
+        for l in L:
+            if f in norm(l["txt"]): return l["fim"] if fim else l["ini"]
+        raise KeyError(frase)
+    bat = 60 / 54
+    def valsa(a, b, peso=1.0, oit=0):
+        k, c = a, 0
+        while k < b - bat * 3:
+            fase = (k - a) / max(1, b - a)
+            g = (0.35 + 0.45 * fase) * peso
+            o.toque("cb_pizz", "E1" if c % 4 != 3 else "F1", k, g * 1.3, pan=-0.2)
+            o.toque("vc_pizz", "F2" if c % 2 == 0 else "A#2", k + bat, g * 0.8, pan=0.25)
+            o.toque("vc_pizz", "B2" if c % 2 == 0 else "A#2", k + 2 * bat, g * 0.7, pan=0.3)
+            if oit: o.toque("vla_pizz", "E3", k + 2 * bat, g * 0.5, pan=-0.4)
+            k += bat * 3; c += 1
+    def metal(a, d, v=0.35):
+        o.cresc("tuba", "E1", a, d, 0.02, v); o.cresc("trombone", "F2", a + d * 0.3, d * 0.7, 0.01, v * 0.6, pan=0.3)
+    def golpe(a, v=0.5):
+        o.golpe("timp", a, v, k=1, transp=-8); o.golpe("bumbo", a, v * 0.8)
+        o.nota("trombone", "E2", a, 2.2, vel=v * 0.9, ataque=0.03, solta=1.8); o.nota("tuba", "E1", a, 2.6, vel=v, ataque=0.03, solta=2.0)
+        o.nota("trombone", "A#2", a, 2.0, vel=v * 0.6, ataque=0.03, solta=1.6, pan=0.4)
+    def subida(a, d=8.0, v=0.28):
+        for nt, pn in (("E4", -0.6), ("F4", -0.2), ("A#4", 0.2), ("B4", 0.6)):
+            o.cresc("vlns_trem", nt, a - d, d, 0.005, v, pan=pn)
+        o.cresc("vc_trem", "F2", a - d, d, 0.01, v)
+    def coracao(a, b, v0=0.12, v1=0.3, p0=1.25, p1=0.8):
+        k = a
+        while k < b:
+            f = (k - a) / max(1, b - a); v = v0 + (v1 - v0) * f
+            o.golpe("bumbo", k, v); o.golpe("bumbo", k + 0.26, v * 0.6); k += p0 + (p1 - p0) * f
+    # GANCHO: a valsa entra baixa com a chuva; o coração acelera no linchamento; golpe no nome
+    valsa(T("Aí a lona da entrada"), T("Minutos depois"), 0.7)
+    coracao(T("Ele levanta a mão"), T("Alguém grita para enforcar", True) + 1, 0.1, 0.32)
+    metal(T("Ele entrou numa sala"), T("Esse é o Juiz Holden") - T("Ele entrou numa sala") + 1)
+    subida(T("Esse é o Juiz Holden")); golpe(T("Esse é o Juiz Holden"), 0.55)
+    golpe(T("A pior parte é que ele pode", True) + 0.4, 0.45)
+    # 1: o homem real — só o grave e a valsa bem baixa
+    valsa(T("Em mil oitocentos e quarenta e nove, um jovem"), T("No livro, o bando conhece"), 0.45)
+    # 2: a pedra — metal por baixo; a valsa volta mais pesada
+    metal(T("E, no meio do nada"), 20, 0.3)
+    valsa(T("Ele se junta a eles"), T("O Juiz carrega um caderno"), 0.85, oit=1)
+    # 3: o caderno — tensão contida (trêmulo baixo), golpe no suserano
+    o.cresc("vla_trem", "A#3", T("O Juiz carrega um caderno"), 40, 0.01, 0.12, pan=-0.4)
+    subida(T("Pensa nisso")); golpe(T("Pensa nisso"), 0.45)
+    # 4: a guerra — coração + metal + valsa no peso máximo; golpe em "A guerra é Deus"
+    coracao(T("À noite, em volta da fogueira"), T("A guerra é Deus"), 0.12, 0.38, 1.3, 0.7)
+    metal(T("À noite, em volta da fogueira"), T("A guerra é Deus") - T("À noite, em volta da fogueira"), 0.4)
+    valsa(T("E o McCarthy deixou"), T("A guerra é Deus"), 1.0, oit=1)
+    subida(T("A guerra é Deus"), 10, 0.34); golpe(T("A guerra é Deus"), 0.7)
+    valsa(T("É por isso que o bando segue"), T("Tem uma cena no livro"), 1.1, oit=1)
+    golpe(T("Ele é a guerra… que aprendeu"), 0.6)
+    # 5: os filhotes — quase vazio: piano grave e um harmônico fino
+    a5 = T("Tem uma cena no livro")
+    for k in np.arange(a5 + 2, T("O bando de Glanton") - 4, 9.0):
+        for nt in ("E1", "F1"): o.toque("piano", nt, k, 0.22, din="p")
+    o.cresc("vlns", "E6", a5 + 5, T("O bando de Glanton") - a5 - 6, 0.005, 0.05, pan=-0.6)
+    golpe(T("No dia seguinte, uma menina"), 0.35)
+    # 6: o que ele é — a valsa volta no salão (ele está lá, 30 anos depois); metal no Arconte
+    valsa(T("Mil oitocentos e setenta e oito"), T("Os estudiosos têm três"), 0.9, oit=1)
+    golpe(T("E, encostado no balcão"), 0.5)
+    metal(T("E pra outros… ele é outra"), 18, 0.42); subida(T("E pra outros… ele é outra"), 6); golpe(T("E pra outros… ele é outra") + 0.2, 0.5)
+    # 7: a porta — coração acelerando até o trinco; golpe e corte
+    coracao(T("Naquela noite, o Kid sai"), T("E passa o trinco", True) if False else T("O Juiz puxa ele contra", True), 0.12, 0.42, 1.3, 0.6)
+    subida(T("E o Juiz está lá dentro"), 6, 0.3); golpe(T("E o Juiz está lá dentro"), 0.65)
+    # FECHO: metal largo; golpe final no "Inclusive você"
+    metal(T("O Juiz Holden não assusta"), 22, 0.32)
+    valsa(T("O Juiz Holden não assusta"), T("Inclusive você"), 0.8, oit=1)
+    subida(T("Inclusive você"), 7, 0.3); golpe(T("Inclusive você"), 0.7)
+
+
 def exs(p):
     if p["tipo"] == "img": return p["par"][5]
     if p["tipo"] in ("cartao", "filme") and len(p["par"]) > 3: return p["par"][3]
@@ -651,6 +733,7 @@ def som(voz, L, planos, dur):
         o.golpe("timp", tj, 0.35, k=j % 3, transp=-7)
         o.nota("vln", "E5" if j % 3 else "F5", tj + 0.3, 6.0, vel=0.16, ataque=1.5, solta=2.5, pan=0.2 if j % 2 else -0.2)
         o.cresc("vc_trem", "F2", tj, 7.0, 0.01, 0.12, pan=-0.3)
+    trilha_pesada(o, L, dur)
     # a dança (a última página): violino sozinho, desafinado, até depois do preto
     t_danca = next(p["t"] for p in planos if p["tipo"] == "img" and p["par"][5].get("tema"))
     for q in range(6):
@@ -694,7 +777,7 @@ def som(voz, L, planos, dur):
     mix = (fundo + tr) * dk[:, None] * 0.8 + vz[:, None]
     mix *= np.clip((dur - t) / 0.8, 0, 1)[:, None]
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
-    arq = JH / "_som.wav"; salvar(arq, mix); return arq
+    arq = JH / os.environ.get("SOM_ARQ", "_som.wav"); salvar(arq, mix); return arq
 
 
 def srt(L, arq):
