@@ -164,10 +164,32 @@ def evidencia(obj, escala=0.62):
     return out
 
 
+REAIS = JH / "reais"
+
+
+def documento(nome):
+    """imagem REAL (foto/pintura de época) inteira, sem cortar, sobre uma cópia dela borrada e escura"""
+    im = cv2.imread(str(REAIS / nome), cv2.IMREAD_COLOR).astype(np.float32) / 255
+    cw, ch = int(W * 1.12), int(H * 1.12); h, w = im.shape[:2]
+    s_cob = max(cw / w, ch / h); fundo = cv2.resize(im, (int(w * s_cob) + 2, int(h * s_cob) + 2))
+    y0, x0 = (fundo.shape[0] - ch) // 2, (fundo.shape[1] - cw) // 2
+    fundo = cv2.GaussianBlur(fundo[y0:y0 + ch, x0:x0 + cw], (0, 0), 25) * 0.25
+    s = min(ch * 0.84 / h, cw * 0.84 / w); fig = cv2.resize(im, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA)
+    fh, fw = fig.shape[:2]; x, y = (cw - fw) // 2, (ch - fh) // 2 - int(ch * 0.02)
+    sombra = np.zeros((ch, cw), np.float32); sombra[y + 14:y + fh + 14, x + 10:x + fw + 10] = 1
+    fundo *= (1 - 0.6 * cv2.GaussianBlur(sombra, (0, 0), 16))[..., None]
+    g = cv2.cvtColor(fig, cv2.COLOR_BGR2GRAY)[..., None]                       # cor de arquivo antigo
+    fig = fig * 0.45 + g * np.float32([0.62, 0.78, 0.95]) * 0.62
+    fundo[y:y + fh, x:x + fw] = fig
+    return fundo
+
+
 def img(nome):
     if nome not in _cache:
         if nome.startswith("ev:"):
             _cache[nome] = evidencia(nome[3:]); return _cache[nome]
+        if nome.startswith("doc:"):
+            _cache[nome] = documento(nome[4:]); return _cache[nome]
         im = _ler(nome); h, w = im.shape[:2]
         # tira a moldura (daguerreótipos têm borda queimada larga) e corta em 16:9 sem esticar
         DAG = ("32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44")
@@ -181,6 +203,60 @@ def img(nome):
             im = im * 0.35 + g * np.float32([0.55, 0.72, 0.92]) * 0.75
         _cache[nome] = im
     return _cache[nome]
+
+
+_caps = {}
+
+
+def quadro_filme(arq, seg_t):
+    """quadro do filme de arquivo no tempo seg_t (s); leitura sequencial quando dá (rápido)"""
+    if arq not in _caps: _caps[arq] = [cv2.VideoCapture(str(REAIS / arq)), -99.0, None]
+    st = _caps[arq]; cap = st[0]; fps = cap.get(cv2.CAP_PROP_FPS) or 24
+    if st[2] is None or not (0 <= seg_t - st[1] < 0.6):
+        cap.set(cv2.CAP_PROP_POS_MSEC, seg_t * 1000); ok, fr = cap.read(); st[1], st[2] = seg_t, fr if ok else st[2]
+    while st[1] + 1 / fps <= seg_t:
+        ok, fr = cap.read(); st[1] += 1 / fps
+        if not ok: break
+        st[2] = fr
+    return st[2]
+
+
+def filme(segs, tl, legenda=None, fonte_txt=None, prog_txt=1.0):
+    """segs = [(arquivo, início_s, duração)]: toca um depois do outro (fusão de 0,4 s), em P&B quente, preenchendo 16:9"""
+    acc = 0.0
+    for k, (arq, ini, dur) in enumerate(segs):
+        if tl < acc + dur or k == len(segs) - 1: break
+        acc += dur
+    fr = quadro_filme(arq, ini + min(tl - acc, dur - 0.05) * 0.85)   # 15 % mais lento: peso
+    h, w = fr.shape[:2]; nh = int(w * 9 / 16); y0 = (h - nh) // 2
+    fr = cv2.resize(fr[max(0, y0):y0 + nh], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+    g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)
+    g = np.clip((g - 0.06) * 1.15, 0, 1) ** 1.1
+    im = g[..., None] * np.float32([0.8, 0.9, 1.02]) * 1.12
+    if tl - acc < 0.4 and k > 0: im *= 0.4 + 0.6 * (tl - acc) / 0.4               # respiro entre trechos
+    if legenda or fonte_txt: im = legendar(im, legenda, fonte_txt, prog_txt)
+    return im
+
+
+def legendar(im, frase=None, fonte_txt=None, prog=1.0):
+    pil = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(pil)
+    if frase:
+        ft = fonte(FONTE_I, 62); pal = frase.split(); n = int(round(len(pal) * min(1, prog * 1.05)))
+        linhas, cur = [], ""
+        for w_ in pal:
+            tst = (cur + " " + w_).strip()
+            if d.textlength(tst, font=ft) > W * 0.8 and cur: linhas.append(cur); cur = w_
+            else: cur = tst
+        linhas.append(cur); y = H - 90 - len(linhas) * 66; k = 0
+        faixa = np.zeros((H, W), np.float32); faixa[int(y) - 30:] = 1; faixa = cv2.GaussianBlur(faixa, (0, 0), 40)
+        im = im * (1 - 0.6 * faixa[..., None])
+        for l in linhas:
+            vis = " ".join(l.split()[:max(0, n - k)]); k += len(l.split())
+            d.text(((W - d.textlength(l, font=ft)) / 2, y), vis, font=ft, fill=(236, 226, 204, 255)); y += 66
+    if fonte_txt:
+        fa = fonte(FONTE_SC, 34); d.text((W - 80 - d.textlength(fonte_txt, font=fa), 70), fonte_txt, font=fa, fill=(236, 224, 200, 235))
+    arr = np.asarray(pil).astype(np.float32) / 255
+    return im * (1 - arr[..., 3:4]) + arr[..., 2::-1] * arr[..., 3:4]
 
 
 def revelar(t, t0, retrato="25_retrato_final.png", dur=7.0):
@@ -368,6 +444,7 @@ PLANO = [
     ("Anos depois, ele escreveu", "img", ("02_my_confession.png", 1.0, 1.25, (0.5, 0.5), (0.52, 0.4), {})),
     ("Um homem de tamanho gigantesco", "cartao", (["“a man of gigantic size… destitute of hair and all expression”",
                                                     "um homem de tamanho gigantesco… sem pelo e sem expressão nenhuma"], "SAMUEL CHAMBERLAIN, MY CONFESSION", "02_my_confession.png")),
+    ("De longe, o homem mais instruído", "img", ("doc:Judge_Holden_Chamberlain.webp", 1.0, 1.3, (0.5, 0.5), (0.42, 0.4), {"legenda": "O JUIZ HOLDEN, AQUARELA DE SAMUEL CHAMBERLAIN, QUE ESTEVE NO BANDO", **J})),
     ("E Chamberlain escreveu", "img", ("14_retrato_sem_chapeu.png", 1.1, 1.3, (0.5, 0.45), (0.5, 0.33), J)),
     ("E tem mais uma coisa no relato", "img", ("06_lanterna.png", 1.25, 1.05, (0.6, 0.5), (0.55, 0.45), {})),
     ("Perto de uma cidade chamada", "img", ("42_mapa_alfinetes_adaga.png", 1.0, 1.3, (0.5, 0.5), (0.4, 0.42), {})),
@@ -395,15 +472,19 @@ PLANO = [
     ("E o que não cabe no caderno", "img", ("18_caderno_e_passaro.png", 1.4, 1.6, (0.55, 0.65), (0.55, 0.62), {})),
     # 4
     ("À noite, em volta da fogueira", "img", ("34_juiz_fogueira.png", 1.15, 1.4, (0.5, 0.55), (0.55, 0.4), {"brasas": 60, **J})),
-    ("Não faz diferença o que", "cartao", (["“Não faz diferença o que os homens pensam da guerra. A guerra perdura.”",
-                                           "“É o mesmo que perguntar o que os homens pensam da pedra.”"], "O JUIZ", "34_juiz_fogueira.png", {"mudo": True})),
-    ("A guerra sempre esteve aqui", "cartao", (["“A guerra sempre esteve aqui. Antes do homem existir, a guerra já esperava por ele.”"], "O JUIZ", "16_fossil_na_fogueira.png", {"mudo": True})),
+    ("Não faz diferença o que", "filme", ([("somme.mp4", 1520.0, 5.5), ("SanPietroRawCameraFootage.mp4", 706.0, 6.0)],
+        "“Não faz diferença o que os homens pensam da guerra. A guerra perdura. É o mesmo que perguntar o que os homens pensam da pedra.”",
+        "BATALHA DO SOMME, 1916  ·  SAN PIETRO, 1943", {"mudo": True, "guerra": True})),
+    ("A guerra sempre esteve aqui", "filme", ([("SanPietroRawCameraFootage.mp4", 580.0, 4.0), ("SanPietroRawCameraFootage.mp4", 585.0, 6.0)],
+        "“A guerra sempre esteve aqui. Antes do homem existir, a guerra já esperava por ele.”", "SAN PIETRO, ITÁLIA, 1943", {"mudo": True, "guerra": True})),
     ("E o McCarthy deixou", "img", ("17_cranio_fossil.png", 1.0, 1.15, (0.45, 0.5), (0.4, 0.5), {})),
+    ("Antes da história começar", "img", ("doc:Bodo_NMNH.jpg", 1.0, 1.25, (0.5, 0.5), (0.5, 0.45), {"legenda": "CRÂNIO DE BODO, ETIÓPIA (RÉPLICA, SMITHSONIAN)"})),
     ("Trezentos mil anos. Antes", "img", ("09_cranio.png", 1.0, 1.35, (0.55, 0.5), (0.6, 0.45), {})),
     ("E então o Juiz diz", "img", ("15_arconte_no_trono.png", 1.0, 1.1, (0.5, 0.6), (0.5, 0.5), {})),
     ("A guerra é Deus", "cartao", (["A GUERRA É DEUS."], None, "15_arconte_no_trono.png", {"mudo": True, "grande": True, **J})),
     ("E ele completa", "img", ("37_balanca_quebrada.png", 1.0, 1.25, (0.5, 0.55), (0.48, 0.5), {})),
-    ("Repara. Ele não está dizendo", "img", ("04_rosto_do_juiz_na_tenda.png", 1.1, 1.3, (0.5, 0.5), (0.52, 0.32), {})),
+    ("Repara. Ele não está dizendo", "filme", ([("SanPietroRawCameraFootage.mp4", 1448.0, 7.0), ("SanPietroRawCameraFootage.mp4", 1466.0, 6.0),
+        ("SanPietroRawCameraFootage.mp4", 920.0, 8.0)], None, "SAN PIETRO, ITÁLIA, 1944", {})),
     ("Ele não está pregando", "img", ("08_martelo_e_biblia.png", 1.0, 1.25, (0.45, 0.5), (0.5, 0.55), {})),
     ("E quem sabe ler esses ossos", "img", ("04_montagem_cranio_v2.png", 1.0, 1.25, (0.5, 0.5), (0.6, 0.4), {})),
     ("É por isso que o bando segue", "img", ("09_vila_em_chamas.png", 1.25, 1.05, (0.25, 0.4), (0.4, 0.45), {"brasas": 50})),
@@ -429,7 +510,7 @@ PLANO = [
     ("E o Juiz fala com ele", "img", ("21_danca_do_juiz.png", 1.0, 1.15, (0.5, 0.5), (0.5, 0.42), {})),
     ("E aqui o livro empilha", "img", ("ev:31_violino_garrafa.png", 1.0, 1.25, (0.45, 0.5), (0.4, 0.45), {})),
     ("Os estudiosos têm três", "img", ("04_rosto_do_juiz_na_tenda.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.45), {})),
-    ("Pra outros, ele é uma ideia", "img", ("ev:29_mapa_adaga.png", 1.0, 1.3, (0.5, 0.5), (0.52, 0.4), {})),
+    ("Pra outros, ele é uma ideia", "img", ("doc:Bison_skull_pile_edit.jpg", 1.0, 1.2, (0.5, 0.5), (0.5, 0.42), {"legenda": "CRÂNIOS DE BISÃO EMPILHADOS, EUA, SÉC. XIX"})),
     ("E pra outros… ele é outra", "img", ("15_arconte_no_trono.png", 1.0, 1.6, (0.5, 0.7), (0.5, 0.18), J)),
     ("E é por isso que ele assusta", "img", ("24_juiz_na_cidade_em_chamas.png", 1.2, 1.0, (0.5, 0.3), (0.5, 0.5), {"brasas": 60})),
     # 7
@@ -486,7 +567,12 @@ def render_plano(p, t, f):
         if ex.get("chuva"): im = chuva(im, t, ex["chuva"])
         if ex.get("brasas"): im = brasas(im, t, ex["brasas"])
         if ex.get("titulo"): im = titulo(im, ex["titulo"], (tl - 1.5) / 5.0)
+        if ex.get("legenda"): im = legendar(im, None, ex["legenda"])
         return im
+    if tipo == "filme":
+        segs, frase, fonte_txt, ex = par
+        pr = (t - p["l_ini"]) / max(0.5, p["l_fim"] - p["l_ini"])
+        return filme(segs, tl, frase, fonte_txt, pr)
     if tipo == "vigia":
         return vigia(t, par[0], p["t"])
     if tipo == "revelar":
@@ -527,6 +613,12 @@ def render_trecho(args):
 def bp(x, lo, hi):
     from scipy.signal import butter, sosfilt
     return sosfilt(butter(2, [lo, hi], "bp", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def exs(p):
+    if p["tipo"] == "img": return p["par"][5]
+    if p["tipo"] in ("cartao", "filme") and len(p["par"]) > 3: return p["par"][3]
+    return {}
 
 
 def som(voz, L, planos, dur):
@@ -573,9 +665,21 @@ def som(voz, L, planos, dur):
         m_ = int(2.5 * SR); tt = np.arange(m_) / SR
         sub = np.sin(2 * np.pi * (38 - 6 * tt) * tt) * np.exp(-tt * 1.4) * 0.35
         i0 = int(tj * SR); kk = min(m_, n - i0); tr[i0:i0 + kk] += sub[:kk, None]
+    # trechos reais de guerra: artilharia distante (grave, abafada) em cada corte
+    for p in planos:
+        if p["tipo"] == "filme" and exs(p).get("guerra"):
+            acc = p["t"]
+            for _, _, d in p["par"][0]:
+                for k_ in range(2):
+                    m_ = int(3.0 * SR); tt = np.arange(m_) / SR
+                    b = bp(rng.standard_normal(m_).astype(np.float32), 30, 260) * np.exp(-tt * 1.8) * 1.6
+                    b += np.sin(2 * np.pi * 34 * tt) * np.exp(-tt * 2.5) * 0.4
+                    i0 = int((acc + 0.3 + k_ * d * 0.55) * SR); kk = min(m_, n - i0)
+                    if kk > 0: fundo[i0:i0 + kk] += np.stack([b[:kk] * (0.8 + 0.2 * k_), b[:kk]], 1) * 0.7
+                acc += d
     # 3) quando ele fala (cartões "mudo"), a música some: fica só o vento
     for p in planos:
-        ex = p["par"][5] if p["tipo"] == "img" else (p["par"][3] if p["tipo"] == "cartao" and len(p["par"]) > 3 else {})
+        ex = exs(p)
         if ex.get("mudo"):
             a, b = int((p["l_ini"] - 0.6) * SR), int((p["l_fim"] + 0.8) * SR); f = int(0.6 * SR)
             g = np.ones(n, np.float32); g[a:b] = 0.12; g[a:a + f] = np.linspace(1, 0.12, f); g[b - f:b] = np.linspace(0.12, 1, f)
@@ -619,7 +723,7 @@ if __name__ == "__main__":
     args = [(k * passo, min(nq, (k + 1) * passo), JH / f"_parte{k}.mp4") for k in range(partes)]
     with Pool(partes) as pool: feitos = pool.map(render_trecho, args)
     (JH / "_partes.txt").write_text("".join(f"file '{a}'\n" for a in feitos))
-    saida = JH / "JuizHolden_rascunho2.mp4"
+    saida = JH / "JuizHolden_rascunho3.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(JH / "_partes.txt"), "-i", str(wav),
                     "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-shortest", "-movflags", "+faststart", str(saida)], check=True)

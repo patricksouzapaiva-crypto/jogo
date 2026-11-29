@@ -275,3 +275,12 @@ Eu sou o Vigia. Boa noite.
 - Samuel Chamberlain, *My Confession* (escrito 1855–61; publicado em 1956)
 - Harold Bloom, sobre o Juiz Holden ("the most frightening figure in all of American literature")
 - Wikipedia: Judge Holden; Blood Meridian; Samuel Chamberlain
+
+## Material real (rascunho 3) e créditos
+Entra só onde reforça a narração (pedido do usuário: "só quando enriquecer o vídeo").
+- Aquarela de Samuel Chamberlain, "Lecture on Geology by Judge Holden" (My Confession; domínio público) — Wikimedia Commons, File:Judge_Holden_Chamberlain.webp
+- "The Battle of the Somme" (1916; Malins e McDowell; domínio público) — archive.org/details/TheBattleOfTheSomme1916Film
+- "San Pietro" — filmagem bruta do Exército dos EUA, 1943–44 (obra do governo dos EUA, domínio público) — archive.org/details/SanPietroRawCameraFootage
+- Crânio de Bodo (réplica, Smithsonian NMNH). Foto: Jonathan Chen, CC BY-SA 4.0 — Wikimedia Commons, File:Bodo_NMNH.jpg (**crédito obrigatório na descrição**)
+- Pilha de crânios de bisão, Michigan Carbon Works, séc. XIX (domínio público) — Wikimedia Commons, File:Bison_skull_pile_edit.jpg
+
