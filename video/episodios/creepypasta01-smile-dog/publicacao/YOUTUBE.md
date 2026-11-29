@@ -20,7 +20,7 @@ Vídeo final: 1080p24, H.264 yuv420p, 12:36 (`/tmp/claude-0/sd/final/SmileDog_fi
 - E `capa_E_noites.jpg`: "A FOTO MUDA SOZINHA" (as 4 noites lado a lado)
 - F `capa_F_dormir.jpg`: "15 ANOS SEM DORMIR" (o husky no fundo, a mão na frente)
 
-Escolha do usuário: _(pendente)_
+Escolha do usuário (29/11), para o teste A/B do YouTube ("Testar e comparar"): **F** (15 ANOS SEM DORMIR), **E** (A FOTO MUDA SOZINHA) e **D** (ELE ESTÁ NO ESCURO).
 
 ## Descrição
 Esse disquete chegou numa terça-feira. Num envelope pardo. Sem remetente. Só uma frase escrita à mão: "Espalhe a palavra."
