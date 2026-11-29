@@ -73,6 +73,8 @@ Leia antes de qualquer coisa: `video/GUIA_DO_EDITOR.md` (regras da casa, seçõe
 Narração pelo Google Gemini TTS (grátis); ElevenLabs só para música/efeitos e pouco. Troca de pose só entre
 palavras. Nada de chiado. Trilha presente mas nunca por cima da voz; silêncio como ferramenta. Não encurtar
 as pausas da narração. Vigia em alta resolução, troca de lado às vezes. CTA no fim. Nunca pedir chave no chat.
+Vídeo final em partes (cada uma < 400 MB, limite de envio): SEMPRE mandar junto, na mesma mensagem, os comandos pra
+juntar (o `lista.txt` com as partes na ordem + o comando do ffmpeg concat, Windows e Mac) — pedido do usuário em 29/11.
 
 
 ## Estado em 11/11 (madrugada) — Ep. 05 em render final
