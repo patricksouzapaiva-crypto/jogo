@@ -239,3 +239,9 @@ juntar (o `lista.txt` com as partes na ordem + o comando do ffmpeg concat, Windo
   com crédito, sem áudio; brutos e prontos fora do git), fontes coreanas Nanum (reserva das japonesas), chat `check`.
 - Pedido do usuário (13/11): "atenção à iluminação, jogo de câmera e foco" — foco de cada imagem conferido na grade.
 - Falta: rascunho para o usuário; depois final, capa ("NÃO RESPONDA DEPOIS DAS 3."), descrição, Shorts.
+
+## Regra (usuário, 29/11): capa de vídeo/Short sobre FILME usa cena do próprio filme
+"Em vídeos de filmes quero partes do filme como capa pra ajudar no engajamento." Em episódios de cinema (O QUE É A
+CRIATURA?), capas do episódio e dos Shorts usam um quadro do filme (o mais forte: rosto, sangue, olhar pra câmera),
+clareado se o filme for escuro. Ferramenta: `painel/ferramentas/capas_shorts_30nov.py` (lista CAPAS, vídeo FILME).
+O texto da capa é sempre um GANCHO, nunca um resumo.

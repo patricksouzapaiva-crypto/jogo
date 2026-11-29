@@ -17,6 +17,11 @@ JH = "/tmp/claude-0/jh/final/JuizHolden_final_1080p.mp4"
 OB = str(Path(__file__).resolve().parents[2] / "episodios/cinema02-obsessao/previas/O_Que_E_A_Criatura_02_Obsessao_1080p.mp4")
 # faixa útil do quadro (x0, x1, y0, y1): o Smile Dog é 4:3 com barras pretas; o Obsessão tem a legenda queimada embaixo
 F_SD, F_JH, F_OB = (0.125, 0.875, 0.0, 1.0), (0.0, 1.0, 0.0, 1.0), (0.0, 1.0, 0.0, 0.82)
+# 29/11, usuário: "em vídeos de filmes quero partes do filme como capa pra ajudar no engajamento" → as capas dos Shorts
+# do Obsessão usam um quadro do PRÓPRIO FILME (o .mkv tem barras pretas laterais: conteúdo em x 152–1770) e clareado
+FILME = str(Path(__file__).resolve().parents[2] / "episodios/cinema02-obsessao/filme/obsessao.mkv")
+F_FILME = (0.079, 0.921, 0.0, 1.0)
+CLAREAR = {"ob1_mary_blandy": 1.35, "ob2_boneca": 1.35, "ob3_amarracao": 1.3}   # gama (o filme é muito escuro)
 
 CAPAS = [  # nome, vídeo, tempo, faixa, centro x, linhas, cor de destaque, selo
     ("sd1_disquete", SD, 61.0, F_SD, 0.52, ["NÃO ABRA", "ESSE ARQUIVO."], VERM, "SMILE DOG"),
@@ -26,9 +31,9 @@ CAPAS = [  # nome, vídeo, tempo, faixa, centro x, linhas, cor de destaque, selo
     ("jh2_existiu", JH, 156.6, F_JH, 0.40, ["ELE", "EXISTIU."], AMAR, "JUIZ HOLDEN"),
     ("jh3_frase", JH, 340.1, F_JH, 0.5, ["A PIOR FRASE", "JÁ ESCRITA."], AMAR, "JUIZ HOLDEN"),
     ("jh4_nunca_dorme", JH, 807.1, F_JH, 0.45, ["ELE NUNCA", "DORME."], AMAR, "JUIZ HOLDEN"),
-    ("ob1_mary_blandy", OB, 682.0, F_OB, 0.6, ["NÃO ERA", "AMOR."], VERM, "CASO REAL"),
-    ("ob2_boneca", OB, 1068.6, F_OB, 0.47, ["FURADA COM", "13 AGULHAS."], VERM, "CASO REAL"),
-    ("ob3_amarracao", OB, 399.4, F_OB, 0.42, ["OBRIGAR ALGUÉM", "A TE AMAR."], VERM, "1.600 ANOS"),
+    ("ob1_mary_blandy", FILME, 6200.0, F_FILME, 0.60, ["NÃO ERA", "AMOR."], VERM, "CASO REAL"),
+    ("ob2_boneca", FILME, 3897.0, F_FILME, 0.42, ["FURADA COM", "13 AGULHAS."], VERM, "CASO REAL"),
+    ("ob3_amarracao", FILME, 4228.0, F_FILME, 0.47, ["OBRIGAR ALGUÉM", "A TE AMAR."], VERM, "1.600 ANOS"),
 ]
 
 
@@ -71,6 +76,8 @@ def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     for nome, v, t, faixa, cx, linhas, cor, selo in CAPAS:
         img = quadro(v, t, str(out / f"_{nome}_quadro.jpg"))
+        if nome in CLAREAR:
+            a = np.asarray(img).astype(np.float32) / 255; img = Image.fromarray((a ** (1 / CLAREAR[nome]) * 255).astype(np.uint8))
         capa(fundo(img, faixa, cx), linhas, cor, selo, out / f"capa_{nome}.jpg")
 
 
