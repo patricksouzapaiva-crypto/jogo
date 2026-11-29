@@ -64,3 +64,6 @@ CAPÍTULOS
 ## Tags
 smile dog, smile.jpg, creepypasta, creepypasta smile dog, smile dog história, creepypasta em português, terror, história de terror, analog horror, o vigia, lenda da internet, mistério da internet
 
+
+## Legenda
+`SmileDog_pt-BR.srt` (217 legendas; `legendas.py` → `/tmp/claude-0/sd/final/`, fora do git). No Studio: Legendas → Português (Brasil) → Enviar arquivo → "Com sincronização".
