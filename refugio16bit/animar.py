@@ -53,6 +53,12 @@ class Cena:
             cand = np.argwhere(e["_m"] & (lum > e.get("brilho_min", 175)))
             idx = [r.randrange(len(cand)) for _ in range(e.get("brilhos", 60))] if len(cand) else []
             e["_br"] = [(cand[i][1] // PX * PX, cand[i][0] // PX * PX, r.random(), r.choice([1, 2, 3])) for i in idx]
+        elif e["tipo"] == "cascata":
+            e["_m"] = mascara_poligono(e["area"])
+            ys, xs = np.nonzero(e["_m"])
+            e["_box"] = (ys.min(), ys.max() + 1, xs.min(), xs.max() + 1)
+            lum = self.base.mean(2)
+            e["_espuma"] = (e["_m"] & (lum > e.get("limiar", 165))).astype(np.float32)
         elif e["tipo"] == "particulas":
             e["_p"] = [dict(f=r.random(), x=r.uniform(*e["x"]), y=r.uniform(*e["y"]),
                             v=r.choice(e.get("voltas", [1, 2])), s=r.uniform(0, TAU),
@@ -64,6 +70,9 @@ class Cena:
         elif e["tipo"] == "passaros":
             e["_p"] = [dict(f=i / e["n"] + r.uniform(-0.04, 0.04), y=r.uniform(*e["y"]), dy=r.uniform(-1, 1),
                             fase=r.uniform(0, TAU)) for i in range(e["n"])]
+        elif e["tipo"] == "borboletas":
+            e["_p"] = [dict(x=r.uniform(*e["x"]), y=r.uniform(*e["y"]), ax=r.uniform(3, 7), ay=r.uniform(1.5, 3.5),
+                            f=r.random(), v=r.choice([1, 2]), cor=r.choice(e["cores"])) for _ in range(e["n"])]
         elif e["tipo"] == "fumaca":
             e["_p"] = [dict(f=i / e.get("n", 14), dx=r.uniform(-0.3, 0.3), t=r.choice([2, 2, 3])) for i in range(e.get("n", 14))]
         return e
@@ -97,6 +106,15 @@ class Cena:
             a = max(0.0, math.sin(TAU * (v * t + f))) ** 6
             if a > 0.02:
                 luz[y:y + PX // 2, x:x + PX] += np.array(e.get("cor_brilho", [255, 235, 190])) * a * 0.9
+
+    def fx_cascata(self, e, t, img, luz):  # queda d'água: faixas de brilho descendo só na espuma (pixels claros)
+        y0, y1, x0, x1 = e["_box"]
+        yy = np.arange(y0, y1)[:, None]
+        per = e.get("periodo", 5) * PX
+        fase = (yy - y0) / per - e.get("voltas", 6) * t
+        faixa = np.floor((np.sin(2 * np.pi * fase) + 1) * 1.5) / 3  # 0, 1/3, 2/3, 1: degraus de pixel
+        m = e["_espuma"][y0:y1, x0:x1]
+        luz[y0:y1, x0:x1] += (m * (faixa * e.get("forca", 55) - 18))[..., None]
 
     def fx_brilho(self, e, t, img, luz):  # lampião / janela / sol: brilho que respira e tremula
         cx, cy = pct(*e["pos"])
@@ -154,6 +172,24 @@ class Cena:
                 xa, yb = X + a * s, Y + b * s
                 if 0 <= xa < W - s and 0 <= yb < H - s:
                     img[yb:yb + s, xa:xa + s] = cor
+
+    def fx_borboletas(self, e, t, img, luz):  # voo em "oito", asas abrindo e fechando (sprite de 2 quadros)
+        s = e.get("tam", 5)
+        ABERTA = {(-3, -2): 2, (-2, -2): 1, (2, -2): 1, (3, -2): 2, (-3, -1): 1, (-2, -1): 1, (-1, -1): 1,
+                  (1, -1): 1, (2, -1): 1, (3, -1): 1, (-2, 0): 1, (-1, 0): 1, (1, 0): 1, (2, 0): 1,
+                  (-2, 1): 2, (-1, 1): 1, (1, 1): 1, (2, 1): 2}
+        FECHADA = {(-1, -3): 1, (1, -3): 1, (-1, -2): 1, (1, -2): 1, (-1, -1): 1, (1, -1): 1, (-1, 0): 2, (1, 0): 2}
+        for p in e["_p"]:
+            u = TAU * (p["v"] * t + p["f"])
+            x = p["x"] + p["ax"] * math.sin(u)
+            y = p["y"] + p["ay"] * math.sin(2 * u)
+            X, Y = bloco(x / 100 * W), bloco(y / 100 * H)
+            sprite = ABERTA if math.sin(TAU * 18 * t + p["f"] * 9) > 0 else FECHADA
+            cor = np.array(p["cor"], np.float32)
+            for (a, b), tipo in sprite.items():
+                c = cor if tipo == 1 else cor * 0.55
+                img[Y + b * s:Y + (b + 1) * s, X + a * s:X + (a + 1) * s] = c
+            img[Y - 2 * s:Y + 2 * s, X:X + s] = [70, 45, 35]  # corpo
 
     def fx_fumaca(self, e, t, img, luz):  # fumaça de chaminé: blocos subindo e sumindo
         x0, y0 = e["pos"]
