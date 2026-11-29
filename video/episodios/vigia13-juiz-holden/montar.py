@@ -1,0 +1,542 @@
+"""O Vigia #13 — O JUIZ (Juiz Holden). Rascunho 1 (29/11).
+Narração: uma chamada só do Gemini (voz Algenib) → /tmp/claude-0/jh/narracao/tudo.{wav,json} (fora do repo).
+Imagens: as ilustrações do usuário (Drive "video juiz holden", gravura sépia/vermelha, o mesmo Juiz em todas) em
+/tmp/claude-0/jh/novas; algumas da pasta antiga em /tmp/claude-0/jh/imagens.
+
+Linguagem (ROTEIRO v2): o Juiz sempre de baixo para cima e ocupando o quadro; nunca inteiro no gancho (silhueta antes do
+rosto); cada aparição dele tem um tremor grave (sub) + o "tema do Juiz" (violino numa nota só que desafina devagar);
+quando ele fala (as frases dele em cartão), a música para. Trocas de imagem por fusão (nunca corte seco), cena >= 4 s.
+Som: o fundo nunca para (grave em Mi + vento/chuva), abaixa quando o Vigia fala.
+Uso: python3 montar.py [--quadros t1,t2,...] [--so-som]"""
+import difflib, json, math, os, re, subprocess, sys, unicodedata, wave
+from multiprocessing import Pool
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+AQUI = Path(__file__).parent
+PAINEL = AQUI.parents[1] / "painel"
+sys.path.insert(0, str(PAINEL / "ferramentas"))
+JH = Path(os.environ.get("JH_TMP", "/tmp/claude-0/jh")); NAR = JH / "narracao"; N = JH / "novas"; V = JH / "imagens"
+W, H, FPS, SR = 1920, 1080, 24, 48000
+AVATAR = PAINEL / "avatares" / "vigia_hd"; ABRIGO = PAINEL / "cenarios" / "abrigo_16x9.png"
+FONTE = str(PAINEL / "fontes" / "IMFellEnglish-400.ttf"); FONTE_I = str(PAINEL / "fontes" / "IMFellEnglish-400-italic.ttf")
+FONTE_SC = str(PAINEL / "fontes" / "IMFellEnglishSC-400.ttf")
+TEMPO = 0.96            # a narração inteira um pouco mais lenta (o Juiz pede peso)
+rng = np.random.default_rng(5)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^\w]", "", s)
+
+
+def suave(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
+
+
+# ───────────────────────── roteiro → linhas faladas com pausas ─────────────────────────
+def linhas_roteiro():
+    t = (AQUI / "ROTEIRO.md").read_text()
+    c = t.split("## GANCHO", 1)[1].split("## Títulos", 1)[0]
+    out, pre = [], 0.0
+    for l in c.split("\n")[1:]:
+        s = l.strip()
+        if s.startswith("## "): pre = max(pre, 1.2); continue
+        if not s or s.startswith("---"): continue
+        if s.startswith("`[pausa longa"): pre = max(pre, 2.4); continue
+        if s.startswith("`[pausa"): pre = max(pre, 0.9); continue
+        if s.startswith("`"): continue
+        out.append({"txt": s, "pre": pre}); pre = 0.0
+    return out
+
+
+def alinhar_linhas(linhas, ws):
+    tx, dono = [], []
+    for i, l in enumerate(linhas):
+        for w in l["txt"].split():
+            if norm(w): tx.append(norm(w)); dono.append(i)
+    tr = [norm(w[0]) for w in ws]
+    sm = difflib.SequenceMatcher(None, tx, tr, autojunk=False)
+    mapa = {}
+    for b in sm.get_matching_blocks():
+        for u in range(b.size): mapa[b.a + u] = b.b + u
+    for i, l in enumerate(linhas):
+        idx = [k for k in range(len(tx)) if dono[k] == i and k in mapa]
+        primeiro = min(k for k in range(len(tx)) if dono[k] == i)
+        if not idx: l["ini"] = l["fim"] = None; continue
+        k0, k1 = idx[0], idx[-1]
+        l["ini"] = ws[mapa[k0]][1] - 0.35 * (k0 - primeiro); l["fim"] = ws[mapa[k1]][2]
+        l["pal"] = [(ws[mapa[k]][0], ws[mapa[k]][1], ws[mapa[k]][2]) for k in idx]
+    for i, l in enumerate(linhas):   # linha sem nada reconhecido: entre as vizinhas
+        if l["ini"] is None:
+            l["ini"] = linhas[i - 1]["fim"] + 0.2; l["fim"] = linhas[i + 1]["ini"] - 0.2; l["pal"] = []
+    return linhas
+
+
+def ler_wav(p):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def narracao():
+    """corta a gravação entre as linhas (no ponto de menor energia) e põe as pausas do roteiro; devolve voz e linhas
+    com os tempos novos (já com o TEMPO aplicado)"""
+    ws = json.load(open(NAR / "tudo.json")); x = ler_wav(NAR / "tudo.wav")
+    L = alinhar_linhas(linhas_roteiro(), ws)
+    env = np.convolve(np.abs(x), np.ones(960) / 960, "same")
+    cortes = [0.0]
+    for a, b in zip(L, L[1:]):
+        i, j = int((a["fim"] - 0.03) * SR), int((max(b["ini"], a["fim"]) + 0.05) * SR)
+        cortes.append((i + int(np.argmin(env[i:j]))) / SR if j - i > 4 else (a["fim"] + b["ini"]) / 2)
+    cortes.append(len(x) / SR)
+    pedacos, t = [], 1.0
+    pedacos.append(np.zeros(int(1.0 * SR), np.float32))         # 1 s de chuva antes da primeira palavra
+    for k, l in enumerate(L):
+        if l["pre"]:
+            pedacos.append(np.zeros(int(l["pre"] * SR), np.float32)); t += l["pre"]
+        a, b = cortes[k], cortes[k + 1]; seg = x[int(a * SR):int(b * SR)].copy()
+        r = int(0.006 * SR); seg[:r] *= np.linspace(0, 1, r); seg[-r:] *= np.linspace(1, 0, r)
+        d = t - a
+        l["ini"] += d; l["fim"] += d; l["pal"] = [(w, p + d, q + d) for w, p, q in l["pal"]]
+        pedacos.append(seg); t += len(seg) / SR
+    voz = np.concatenate(pedacos)
+    # mais lento sem mudar o tom
+    tmp = JH / "_voz_lin.wav"; salvar(tmp, voz)
+    out = JH / "_voz.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"atempo={TEMPO}", "-ar", str(SR), str(out)], check=True)
+    voz = ler_wav(out)
+    for l in L:
+        l["ini"] /= TEMPO; l["fim"] /= TEMPO; l["pal"] = [(w, p / TEMPO, q / TEMPO) for w, p, q in l["pal"]]
+    return voz, L
+
+
+def salvar(p, y):
+    y = np.asarray(y, np.float32)
+    with wave.open(str(p), "wb") as w:
+        ch = 1 if y.ndim == 1 else y.shape[1]
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+# ───────────────────────── imagem ─────────────────────────
+_cache = {}
+
+
+def img(nome):
+    if nome not in _cache:
+        p = N / nome if (N / nome).exists() else V / nome
+        im = cv2.imread(str(p), cv2.IMREAD_COLOR)
+        h, w = im.shape[:2]
+        # tira a moldura de papel queimado das bordas (corta 2,5 %) e põe em 16:9 com folga para a câmera
+        m = int(0.025 * w); im = im[m:h - m, m:w - m]
+        _cache[nome] = cv2.resize(im, (int(W * 1.12), int(H * 1.12)), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+    return _cache[nome]
+
+
+def camera(nome, p, z0, z1, c0, c1, tremor=0.0, t=0.0):
+    """p 0..1 ao longo do plano; z = zoom; c = centro (x, y) normalizado; tremor = mão na câmera"""
+    src = img(nome); sh, sw = src.shape[:2]
+    # 29/11 (1ª folha): os movimentos escritos no PLANO cortavam o rosto (só o queixo, só o casaco). Aqui eles são
+    # amaciados: o zoom e o deslocamento valem 45 % do escrito, e o quadro nunca perde o rosto inteiro.
+    z0, z1 = 1 + (z0 - 1) * 0.45, 1 + (z1 - 1) * 0.45
+    c0 = (0.5 + (c0[0] - 0.5) * 0.45, 0.5 + (c0[1] - 0.5) * 0.45); c1 = (0.5 + (c1[0] - 0.5) * 0.45, 0.5 + (c1[1] - 0.5) * 0.45)
+    e = suave(p) * 0.85 + p * 0.15
+    z = z0 + (z1 - z0) * e
+    cx = (c0[0] + (c1[0] - c0[0]) * e) * sw; cy = (c0[1] + (c1[1] - c0[1]) * e) * sh
+    cx += math.sin(t * 0.7) * 3 + tremor * rng.normal(0, 1); cy += math.cos(t * 0.53) * 2 + tremor * rng.normal(0, 1)
+    vw, vh = sw / 1.12 / z, sh / 1.12 / z
+    cx = min(max(cx, vw / 2), sw - vw / 2); cy = min(max(cy, vh / 2), sh - vh / 2)
+    s = W / vw
+    M = np.float32([[s, 0, -(cx - vw / 2) * s], [0, s, -(cy - vh / 2) * s]])
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+# grão de filme (pré-calculado), vinheta, poeira
+GRAO = [cv2.GaussianBlur(rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), 0.7) for _ in range(12)]
+yy, xx = np.mgrid[0:H, 0:W]
+VINHETA = (1 - 0.62 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(0.15, 1).astype(np.float32)[..., None]
+del yy, xx
+
+
+def pos(im, f, t, flick=1.0):
+    g = cv2.resize(GRAO[f % 12], (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    im = im * VINHETA * (1 + 0.025 * flick * math.sin(t * 13.7) * math.sin(t * 5.3)) + g * 0.035
+    if rng.random() < 0.06:   # risco/poeira de película
+        x = int(rng.integers(0, W)); cv2.line(im, (x, 0), (x + int(rng.integers(-30, 30)), H), (0.85, 0.82, 0.75), 1)
+    return im
+
+
+def chuva(im, t, forca=1.0):
+    lay = np.zeros((H, W), np.float32); r = np.random.default_rng(int(t * 24))
+    for _ in range(int(260 * forca)):
+        x, y = r.integers(-200, W), r.integers(-100, H); L = r.integers(30, 90)
+        cv2.line(lay, (int(x), int(y)), (int(x + L * 0.25), int(y + L)), 0.5, 1)
+    lay = cv2.GaussianBlur(lay, (0, 0), 0.8)
+    return im + lay[..., None] * 0.35 * forca
+
+
+def brasas(im, t, n=60):
+    out = im.copy(); r = np.random.default_rng(7)
+    for k in range(n):
+        x0, v, f = r.uniform(0, W), r.uniform(40, 120), r.uniform(0, 10)
+        y = H - ((t * v + f * 200) % (H + 100)); x = x0 + 30 * math.sin(t * 1.3 + k)
+        cv2.circle(out, (int(x), int(y)), int(r.integers(1, 3)), (0.25, 0.55, 1.0), -1)
+    return out * 0.85 + cv2.GaussianBlur(out, (0, 0), 3) * 0.25
+
+
+_fontes = {}
+
+
+def fonte(p, tam):
+    if (p, tam) not in _fontes: _fontes[(p, tam)] = ImageFont.truetype(p, tam)
+    return _fontes[(p, tam)]
+
+
+def cartao(linhas_txt, prog, fundo=None, tam=62, autor=None, ital=True, cor=(232, 222, 200), centro=True):
+    """frase em cartão: as palavras aparecem conforme prog (0..1); fundo = imagem escurecida e desfocada"""
+    base = np.zeros((H, W, 3), np.float32) + np.float32([0.03, 0.035, 0.05]) if fundo is None else \
+        cv2.GaussianBlur(fundo, (0, 0), 7) * 0.32
+    pil = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(pil)
+    ft = fonte(FONTE_I if ital else FONTE, tam)
+    # quebra
+    todas = []
+    for bloco in linhas_txt:
+        pal = bloco.split(); cur = ""
+        for w in pal:
+            tst = (cur + " " + w).strip()
+            if d.textlength(tst, font=ft) > W * 0.72 and cur: todas.append(cur); cur = w
+            else: cur = tst
+        todas.append(cur); todas.append("")
+    todas = todas[:-1]
+    total = sum(len(l.split()) for l in todas); mostrar = int(round(total * min(1, prog * 1.05))) if prog < 1 else total
+    alt = len(todas) * tam * 1.35; y = H / 2 - alt / 2 - (30 if autor else 0); k = 0
+    for l in todas:
+        ws_ = l.split(); vis = []
+        for w in ws_:
+            if k < mostrar: vis.append(w)
+            k += 1
+        txt = " ".join(vis)
+        x = (W - d.textlength(l, font=ft)) / 2 if centro else W * 0.14
+        d.text((x, y), txt, font=ft, fill=cor + (255,)); y += tam * 1.35
+    if autor and prog > 0.6:
+        fa = fonte(FONTE_SC, 44); a = int(255 * suave((prog - 0.6) / 0.3))
+        d.text(((W - d.textlength(autor, font=fa)) / 2, y + 30), autor, font=fa, fill=(176, 60, 48, a))
+    arr = np.asarray(pil).astype(np.float32) / 255
+    al = arr[..., 3:4]; rgb = arr[..., 2::-1]
+    return base * (1 - al) + rgb * al
+
+
+def titulo(im, txt, p):
+    if p <= 0: return im
+    pil = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(pil); ft = fonte(FONTE_SC, 150)
+    a = int(255 * suave(p / 0.25) * (1 - suave((p - 0.8) / 0.2)))
+    sp = 6 + 10 * p; x = W / 2 - (d.textlength(txt, font=ft) + sp * (len(txt) - 1)) / 2
+    for ch in txt:
+        d.text((x, H * 0.70), ch, font=ft, fill=(236, 226, 204, a)); x += d.textlength(ch, font=ft) + sp
+    arr = np.asarray(pil).astype(np.float32) / 255
+    return im * (1 - arr[..., 3:4]) + arr[..., 2::-1] * arr[..., 3:4]
+
+
+# o Vigia no abrigo
+_ab = None; _pose = {}
+
+
+def vigia(t, pose, t0):
+    global _ab
+    if _ab is None:
+        a = cv2.imread(str(ABRIGO)); _ab = cv2.resize(a, (int(W * 1.1), int(H * 1.1))).astype(np.float32) / 255
+    if pose not in _pose:
+        p = Image.open(AVATAR / f"{pose}.png").convert("RGBA"); s = 980 / p.height
+        p = p.resize((int(p.width * s), 980), Image.LANCZOS); _pose[pose] = np.asarray(p).astype(np.float32) / 255
+    z = 1.0 + 0.05 * suave((t - t0) / 14)
+    ah, aw = _ab.shape[:2]; vw, vh = W / z, H / z; x0, y0 = (aw - vw) / 2, (ah - vh) / 2
+    M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
+    fundo = cv2.warpAffine(_ab, M, (W, H), flags=cv2.INTER_LINEAR) * (0.55 + 0.05 * math.sin(t * 7.1) * math.sin(t * 3.3))
+    av = _pose[pose]; ph, pw = av.shape[:2]; resp = 1 + 0.005 * math.sin((t - t0) * 1.7)
+    av2 = cv2.resize(av, (int(pw * resp), int(ph * resp))); ph, pw = av2.shape[:2]
+    x, y = W // 2 - pw // 2, H - ph + 40
+    im = fundo.copy(); ys, xs = max(0, y), max(0, x); ye, xe = min(H, y + ph), min(W, x + pw)
+    a = av2[ys - y:ye - y, xs - x:xe - x]; al = a[..., 3:4]
+    im[ys:ye, xs:xe] = im[ys:ye, xs:xe] * (1 - al) + a[..., 2::-1] * al * 0.92
+    return im
+
+
+# ───────────────────────── o plano do episódio ─────────────────────────
+# (frase-âncora, tipo, parâmetros). Tipos: "img" (nome, z0, z1, (cx,cy) início, (cx,cy) fim, extras),
+# "vigia" (pose), "cartao" (linhas, autor, fundo), "preto". extras: juiz (tremor + tema), chuva, brasas, escuro
+# (abre do escuro), mudo (a música para nesta linha), titulo.
+J = {"juiz": True}
+PLANO = [
+    # GANCHO
+    ("Texas. Mil oitocentos", "img", ("02_tenda_na_tempestade.png", 1.0, 1.18, (0.5, 0.5), (0.56, 0.6), {"chuva": 1.0})),
+    ("Aí a lona da entrada", "img", ("03_entrada_do_juiz.png", 1.05, 1.12, (0.55, 0.78), (0.55, 0.38), {"chuva": 0.6, "escuro": 6.0, **J})),
+    ("Enorme. Mais de dois", "img", ("14_retrato_sem_chapeu.png", 1.0, 1.35, (0.5, 0.75), (0.5, 0.36), J)),
+    ("Ele levanta a mão", "img", ("05_multidao_na_tenda.png", 1.0, 1.15, (0.5, 0.5), (0.4, 0.45), {})),
+    ("Alguém grita para enforcar", "img", ("05_multidao_na_tenda.png", 1.25, 1.45, (0.75, 0.4), (0.65, 0.35), {"tremor": 3.0})),
+    ("Minutos depois", "img", ("07_juiz_no_salao.png", 1.1, 1.25, (0.5, 0.65), (0.55, 0.35), J)),
+    ("E ele responde que nunca", "img", ("23_sorriso_do_juiz.png", 1.0, 1.4, (0.5, 0.6), (0.55, 0.5), {"mudo": True, **J})),
+    ("Repara. Ele não ganhou", "img", ("06_lanterna.png", 1.0, 1.15, (0.55, 0.45), (0.58, 0.5), {})),
+    ("Ele entrou numa sala", "img", ("05_multidao_na_tenda.png", 1.15, 1.0, (0.3, 0.5), (0.5, 0.5), {})),
+    ("Esse é o Juiz Holden", "img", ("25_retrato_final.png", 1.0, 1.2, (0.5, 0.7), (0.5, 0.42), {"titulo": "JUIZ HOLDEN", **J})),
+    ("O crítico Harold Bloom", "cartao", (["“A figura mais assustadora de toda a literatura americana.”"], "HAROLD BLOOM", "25_retrato_final.png")),
+    ("E, até o fim deste", "img", ("15_arconte_no_trono.png", 1.0, 1.2, (0.5, 0.65), (0.5, 0.3), {})),
+    ("Mas a pior parte", "img", ("22_mapa_e_diario.png", 1.15, 1.35, (0.35, 0.5), (0.2, 0.4), {})),
+    # O VIGIA
+    ("Boa noite. Eu sou o Vigia", "vigia", ("c_falando",)),
+    ("Hoje é sobre uma coisa", "vigia", ("s_encarando",)),
+    # 1
+    ("Em mil oitocentos e quarenta e nove, um jovem", "img", ("22_mapa_e_diario.png", 1.0, 1.2, (0.55, 0.5), (0.6, 0.55), {})),
+    ("Anos depois, ele escreveu", "img", ("Cena_22A_Mesa_Documental.jpg", 1.0, 1.25, (0.4, 0.5), (0.25, 0.45), {})),
+    ("Um homem de tamanho gigantesco", "cartao", (["“a man of gigantic size… destitute of hair and all expression”",
+                                                    "um homem de tamanho gigantesco… sem pelo e sem expressão nenhuma"], "SAMUEL CHAMBERLAIN, MY CONFESSION", "22_mapa_e_diario.png")),
+    ("E Chamberlain escreveu", "img", ("14_retrato_sem_chapeu.png", 1.1, 1.3, (0.5, 0.45), (0.5, 0.33), J)),
+    ("E tem mais uma coisa no relato", "img", ("06_lanterna.png", 1.25, 1.05, (0.6, 0.5), (0.55, 0.45), {})),
+    ("Essa é a única fonte", "img", ("01_silhueta_no_deserto.png", 1.0, 1.15, (0.45, 0.5), (0.65, 0.4), {})),
+    ("Cento e trinta anos", "img", ("04_rosto_do_juiz_na_tenda.png", 1.0, 1.3, (0.5, 0.8), (0.5, 0.35), J)),
+    # 2
+    ("No livro, o bando conhece", "img", ("13_pegadas_no_deserto.png", 1.0, 1.15, (0.3, 0.6), (0.6, 0.4), {})),
+    ("E, no meio do nada", "img", ("10_encontro_com_cavaleiros.png", 1.0, 1.45, (0.45, 0.55), (0.75, 0.3), J)),
+    ("Ele se junta a eles", "img", ("10_encontro_com_cavaleiros.png", 1.25, 1.05, (0.3, 0.5), (0.5, 0.5), {})),
+    ("E ali, no meio do deserto", "img", ("11_desfiladeiro_vulcanico.png", 1.0, 1.2, (0.5, 0.55), (0.45, 0.4), {"brasas": 30})),
+    ("Quem conta essa história", "img", ("16_fossil_na_fogueira.png", 1.2, 1.05, (0.25, 0.75), (0.5, 0.6), {"brasas": 40})),
+    ("Ninguém sabe de onde ele veio", "img", ("01_silhueta_no_deserto.png", 1.0, 1.8, (0.6, 0.5), (0.74, 0.18), J)),
+    ("Repara no que aconteceu", "img", ("25_retrato_final.png", 1.0, 1.25, (0.5, 0.6), (0.5, 0.42), {})),
+    # 3
+    ("O Juiz carrega um caderno", "img", ("18_caderno_e_passaro.png", 1.0, 1.2, (0.35, 0.4), (0.3, 0.35), {})),
+    ("Ele copia com uma precisão", "img", ("Cena_18B_Caderno_Artefato.jpg", 1.0, 1.25, (0.5, 0.5), (0.68, 0.4), {})),
+    ("Um dos homens do bando pergunta", "img", ("16_fossil_na_fogueira.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.4), {"brasas": 40})),
+    ("Tudo o que existe na criação", "cartao", (["“Tudo o que existe na criação sem o meu conhecimento… existe sem o meu consentimento.”"], "O JUIZ", "14_retrato_sem_chapeu.png", {"mudo": True, **J})),
+    ("Lê de novo", "img", ("14_retrato_sem_chapeu.png", 1.3, 1.65, (0.5, 0.33), (0.5, 0.3), {})),
+    ("A liberdade dos pássaros", "cartao", (["“A liberdade dos pássaros é um insulto para mim.”"], "O JUIZ", "18_caderno_e_passaro.png", {"mudo": True})),
+    ("Ele diz que o homem só", "img", ("15_arconte_no_trono.png", 1.0, 1.25, (0.5, 0.8), (0.5, 0.35), {})),
+    ("Pensa nisso", "img", ("24_juiz_na_cidade_em_chamas.png", 1.0, 1.3, (0.5, 0.45), (0.5, 0.0), {"brasas": 70, **J})),
+    ("E o que não cabe no caderno", "img", ("18_caderno_e_passaro.png", 1.4, 1.6, (0.55, 0.65), (0.55, 0.62), {})),
+    # 4
+    ("À noite, em volta da fogueira", "img", ("16_fossil_na_fogueira.png", 1.0, 1.2, (0.5, 0.75), (0.5, 0.35), {"brasas": 60, **J})),
+    ("Não faz diferença o que", "cartao", (["“Não faz diferença o que os homens pensam da guerra. A guerra perdura.”",
+                                           "“É o mesmo que perguntar o que os homens pensam da pedra.”"], "O JUIZ", "16_fossil_na_fogueira.png", {"mudo": True})),
+    ("A guerra sempre esteve aqui", "cartao", (["“A guerra sempre esteve aqui. Antes do homem existir, a guerra já esperava por ele.”"], "O JUIZ", "16_fossil_na_fogueira.png", {"mudo": True})),
+    ("E o McCarthy deixou", "img", ("17_cranio_fossil.png", 1.0, 1.15, (0.45, 0.5), (0.4, 0.5), {})),
+    ("Trezentos mil anos. Antes", "img", ("17_cranio_fossil.png", 1.2, 1.55, (0.35, 0.45), (0.33, 0.45), {})),
+    ("E então o Juiz diz", "img", ("15_arconte_no_trono.png", 1.0, 1.1, (0.5, 0.6), (0.5, 0.5), {})),
+    ("A guerra é Deus", "cartao", (["A GUERRA É DEUS."], None, "15_arconte_no_trono.png", {"mudo": True, "grande": True, **J})),
+    ("E ele completa", "img", ("09_vila_em_chamas.png", 1.0, 1.2, (0.6, 0.5), (0.7, 0.45), {"brasas": 40})),
+    ("Repara. Ele não está dizendo", "img", ("04_rosto_do_juiz_na_tenda.png", 1.1, 1.3, (0.5, 0.5), (0.52, 0.32), {})),
+    ("Ele não está pregando", "img", ("16_fossil_na_fogueira.png", 1.3, 1.6, (0.65, 0.3), (0.72, 0.2), {"brasas": 30})),
+    ("É por isso que o bando segue", "img", ("09_vila_em_chamas.png", 1.25, 1.05, (0.25, 0.4), (0.4, 0.45), {"brasas": 50})),
+    ("Ele não é um homem que faz", "img", ("24_juiz_na_cidade_em_chamas.png", 1.0, 1.4, (0.5, 0.5), (0.5, 0.0), {"brasas": 90, **J})),
+    # 5
+    ("Tem uma cena no livro", "img", ("12_ponte_na_neblina.png", 1.0, 1.15, (0.5, 0.5), (0.6, 0.45), {})),
+    ("Numa cidade do México", "img", ("Cena_12A_Ponte_Silhueta.jpg", 1.0, 1.2, (0.5, 0.5), (0.55, 0.45), {})),
+    ("Aí o Juiz caminha", "img", ("12_ponte_na_neblina.png", 1.2, 1.5, (0.65, 0.5), (0.3, 0.7), {})),
+    ("Ele não ganha nada com isso", "img", ("23_sorriso_do_juiz.png", 1.2, 1.5, (0.52, 0.4), (0.52, 0.32), J)),
+    ("E, nessa mesma cidade", "img", ("13_pegadas_no_deserto.png", 1.0, 1.2, (0.4, 0.6), (0.3, 0.75), {})),
+    ("O livro nunca diz", "img", ("13_pegadas_no_deserto.png", 1.25, 1.5, (0.75, 0.3), (0.82, 0.2), {})),
+    # 6
+    ("O bando de Glanton", "img", ("19_campo_de_batalha.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.5), {"brasas": 40})),
+    ("O Juiz… sobrevive", "img", ("19_campo_de_batalha.png", 1.4, 2.0, (0.5, 0.5), (0.505, 0.48), J)),
+    ("O Kid, o garoto", "img", ("01_silhueta_no_deserto.png", 1.2, 1.0, (0.3, 0.55), (0.45, 0.5), {})),
+    ("Mais tarde, o Kid acaba preso", "img", ("06_lanterna.png", 1.0, 1.2, (0.5, 0.5), (0.58, 0.5), {})),
+    ("O Juiz. Sorrindo", "img", ("23_sorriso_do_juiz.png", 1.0, 1.25, (0.5, 0.65), (0.5, 0.45), J)),
+    ("Mil oitocentos e setenta e oito", "img", ("20_salao_porta_entreaberta.png", 1.0, 1.15, (0.5, 0.5), (0.5, 0.45), {})),
+    ("E, encostado no balcão", "img", ("07_juiz_no_salao.png", 1.0, 1.3, (0.5, 0.7), (0.55, 0.3), J)),
+    ("O Kid envelheceu trinta", "img", ("25_retrato_final.png", 1.1, 1.35, (0.5, 0.5), (0.5, 0.38), {})),
+    ("E o Juiz fala com ele", "img", ("21_danca_do_juiz.png", 1.3, 1.1, (0.5, 0.25), (0.5, 0.45), {})),
+    ("E aqui o livro empilha", "img", ("14_retrato_sem_chapeu.png", 1.0, 1.25, (0.5, 0.6), (0.5, 0.4), {})),
+    ("Os estudiosos têm três", "img", ("04_rosto_do_juiz_na_tenda.png", 1.0, 1.15, (0.5, 0.6), (0.5, 0.45), {})),
+    ("Pra outros, ele é uma ideia", "img", ("09_vila_em_chamas.png", 1.0, 1.2, (0.7, 0.5), (0.75, 0.45), {"brasas": 40})),
+    ("E pra outros… ele é outra", "img", ("15_arconte_no_trono.png", 1.0, 1.6, (0.5, 0.7), (0.5, 0.18), J)),
+    ("E é por isso que ele assusta", "img", ("24_juiz_na_cidade_em_chamas.png", 1.2, 1.0, (0.5, 0.3), (0.5, 0.5), {"brasas": 60})),
+    # 7
+    ("Naquela noite, o Kid sai", "img", ("20_salao_porta_entreaberta.png", 1.0, 1.5, (0.5, 0.5), (0.56, 0.42), {})),
+    ("E o Juiz está lá dentro", "img", ("04_rosto_do_juiz_na_tenda.png", 1.15, 1.35, (0.5, 0.5), (0.53, 0.3), {"escuro": 3.0, **J})),
+    ("Mais tarde, dois homens", "img", ("20_salao_porta_entreaberta.png", 1.6, 2.6, (0.55, 0.42), (0.565, 0.42), {})),
+    ("A última página", "img", ("21_danca_do_juiz.png", 1.0, 1.2, (0.5, 0.6), (0.5, 0.4), {"tema": True})),
+    ("Ele nunca dorme, ele diz", "cartao", (["“Ele nunca dorme, ele diz. Ele diz que nunca vai morrer.",
+                                            "Ele dança na luz e na sombra, e é um grande favorito.”"], "CORMAC McCARTHY, MERIDIANO DE SANGUE", "21_danca_do_juiz.png", {"mudo": True})),
+    ("Ele não foi punido", "img", ("21_danca_do_juiz.png", 1.4, 1.8, (0.52, 0.2), (0.52, 0.15), J)),
+    # FECHO
+    ("Eu te disse no começo", "vigia", ("s_encarando",)),
+    ("Mas o relato do Chamberlain", "img", ("Cena_22A_Mesa_Documental.jpg", 1.1, 1.3, (0.3, 0.5), (0.25, 0.4), {})),
+    ("O livro só deu a ele", "img", ("25_retrato_final.png", 1.0, 1.25, (0.5, 0.65), (0.5, 0.4), J)),
+    ("O Juiz Holden não assusta", "vigia", ("c_falando",)),
+    ("Tudo o que existe sem o conhecimento", "img", ("22_mapa_e_diario.png", 1.2, 1.0, (0.3, 0.45), (0.4, 0.5), {})),
+    ("Inclusive você", "img", ("14_retrato_sem_chapeu.png", 1.6, 2.4, (0.5, 0.31), (0.5, 0.3), {"mudo": True, **J})),
+    ("Eu sou o Vigia. Boa noite", "vigia", ("s_sorriso_sombrio",)),
+]
+FUSAO = 0.8
+
+
+def construir():
+    voz, L = narracao()
+    txts = [norm(l["txt"]) for l in L]
+    planos = []
+    for frase, tipo, par in PLANO:
+        alvo = norm(frase); k = next((i for i, t in enumerate(txts) if t.startswith(alvo)), None)
+        if k is None: k = next(i for i, t in enumerate(txts) if alvo in t)
+        l = L[k]; t0 = l["ini"] - 0.35
+        if not l["txt"].startswith(frase.split()[0]):   # âncora no meio da linha: a palavra
+            ws = [w for w in l["pal"] if norm(w[0]) == norm(frase.split()[0])]
+            if ws: t0 = ws[0][1] - 0.25
+        planos.append({"t": t0, "tipo": tipo, "par": par, "linha": k})
+    planos.sort(key=lambda p: p["t"])
+    # cena >= 4 s: se um plano duraria menos, o próximo espera
+    for a, b in zip(planos, planos[1:]):
+        if b["t"] - a["t"] < 4.0: b["t"] = a["t"] + 4.0
+    dur = len(voz) / SR + 4.5
+    for i, p in enumerate(planos): p["fim"] = planos[i + 1]["t"] + FUSAO if i + 1 < len(planos) else dur
+    # cartões: a frase dita (com tempos) e o fim da linha
+    for p in planos:
+        l = L[p["linha"]]; p["l_ini"], p["l_fim"] = l["ini"], l["fim"]
+    return voz, L, planos, dur
+
+
+def render_plano(p, t, f):
+    tl = t - p["t"]; d = p["fim"] - p["t"]; prog = min(1.0, max(0.0, tl / d))
+    tipo, par = p["tipo"], p["par"]
+    if tipo == "img":
+        nome, z0, z1, c0, c1, ex = par
+        im = camera(nome, prog, z0, z1, c0, c1, ex.get("tremor", 0.0) + (2.5 * math.exp(-tl * 2.2) if ex.get("juiz") else 0), t)
+        if ex.get("escuro"): im = im * (0.08 + 0.92 * suave(tl / ex["escuro"]))
+        if ex.get("chuva"): im = chuva(im, t, ex["chuva"])
+        if ex.get("brasas"): im = brasas(im, t, ex["brasas"])
+        if ex.get("titulo"): im = titulo(im, ex["titulo"], (tl - 1.5) / 5.0)
+        return im
+    if tipo == "vigia":
+        return vigia(t, par[0], p["t"])
+    if tipo == "cartao":
+        linhas, autor, fundo = par[:3]; ex = par[3] if len(par) > 3 else {}
+        pr = (t - p["l_ini"]) / max(0.5, p["l_fim"] - p["l_ini"])
+        fim_img = camera(fundo, prog, 1.05, 1.15, (0.5, 0.5), (0.5, 0.45), 0, t) if fundo else None
+        if ex.get("grande"):
+            return cartao(linhas, 1.0 if pr > 0 else 0, fim_img, tam=150, ital=False, cor=(214, 70, 52))
+        return cartao(linhas, pr, fim_img, tam=84 if sum(len(x) for x in linhas) < 90 else 68, autor=autor)
+    return np.zeros((H, W, 3), np.float32)
+
+
+def quadro(t, f):
+    ativos = [p for p in PLS if p["t"] <= t < p["fim"]]
+    if not ativos: return np.zeros((H, W, 3), np.float32)
+    im = render_plano(ativos[-1], t, f)
+    if len(ativos) > 1:   # fusão
+        a = suave((t - ativos[-1]["t"]) / FUSAO)
+        if a < 1: im = render_plano(ativos[-2], t, f) * (1 - a) + im * a
+    im = pos(im, f, t)
+    im *= min(1.0, t / 1.5) * min(1.0, max(0.0, (DUR - 2.8 - t) / 1.2))   # entra do preto; sai para o preto
+    return im
+
+
+def render_trecho(args):
+    a, b, arq = args
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
+                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", str(arq)],
+                         stdin=subprocess.PIPE)
+    for f in range(a, b):
+        p.stdin.write((np.clip(quadro(f / FPS, f), 0, 1) * 255).astype(np.uint8).tobytes())
+    p.stdin.close(); p.wait(); return arq
+
+
+# ───────────────────────── som ─────────────────────────
+def bp(x, lo, hi):
+    from scipy.signal import butter, sosfilt
+    return sosfilt(butter(2, [lo, hi], "bp", fs=SR, output="sos"), x).astype(np.float32)
+
+
+def som(voz, L, planos, dur):
+    import orquestra as OQ
+    n = int(dur * SR); t = np.arange(n) / SR
+    # 1) fundo sintetizado: grave em Mi1 com batimento + vento que anda
+    lfo = 0.6 + 0.4 * np.sin(2 * np.pi * t / 13.0)
+    grave = (np.sin(2 * np.pi * 41.2 * t) + 0.6 * np.sin(2 * np.pi * 41.6 * t) + 0.2 * np.sin(2 * np.pi * 82.4 * t)) * lfo * 0.12
+    ruido = np.cumsum(rng.standard_normal(n).astype(np.float32)); ruido -= np.convolve(ruido, np.ones(4800) / 4800, "same")
+    ruido /= np.abs(ruido).max()
+    m = 0.5 + 0.5 * np.sin(2 * np.pi * t / 17.0)
+    vento = (bp(ruido, 150, 500) * (1 - m) + bp(ruido, 400, 1200) * m) * 3.0
+    vento = vento / (np.abs(vento).max() + 1e-9) * 0.08 * (0.6 + 0.4 * np.sin(2 * np.pi * t / 6.1))
+    fundo = np.stack([grave + vento, grave + np.roll(vento, 9000)], 1).astype(np.float32)
+    # chuva no gancho (até o Vigia)
+    t_vig = next(p["t"] for p in planos if p["tipo"] == "vigia")
+    ch = bp(rng.standard_normal(n).astype(np.float32), 1500, 9000) * 0.05
+    gotas = (rng.random(n) < 0.0009) * rng.normal(0, 1, n) * 0.4; ch += bp(gotas.astype(np.float32), 800, 5000)
+    env = np.clip((t_vig + 1.0 - t) / 3.0, 0, 1) * np.clip(t / 1.0, 0, 1)
+    fundo += np.stack([ch * env, np.roll(ch, 3000) * env], 1)
+    # 2) orquestra: cama de contrabaixo/cellos em Mi; o tema do Juiz (violino numa nota) e o golpe grave a cada aparição
+    o = OQ.Orquestra(dur + 10)
+    k = 1.0; i = 0
+    while k < dur:
+        o.cresc("cb", "E1", k, 26, 0.10, 0.3 if i % 2 else 0.2, pan=-0.2); o.cresc("vc", "E2", k + 12, 26, 0.05, 0.18, pan=0.25)
+        k += 24; i += 1
+    juiz = [p["t"] for p in planos if (p["tipo"] == "img" and p["par"][5].get("juiz")) or
+            (p["tipo"] == "cartao" and len(p["par"]) > 3 and p["par"][3].get("juiz"))]
+    for j, tj in enumerate(juiz):
+        o.golpe("timp", tj, 0.35, k=j % 3, transp=-7)
+        o.nota("vln", "E5" if j % 3 else "F5", tj + 0.3, 6.0, vel=0.16, ataque=1.5, solta=2.5, pan=0.2 if j % 2 else -0.2)
+        o.cresc("vc_trem", "F2", tj, 7.0, 0.01, 0.12, pan=-0.3)
+    # a dança (a última página): violino sozinho, desafinado, até depois do preto
+    t_danca = next(p["t"] for p in planos if p["tipo"] == "img" and p["par"][5].get("tema"))
+    for q in range(6):
+        o.toque("vln", ["E5", "F5", "E5", "D#5", "E5", "F5"][q], t_danca + 2 + q * 1.6, 0.12, din="p")
+    o.nota("vln", "E4", dur - 5.5, 4.5, vel=0.2, ataque=0.4, solta=1.5)
+    arq = JH / "_orq.wav"; o.salvar(str(arq), rev=0.42, corte=dur)
+    x = subprocess.run(["ffmpeg", "-v", "error", "-i", str(arq), "-ar", str(SR), "-f", "f32le", "-ac", "2", "-"],
+                       capture_output=True, check=True).stdout
+    orq = np.frombuffer(x, np.float32).reshape(-1, 2).copy(); tr = np.zeros((n, 2), np.float32); tr[:min(n, len(orq))] = orq[:n] * 0.5
+    # o tremor grave (sub) em cada aparição
+    for tj in juiz:
+        m_ = int(2.5 * SR); tt = np.arange(m_) / SR
+        sub = np.sin(2 * np.pi * (38 - 6 * tt) * tt) * np.exp(-tt * 1.4) * 0.35
+        i0 = int(tj * SR); kk = min(m_, n - i0); tr[i0:i0 + kk] += sub[:kk, None]
+    # 3) quando ele fala (cartões "mudo"), a música some: fica só o vento
+    for p in planos:
+        ex = p["par"][5] if p["tipo"] == "img" else (p["par"][3] if p["tipo"] == "cartao" and len(p["par"]) > 3 else {})
+        if ex.get("mudo"):
+            a, b = int((p["l_ini"] - 0.6) * SR), int((p["l_fim"] + 0.8) * SR); f = int(0.6 * SR)
+            g = np.ones(n, np.float32); g[a:b] = 0.12; g[a:a + f] = np.linspace(1, 0.12, f); g[b - f:b] = np.linspace(0.12, 1, f)
+            tr *= g[:, None]
+    # voz e abaixamento suave do fundo sob a voz
+    vz = np.zeros(n, np.float32); vz[:min(n, len(voz))] = voz[:n]; vz = vz / (np.abs(vz).max() + 1e-9) * 0.75
+    e = np.convolve(np.abs(vz), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
+    alvo = 1 - 0.7 * np.clip(e / 0.05, 0, 1); dk = np.empty_like(alvo); g_ = 1.0
+    at, rl = math.exp(-1 / (0.05 * SR)), math.exp(-1 / (1.2 * SR))
+    for i in range(0, n, 64):
+        v = alvo[i:i + 64].min(); c = at if v < g_ else rl; g_ = v + (g_ - v) * c ** 64; dk[i:i + 64] = g_
+    mix = (fundo + tr) * dk[:, None] * 0.8 + vz[:, None]
+    mix *= np.clip((dur - t) / 0.8, 0, 1)[:, None]
+    mix = mix / max(1.0, np.abs(mix).max() / 0.95)
+    arq = JH / "_som.wav"; salvar(arq, mix); return arq
+
+
+def srt(L, arq):
+    def ts(x): return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(x * 1000 % 1000):03d}"
+    out = []
+    for i, l in enumerate(L, 1):
+        out.append(f"{i}\n{ts(l['ini'])} --> {ts(l['fim'] + 0.2)}\n{l['txt']}\n")
+    Path(arq).write_text("\n".join(out))
+
+
+if __name__ == "__main__":
+    VOZ, LIN, PLS, DUR = construir()
+    print(f"duração {DUR:.1f}s ({int(DUR // 60)}:{int(DUR % 60):02d}), {len(PLS)} planos", flush=True)
+    if "--planos" in sys.argv:
+        for p in PLS: print(f"{p['t']:7.1f} {p['fim'] - p['t']:5.1f}s {p['tipo']:6s} {str(p['par'][0])[:50]}")
+        sys.exit()
+    if "--quadros" in sys.argv:
+        ts_ = [float(x) for x in sys.argv[sys.argv.index("--quadros") + 1].split(",")]
+        ims = [cv2.resize((np.clip(quadro(t, int(t * FPS)), 0, 1) * 255).astype(np.uint8), (480, 270)) for t in ts_]
+        for im, t in zip(ims, ts_): cv2.putText(im, f"{t:.0f}", (8, 24), 0, 0.7, (0, 255, 255), 2)
+        while len(ims) % 4: ims.append(np.zeros_like(ims[0]))
+        cv2.imwrite(str(JH / "folha.jpg"), np.vstack([np.hstack(ims[i:i + 4]) for i in range(0, len(ims), 4)])); sys.exit()
+    wav = som(VOZ, LIN, PLS, DUR); srt(LIN, JH / "JuizHolden.srt"); print("som ok", flush=True)
+    if "--so-som" in sys.argv: sys.exit()
+    nq = int(DUR * FPS); partes = 4; passo = nq // partes + 1
+    args = [(k * passo, min(nq, (k + 1) * passo), JH / f"_parte{k}.mp4") for k in range(partes)]
+    with Pool(partes) as pool: feitos = pool.map(render_trecho, args)
+    (JH / "_partes.txt").write_text("".join(f"file '{a}'\n" for a in feitos))
+    saida = JH / "JuizHolden_rascunho1.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(JH / "_partes.txt"), "-i", str(wav),
+                    "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-shortest", "-movflags", "+faststart", str(saida)], check=True)
+    print("FIM", saida)
