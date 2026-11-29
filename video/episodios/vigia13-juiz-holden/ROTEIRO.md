@@ -1,4 +1,4 @@
-# O VIGIA — "O JUIZ" (Juiz Holden, *Meridiano de Sangue*) — roteiro v2 (29/11)
+# O VIGIA — "O JUIZ" (Juiz Holden, *Meridiano de Sangue*) — roteiro v2 (29/11) — APROVADO
 
 **Livro:** *Meridiano de Sangue; ou, O Crepúsculo Vermelho no Oeste* (Blood Meridian, Cormac McCarthy, 1985; no Brasil, Alfaguara).
 **Duração-alvo:** ~1.950 palavras (v2) de narração ≈ 12–13 min com as pausas (o esboço do DeepSeek tinha ~2.850 e repetia a tese em cada bloco). Dá para crescer com a cena do Juiz julgando o Kid na prisão, se quiser passar de 15 min.
