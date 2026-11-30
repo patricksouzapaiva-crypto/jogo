@@ -8,7 +8,7 @@ from capas_shorts_30nov import quadro, fundo, capa, VERM
 V = "/tmp/claude-0/kr/Krampus_rascunho1.mp4"; F = (0.0, 1.0, 0.0, 1.0)
 CAPAS = [("kr1_caixa", 24.0, 0.50, ["23 CARTÕES.", "UM É DE HOJE."]),            # cartão antigo do Krampus
          ("kr2_panfleto", 360.0, 0.42, ["HOMEM NÃO", "TEM CASCO."]),            # a máscara na fumaça, no meio da multidão
-         ("kr3_corrida", 378.0, 0.45, ["ELE ME", "RECONHECEU."]),               # a máscara de perto
+         ("kr3_corrida", 355.0, 0.50, ["ELE ME", "RECONHECEU."]),               # a corrida: os fantasiados na fumaça, a multidão atrás (a máscara de perto foi recusada)
          ("kr4_tres_vezes", 412.0, 0.66, ["BATERAM", "3 VEZES."]),              # ele na neve, no portão
          ("kr5_verao", 230.0, 0.50, ["ESTE ANO", "ELE VEM AQUI."])]             # cartão: ele levando as crianças
 # 30/11, usuário: "pras capas, as ilustrações do Krampus, as pessoas fantasiadas e aquele dele na neve são as melhores"
