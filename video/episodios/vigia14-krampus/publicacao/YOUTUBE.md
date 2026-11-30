@@ -43,7 +43,7 @@ Fontes: Wikipedia (Krampus, EN/DE); Smithsonian Magazine.
 ⚠️ A família de Lienz, os cartões escritos à mão e a caixa são ficção deste canal, inspirada na tradição real.
 
 🎬 Imagens e sons:
-- Cartões-postais de Krampus (1900–1922), domínio público, via Wikimedia Commons.
+- Cartões-postais de Krampus (1900–1922) e gravuras/pinturas de Nicolau e Krampus (Jurij Šubic, 1890; gravura de 1896; Rudolf Hausleithner, antes de 1918), domínio público, via Wikimedia Commons.
 - Fotos de Krampuslauf/Perchtenlauf, via Wikimedia Commons: Johann Jaritz (CC BY-SA 3.0 AT); Anita Martinz (CC BY 2.0); MatthiasKabel (CC BY-SA 3.0); Naturpuur (CC BY-SA 4.0); Claus Ableiter (CC BY-SA 3.0); Llorenzi (CC BY-SA 3.0); LensaCibi (CC BY-SA 4.0).
 - Vídeos: Pixabay.
 - Trilha: "Noite Feliz" (Franz Gruber, 1818, domínio público), arranjo do canal com a orquestra VSCO 2 Community Edition (CC0).
