@@ -1,4 +1,4 @@
-# O Vigia — "Junji Ito: por que essas histórias perturbam tanto" (roteiro v1, 30/11, para aprovação) — sai 15/12
+# O Vigia — "Junji Ito: por que essas histórias perturbam tanto" (roteiro v2, 30/11: + A Janela do Vizinho, Tomie aprofundada) — sai 15/12
 
 **Pedido do usuário (30/11):** "um vídeo explicando por que as histórias do Junji Ito são tão perturbadoras, analisando
 os contos e as coisas marcantes de cada conto". É ANÁLISE (comentário/crítica), não recontagem — o que também protege o
@@ -83,7 +83,31 @@ E o nome da montanha ajuda. Amigara mistura "Amida", o Buda da salvação, com "
 você.
 Lembra do túnel no escuro da casa dele? Do quarto pequeno no fim?
 
-## 2. A FORMA — UZUMAKI
+## 2. O CONVITE — A JANELA DO VIZINHO
+<!-- pedido do usuário (30/11): "um de uma casa que a janela cresce a cada dia até atingir a janela do outro" -->
+`[IA: duas casas coladas, à noite; uma janela iluminada de frente para uma janela escura, a um braço de distância]`
+Um menino, Hiroshi, muda de casa com a família. Do quarto dele, a janela dá pra parede da casa vizinha. Bem perto.
+E nessa parede tem uma janela só. Sempre escura.
+Os vizinhos contam que ali mora uma mulher que nunca sai.
+`[IA: a janela escura; a moldura de uma forma enorme encostada no vidro, só o contorno de um sorriso largo demais]`
+Uma noite, ele ouve alguém chamar. Uma voz doce, do outro lado.
+Ele olha. E na janela vizinha tem um rosto. Podre. Com um sorriso que vai de um lado ao outro.
+E ela pede: vem me visitar.
+*(pausa)*
+`[IA: uma vara comprida atravessando o espaço entre as duas janelas, de uma para a outra]`
+Na noite seguinte, a voz de novo. E dessa vez ela estende uma vara, da janela dela até a dele. Pra atravessar.
+E na outra noite, pior.
+`[IA: a parede da casa vizinha esticada, deformada, a janela avançando no ar em direção à janela do menino]`
+A parede da casa dela começa a se esticar. A janela vem vindo. Um pouco mais perto a cada noite.
+O conto termina com o menino sabendo que a janela vizinha está vindo buscá-lo.
+E ninguém explica o que ela é. Nem o que quer.
+*(pausa)*
+É o mesmo medo da montanha, ao contrário. Em Amigara, o buraco te chama e você vai. Aqui, você diz não. E não adianta.
+Se você não vai até ela… a casa dela vem até você.
+E isso no lugar onde a gente devia estar mais seguro: o próprio quarto. A janela de casa.
+Já reparou na janela do seu vizinho hoje?
+
+## 3. A FORMA — UZUMAKI
 `[MANGÁ: capa de Uzumaki — citação]`
 A obra que muita gente considera a maior dele se chama Uzumaki. Espiral.
 `[IA: cidade pequena no vale, a fumaça do crematório subindo em espiral no céu]`
@@ -107,7 +131,7 @@ construída em cima da antiga… acontece de novo.
 É o terror de Lovecraft, que o Junji Ito cita como inspiração: o universo não te odeia. Ele simplesmente não liga. E
 existem coisas tão grandes, tão antigas, que entender já é enlouquecer.
 
-## 3. O CORPO — GYO
+## 4. O CORPO — GYO
 `[MANGÁ: capa de Gyo — citação]`
 Gyo quer dizer "peixe".
 `[IA: um peixe morto andando sobre quatro pernas de metal num asfalto molhado, à noite]`
@@ -124,21 +148,46 @@ Um crítico escreveu, sobre o último volume, que podia ser um dos livros mais n
 É o terror que não pede pra você ter medo. Pede pra você sentir nojo. E nojo é um medo que vem do estômago. Você não
 controla.
 
-## 4. A OBSESSÃO — TOMIE
+## 5. A OBSESSÃO — TOMIE
+<!-- pedido do usuário (30/11): "gostaria de explorar essa Tomie" — seção maior -->
 `[MANGÁ: capa de Tomie — citação]`
-A primeira história que ele publicou, em mil novecentos e oitenta e sete, é sobre uma menina. Tomie.
+E agora a história que começou tudo. A primeira que ele publicou, em mil novecentos e oitenta e sete, quando ainda fazia
+dentes. E que ele continuou desenhando por treze anos.
+Tomie.
 `[IA: uma sala de aula vazia ao entardecer, uma carteira com flores em cima]`
-E ela nasceu de uma lembrança real. Na escola, um colega dele morreu. E o Junji Ito ficou com uma sensação estranha:
-de que o menino tinha sumido do mundo… e que a qualquer momento ia voltar pela porta, como se nada tivesse acontecido.
-`[IA: cabelo preto longo espalhado num chão de madeira, vivo, se movendo — sem rosto]`
-Daí veio a Tomie. Uma menina linda, de cabelo preto, com uma pinta embaixo do olho. Todo homem que a conhece se
-apaixona. E todo homem que se apaixona acaba querendo matá-la.
-E eles matam. E ela volta.
-De qualquer pedaço dela nasce outra Tomie. Um dedo. Uma gota de sangue. Um fio de cabelo.
+Ela nasceu de uma lembrança real. Na escola, um colega dele morreu. E o Junji Ito ficou com uma sensação estranha: de
+que o menino tinha sumido do mundo… e que a qualquer momento ia voltar pela porta, como se nada tivesse acontecido.
+E ele pensou: e se alguém voltasse mesmo?
+`[IA: uma turma de escola vista de trás, todos olhando para uma carteira na frente; só a nuca dos alunos]`
+Na primeira história, uma turma de colégio está em choque. Uma colega morreu. A Tomie. Linda, cabelo preto, uma pinta
+embaixo do olho esquerdo. ⚠️ conferir o lado
+E um dia… ela entra na sala. Senta na carteira dela. Como se nada tivesse acontecido.
+E a turma inteira sabe de uma coisa que ninguém tem coragem de dizer. Ela estava morta porque eles a mataram.
 *(pausa)*
-O que perturba em Tomie não é ela. São os homens. É ver gente comum, apaixonada, virando assassina. É a obsessão como
-doença que passa de um pra outro.
-E é a pior ideia de todas: algumas coisas, quanto mais você tenta destruir, mais elas se multiplicam.
+`[IA: cabelo preto longo espalhado num chão de madeira, vivo, se movendo — sem rosto]`
+É assim que funciona a Tomie.
+Todo homem que a conhece se apaixona. Não um pouco. Ao ponto de enlouquecer. Ela provoca, humilha, joga um contra o
+outro. E o amor vira ciúme. E o ciúme vira ódio.
+E todo homem que se apaixona por ela, uma hora, quer matá-la.
+E mata.
+E ela volta.
+`[IA: um pote de vidro num porão escuro; dentro, uma forma pequena crescendo (só a silhueta)]`
+De qualquer pedaço dela nasce outra Tomie. Um dedo esquecido. Uma gota de sangue no chão. Um fio de cabelo.
+Se o assassino corta o corpo pra esconder, cada pedaço vira uma Tomie inteira. Todas iguais. E todas se odeiam.
+Ela pode crescer dentro de outra pessoa. O cabelo dela entra na cabeça de alguém. E fogo é a única coisa que
+funciona, e só se não sobrar nada.
+*(pausa)*
+Então o que é a Tomie?
+O Junji Ito nunca explicou. Ela não tem origem. Não tem regra que a mate de vez. Ela simplesmente… continua.
+Mas repara no que a história faz.
+O monstro da Tomie quase nunca é a Tomie. São os homens. Gente comum: o colega de classe, o professor, o namorado.
+Ela só precisa existir. O resto eles fazem sozinhos.
+Uma pesquisadora que estudou a obra lê a Tomie assim: a violência que os homens fazem contra uma mulher, e um corpo de
+mulher que se recusa a desaparecer. Toda vez que tentam apagar a Tomie… ela volta em dobro.
+E aí está a ideia mais perturbadora de todas: tem coisas que, quanto mais você tenta destruir, mais se multiplicam.
+`[REAL: cartazes dos filmes de Tomie (citação) / IA: muitas silhuetas de meninas de cabelo preto, iguais, de costas]`
+A Tomie virou nove filmes no Japão. Uma série de TV. Episódios de anime.
+Ela continua voltando. Até fora do papel.
 
 ## BÔNUS — O LONGO SONHO
 `[IA: quarto de hospital à noite, uma cama, o lençol cobrindo uma forma comprida demais]`
@@ -152,11 +201,11 @@ E o corpo dele começa a mudar. Pra ficar à altura do tempo que ele viveu. ⚠�
 É o terror que vem de uma coisa que você faz todo dia sem pensar.
 Hoje à noite, quando você dormir… quanto tempo você vai ficar lá?
 
-## 5. O QUE ELE TEM MEDO
+## 6. O QUE ELE TEM MEDO
 `[IA: um corredor com uma porta entreaberta; um olho no escuro da fresta (só a forma)]`
 O próprio Junji Ito conta do que tem medo. Da morte. Da guerra. De insetos. E de ser observado.
 Repara: está tudo lá. O inseto no túnel da casa dele. A guerra por trás dos peixes de Gyo. A morte do colega na Tomie.
-E o ser observado… é a montanha olhando você de volta.
+E o ser observado… é a montanha olhando você de volta. É a janela do vizinho, sempre escura, de frente pra sua.
 Ele não inventa os medos. Ele pega os dele e desenha até o fim.
 E tem a técnica.
 `[MANGÁ: uma página dupla com a revelação (citação, 2–3 s)]`
