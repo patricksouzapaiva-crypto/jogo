@@ -164,7 +164,7 @@ E ele faz o que todos fazem.
 
 ### ATÉ ONDE VAI
 `[IA: barris de madeira numa adega escura; um pingo vermelho escorrendo de uma torneira]`
-E o Junji Ito vai cada vez mais longe. Tem a história em que um homem guarda o cabelo dela numa caixa, e quem encosta
+E o Junji Ito vai cada vez mais longe. Tem a história em que uma menina acha, trancada no escritório do pai, uma caixa com o cabelo dela. E quem encosta
 naquele cabelo não consegue mais tirar: ele gruda na pele, entra na cabeça, e cresce por dentro.
 Tem a história em que a Tomie é transformada em saquê. Pra ser bebida.
 E tem a de um homem tão vaidoso quanto ela, que a desafia. Os cortes dela infeccionam, a regeneração dá errado, e ele
