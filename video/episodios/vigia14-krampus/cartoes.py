@@ -225,5 +225,36 @@ def main():
     print("ok", len(list(SAI.glob("*.png"))))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(__import__("sys").argv) == 1:
     main()
+
+
+# ---------------- 30/11: versos FOTOGRÁFICOS (imagens do usuário, pedido C20–C26) + letra à mão por cima ----------------
+DRIVE = AQUI / "drive"
+FOTO_VERSO = {"v01": "d37", "v02": "d39", "v05": "d42", "v07": "d44", "v09": "d39", "v12": "d37", "v16": "d42",
+              "v17": "d44", "v17b": "d44", "v17c": "d42", "v18": "d37", "v19": "d39", "v19b": "d42", "v20": "d44",
+              "v20b": "d39", "v21": "d37", "v22": "d36", "v23": "d34"}
+
+
+def verso_foto(nome, letra, texto):
+    base = Image.open(DRIVE / f"{FOTO_VERSO[nome]}.png").convert("RGB").resize((W, int(941 * W / 1672)), Image.LANCZOS)
+    base = base.crop((0, 0, W, H)) if base.size[1] >= H else ImageOps.pad(base, (W, H), color=(0, 0, 0))
+    e = W / 1672; x0, y0, x1, y1 = 182 * e, 78 * e, 1488 * e, 863 * e; cw = x1 - x0
+    tinta = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if letra != "vazio":
+        escrever(tinta, texto, (int(x0 + 0.06 * cw), int(y0 + 0.14 * (y1 - y0)), int(x0 + 0.46 * cw), int(y1 - 0.06 * (y1 - y0))), letra, nome)
+    t = np.asarray(tinta.filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32) / 255
+    b = np.asarray(base).astype(np.float32) / 255
+    al = t[..., 3:] * (0.88 if letra != "novo" else 0.97)
+    out = b * (1 - al) + b * t[..., :3] * al                   # multiplica: a tinta entra no papel (textura aparece)
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
+
+
+def main_fotos():
+    for nome, letra, texto, cid, data in VERSOS:
+        verso_foto(nome, letra, texto).save(SAI / f"{nome}.png")
+    print("ok versos fotográficos")
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "fotos":
+    main_fotos()
