@@ -1,6 +1,6 @@
-# O Vigia #14: Krampus (rascunho 1, 30/11) — sai dia 25/12
+# O Vigia #14: Krampus (APROVADO pelo usuário em 30/11) — sai dia 25/12
 
-Vídeo: `/tmp/claude-0/kr/Krampus_rascunho1.mp4` (fora do git), 1080p24, ~9:04.
+Vídeo final: `Krampus_final_1080p.mp4` (fora do git), 1080p24, 10:19, ~370 MB.
 
 ## Título (escolher)
 1. **O demônio que vem no Natal: Krampus** ← sugestão
@@ -21,19 +21,21 @@ Feliz Natal. Esta caixa chegou ontem, dia 24. Lata de biscoito, enferrujada, sel
 
 CAPÍTULOS
 00:00 A caixa
-00:50 O Vigia
-01:08 O que ele é
-02:32 A lista
-03:16 O panfleto
-04:14 A corrida
-05:15 A noite
-06:15 O cesto
-07:19 O último cartão
-08:23 Boa noite
+00:48 O Vigia
+01:07 O que ele é
+02:32 De onde ele veio
+03:37 A lista
+04:22 O panfleto
+05:22 A corrida
+06:24 A noite
+07:26 O cesto
+08:31 O último cartão
+09:35 Boa noite
 
 📌 Fatos reais citados:
 - Krampusnacht (5 de dezembro), véspera de São Nicolau; nome do alemão "Krampen", garra.
 - Cartões "Gruß vom Krampus" (séc. XIX–XX).
+- Séc. XVII: teatros da Igreja com Nicolau e um diabo acorrentado; séc. XVIII, Viena: crítica a quem levava "o Krampus, com chifres e goela de fogo".
 - 1953: panfletos do governo austríaco "O Krampus é um homem mau" (Time, 7/12/1953).
 - Krampuslauf: em 2013, no Tirol, mais de 60 atendidos e 8 com ossos quebrados depois de um desfile.
 Fontes: Wikipedia (Krampus, EN/DE); Smithsonian Magazine.
@@ -54,5 +56,5 @@ Fontes: Wikipedia (Krampus, EN/DE); Smithsonian Magazine.
 krampus, krampus natal, krampus história, demônio do natal, lenda de natal, natal de terror, krampusnacht, são nicolau, lendas da áustria, o vigia, terror, história de terror, lenda real, folclore europeu
 
 ## Legenda
-`Krampus_pt-BR.srt` (208 legendas; `legendas.py` → `/tmp/claude-0/kr/`, fora do git). No Studio: Legendas →
+`Krampus_pt-BR.srt` (228 legendas; `legendas.py` → `/tmp/claude-0/kr/`, fora do git). No Studio: Legendas →
 Português (Brasil) → Enviar arquivo → "Com sincronização".
