@@ -24,6 +24,7 @@ VERSOS = [
     ("v01", "crianca", "Er ist heute am Fenster vorbeigegangen. Mama sagt, ich habe es mir eingebildet.", "LIENZ", "28.XI.53"),
     ("v02", "crianca", "Nikolaus war da. Der Andere ist draußen geblieben. Er kam nicht herein, weil Papa es nicht erlaubt hat. "
                        "Aber er hat mich durch das Glas angeschaut.", "LIENZ", "30.XI.53"),
+    ("v03", "crianca", "Der Opa sagt, er war schon vor der Kirche da. Und dass man ihn nie beim Namen rufen soll.", "LIENZ", "30.XI.53"),
     ("v05", "crianca", "Er kennt meinen Namen. Gestern haben die Glocken genau unter dem Fenster aufgehört. "
                        "Mama hat in der Küche geweint.", "LIENZ", "1.XII.53"),
     ("v07", "crianca", "Der Hans von unten war heute nicht in der Schule. Seine Mutter sucht ihn im Fluss.", "LIENZ", "2.XII.53"),
@@ -231,7 +232,7 @@ if __name__ == "__main__" and len(__import__("sys").argv) == 1:
 
 # ---------------- 30/11: versos FOTOGRÁFICOS (imagens do usuário, pedido C20–C26) + letra à mão por cima ----------------
 DRIVE = AQUI / "drive"
-FOTO_VERSO = {"v01": "d37", "v02": "d39", "v05": "d42", "v07": "d44", "v09": "d39", "v12": "d37", "v16": "d42",
+FOTO_VERSO = {"v01": "d37", "v02": "d39", "v03": "d44", "v05": "d42", "v07": "d44", "v09": "d39", "v12": "d37", "v16": "d42",
               "v17": "d44", "v17b": "d44", "v17c": "d42", "v18": "d37", "v19": "d39", "v19b": "d42", "v20": "d44",
               "v20b": "d39", "v21": "d37", "v22": "d36", "v23": "d34"}
 

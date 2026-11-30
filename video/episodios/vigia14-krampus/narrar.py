@@ -8,19 +8,20 @@ import numpy as np
 AQUI = Path(__file__).parent
 N = Path(os.environ.get("KR_TMP", "/tmp/claude-0/kr")) / "narracao"; N.mkdir(parents=True, exist_ok=True)
 FERR = AQUI.parents[1] / "painel" / "ferramentas" / "narrar_fluxo.py"
-SECOES = {"gancho": "## GANCHO", "vigia": "## VIGIA", "c02": "## CARTÃO 2", "c05": "## CARTÃO 5", "c09": "## CARTÃO 9",
+SECOES = {"gancho": "## GANCHO", "vigia": "## VIGIA", "c02": "## CARTÃO 2", "c03": "## CARTÃO 3", "c05": "## CARTÃO 5", "c09": "## CARTÃO 9",
           "c12": "## CARTÃO 12", "c16": "## CARTÃO 16", "c20": "## CARTÃO 20", "ultimo": "## O ÚLTIMO CARTÃO", "fecho": "## FECHO"}
 
 
 def texto(secao):
     linhas = (AQUI / "ROTEIRO.md").read_text().split("\n")
     i = next(k for k, l in enumerate(linhas) if l.startswith(SECOES[secao]))
-    out = []
+    out = []; dentro = False
     for l in linhas[i + 1:]:
         if l.startswith("## ") or l.startswith("---"): break
         s = l.strip()
         if not s: continue
-        if s.startswith("*("): out.append(""); continue
+        if s.startswith("*(") or dentro:                       # direção de cena (mesmo quebrada em várias linhas)
+            dentro = not s.rstrip().endswith(")*"); out.append(""); continue
         s = re.sub(r"^`\[[^\]]*\]`\s*", "", s)
         if not s or s.startswith(("`", "#", "|", "**", "- ")): continue
         if out and out[-1] and not re.search(r"[.!?:…\"”]$", out[-1]): out[-1] += " " + s   # linha quebrada no meio

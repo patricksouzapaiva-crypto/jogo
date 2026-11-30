@@ -65,6 +65,17 @@ def main():
     casco2 = next(b for w, a, b, sec in W if sec == "c02" and w.lower().startswith("casco"))
     golpe(o, casco2 - 0.6, 0.75)                                      # "O outro é casco."
 
+    # CARTÃO 3 (30/11): a Igreja — a Noite Feliz em menor no ÓRGÃO, lenta, como numa capela fria; some em "ninguém parou"
+    c3 = M["c03"]; t = c3 + 1.0
+    for k, ac in enumerate(ACS[:8]):
+        if t > M["ninguem_parou"] - 3: break
+        o.cresc("orgao", ac[2], t, 6.0, 0.05, 0.22); o.cresc("orgao_ped", ac[0], t, 6.0, 0.05, 0.25); t += 5.6
+    t = c3 + 1.5
+    for nt, d in NOITE_FELIZ[:32]:
+        if t > M["ninguem_parou"] - 2: break
+        o.nota("orgao", midi(menor(nt)), t, d * 0.55 * 0.95, vel=0.22, ataque=0.08, solta=0.6); t += d * 0.55
+    golpe(o, M["ninguem_parou"] - 0.8, 0.55)
+
     # CARTÃO 5: trêmulos que sobem; para quando os sinos param; nota grave no "rio"
     o.cresc("vla_trem", "B3", c5 + 1, M["sinos_param"] - c5, 0.05, 0.5); o.cresc("vlns_trem", "C5", c5 + 6, M["sinos_param"] - c5 - 6, 0.0, 0.4)
     drone(o, M["sinos_param"] + 0.5, M["rio"] - M["sinos_param"] + 3, "C2", 0.3)

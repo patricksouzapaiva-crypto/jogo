@@ -9,11 +9,11 @@ import numpy as np
 import soundfile as sf
 
 N = Path("/tmp/claude-0/kr/narracao"); SAI = Path("/tmp/claude-0/kr")
-SECOES = ["gancho", "vigia", "c02", "c05", "c09", "c12", "c16", "c20", "ultimo", "fecho"]
+SECOES = ["gancho", "vigia", "c02", "c03", "c05", "c09", "c12", "c16", "c20", "ultimo", "fecho"]
 INICIO = 2.0                                  # sino + vento antes da primeira palavra
-ENTRE = {"vigia": 2.5, "c02": 2.5, "c05": 3.0, "c09": 3.0, "c12": 3.0, "c16": 3.5, "c20": 4.0, "ultimo": 4.0, "fecho": 2.0}
+ENTRE = {"vigia": 2.5, "c02": 3.0, "c03": 4.0, "c05": 4.5, "c09": 4.5, "c12": 4.5, "c16": 5.0, "c20": 5.5, "ultimo": 5.5, "fecho": 2.5}   # 30/11: respiros maiores entre cartões (vídeo ≥ 10 min)
 # (seção, palavra normalizada, ocorrência, segundos de pausa, nome da marca)
-PAUSAS = [("gancho", "antigo", 1, 0.8, None), ("c02", "inferno", 1, 1.2, None), ("c05", "nome", 1, 0.6, "sinos_param"),
+PAUSAS = [("gancho", "antigo", 1, 0.8, None), ("c02", "inferno", 1, 1.2, None), ("c03", "parou", 1, 1.6, "ninguem_parou"), ("c05", "nome", 1, 0.6, "sinos_param"),
           ("c05", "rio", 1, 1.5, "rio"), ("c09", "necessario", 1, 1.5, None), ("c09", "casco", 1, 1.6, "casco"),
           ("c12", "reconheceu", 1, 1.5, "reconheceu"), ("c16", "estrada", 1, 0.8, "sinos_longe"),
           ("c16", "caminho", 1, 1.2, "sinos_perto"), ("c16", "portao", 1, 2.2, "sinos_portao"),

@@ -44,6 +44,7 @@ def achar(sec, frase, n=1):
     bons = sorted([x for x in notas if x[0] >= 0.62], key=lambda x: x[1])
     picos = [x for k, x in enumerate(bons) if not any(abs(x[1] - y[1]) < L and y[0] > x[0] for y in bons)]
     if len(picos) < n: raise KeyError(f"{sec}: '{frase}' não achada (melhor {max(notas)[0]:.2f})")
+    if n == 1: return ws[max(notas)[1]][1]                      # a janela MAIS parecida (não a primeira que passa)
     return ws[picos[n - 1][1]][1]
 
 
@@ -223,6 +224,17 @@ def montar():
     foto(a("c02", "Outras que comia"), C(169), (1.0, 1.15), tipo="noite")
     foto(a("c02", "A maioria só dizia"), C(228), (1.0, 1.12), tipo="noite")
     foto(a("c02", "No verso deste"), K("v02"), (1.0, 1.22), (0.5, 0.5), (0.33, 0.45), abajur=True, dur=12)
+    # ---------- CARTÃO 3 (30/11) ----------
+    foto(M["c03"] - 1.8, D(32), (1.0, 1.15), (0.5, 0.5), (0.5, 0.42), abajur=True)
+    foto(a("c03", "Muita gente diz"), C(105), (1.0, 1.15), tipo="noite")
+    foto(a("c03", "Ninguém consegue provar"), C(105), (1.2, 1.4), (0.5, 0.5), (0.42, 0.45), tipo="noite", dur=4)
+    video(a("c03", "O que se sabe"), V(144742), 30, tipo="frio", nev=0.4)
+    foto(a("c03", "São Nicolau entrava"), C(183), (1.0, 1.18), tipo="noite")
+    foto(a("c03", "Quem não sabia"), D(32), (1.3, 1.7), (0.7, 0.72), (0.72, 0.75), abajur=True, dur=4)
+    foto(a("c03", "A Igreja usou"), C(224), (1.0, 1.15), tipo="noite")
+    foto(a("c03", "O problema é que"), D(31), (1.0, 1.2), (0.5, 0.5), (0.45, 0.62), abajur=True)
+    video(a("c03", "No século dezoito"), V(130878), 5, tipo="quente")
+    foto(a("c03", "No verso a letra"), K("v03"), (1.0, 1.22), (0.5, 0.5), (0.33, 0.45), abajur=True, dur=10)
     # ---------- CARTÃO 5 ----------
     foto(M["c05"] - 1.5, D(31), (1.0, 1.12), abajur=True)
     foto(a("c05", "Na Áustria por mais"), D(28), (1.0, 1.12), abajur=True)

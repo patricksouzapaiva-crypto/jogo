@@ -69,6 +69,23 @@ A maioria só dizia: inferno.
 No verso deste, a mesma letra de criança:
 "Nikolaus veio. O outro ficou lá fora. Ele não entrou porque o papai não deixou. Mas ele olhou pra mim pelo vidro."
 
+## CARTÃO 3 — DE ONDE ELE VEIO
+*(adicionado em 30/11 para o vídeo passar de 10 min. Cartões antigos de Nicolau com o Krampus acorrentado; gravura de 1896; igreja de aldeia na neve; órgão)*
+
+O cartão três é o mais antigo da caixa. O papel quase se desfaz na mão.
+Muita gente diz que o Krampus é mais velho que o cristianismo. Um deus das montanhas que a Igreja não conseguiu matar.
+Ninguém consegue provar.
+O que se sabe é que, no século dezessete, a Igreja levava teatro pras casas das aldeias, no inverno. Pequenas peças.
+São Nicolau entrava e perguntava as orações às crianças. Quem sabia, ganhava um presente.
+Quem não sabia… via entrar um diabo acorrentado.
+A Igreja usou o Krampus pra assustar as crianças até elas rezarem.
+O problema é que o povo gostou mais do diabo do que do santo.
+No século dezoito, em Viena, um texto ainda reclamava de quem trazia pras festas "o Krampus, com chifres e goela de fogo".
+Ninguém parou.
+*(vira o cartão)*
+No verso, a letra da criança:
+"O vovô diz que ele já estava aqui antes da igreja. E que nunca se deve chamar ele pelo nome."
+
 ## CARTÃO 5 — A LISTA (3:00–4:40)
 *(cartão real: Krampus com um livro/lista; outro com a cara na janela de um quarto)*
 
