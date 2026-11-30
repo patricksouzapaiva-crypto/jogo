@@ -70,11 +70,11 @@ E começou a desenhar as coisas que acontecem com o corpo humano quando ele para
 
 ## 1. A JANELA DO VIZINHO
 <!-- FOCO 1 (usuário, 30/11: "um de uma casa que a janela cresce a cada dia até atingir a janela do outro").
-⚠️ conferir no mangá: nome do menino (Hiroshi), a vara, o final. -->
+⚠️ conferir no mangá: a vara, o final. -->
 `[MANGÁ: quadro da janela vizinha (citação, 2–3 s)]`
 A história se chama A Janela do Vizinho. É curta. São poucas páginas. E é uma das mais lembradas dele.
 `[IA: uma família de costas carregando caixas de mudança para uma casa pequena, à tarde]`
-Um menino, Hiroshi, muda de casa com a família. Casa nova, bairro novo, quarto novo.
+Um menino muda de casa com a família. Casa nova, bairro novo, quarto novo.
 E logo no primeiro dia ele repara numa coisa. A janela do quarto dele fica de frente pra uma janela da casa ao lado.
 Quase encostada. Entre as duas, só um vão estreito, escuro, onde a luz do sol nunca chega.
 Os vizinhos contam que ali mora uma mulher que nunca sai de casa. Ninguém vê. Ninguém fala com ela. Ninguém sabe nem
