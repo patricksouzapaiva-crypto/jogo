@@ -225,7 +225,7 @@ O terror que tem explicação acaba quando a explicação chega. O dele não che
 ## FECHO
 `[IA: a montanha do gancho, de dia, vazia, com os buracos]`
 Junji Ito hoje é um dos quadrinistas mais premiados do mundo. Ganhou vários Eisner, o maior prêmio dos quadrinhos. Uzumaki
-virou série animada em preto e branco, em dois mil e vinte e quatro. E ele continua desenhando, em casa, com dois gatos.
+virou série animada em preto e branco, em dois mil e vinte e quatro. E ele continua desenhando.
 *(pausa)*
 E é isso que eu acho que ele entendeu melhor do que ninguém.
 O medo mais forte não é o do monstro que vem te pegar.
