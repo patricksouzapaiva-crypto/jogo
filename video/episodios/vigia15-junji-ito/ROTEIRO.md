@@ -140,6 +140,18 @@ O que perturba em Tomie não é ela. São os homens. É ver gente comum, apaixon
 doença que passa de um pra outro.
 E é a pior ideia de todas: algumas coisas, quanto mais você tenta destruir, mais elas se multiplicam.
 
+## BÔNUS — O LONGO SONHO
+`[IA: quarto de hospital à noite, uma cama, o lençol cobrindo uma forma comprida demais]`
+E tem um conto curto que nasceu de uma conversa com a irmã dele.
+Ela contou que tinha lido uma pesquisa: os sonhos acontecem num instante. A gente sonha uma história inteira em
+poucos segundos.
+O Junji Ito pegou isso e virou ao contrário.
+Um homem num hospital começa a ter sonhos longos. Uma noite dura um mês, lá dentro. Depois um ano. Depois séculos.
+Ele acorda velho por dentro, num corpo que só dormiu algumas horas. E tem cada vez mais medo de fechar os olhos.
+E o corpo dele começa a mudar. Pra ficar à altura do tempo que ele viveu. ⚠️ conferir o desfecho no conto
+É o terror que vem de uma coisa que você faz todo dia sem pensar.
+Hoje à noite, quando você dormir… quanto tempo você vai ficar lá?
+
 ## 5. O QUE ELE TEM MEDO
 `[IA: um corredor com uma porta entreaberta; um olho no escuro da fresta (só a forma)]`
 O próprio Junji Ito conta do que tem medo. Da morte. Da guerra. De insetos. E de ser observado.
