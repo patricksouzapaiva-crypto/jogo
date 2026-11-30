@@ -1,4 +1,4 @@
-# O QUE É A CRIATURA? #3 — SORRIA (roteiro v1, 30/11, para aprovação)
+# O QUE É A CRIATURA? #3 — SORRIA (roteiro v1, APROVADO pelo usuário em 30/11)
 
 **Pedido do usuário (29–30/11):** "o meu favorito até agora é Sorria… quase nenhuma explicação, então se alguém ver o
 vídeo deve querer clicar"; "é um dos vídeos com mais potencial, então capricha no terror e explicações convincentes".
