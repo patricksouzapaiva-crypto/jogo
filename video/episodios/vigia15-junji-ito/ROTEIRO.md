@@ -14,7 +14,7 @@ canal: das páginas do mangá, só pouquíssimos quadros, rápidos, enquanto a n
 
 **v3 (usuário, 30/11):** "citar as outras também, mas ter foco nessas duas, pois sinto que são bem sinistras" → o
 gancho é a janela; a Janela e a Tomie são as duas partes grandes; Amigara, Uzumaki, Gyo e O Longo Sonho num bloco curto.
-**Duração:** ~2.300 palavras ≈ 16–17 min.
+**Duração:** ~1.750 palavras ≈ 13–14 min.
 
 ---
 
