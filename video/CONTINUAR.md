@@ -253,3 +253,12 @@ Obsessão, Ep. 12 e anteriores). O próximo episódio precisa estar pronto antes
 ## Regra (usuário, 30/11): pedido de imagens SEMPRE enviado no chat
 Em todo episódio, o arquivo de pedido de imagens/clipes (PEDIDO_IMAGENS*.md) deve ser ENVIADO no chat (SendUserFile)
 para o usuário baixar — não basta salvar no repositório.
+
+## Sorria (O que é a criatura? #3) — estado em 30/11
+- Roteiro APROVADO (`episodios/cinema03-sorria/ROTEIRO.md`); narração gravada em 6 blocos (`narrar.py` → /tmp/claude-0/sorria/narracao;
+  o bloco 1 veio LIDO DUAS VEZES pelo Gemini e foi cortado na 1ª leitura — conferir sempre a duração de cada bloco).
+- Tema da trilha APROVADO: `trilha/tema_pesado.py` (melodia feliz original nos metais graves sobre acordes menores, ostinato
+  7/8, clímax em fortíssimo, corte para a caixinha "certinha"). A v1 (melodia que só erra) foi reprovada: "parece só erro".
+- Imagens reais: Duchenne 1862 (41), Ophiocordyceps (12), Werther (23). Pedido de imagens enviado (S01–S22, SV1–SV5).
+- FALTA do usuário: os dois filmes (Sorria 2022 e Sorria 2 2024) no Drive + as imagens do pedido.
+## Krampus (Ep. 14): APROVADO e entregue em 10 partes 1080p (30/11); sai 25/12.
