@@ -249,3 +249,7 @@ O texto da capa é sempre um GANCHO, nunca um resumo.
 ## Agenda de publicação (usuário, 29/11)
 Tudo agendado no YouTube pelo usuário: **vídeos longos até 11/12**, **Shorts até 14/12** (Smile Dog, Juiz Holden,
 Obsessão, Ep. 12 e anteriores). O próximo episódio precisa estar pronto antes de 11/12 pra não abrir buraco.
+
+## Regra (usuário, 30/11): pedido de imagens SEMPRE enviado no chat
+Em todo episódio, o arquivo de pedido de imagens/clipes (PEDIDO_IMAGENS*.md) deve ser ENVIADO no chat (SendUserFile)
+para o usuário baixar — não basta salvar no repositório.
