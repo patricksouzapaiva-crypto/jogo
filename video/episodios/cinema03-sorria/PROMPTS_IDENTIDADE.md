@@ -90,6 +90,27 @@ The same old manila patient file folder lying open, empty inside, a paper clip o
 A single old black ballpoint pen with a chewed cap, lying diagonally, seen from directly above, isolated on a solid flat pure green background (#00FF00), no shadow, no text, photorealistic, high detail
 ```
 
+## O SORRISO DE SANGUE (pedido do usuário, 30/11: "aquela imagem de um sorriso em sangue… na mesa ou em algum lugar")
+A NOSSA versão (não o pôster do filme): um sorriso desenhado à mão com sangue, a assinatura do #3. Entra na abertura
+(a pasta abre e o sorriso está na ficha), no veredito (o carimbo "DIAGNÓSTICO" cai ao lado dele) e na capa.
+**ID52 — o sorriso de sangue na ficha do paciente**
+```
+Top-down view of an old off-white psychiatric patient form on a grey metal desk, a crude wide smile drawn across the paper with a finger in dark red blood, thick smeared strokes, small drips running down, the rest of the paper blank, cold fluorescent light, eerie, photorealistic, film grain, high detail, 16:9, no text, no people
+```
+**ID53 — o sorriso de sangue no espelho do banheiro do hospital**
+```
+A cracked hospital bathroom mirror with a huge crude smile drawn across the glass in smeared dark red blood with a finger, drips running down, the reflection shows only an empty dim tiled bathroom behind, flickering fluorescent light, eerie, photorealistic, film grain, high detail, 16:9, no text, no people, no reflection of a person
+```
+**ID54 — o sorriso de sangue na Polaroid riscada**
+```
+A single old Polaroid photo of a person in a hospital gown with the face scribbled out in black pen, and a crude smile drawn over the scribbles in smeared dark red blood, seen from directly above, isolated on a solid flat pure green background (#00FF00), no shadow, no text, photorealistic, high detail
+```
+**ID55 — o sorriso de sangue na parede da casa abandonada**
+```
+A peeling wallpapered wall inside an abandoned house at night, a huge crude smile drawn across the wall in smeared dark red blood, drips running down to the floor, a single lantern on the floor lighting it from below, eerie, photorealistic, film grain, high detail, 16:9, no text, no people
+```
+
 ## Clipes (Flow, opcional)
 - **IDV1:** ID41 animado — the fluorescent light flickers twice and stabilizes, the shadows jump.
 - **IDV2:** ID42 animado — the four lightbox panels turn on one by one with a buzzing flicker.
+- **IDV3:** ID53 animado — the fluorescent light flickers; between flickers, the blood smile on the mirror slowly drips.
