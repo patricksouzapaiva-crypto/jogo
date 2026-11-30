@@ -14,7 +14,7 @@ from tema import NOITE_FELIZ, sfx, _mp3, SONS
 from tema_v2 import melodia, fita, menor
 
 KR = Path("/tmp/claude-0/kr"); M = json.load(open(KR / "marcas.json"))
-FIM = M.get("fecho", M["fim_voz"] + 2) + 34
+FIM = M["fim_voz"] + 10
 ACS = [["C2", "G2", "Eb3"], ["C2", "G2", "Eb3"], ["G1", "D2", "Ab3"], ["F2", "C3", "Ab3"], ["Ab1", "Eb2", "C3"],
        ["Ab1", "Eb2", "C3"], ["Db2", "Ab2", "F3"], ["G1", "D2", "B2"], ["C2", "G2", "Eb3"], ["C2", "G2", "Eb3"]]
 FRASES = [NOITE_FELIZ[0:4], NOITE_FELIZ[4:8], NOITE_FELIZ[8:11], NOITE_FELIZ[11:14], NOITE_FELIZ[14:23],
@@ -115,7 +115,7 @@ def main():
     golpe(o, M["carimbo"] - 1.0, 1.1)
 
     # FECHO: a caixinha sozinha, e a fita parando no fim
-    drone(o, fe + 1, 24, "C2", 0.22)
+    drone(o, fe + 1, M["fim_voz"] - fe + 6, "C2", 0.22)
     t = fe + 3
     for nt, d in NOITE_FELIZ[:14]:
         o.toque("glock", midi(menor(nt)) + 12, t, vel=0.3); o.toque("piano", midi(menor(nt)) + 12, t, vel=0.2, desafina=-0.2); t += d * 0.45
@@ -124,7 +124,7 @@ def main():
     if "cama_vazia" in M: sil.append((M["cama_vazia"] - 0.1, 0.9, 0.5))
     o.salvar(str(KR / "_mus.wav"), rev=0.4, silencios=sil)
     mus, _ = sf.read(str(KR / "_mus.wav"), dtype="float32"); (KR / "_mus.wav").unlink()
-    para = (fe + 3 + 14 * 0.45 * 6) if "fecho" in M else None
+    para = (M["fim_voz"] + 2.5) if "fecho" in M else None
     mus = fita(mus, prof0=8, prof1=22, para=para, dur_para=4.0)
     sf.write(str(KR / "trilha_musica.wav"), mus / np.abs(mus).max() * 0.9, SR)
 
