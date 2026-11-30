@@ -160,7 +160,7 @@ que o menino tinha sumido do mundo… e que a qualquer momento ia voltar pela po
 E ele pensou: e se alguém voltasse mesmo?
 `[IA: uma turma de escola vista de trás, todos olhando para uma carteira na frente; só a nuca dos alunos]`
 Na primeira história, uma turma de colégio está em choque. Uma colega morreu. A Tomie. Linda, cabelo preto, uma pinta
-embaixo do olho esquerdo. ⚠️ conferir o lado
+embaixo do olho.
 E um dia… ela entra na sala. Senta na carteira dela. Como se nada tivesse acontecido.
 E a turma inteira sabe de uma coisa que ninguém tem coragem de dizer. Ela estava morta porque eles a mataram.
 *(pausa)*
