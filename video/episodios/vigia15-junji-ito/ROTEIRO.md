@@ -1,4 +1,4 @@
-# O Vigia — "Junji Ito: por que essas histórias perturbam tanto" (roteiro v3, 30/11: FOCO na Janela do Vizinho e na Tomie; as outras citadas) — sai 15/12
+# O Vigia — "Junji Ito: por que essas histórias perturbam tanto" (roteiro v4, 30/11: TOMIE no centro; a Janela do Vizinho; as outras citadas) — sai 15/12
 
 **Pedido do usuário (30/11):** "um vídeo explicando por que as histórias do Junji Ito são tão perturbadoras, analisando
 os contos e as coisas marcantes de cada conto". É ANÁLISE (comentário/crítica), não recontagem — o que também protege o
@@ -8,13 +8,14 @@ canal: das páginas do mangá, só pouquíssimos quadros, rápidos, enquanto a n
 **Fatos:** Wikipedia (Junji Ito, Gyo, Uzumaki, Tomie), com as entrevistas citadas lá (78 Magazine, 2006). ⚠️ = conferir.
 
 **Títulos (opções):**
-1. **Por que Junji Ito é tão perturbador?** ← sugestão
+1. **Por que Junji Ito é tão perturbador? (Tomie e mais)** ← sugestão
+0. Tomie: a garota que todo homem quer matar (Junji Ito)
 2. A janela do vizinho está vindo te buscar (Junji Ito explicado)
 3. Junji Ito: o mestre do terror que você não consegue esquecer
 
 **v3 (usuário, 30/11):** "citar as outras também, mas ter foco nessas duas, pois sinto que são bem sinistras" → o
 gancho é a janela; a Janela e a Tomie são as duas partes grandes; Amigara, Uzumaki, Gyo e O Longo Sonho num bloco curto.
-**Duração:** ~1.750 palavras ≈ 13–14 min.
+**Duração:** ~2.200 palavras ≈ 16–17 min. A Tomie é o centro (pedido do usuário: "dá bastante view").
 
 ---
 
@@ -95,45 +96,95 @@ Você nunca vai saber. E é por isso que você não esquece.
 Já reparou quantas janelas da sua casa dão de frente pra janela de alguém?
 
 ## 2. A OBSESSÃO — TOMIE
-<!-- FOCO 2 (usuário, 30/11: "gostaria de explorar essa Tomie") -->
+<!-- FOCO PRINCIPAL (usuário, 30/11: "a Tomie deve ser bastante explorada, é uma das mais famosas dele e dá bastante view").
+Capítulos conferidos em: Wikipedia (Tomie; List of Tomie chapters), TOH "Junji Ito Read-Off: Tomie" (2018), wiki
+junjiitomanga (Basement, Painter). ⚠️ conferir no mangá antes de gravar: a ordem exata dos fatos no 1º capítulo. -->
 `[MANGÁ: capa de Tomie — citação]`
-A segunda história é a que começou tudo. A primeira que ele publicou, em mil novecentos e oitenta e sete, quando ainda fazia
-dentes. E que ele continuou desenhando por treze anos.
+E agora a mais famosa de todas. A primeira história que ele publicou, em mil novecentos e oitenta e sete, quando ainda
+fazia dentes. E que ele continuou desenhando por treze anos.
 Tomie.
 `[IA: uma sala de aula vazia ao entardecer, uma carteira com flores em cima]`
 Ela nasceu de uma lembrança real. Na escola, um colega dele morreu. E o Junji Ito ficou com uma sensação estranha: de
 que o menino tinha sumido do mundo… e que a qualquer momento ia voltar pela porta, como se nada tivesse acontecido.
 E ele pensou: e se alguém voltasse mesmo?
-`[IA: uma turma de escola vista de trás, todos olhando para uma carteira na frente; só a nuca dos alunos]`
-Na primeira história, uma turma de colégio está em choque. Uma colega morreu. A Tomie. Linda, cabelo preto, uma pinta
-embaixo do olho.
-E um dia… ela entra na sala. Senta na carteira dela. Como se nada tivesse acontecido.
-E a turma inteira sabe de uma coisa que ninguém tem coragem de dizer. Ela estava morta porque eles a mataram.
+
+### A PRIMEIRA MORTE
+`[IA: uma sala de aula vista do fundo, os alunos de costas, uma carteira vazia com flores]`
+Uma turma de colégio está de luto. Uma colega morreu. Tomie Kawakami. A menina mais bonita da escola. Cabelo preto
+comprido, uma pinta embaixo do olho direito.
+E todo mundo ali sabe que não foi acidente.
+`[IA: a beira de um penhasco ao entardecer, um sapato de colegial caído na grama]`
+O professor deles, Takagi, era apaixonado por ela. Os dois discutiram. Ela queria que ele largasse a esposa. E ela caiu
+de um penhasco.
+Pra ninguém descobrir, o professor fez uma coisa impensável. Mandou os alunos homens cortarem o corpo dela em pedaços. E
+cada aluno da turma recebeu um pedaço pra esconder.
+A melhor amiga dela ficou com o coração.
 *(pausa)*
+`[IA: a porta da sala de aula se abrindo; só a sombra de uma menina de cabelo comprido no corredor]`
+Então, logo depois do enterro, a porta da sala abre.
+E a Tomie entra. Inteira. Pede desculpa pelo atraso. E senta na carteira dela.
+Como se nada tivesse acontecido.
+A turma inteira sabe o que fez com ela. E ela também sabe.
+
+### AS REGRAS DA TOMIE
 `[IA: cabelo preto longo espalhado num chão de madeira, vivo, se movendo — sem rosto]`
-É assim que funciona a Tomie.
-Todo homem que a conhece se apaixona. Não um pouco. Ao ponto de enlouquecer. Ela provoca, humilha, joga um contra o
-outro. E o amor vira ciúme. E o ciúme vira ódio.
-E todo homem que se apaixona por ela, uma hora, quer matá-la.
-E mata.
-E ela volta.
-`[IA: um pote de vidro num porão escuro; dentro, uma forma pequena crescendo (só a silhueta)]`
-De qualquer pedaço dela nasce outra Tomie. Um dedo esquecido. Uma gota de sangue no chão. Um fio de cabelo.
-Se o assassino corta o corpo pra esconder, cada pedaço vira uma Tomie inteira. Todas iguais. E todas se odeiam.
-Ela pode crescer dentro de outra pessoa. O cabelo dela entra na cabeça de alguém. E fogo é a única coisa que
-funciona, e só se não sobrar nada.
+A partir daí, o Junji Ito vai mostrando, história por história, o que ela é.
+Primeira regra: todo homem que a conhece se apaixona. Não um pouco. Ao ponto de enlouquecer. Ela provoca, humilha,
+joga um contra o outro. E o amor vira ciúme. E o ciúme vira ódio.
+Segunda regra: todo homem que se apaixona por ela, uma hora, quer matá-la. E mata.
+Terceira regra: ela volta. De qualquer pedaço nasce outra Tomie. Um órgão. Uma gota de sangue. Um fio de cabelo. Se o
+assassino corta o corpo pra esconder, cada pedaço cresce e vira uma Tomie inteira. Todas iguais. E todas se odeiam.
+E a quarta regra: só o fogo funciona. E só se não sobrar nada.
+
+### O RIM
+`[IA: um corredor de hospital à noite; uma porta de metal no fim, escrito nada; luz por baixo]`
+Numa das histórias, uma menina espera um transplante de rim. E o rim que ela recebe… é da Tomie.
+Dias depois, começa um boato no hospital: o rim cresceu. Ganhou braços. Uma cabeça. E estão escondendo uma coisa no
+porão.
+`[IA: um tanque de vidro num porão escuro, água turva, a silhueta de uma menina sentada dentro]`
+O boato é verdade. Os médicos guardam lá embaixo uma cabeça da Tomie. E fazem experiências com ela.
+No fim, encontram no porão os corpos dos médicos. E uma mulher que ninguém sabe identificar.
+Inteira.
+
+### A FOTOGRAFIA
+`[IA: uma câmera antiga sobre uma mesa; fotos reveladas espalhadas, todas viradas pra baixo]`
+Outra regra aparece numa história sobre uma menina do clube de fotografia. Ela fotografa a Tomie. E quando revela o
+filme… tem alguma coisa errada em todas as fotos.
+A câmera mostra o que os olhos não veem. Um outro rosto. Crescendo do lado do dela.
+É a forma verdadeira da Tomie. E na Tomie, nem o espelho, nem o olho, nem o amor mostram isso. Só a câmera.
+
+### O PINTOR
+`[IA: um ateliê à noite, uma tela grande coberta por um pano, pincéis no chão, uma cadeira vazia de modelo]`
+E tem a história que eu acho a mais triste. Um pintor jovem, Mori, quer pintar a Tomie. Captar a beleza dela numa tela.
+Enquanto posa, ela conta uma coisa pra ele. Que todo homem que já a amou tentou matá-la. E que ela não sabe por quê.
 *(pausa)*
+Ele pinta. Ela olha o quadro… e debocha.
+E ele faz o que todos fazem.
+É a única vez que a Tomie parece quase humana. Ela sabe o que vai acontecer. Toda vez. E não sabe explicar.
+
+### ATÉ ONDE VAI
+`[IA: barris de madeira numa adega escura; um pingo vermelho escorrendo de uma torneira]`
+E o Junji Ito vai cada vez mais longe. Tem a história em que um homem guarda o cabelo dela numa caixa, e quem encosta
+naquele cabelo não consegue mais tirar: ele gruda na pele, entra na cabeça, e cresce por dentro.
+Tem a história em que a Tomie é transformada em saquê. Pra ser bebida.
+E tem a de um homem tão vaidoso quanto ela, que a desafia. Os cortes dela infeccionam, a regeneração dá errado, e ele
+termina deformado por um enxame de Tomies.
+
+### O QUE É A TOMIE
+`[IA: muitas silhuetas de meninas de cabelo preto, iguais, de costas, enfileiradas num corredor]`
 Então o que é a Tomie?
 O Junji Ito nunca explicou. Ela não tem origem. Não tem regra que a mate de vez. Ela simplesmente… continua.
 Mas repara no que a história faz.
-O monstro da Tomie quase nunca é a Tomie. São os homens. Gente comum: o colega de classe, o professor, o namorado.
-Ela só precisa existir. O resto eles fazem sozinhos.
+O monstro da Tomie quase nunca é a Tomie. São os homens. Gente comum: o professor, o colega de classe, o médico, o
+pintor, o namorado. Ela só precisa existir. O resto eles fazem sozinhos.
 Uma pesquisadora que estudou a obra lê a Tomie assim: a violência que os homens fazem contra uma mulher, e um corpo de
 mulher que se recusa a desaparecer. Toda vez que tentam apagar a Tomie… ela volta em dobro.
 E aí está a ideia mais perturbadora de todas: tem coisas que, quanto mais você tenta destruir, mais se multiplicam.
-`[REAL: cartazes dos filmes de Tomie (citação) / IA: muitas silhuetas de meninas de cabelo preto, iguais, de costas]`
-A Tomie virou nove filmes no Japão. Uma série de TV. Episódios de anime.
+`[REAL: cartazes dos filmes de Tomie (citação)]`
+A Tomie virou nove filmes no Japão, entre mil novecentos e noventa e oito e dois mil e onze. Série de TV. Episódios de
+anime. É de longe a personagem mais famosa do Junji Ito.
 Ela continua voltando. Até fora do papel.
+
 ## AS OUTRAS
 `[MANGÁ: as capas de Gyo e Uzumaki lado a lado — citação]`
 A janela e a Tomie são as que mais me perturbam. Mas o Junji Ito tem muitas outras que você precisa conhecer.
