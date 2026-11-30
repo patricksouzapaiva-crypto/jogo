@@ -188,6 +188,6 @@ E se ninguém responder…
 você já sabe o que está lá fora.
 *(pausa)*
 Me conta nos comentários de que cidade você está assistindo.
-Ele está procurando onde é verão.
+Ele está procurando um lugar onde é verão.
 Feliz Natal.
 Boa noite.
