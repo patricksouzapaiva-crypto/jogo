@@ -262,3 +262,6 @@ para o usuário baixar — não basta salvar no repositório.
 - Imagens reais: Duchenne 1862 (41), Ophiocordyceps (12), Werther (23). Pedido de imagens enviado (S01–S22, SV1–SV5).
 - FALTA do usuário: os dois filmes (Sorria 2022 e Sorria 2 2024) no Drive + as imagens do pedido.
 ## Krampus (Ep. 14): APROVADO e entregue em 10 partes 1080p (30/11); sai 25/12.
+
+## Calendário (usuário, 30/11): terças e sextas, 18h
+15/12 Junji Ito · 18/12 Sorria · 22/12 Palhaços · 25/12 Krampus (pronto) · 29/12 Espíritos Obscuros ou bruxas · 01/01 Frau Perchta (a bruxa das noites rudes, continuação do Krampus)
