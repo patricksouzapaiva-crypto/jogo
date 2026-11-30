@@ -44,7 +44,7 @@ Todo dezembro, nos Alpes, centenas de homens vestem máscaras de madeira com chi
 ```
 Comentário fixado: `Você teria coragem de ir numa dessas?`
 
-## Short 4 — bateram três vezes (`kr4_tres_vezes.mp4`, 1:48) · capa "UMA BOTA. / UM CASCO."
+## Short 4 — bateram três vezes (`kr4_tres_vezes.mp4`, 1:48) · capa "BATERAM / 3 VEZES."
 Título: `Bateram três vezes na porta. A avó abriu #shorts #krampus`
 Descrição:
 ```
