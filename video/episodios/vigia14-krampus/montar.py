@@ -338,9 +338,9 @@ def som(dur):
     out = KR / "rascunho_som.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(KR / "voz_final.wav"), "-i", str(KR / "trilha_musica.wav"),
                     "-i", str(KR / "trilha_sfx.wav"), "-filter_complex",
-                    "[0]aresample=44100,pan=stereo|c0=c0|c1=c0,asplit=2[v][vsc];[1]volume=0.55[m];"
-                    "[m][vsc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=500[md];[2]volume=0.75[s];"
-                    "[v][md][s]amix=inputs=3:normalize=0:duration=longest,afade=t=out:st=%.2f:d=3" % (dur - 3.5),
+                    "[0]aresample=44100,pan=stereo|c0=c0|c1=c0,asplit=3[v][vsc][vsc2];[1]acompressor=threshold=0.04:ratio=4:attack=80:release=900:makeup=2.5,asplit=2[m0][m1];[m0]volume=0.42[m];"
+                    "[m][vsc]sidechaincompress=threshold=0.02:ratio=4:attack=40:release=350[md];[m1]volume=0.2[piso];[2]volume=0.75[s0];[s0][vsc2]sidechaincompress=threshold=0.03:ratio=2.5:attack=40:release=400[s];"
+                    "[v][md][piso][s]amix=inputs=4:normalize=0:duration=longest,afade=t=out:st=%.2f:d=3" % (dur - 3.5),
                     "-t", f"{dur:.2f}", "-ar", "48000", str(out)], check=True)
     return out
 

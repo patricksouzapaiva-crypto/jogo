@@ -131,12 +131,29 @@ def main():
     for nt, d in NOITE_FELIZ[:14]:
         o.toque("glock", midi(menor(nt)) + 12, t, vel=0.3); o.toque("piano", midi(menor(nt)) + 12, t, vel=0.2, desafina=-0.2); t += d * 0.45
 
-    sil = [(M["tres_batidas"] - 0.3, 3.9, 0.35), (M["batidas_aqui"] - 0.3, 4.1, 0.35)]
-    if "cama_vazia" in M: sil.append((M["cama_vazia"] - 0.1, 0.9, 0.5))
-    o.salvar(str(KR / "_mus.wav"), rev=0.4, silencios=sil)
+    # 30/11 (usuário: "não deixe aqueles vazios sem música e sem narração parecendo erro"):
+    # (a) um fundo grave contínuo do começo ao fim — a música nunca some de vez
+    t = 0.0
+    while t < FIM:
+        d = min(16.0, FIM - t); o.cresc("cb", "C2", t, d + 1.5, 0.28, 0.28); o.cresc("vc", "G2", t + 0.3, d + 1.2, 0.18, 0.18)
+        o.cresc("vla", ("Eb3", "D3", "Eb3", "F3")[int(t / 15) % 4], t + 0.6, d + 1.0, 0.1, 0.1); t += 15.0
+    # (b) ponte em cada virada de cartão: um pedaço da Noite Feliz na caixinha + cordas que incham no respiro
+    for k in ("c02", "c03", "c05", "c09", "c12", "c16", "c20", "ultimo", "fecho"):
+        if k not in M: continue
+        t0 = M[k] - 4.2
+        for j, (nt, d) in enumerate(NOITE_FELIZ[:4]):
+            o.toque("glock", midi(menor(nt)) + 12, t0 + j * 0.62, vel=0.26, desafina=-0.3); o.toque("piano", midi(menor(nt)) + 12, t0 + j * 0.62, vel=0.18, desafina=-0.15)
+        o.cresc("vc_trem", "C3", t0 - 0.5, 5.5, 0.05, 0.3); o.cresc("vla_trem", "Eb4", t0, 5.0, 0.0, 0.18)
+    o.salvar(str(KR / "_mus.wav"), rev=0.4)
     mus, _ = sf.read(str(KR / "_mus.wav"), dtype="float32"); (KR / "_mus.wav").unlink()
     para = (M["fim_voz"] + 2.5) if "fecho" in M else None
     mus = fita(mus, prof0=8, prof1=22, para=para, dur_para=4.0)
+    env = np.ones(len(mus), np.float32)
+    for t0, d in ((M["tres_batidas"] - 0.3, 3.9), (M["batidas_aqui"] - 0.3, 4.1)):
+        i, j, f = int(t0 * SR), int((t0 + d) * SR), int(0.35 * SR)
+        env[i:i + f] = np.minimum(env[i:i + f], np.linspace(1, 0.4, f)); env[i + f:j] = 0.4
+        env[j:j + int(0.8 * SR)] = np.linspace(0.4, 1, int(0.8 * SR))
+    mus = mus * env[:len(mus), None]
     sf.write(str(KR / "trilha_musica.wav"), mus / np.abs(mus).max() * 0.9, SR)
 
     # ---------------- EFEITOS ----------------
