@@ -13,3 +13,12 @@
 *.mp3
 *.npy
 filme/
+audio/
+filmes_prontos/
+reais_prontos/
+camera3d/
+imagens/
+identidade/pecas/
+identidade/camadas/
+previas/
+__pycache__/
