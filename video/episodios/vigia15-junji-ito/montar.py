@@ -372,7 +372,7 @@ def quadro(t, f):
 def render_trecho(args):
     i0, i1, arq = args
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(arq)],
+                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", str(arq)],
                          stdin=subprocess.PIPE)
     for f in range(i0, i1): p.stdin.write((quadro(f / FPS, f) * 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait(); return arq
@@ -409,4 +409,5 @@ if __name__ == "__main__":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(KR / "_partes.txt"), "-i", str(wav),
                     "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-shortest", "-movflags", "+faststart", str(KR / "JunjiIto_rascunho1.mp4")], check=True)
+    for a_ in feitos: Path(a_).unlink()                         # 01/12: o disco encheu — as partes saem depois de juntar
     print("FIM", KR / "JunjiIto_rascunho1.mp4")
