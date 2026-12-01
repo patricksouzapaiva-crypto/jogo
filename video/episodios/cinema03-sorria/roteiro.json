@@ -101,14 +101,14 @@
   {
    "fala": "Dez minutos depois, ela estava sorrindo também.",
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/45_polaroid_sorriso_ee4f5d6c2e_11.0.mp4"
    }
   },
   {
@@ -150,14 +150,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/12_corredor_hospital.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "poeira": 0.3
      },
+     "video": "camera3d/12_corredor_hospital_66c31f44bc_6.5.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -234,14 +234,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/10_estadio_beisebol.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/10_estadio_beisebol_f7fed14eb6_6.7.mp4"
    }
   },
   {
@@ -262,11 +262,11 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/02_sete_polaroids.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
+     "video": "camera3d/02_sete_polaroids_c97216312d_10.2.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -322,17 +322,17 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_873c34026a_6.5.mp4"
    }
   },
   {
@@ -358,14 +358,14 @@
   {
    "fala": "No final, você vai saber o que sorri pra você em Sorria.",
    "cena": {
-    "imagem": "imagens/52_sorriso_ficha.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/52_sorriso_ficha_4da240b3cd_9.1.mp4"
    }
   },
   {
@@ -501,14 +501,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/11_consultorio_vazio.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/11_consultorio_vazio_1e99838ae7_8.4.mp4"
    }
   },
   {
@@ -517,14 +517,14 @@
   {
    "fala": "A Rose viu a Laura morrer.",
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/45_polaroid_sorriso_53b0855f8d_7.2.mp4"
    }
   },
   {
@@ -595,14 +595,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/13_arquivo_policia.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "poeira": 0.35
      },
+     "video": "camera3d/13_arquivo_policia_3c137f00dc_6.5.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -612,14 +612,14 @@
   {
    "fala": "Uma pessoa viu outra morrer.",
    "cena": {
-    "imagem": "imagens/03_regua_sete_dias.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/03_regua_sete_dias_e9f3161863_11.2.mp4"
    }
   },
   {
@@ -714,11 +714,11 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/11_consultorio_vazio.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
+     "video": "camera3d/11_consultorio_vazio_27dd92587c_7.0.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -761,17 +761,17 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/12_corredor_hospital.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/12_corredor_hospital_9814ad70ff_6.5.mp4"
    }
   },
   {
@@ -807,14 +807,14 @@
   {
    "fala": "A coisa veste rostos.",
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/45_polaroid_sorriso_e4c4e3a9a6_6.6.mp4"
    }
   },
   {
@@ -839,30 +839,30 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/18_casa_infancia.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.4
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/18_casa_infancia_69be380335_6.5.mp4"
    }
   },
   {
    "fala": "No segundo filme, a melhor amiga, por uma",
    "cena": {
-    "imagem": "imagens/19_palco_pop.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/19_palco_pop_3641f51c56_9.7.mp4"
    }
   },
   {
@@ -943,14 +943,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/18_casa_infancia.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "neblina": 0.4
      },
+     "video": "camera3d/18_casa_infancia_4d71c31a10_9.2.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -990,14 +990,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/04_gravador_cassete.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/04_gravador_cassete_2071bcb845_6.9.mp4"
    }
   },
   {
@@ -1069,14 +1069,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/14_cabine_prisao.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "poeira": 0.3
      },
+     "video": "camera3d/14_cabine_prisao_e6b434313f_9.7.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -1109,17 +1109,17 @@
   {
    "fala": "Ela se alimenta de trauma.",
    "cena": {
-    "imagem": "imagens/55_sorriso_parede.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "vela": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/55_sorriso_parede_3252630355_6.5.mp4"
    }
   },
   {
@@ -1262,12 +1262,12 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/15_corrente_de_cartas.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "em": "corrente",
+     "video": "camera3d/15_corrente_de_cartas_51ada94f18_8.6.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -1283,14 +1283,14 @@
   {
    "fala": "Na internet, a mais famosa tinha um rosto.",
    "cena": {
-    "imagem": "imagens/02_sete_polaroids.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/02_sete_polaroids_09e79ee5a9_10.4.mp4"
    }
   },
   {
@@ -1319,14 +1319,14 @@
   {
    "fala": "Ela tem um caminho.",
    "cena": {
-    "imagem": "imagens/15_corrente_de_cartas.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/15_corrente_de_cartas_19c4a18a43_9.4.mp4"
    }
   },
   {
@@ -1369,14 +1369,14 @@
    "fala": "Mas uma corrente é só uma regra.",
    "pausa_antes_s": 1.0,
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 1.0
+    "antecipar": 1.0,
+    "video": "camera3d/45_polaroid_sorriso_c27ecdb975_11.2.mp4"
    }
   },
   {
@@ -1413,12 +1413,12 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/16_gravura_garganta_parasita.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "em": "maldição",
+     "video": "camera3d/16_gravura_garganta_parasita_8cb321a081_6.5.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -1431,14 +1431,14 @@
   {
    "fala": "Uma coisa viva, que entra numa pessoa e se alimenta dela por dentro.",
    "cena": {
-    "imagem": "imagens/17_muitas_bocas.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/17_muitas_bocas_58ea47706b_10.9.mp4"
    }
   },
   {
@@ -1518,11 +1518,11 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/19_palco_pop.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
+     "video": "camera3d/19_palco_pop_d447c74976_7.1.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -1535,14 +1535,14 @@
   {
    "fala": "E o enfermeiro Morris, que caça essa coisa desde que ela matou o irmão dele, diz com todas as letras: é um parasita.",
    "cena": {
-    "imagem": "imagens/16_gravura_garganta_parasita.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/16_gravura_garganta_parasita_084a008353_10.1.mp4"
    }
   },
   {
@@ -1677,17 +1677,17 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_a7b3ac90f9_14.0.mp4"
    }
   },
   {
@@ -1705,17 +1705,17 @@
   {
    "fala": "Ela existiu.",
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_b77d03ef9e_6.5.mp4"
    }
   },
   {
@@ -1760,14 +1760,14 @@
   },
   {
    "fala": "A quarta resposta é a que os críticos preferem: não existe criatura nenhuma.",
-   "pausa_antes_s": 23.4,
+   "pausa_antes_s": 20.2,
    "sons": [
     {
      "em": null,
      "som": "teoria4.mp4.som",
      "volume_db": -9,
      "depois": false,
-     "atraso": -22.2,
+     "atraso": -19.0,
      "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/teoria4.mp4.som.wav"
     }
    ],
@@ -1781,7 +1781,7 @@
      "tipo_cartao": true,
      "congelar": true,
      "sem_look": true,
-     "antecipar": 22.25,
+     "antecipar": 19.05,
      "antecipar_fixo": true,
      "entrada": "fundir",
      "duracao_entrada": 1.0
@@ -1799,14 +1799,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/18_casa_infancia.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "neblina": 0.4
      },
+     "video": "camera3d/18_casa_infancia_8ed7e22f03_10.3.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -1834,14 +1834,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/04_gravador_cassete.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/04_gravador_cassete_0d1e07f103_9.7.mp4"
    }
   },
   {
@@ -1927,14 +1927,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/53_sorriso_espelho.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/53_sorriso_espelho_ddb135c70c_9.5.mp4"
    }
   },
   {
@@ -1993,17 +1993,17 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/14_cabine_prisao.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 1.0
+    "antecipar": 1.0,
+    "video": "camera3d/14_cabine_prisao_d212c4ac99_13.3.mp4"
    }
   },
   {
@@ -2049,17 +2049,17 @@
   {
    "fala": "Um médico chamado Duchenne encosta eletrodos no rosto de pessoas e liga a",
    "cena": {
-    "imagem": "imagens/22_laboratorio_duchenne.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.4
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/22_laboratorio_duchenne_6c176a282c_7.6.mp4"
    }
   },
   {
@@ -2195,17 +2195,17 @@
   {
    "fala": "De um rosto sendo usado por outra coisa.",
    "cena": {
-    "imagem": "imagens/55_sorriso_parede.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "vela": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/55_sorriso_parede_92735e2ca7_6.6.mp4"
    }
   },
   {
@@ -2289,17 +2289,17 @@
   {
    "fala": "Quando uma morte assim é muito vista, outras vêm depois.",
    "cena": {
-    "imagem": "imagens/12_corredor_hospital.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/12_corredor_hospital_4113445756_9.8.mp4"
    }
   },
   {
@@ -2328,17 +2328,17 @@
   {
    "fala": "É por isso que jornais têm regras pra noticiar.",
    "cena": {
-    "imagem": "imagens/13_arquivo_policia.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.35
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/13_arquivo_policia_af048d79ea_8.5.mp4"
    }
   },
   {
@@ -2347,14 +2347,14 @@
   {
    "fala": "Sorria não inventou a regra principal dele.",
    "cena": {
-    "imagem": "imagens/52_sorriso_ficha.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/52_sorriso_ficha_25551bb476_8.0.mp4"
    }
   },
   {
@@ -2388,15 +2388,15 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/20_montanhas_papua_nova_guine.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "neblina": 0.5
      },
      "em": "cinquenta",
+     "video": "camera3d/20_montanhas_papua_nova_guine_b5d333217b_10.8.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -2437,17 +2437,17 @@
   {
    "fala": "No pior momento, morriam cerca de duzentas pessoas por ano.",
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_088c212b0a_9.4.mp4"
    }
   },
   {
@@ -2456,17 +2456,17 @@
   {
    "fala": "Dois médicos foram atrás da causa.",
    "cena": {
-    "imagem": "imagens/22_laboratorio_duchenne.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.4
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/22_laboratorio_duchenne_b708e41781_8.3.mp4"
    }
   },
   {
@@ -2475,17 +2475,17 @@
   {
    "fala": "A resposta: a doença passava nos rituais de luto.",
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_d0aa1965c1_12.8.mp4"
    }
   },
   {
@@ -2500,14 +2500,14 @@
   {
    "fala": "E ela não aparecia logo.",
    "cena": {
-    "imagem": "imagens/03_regua_sete_dias.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/03_regua_sete_dias_3bf5377ad8_11.9.mp4"
    }
   },
   {
@@ -2525,17 +2525,17 @@
   {
    "fala": "O ritual foi proibido no fim dos anos cinquenta.",
    "cena": {
-    "imagem": "imagens/13_arquivo_policia.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.35
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/13_arquivo_policia_f5e71f75f3_13.9.mp4"
    }
   },
   {
@@ -2667,17 +2667,17 @@
   {
    "fala": "A Rose luta.",
    "cena": {
-    "imagem": "imagens/18_casa_infancia.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.4
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/18_casa_infancia_3f49e3acdd_9.6.mp4"
    }
   },
   {
@@ -2705,14 +2705,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/53_sorriso_espelho.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/53_sorriso_espelho_fa70e055db_6.9.mp4"
    }
   },
   {
@@ -2770,14 +2770,14 @@
   {
    "fala": "E entra na Rose.",
    "cena": {
-    "imagem": "imagens/16_gravura_garganta_parasita.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/16_gravura_garganta_parasita_95bb88e641_6.5.mp4"
    }
   },
   {
@@ -2805,14 +2805,14 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/18_casa_infancia.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
      "atmos": {
       "neblina": 0.4
      },
+     "video": "camera3d/18_casa_infancia_96f5e7dabe_7.6.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -2828,14 +2828,14 @@
   {
    "fala": "A Rose morre na frente dele.",
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/45_polaroid_sorriso_ee4f5d6c2e_7.4.mp4"
    }
   },
   {
@@ -2893,14 +2893,14 @@
   {
    "fala": "Ela chega na Skye Riley.",
    "cena": {
-    "imagem": "imagens/19_palco_pop.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/19_palco_pop_cc20cb290a_6.6.mp4"
    }
   },
   {
@@ -2909,17 +2909,17 @@
   {
    "fala": "O enfermeiro Morris tem um plano: parar o coração dela e reanimar.",
    "cena": {
-    "imagem": "imagens/12_corredor_hospital.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/12_corredor_hospital_9e16793fac_13.5.mp4"
    }
   },
   {
@@ -3054,17 +3054,17 @@
   {
    "fala": "O kuru prova que existe uma coisa que passa do morto pro vivo e faz rir.",
    "cena": {
-    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "neblina": 0.5
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/20_montanhas_papua_nova_guine_41539971e0_7.9.mp4"
    }
   },
   {
@@ -3145,17 +3145,17 @@
   {
    "fala": "Mas não explica o Talley.",
    "cena": {
-    "imagem": "imagens/14_cabine_prisao.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/14_cabine_prisao_dc4d56bf97_7.5.mp4"
    }
   },
   {
@@ -3164,33 +3164,33 @@
   {
    "fala": "Não explica os arquivos da polícia: uma fila de mortes, todas iguais, por anos, em pessoas que nunca se viram.",
    "cena": {
-    "imagem": "imagens/13_arquivo_policia.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.35
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/13_arquivo_policia_b3998040f0_10.4.mp4"
    }
   },
   {
    "fala": "E não explica o Morris, que rastreou a coisa por conta própria desde a morte do irmão.",
    "cena": {
-    "imagem": "imagens/12_corredor_hospital.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/12_corredor_hospital_8e9d770b50_8.0.mp4"
    }
   },
   {
@@ -3262,27 +3262,27 @@
   {
    "fala": "A corrente tem regra: passe adiante.",
    "cena": {
-    "imagem": "imagens/15_corrente_de_cartas.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/15_corrente_de_cartas_720e7f5b3a_6.5.mp4"
    }
   },
   {
    "fala": "O parasita tem fome.",
    "cena": {
-    "imagem": "imagens/17_muitas_bocas.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/17_muitas_bocas_4b9dfc8bad_6.5.mp4"
    }
   },
   {
@@ -3329,14 +3329,14 @@
   {
    "fala": "Mas em Sorria, saber não basta.",
    "cena": {
-    "imagem": "imagens/11_consultorio_vazio.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/11_consultorio_vazio_2c33691d8c_8.9.mp4"
    }
   },
   {
@@ -3348,14 +3348,14 @@
   {
    "fala": "Pegou de quem ela viu morrer.",
    "cena": {
-    "imagem": "imagens/45_polaroid_sorriso.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/45_polaroid_sorriso_9988d8f9d9_6.5.mp4"
    }
   },
   {
@@ -3505,14 +3505,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/21_formiga_floresta.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/21_formiga_floresta_fc655cc802_6.5.mp4"
    }
   },
   {
@@ -3591,11 +3591,11 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/52_sorriso_ficha.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
+     "video": "camera3d/52_sorriso_ficha_4da240b3cd_9.1.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -3635,14 +3635,14 @@
   {
    "fala": "É o tempo que o parasita leva pra crescer por dentro.",
    "cena": {
-    "imagem": "imagens/03_regua_sete_dias.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/03_regua_sete_dias_f111877f52_8.7.mp4"
    }
   },
   {
@@ -3654,14 +3654,14 @@
   {
    "fala": "Por que ele mostra o que você esconde?",
    "cena": {
-    "imagem": "imagens/04_gravador_cassete.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/04_gravador_cassete_319a9edc25_6.5.mp4"
    }
   },
   {
@@ -3670,17 +3670,17 @@
   {
    "fala": "O Talley disse: ele se alimenta de trauma.",
    "cena": {
-    "imagem": "imagens/14_cabine_prisao.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "atmos": {
      "poeira": 0.3
     },
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/14_cabine_prisao_e6b434313f_9.7.mp4"
    }
   },
   {
@@ -3757,14 +3757,14 @@
     }
    ],
    "cena": {
-    "imagem": "imagens/10_estadio_beisebol.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/10_estadio_beisebol_bafc0a8759_7.7.mp4"
    }
   },
   {
@@ -3786,14 +3786,14 @@
   {
    "fala": "E por que no segundo filme ele foi mais cruel?",
    "cena": {
-    "imagem": "imagens/19_palco_pop.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/19_palco_pop_e1058537a7_9.3.mp4"
    }
   },
   {
@@ -3819,14 +3819,14 @@
   {
    "fala": "Da Skye… ele subiu na folha mais alta que",
    "cena": {
-    "imagem": "imagens/19_palco_pop.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/19_palco_pop_44e53457ad_6.6.mp4"
    }
   },
   {
@@ -4030,14 +4030,14 @@
   {
    "fala": "E se alguém sorrir pra você no caminho pra casa…",
    "cena": {
-    "imagem": "imagens/53_sorriso_espelho.png",
     "zoom": [
      1.0,
-     1.06
+     1.0
     ],
     "entrada": "fundir",
     "duracao_entrada": 1.0,
-    "antecipar": 0.25
+    "antecipar": 0.25,
+    "video": "camera3d/53_sorriso_espelho_ddb135c70c_9.5.mp4"
    }
   },
   {
@@ -4055,11 +4055,11 @@
      "duracao_entrada": 1.0
     },
     {
-     "imagem": "imagens/45_polaroid_sorriso.png",
      "zoom": [
       1.0,
-      1.06
+      1.0
      ],
+     "video": "camera3d/45_polaroid_sorriso_e4c4e3a9a6_22.5.mp4",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
