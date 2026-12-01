@@ -1,6 +1,6 @@
 # O QUE É A CRIATURA? #3 — Sorria — pacote de publicação (rascunho, 01/12) — sai dia 18/12, 18h
 
-Vídeo final: `O_Que_E_A_Criatura_03_Sorria_1080p.mp4` (fora do git), ~18:20.
+Vídeo final: `O_Que_E_A_Criatura_03_Sorria_1080p.mp4` (fora do git), ~17:52.
 Capítulos: conferir no vídeo final (os tempos abaixo saem do plano da montagem).
 
 ## Título (escolher)
@@ -18,7 +18,7 @@ O filme nunca diz o que é a coisa que sorri. O diretor se recusa a explicar: di
 
 🕯️ No arquivo nº 3 do Vigia: as sete pistas de Sorria (2022) e Sorria 2 (2024), quatro suspeitos — a corrente, o parasita, a morte que ri e a culpa — três provas de fora do filme (o sorriso falso de Duchenne, o efeito Werther e o kuru, a "doença do riso") e o veredito. A resposta vive no meio da floresta.
 
-⚠️ Spoiler dos dois filmes a partir de 11:27. Quem não viu pode pular para o julgamento em 13:30.
+⚠️ Spoiler dos dois filmes a partir de 11:01. Quem não viu pode pular para o julgamento em 13:02.
 
 💬 Me conta nos comentários: qual suspeito você escolheria? E que filme eu abro no próximo arquivo?
 
@@ -26,21 +26,21 @@ O filme nunca diz o que é a coisa que sorri. O diretor se recusa a explicar: di
 
 CAPÍTULOS
 00:00 O sorriso
-01:32 Arquivo nº 3
-01:54 As sete pistas
-05:02 Suspeito 1: a corrente
-05:47 Suspeito 2: o parasita
-06:43 Suspeito 3: a morte que ri
-07:23 Suspeito 4: a culpa
-08:38 O sorriso de Duchenne
-09:33 O efeito Werther
-10:18 O kuru, a doença do riso
-11:27 ⚠️ Spoiler: o final dos dois filmes
-13:36 O julgamento
-14:27 A decisão
-15:40 O veredito
-16:00 Por que o parasita
-17:08 Boa noite
+01:33 Arquivo nº 3
+01:59 As sete pistas
+04:50 Suspeito 1: a corrente
+05:35 Suspeito 2: o parasita
+06:31 Suspeito 3: a morte que ri
+07:12 Suspeito 4: a culpa
+08:06 O sorriso de Duchenne
+09:03 O efeito Werther
+09:50 O kuru, a doença do riso
+11:01 ⚠️ Spoiler: o final dos dois filmes
+13:02 O julgamento
+14:02 A decisão
+15:10 O veredito
+15:34 Por que o parasita
+16:37 Boa noite
 
 📌 Fatos citados:
 - Sorria (Smile, 2022) e Sorria 2 (Smile 2, 2024), de Parker Finn; o curta Laura Hasn't Slept (2020).
