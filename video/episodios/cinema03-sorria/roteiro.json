@@ -1,0 +1,4070 @@
+{
+ "modo": "cenas",
+ "formato": "16:9",
+ "tema": "vigia",
+ "avatar": "vigia_hd",
+ "voz_arquivo": "audio/voz_com_vinheta_limpa.wav",
+ "transcrever_pedacos": 75,
+ "alinhamento_forcado": true,
+ "look": {
+  "preset": "noite_fria",
+  "forca": 0.7,
+  "halacao": 0.25
+ },
+ "cintilar": 0.03,
+ "apertar_pausas": false,
+ "digitacao_db": -23,
+ "cena_minima": 4.0,
+ "vigia_padrao": false,
+ "cauda": 1.6,
+ "chuva": 0,
+ "grao": 0.12,
+ "mix": {
+  "fusao_ambiente": 2.0,
+  "musica_ganho_db": 12,
+  "fundo_sob_voz": -8,
+  "efeitos_sob_voz": -4,
+  "voz_pro": true,
+  "fundo_bolso": true,
+  "efeitos_pico_max": -3
+ },
+ "legendas": {
+  "destaques": [
+   "Sorria",
+   "Rose",
+   "Laura",
+   "Skye",
+   "Talley",
+   "parasita",
+   "Duchenne",
+   "Werther",
+   "kuru",
+   "Ophiocordyceps",
+   "corrente",
+   "veredito",
+   "CVV"
+  ]
+ },
+ "musica": {
+  "som": "cin03_trilha",
+  "volume_db": -13
+ },
+ "cta": {
+  "titulo": "Não sorria de volta.",
+  "canal": "Último Abrigo",
+  "subtitulo": "Inscreva-se para mais arquivos do Vigia",
+  "fundo": "../../painel/cenarios/abrigo_16x9.png",
+  "pose": "c_cafe_convite",
+  "antes": 0.6,
+  "clique_em": "Inscreva-se",
+  "duracao": 16.0,
+  "escurecer": 0.9
+ },
+ "batidas": [
+  {
+   "fala": "Ela entrou no consultório dizendo que alguma coisa ia matá-la.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/g_laura.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 5.05,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C11_consultorio.mp4",
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 5.4
+  },
+  {
+   "fala": "Uma coisa que ninguém mais vê."
+  },
+  {
+   "fala": "Que usa o rosto das pessoas."
+  },
+  {
+   "fala": "E que sorri."
+  },
+  {
+   "fala": "Dez minutos depois, ela estava sorrindo também.",
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E morreu ali, na frente da psiquiatra que tentava ajudá-la."
+  },
+  {
+   "fala": "A psiquiatra viu tudo.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente_tenso",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    },
+    {
+     "em": null,
+     "som": "g_rose",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -7.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/g_rose.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/g_rose.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 7.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/12_corredor_hospital.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "poeira": 0.3
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 7.6
+  },
+  {
+   "fala": "E a partir daquele momento, a coisa passou a sorrir pra ela.",
+   "cena": {
+    "video": "clipes/C04a_corredor.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Uma semana antes desse filme estrear, em setembro de dois mil e vinte e dois, quem assistia beisebol na TV nos Estados",
+   "cena": {
+    "video": "clipes/C01a_estadio.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Unidos viu uma coisa estranha."
+  },
+  {
+   "fala": "Atrás do rebatedor, na arquibancada, pessoas paradas.",
+   "cena": {
+    "video": "clipes/C01b_estadio.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Olhando pra câmera."
+  },
+  {
+   "fala": "Sorrindo."
+  },
+  {
+   "fala": "O jogo inteiro."
+  },
+  {
+   "fala": "Era propaganda.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_sn_sussurro_fantasma",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 4.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/10_estadio_beisebol.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Mas ninguém sabia disso ainda."
+  },
+  {
+   "fala": "O filme nunca diz o que é essa coisa.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/g_rosto.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 2.65,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/02_sete_polaroids.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 3.0
+  },
+  {
+   "fala": "O diretor se recusa a explicar."
+  },
+  {
+   "fala": "Diz que, se der um nome, ela perde os dentes."
+  },
+  {
+   "fala": "Eu fui atrás.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E a resposta passa por um médico que, em mil oitocentos e sessenta e dois, fabricava sorrisos com eletricidade,"
+  },
+  {
+   "fala": "por uma doença que matava rindo e passava dos mortos para os vivos,",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep06_riacho",
+     "volume_db": -22,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 7.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "e por uma criatura que existe de verdade.",
+   "cena": {
+    "video": "clipes/C03a_formiga.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "No meio da floresta."
+  },
+  {
+   "fala": "E que faz exatamente o que essa coisa faz."
+  },
+  {
+   "fala": "No final, você vai saber o que sorri pra você em Sorria.",
+   "cena": {
+    "imagem": "imagens/52_sorriso_ficha.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E por que ela nunca vai parar."
+  },
+  {
+   "fala": "Eu sou o Vigia.",
+   "sons": [
+    {
+     "em": null,
+     "som": "abertura.mp4.som",
+     "volume_db": -7,
+     "depois": false,
+     "atraso": -6.15,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/abertura.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/abertura.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 6.2,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "../../painel/cenarios/abrigo_16x9.png",
+     "vigia": true,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "foco": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.57,
+       0.48
+      ]
+     ],
+     "em": "Vigia",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 6.55
+  },
+  {
+   "fala": "Arquivo número três: Sorria."
+  },
+  {
+   "fala": "Se você ainda não é inscrito, se inscreve e ativa o sininho.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "foco": [
+     [
+      0.55,
+      0.48
+     ],
+     [
+      0.56,
+      0.45
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E, se ao longo do"
+  },
+  {
+   "fala": "vídeo alguém sorrir pra você sem motivo… não sorri de volta."
+  },
+  {
+   "fala": "Pista um. Ela passa pelo olhar.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista1.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista1.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista1.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "A Laura viu o professor dela morrer.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep07_quarto_silencio",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/11_consultorio_vazio.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Dias depois, ela começou a ver o sorriso."
+  },
+  {
+   "fala": "A Rose viu a Laura morrer.",
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E começou a ver o sorriso."
+  },
+  {
+   "fala": "Não basta saber da história.",
+   "cena": {
+    "video": "clipes/C02a_polaroids.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Não basta ouvir."
+  },
+  {
+   "fala": "Você tem que ver."
+  },
+  {
+   "fala": "Pista dois. Uma semana.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista2.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista2.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista2.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "Quando a Rose e o policial Joel puxam os arquivos, aparece uma fila.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/p_arquivos.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 7.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/13_arquivo_policia.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "poeira": 0.35
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 7.6
+  },
+  {
+   "fala": "Uma pessoa viu outra morrer.",
+   "cena": {
+    "imagem": "imagens/03_regua_sete_dias.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E, mais ou menos uma"
+  },
+  {
+   "fala": "semana depois, também morreu."
+  },
+  {
+   "fala": "Na frente de alguém."
+  },
+  {
+   "fala": "E esse alguém, dias depois…"
+  },
+  {
+   "fala": "Uma corrente que vai pra trás por anos.",
+   "cena": {
+    "video": "clipes/C02b_polaroids.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Pista três. Só você vê.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista3.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista3.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista3.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "A Rose vê um paciente sorrindo e dizendo que ela vai morrer.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep07_quarto_silencio",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    },
+    {
+     "em": null,
+     "som": "p_carl",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -12.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/p_carl.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/p_carl.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 12.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/11_consultorio_vazio.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 12.6
+  },
+  {
+   "fala": "Ela pede pra contê-lo."
+  },
+  {
+   "fala": "Ele estava dormindo o tempo todo.",
+   "cena": {
+    "video": "clipes/C11_consultorio.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A coisa aparece só pra quem foi escolhido."
+  },
+  {
+   "fala": "Pra todo o resto, a vítima é que está ficando louca.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente_tenso",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/12_corredor_hospital.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Pista quatro. Ela usa quem você ama.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista4.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista4.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista4.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "A coisa veste rostos.",
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A terapeuta da Rose."
+  },
+  {
+   "fala": "O ex-namorado."
+  },
+  {
+   "fala": "A própria mãe.",
+   "sons": [
+    {
+     "em": null,
+     "som": "casa_noite",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 7.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/18_casa_infancia.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.4
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "No segundo filme, a melhor amiga, por uma",
+   "cena": {
+    "imagem": "imagens/19_palco_pop.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "semana inteira, sem a vítima perceber."
+  },
+  {
+   "fala": "Ela não aparece como monstro."
+  },
+  {
+   "fala": "Aparece como alguém em quem você confia.",
+   "cena": {
+    "video": "clipes/C09_bocas.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Pista cinco. Ela sabe o que você esconde.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista5.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista5.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista5.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "A Rose esconde uma coisa desde criança: no dia em que a mãe dela morreu, ela podia ter ajudado.",
+   "sons": [
+    {
+     "em": null,
+     "som": "casa_noite",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 7.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/p_mae.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 8.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/18_casa_infancia.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "neblina": 0.4
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 8.6
+  },
+  {
+   "fala": "E não ajudou."
+  },
+  {
+   "fala": "No segundo filme, a cantora Skye esconde quem causou o acidente que matou o namorado dela.",
+   "cena": {
+    "video": "clipes/C05a_palco.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A coisa sempre acha a ferida.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep11_lanterna_clique",
+     "volume_db": -18,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 2.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/04_gravador_cassete.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E aperta."
+  },
+  {
+   "fala": "Pista seis. Existe uma saída. e ela é pior.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista6.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista6.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista6.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "Na prisão, um homem chamado Robert Talley sobreviveu .",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    },
+    {
+     "em": null,
+     "som": "p_talley",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -10.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/p_talley.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/p_talley.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 10.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/14_cabine_prisao.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "poeira": 0.3
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 10.6
+  },
+  {
+   "fala": "Ele explica como: a única saída é matar outra pessoa na frente de"
+  },
+  {
+   "fala": "alguém."
+  },
+  {
+   "fala": "A coisa pula pra quem viu.",
+   "cena": {
+    "video": "clipes/C04a_corredor.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E ele diz o que ela come."
+  },
+  {
+   "fala": "Ela se alimenta de trauma.",
+   "cena": {
+    "imagem": "imagens/55_sorriso_parede.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "vela": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Pista sete. O sorriso.",
+   "sons": [
+    {
+     "em": null,
+     "som": "pista7.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/pista7.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/pista7.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "E o sorriso.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/p_close.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 2.05,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "reais_prontos/duchenne_14.jpg",
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.4
+  },
+  {
+   "fala": "O diretor contou como pediu aos atores: um sorriso simpático… com os olhos desligados."
+  },
+  {
+   "fala": "Mortos."
+  },
+  {
+   "fala": "A boca sorri.",
+   "cena": {
+    "video": "clipes/C08_espelho.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O olho não."
+  },
+  {
+   "fala": "Sete pistas.",
+   "cena": {
+    "video": "identidade/pecas/placar.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "placar.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/placar.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "Quatro suspeitos.",
+   "sons": []
+  },
+  {
+   "fala": "E um deles vive no meio da floresta.",
+   "sons": []
+  },
+  {
+   "fala": "A primeira resposta é a mais simples: é uma maldição em corrente.",
+   "sons": [
+    {
+     "em": null,
+     "som": "teoria1.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/teoria1.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/teoria1.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/15_corrente_de_cartas.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "em": "corrente",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "Você já recebeu uma."
+  },
+  {
+   "fala": "\"Passe esta mensagem para dez pessoas ou algo terrível vai acontecer.\""
+  },
+  {
+   "fala": "Na internet, a mais famosa tinha um rosto.",
+   "cena": {
+    "imagem": "imagens/02_sete_polaroids.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Um cachorro sorrindo."
+  },
+  {
+   "fala": "E uma ordem: espalhe a palavra."
+  },
+  {
+   "fala": "Sorria funciona igual.",
+   "cena": {
+    "video": "clipes/C02a_polaroids.mp4",
+    "zoom": [
+     1.02,
+     1.06
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A maldição não tem dono."
+  },
+  {
+   "fala": "Ela tem um caminho.",
+   "cena": {
+    "imagem": "imagens/15_corrente_de_cartas.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E só sobrevive enquanto alguém passa adiante."
+  },
+  {
+   "fala": "Explica a pista 1: passa pelo olhar.",
+   "cena": {
+    "video": "identidade/pecas/suspeito1.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "suspeito1.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/suspeito1.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "Explica a pista 2: o prazo.",
+   "sons": []
+  },
+  {
+   "fala": "Explica a pista 6: o Talley passou adiante e viveu.",
+   "sons": []
+  },
+  {
+   "fala": "Mas uma corrente é só uma regra.",
+   "pausa_antes_s": 1.0,
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 1.0
+   }
+  },
+  {
+   "fala": "Uma regra não usa o rosto da sua mãe."
+  },
+  {
+   "fala": "E uma regra não sabe o que você esconde."
+  },
+  {
+   "fala": "A segunda resposta: não é uma maldição.",
+   "sons": [
+    {
+     "em": null,
+     "som": "teoria2.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/teoria2.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/teoria2.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/16_gravura_garganta_parasita.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "em": "maldição",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "É um bicho."
+  },
+  {
+   "fala": "Uma coisa viva, que entra numa pessoa e se alimenta dela por dentro.",
+   "cena": {
+    "imagem": "imagens/17_muitas_bocas.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Do medo."
+  },
+  {
+   "fala": "Da culpa."
+  },
+  {
+   "fala": "Do trauma."
+  },
+  {
+   "fala": "No fim do primeiro filme, ela não mata a Rose.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_boca",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -3.7,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_boca.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_boca.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 3.75,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C09_bocas.mp4",
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 4.1
+  },
+  {
+   "fala": "Ela entra nela."
+  },
+  {
+   "fala": "Pela boca."
+  },
+  {
+   "fala": "No segundo, ela faz de novo.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_skye",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -4.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_skye.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_skye.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 4.05,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/19_palco_pop.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 4.4
+  },
+  {
+   "fala": "Um braço enorme, descendo pela garganta da Skye."
+  },
+  {
+   "fala": "E o enfermeiro Morris, que caça essa coisa desde que ela matou o irmão dele, diz com todas as letras: é um parasita.",
+   "cena": {
+    "imagem": "imagens/16_gravura_garganta_parasita.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Explica a pista 4: ela veste rostos porque está por dentro.",
+   "cena": {
+    "video": "identidade/pecas/suspeito2.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "suspeito2.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/suspeito2.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "Explica a pista 5: ela sabe o que você esconde porque come",
+   "sons": []
+  },
+  {
+   "fala": "exatamente isso.",
+   "sons": []
+  },
+  {
+   "fala": "Mas se é um bicho… por que ela precisa que alguém assista à morte?",
+   "pausa_antes_s": 1.0,
+   "cena": {
+    "video": "clipes/C03b_formiga.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 1.0
+   }
+  },
+  {
+   "fala": "A terceira: é uma doença.",
+   "sons": [
+    {
+     "em": null,
+     "som": "teoria3.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -2.05,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/teoria3.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/teoria3.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.1,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "reais_prontos/duchenne_19.jpg",
+     "zoom": [
+      1.0,
+      1.07
+     ],
+     "em": "doença",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.45
+  },
+  {
+   "fala": "Existe um sorriso que o corpo faz sozinho."
+  },
+  {
+   "fala": "Os médicos chamam de riso sardônico.",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_37.jpg",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O rosto trava num sorriso que a pessoa"
+  },
+  {
+   "fala": "não controla."
+  },
+  {
+   "fala": "Aparece no tétano."
+  },
+  {
+   "fala": "Aparece no envenenamento por estricnina."
+  },
+  {
+   "fala": "E existe uma história ainda mais estranha.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep06_riacho",
+     "volume_db": -22,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 7.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Uma doença que fazia as vítimas rirem sem motivo."
+  },
+  {
+   "fala": "Que passava dos mortos para os vivos."
+  },
+  {
+   "fala": "E que podia ficar escondida no"
+  },
+  {
+   "fala": "corpo por décadas antes de aparecer."
+  },
+  {
+   "fala": "Ela existiu.",
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Eu vou te contar daqui a pouco."
+  },
+  {
+   "fala": "Se Sorria é uma doença, ela explica o contágio e o sorriso.",
+   "cena": {
+    "video": "identidade/pecas/suspeito3.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "suspeito3.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/suspeito3.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "Mas doença não fala.",
+   "sons": []
+  },
+  {
+   "fala": "E a coisa de Sorria fala.",
+   "sons": []
+  },
+  {
+   "fala": "Ela diz o seu nome.",
+   "sons": []
+  },
+  {
+   "fala": "A quarta resposta é a que os críticos preferem: não existe criatura nenhuma.",
+   "pausa_antes_s": 23.4,
+   "sons": [
+    {
+     "em": null,
+     "som": "teoria4.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -22.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/teoria4.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/teoria4.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 22.25,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "filmes_prontos/s_carro.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 13.25,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/18_casa_infancia.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "neblina": 0.4
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ]
+  },
+  {
+   "fala": "É a cabeça da Rose."
+  },
+  {
+   "fala": "Ela viu uma mulher morrer."
+  },
+  {
+   "fala": "Ela nunca superou a morte da mãe.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep11_lanterna_clique",
+     "volume_db": -18,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 2.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/04_gravador_cassete.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E a irmã dela acha que a loucura da mãe está passando pra"
+  },
+  {
+   "fala": "ela."
+  },
+  {
+   "fala": "Olha as pistas de novo.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O paciente estava dormindo.",
+   "cena": {
+    "video": "clipes/C11_consultorio.mp4",
+    "zoom": [
+     1.03,
+     1.07
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Na festa, ninguém mais viu o que ela viu."
+  },
+  {
+   "fala": "No segundo filme, a Skye",
+   "cena": {
+    "video": "clipes/C05b_palco.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "descobre que a mãe dela nunca a atacou."
+  },
+  {
+   "fala": "Quem segurava a faca era ela mesma."
+  },
+  {
+   "fala": "Talvez a coisa nunca tenha estado lá.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente_tenso",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/53_sorriso_espelho.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Talvez seja o trauma."
+  },
+  {
+   "fala": "Com um sorriso."
+  },
+  {
+   "fala": "É a resposta mais triste.",
+   "cena": {
+    "video": "identidade/pecas/suspeito4.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "suspeito4.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/suspeito4.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "E a mais assustadora.",
+   "sons": []
+  },
+  {
+   "fala": "Porque contra ela, não tem fuga.",
+   "sons": []
+  },
+  {
+   "fala": "Mas, se fosse só a cabeça da Rose… como o Talley, na prisão, sabia das regras antes de conhecê-la?",
+   "pausa_antes_s": 0.8,
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/14_cabine_prisao.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 1.0
+   }
+  },
+  {
+   "fala": "Paris, mil oitocentos e sessenta e dois.",
+   "sons": [
+    {
+     "em": null,
+     "som": "prova1.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -1.95,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/prova1.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/prova1.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.0,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "reais_prontos/duchenne_46.jpg",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "em": "dois",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.35
+  },
+  {
+   "fala": "Um médico chamado Duchenne encosta eletrodos no rosto de pessoas e liga a",
+   "cena": {
+    "imagem": "imagens/22_laboratorio_duchenne.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.4
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "corrente."
+  },
+  {
+   "fala": "O rosto obedece.",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_04.jpg",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A boca sobe."
+  },
+  {
+   "fala": "Sorri."
+  },
+  {
+   "fala": "Ele fotografou tudo.",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_43.jpg",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "As fotos existem até hoje."
+  },
+  {
+   "fala": "E é difícil olhar pra elas."
+  },
+  {
+   "fala": "Ele descobriu uma coisa: o sorriso de verdade não está na boca.",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_15.jpg",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Está nos olhos."
+  },
+  {
+   "fala": "Um músculo em volta do olho que a gente"
+  },
+  {
+   "fala": "não controla."
+  },
+  {
+   "fala": "Quando a alegria é real, ele contrai sozinho.",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_16.jpg",
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Quando o sorriso é falso, os olhos ficam parados."
+  },
+  {
+   "fala": "O nome disso hoje é sorriso de Duchenne.",
+   "cena": {
+    "tipo": "texto",
+    "texto": "SORRISO DE DUCHENNE\no músculo em volta do olho",
+    "estilo": "maquina",
+    "vermelho": "DUCHENNE",
+    "cps": 40,
+    "falada": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   },
+   "sem_legenda": true
+  },
+  {
+   "fala": "Agora olha de novo pro sorriso de Sorria.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_fim.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 2.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C08_espelho.mp4",
+     "zoom": [
+      1.03,
+      1.07
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.6
+  },
+  {
+   "fala": "A boca sorri."
+  },
+  {
+   "fala": "Os olhos estão mortos."
+  },
+  {
+   "fala": "É o sorriso de quem não está sentindo nada."
+  },
+  {
+   "fala": "De um rosto sendo usado por outra coisa.",
+   "cena": {
+    "imagem": "imagens/55_sorriso_parede.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "vela": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Alemanha, mil setecentos e setenta e quatro.",
+   "sons": [
+    {
+     "em": null,
+     "som": "prova2.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -1.95,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/prova2.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/prova2.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.0,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "reais_prontos/werther_00.jpg",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "em": "quatro",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.35
+  },
+  {
+   "fala": "Goethe publica um romance sobre um jovem que tira a própria vida."
+  },
+  {
+   "fala": "Pouco depois, rapazes começam a imitar o personagem.",
+   "cena": {
+    "imagem": "reais_prontos/werther_36.jpg",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A se vestir como ele."
+  },
+  {
+   "fala": "E o livro é proibido em vários lugares."
+  },
+  {
+   "fala": "Duzentos anos depois, em mil novecentos e setenta e quatro, um pesquisador chamado David Phillips dá um nome a isso:",
+   "cena": {
+    "imagem": "reais_prontos/werther_15.jpg",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "efeito Werther."
+  },
+  {
+   "fala": "Quando uma morte assim é muito vista, outras vêm depois.",
+   "cena": {
+    "imagem": "imagens/12_corredor_hospital.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Nos dias seguintes."
+  },
+  {
+   "fala": "Às vezes nas semanas."
+  },
+  {
+   "fala": "A ciência chama de contágio.",
+   "cena": {
+    "video": "clipes/C02b_polaroids.mp4",
+    "zoom": [
+     1.03,
+     1.07
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "É real."
+  },
+  {
+   "fala": "É por isso que jornais têm regras pra noticiar.",
+   "cena": {
+    "imagem": "imagens/13_arquivo_policia.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.35
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E é por isso que eu nunca vou te mostrar como."
+  },
+  {
+   "fala": "Sorria não inventou a regra principal dele.",
+   "cena": {
+    "imagem": "imagens/52_sorriso_ficha.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Só deu um rosto pra ela."
+  },
+  {
+   "fala": "Papua-Nova Guiné, anos cinquenta.",
+   "sons": [
+    {
+     "em": null,
+     "som": "prova3.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -1.95,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/prova3.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/prova3.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 2.0,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "neblina": 0.5
+     },
+     "em": "cinquenta",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.35
+  },
+  {
+   "fala": "No povo Fore, as pessoas começam a tremer."
+  },
+  {
+   "fala": "Perdem o equilíbrio."
+  },
+  {
+   "fala": "E, no meio da"
+  },
+  {
+   "fala": "doença, têm crises de riso que não conseguem parar."
+  },
+  {
+   "fala": "Chamavam de kuru.",
+   "cena": {
+    "tipo": "texto",
+    "texto": "KURU · \"a doença do riso\"\npovo Fore · Papua-Nova Guiné",
+    "estilo": "maquina",
+    "vermelho": "KURU",
+    "cps": 40,
+    "falada": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   },
+   "sem_legenda": true
+  },
+  {
+   "fala": "Os de fora apelidaram de \"doença do riso\".",
+   "sem_legenda": true
+  },
+  {
+   "fala": "No pior momento, morriam cerca de duzentas pessoas por ano.",
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Quase duas mil e setecentas no total."
+  },
+  {
+   "fala": "Dois médicos foram atrás da causa.",
+   "cena": {
+    "imagem": "imagens/22_laboratorio_duchenne.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.4
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Um deles, Carleton Gajdusek, ganhou o Prêmio Nobel por isso."
+  },
+  {
+   "fala": "A resposta: a doença passava nos rituais de luto.",
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A família, por respeito, comia o corpo de quem morreu."
+  },
+  {
+   "fala": "E a doença"
+  },
+  {
+   "fala": "passava do morto para o vivo."
+  },
+  {
+   "fala": "E ela não aparecia logo.",
+   "cena": {
+    "imagem": "imagens/03_regua_sete_dias.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Ficava escondida dentro da pessoa."
+  },
+  {
+   "fala": "Dez anos."
+  },
+  {
+   "fala": "Vinte."
+  },
+  {
+   "fala": "Às vezes mais de quarenta."
+  },
+  {
+   "fala": "O ritual foi proibido no fim dos anos cinquenta.",
+   "cena": {
+    "imagem": "imagens/13_arquivo_policia.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.35
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "As mortes caíram."
+  },
+  {
+   "fala": "Mas continuaram por meio século."
+  },
+  {
+   "fala": "O último caso conhecido morreu em dois mil e nove."
+  },
+  {
+   "fala": "Uma doença que passa do morto para quem está perto.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Que faz rir."
+  },
+  {
+   "fala": "E que espera."
+  },
+  {
+   "fala": "Se você ainda não viu os dois filmes, pausa aqui.",
+   "sons": [
+    {
+     "em": null,
+     "som": "spoiler.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -1.15,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/spoiler.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/spoiler.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 1.2,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 1.55,
+   "sem_legenda": true
+  },
+  {
+   "fala": "No fim do primeiro, a Rose volta sozinha pra casa abandonada onde a mãe morreu.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_casa.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 4.05,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C10_casa.mp4",
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 4.4
+  },
+  {
+   "fala": "Ela acha que, se ninguém estiver perto,"
+  },
+  {
+   "fala": "ninguém vai ver, e a corrente acaba nela."
+  },
+  {
+   "fala": "A coisa aparece como a mãe.",
+   "cena": {
+    "video": "clipes/C12_parede.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E diz em voz alta o que a Rose nunca contou: ela podia ter salvado a mãe."
+  },
+  {
+   "fala": "E escolheu não"
+  },
+  {
+   "fala": "salvar."
+  },
+  {
+   "fala": "A Rose luta.",
+   "cena": {
+    "imagem": "imagens/18_casa_infancia.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.4
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Põe fogo na coisa."
+  },
+  {
+   "fala": "Foge."
+  },
+  {
+   "fala": "Corre pro apartamento do Joel e conta tudo."
+  },
+  {
+   "fala": "E o Joel sorri.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_fluorescente_tenso",
+     "volume_db": -20,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 6.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/53_sorriso_espelho.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Ela nunca saiu da casa."
+  },
+  {
+   "fala": "A coisa tira o próprio rosto.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_forma",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -8.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_forma.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_forma.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 8.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C09_bocas.mp4",
+     "zoom": [
+      1.03,
+      1.07
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 8.6
+  },
+  {
+   "fala": "Por baixo, não tem pele."
+  },
+  {
+   "fala": "Tem bocas."
+  },
+  {
+   "fala": "Várias."
+  },
+  {
+   "fala": "Todas sorrindo."
+  },
+  {
+   "fala": "E entra na Rose.",
+   "cena": {
+    "imagem": "imagens/16_gravura_garganta_parasita.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O Joel tinha seguido o celular dela até a casa.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_olhos",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -2.3,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_olhos.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_olhos.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 2.35,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/18_casa_infancia.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "atmos": {
+      "neblina": 0.4
+     },
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.7
+  },
+  {
+   "fala": "Ele entra."
+  },
+  {
+   "fala": "E vê."
+  },
+  {
+   "fala": "A Rose morre na frente dele.",
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Sorrindo."
+  },
+  {
+   "fala": "O segundo filme começa seis dias depois.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_palco",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -7.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_palco.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_palco.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 7.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C05a_palco.mp4",
+     "zoom": [
+      1.02,
+      1.06
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 7.6
+  },
+  {
+   "fala": "Com o Joel."
+  },
+  {
+   "fala": "Ele tenta passar a coisa adiante e falha."
+  },
+  {
+   "fala": "E a corrente pula pra"
+  },
+  {
+   "fala": "um estranho que estava ali por acaso."
+  },
+  {
+   "fala": "Ela chega na Skye Riley.",
+   "cena": {
+    "imagem": "imagens/19_palco_pop.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Uma cantora pop voltando aos palcos."
+  },
+  {
+   "fala": "O enfermeiro Morris tem um plano: parar o coração dela e reanimar.",
+   "cena": {
+    "imagem": "imagens/12_corredor_hospital.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Se o parasita precisa de um corpo vivo, talvez morra"
+  },
+  {
+   "fala": "junto."
+  },
+  {
+   "fala": "Não dá certo."
+  },
+  {
+   "fala": "A coisa diz que a Skye não está mais no controle.",
+   "cena": {
+    "video": "clipes/C04a_corredor.mp4",
+    "zoom": [
+     1.03,
+     1.07
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E a Skye acorda no palco.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_palco2",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -6.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_palco2.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_palco2.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 6.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "video": "clipes/C05b_palco.mp4",
+     "zoom": [
+      1.03,
+      1.07
+     ],
+     "congelar": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 6.6
+  },
+  {
+   "fala": "Na estreia da turnê."
+  },
+  {
+   "fala": "Na frente de milhares de pessoas."
+  },
+  {
+   "fala": "E sorri."
+  },
+  {
+   "fala": "O primeiro filme termina com uma testemunha.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O segundo termina com milhares."
+  },
+  {
+   "fala": "Quatro suspeitos.",
+   "sons": [
+    {
+     "em": null,
+     "som": "placar.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -0.95,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/placar.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/placar.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 1.0,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 1.35
+  },
+  {
+   "fala": "Um de cada vez."
+  },
+  {
+   "fala": "O kuru prova que existe uma coisa que passa do morto pro vivo e faz rir.",
+   "cena": {
+    "imagem": "imagens/20_montanhas_papua_nova_guine.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "neblina": 0.5
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Mas o kuru não escolhe.",
+   "cena": {
+    "video": "identidade/pecas/checklist3.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "checklist3.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/checklist3.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "Ele não sabe quem",
+   "sons": []
+  },
+  {
+   "fala": "você é.",
+   "sons": []
+  },
+  {
+   "fala": "Não usa o rosto da sua mãe.",
+   "sons": []
+  },
+  {
+   "fala": "A coisa de Sorria sabe o seu nome.",
+   "sons": []
+  },
+  {
+   "fala": "A doença cai.",
+   "sons": []
+  },
+  {
+   "fala": "A culpa explica as visões.",
+   "pausa_antes_s": 5.85,
+   "sons": [
+    {
+     "em": null,
+     "som": "placar_d1.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -4.45,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/placar_d1.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/placar_d1.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 4.5,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ]
+  },
+  {
+   "fala": "Mas não explica o Talley.",
+   "cena": {
+    "imagem": "imagens/14_cabine_prisao.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Ele conhecia as regras antes de conhecer a Rose."
+  },
+  {
+   "fala": "Não explica os arquivos da polícia: uma fila de mortes, todas iguais, por anos, em pessoas que nunca se viram.",
+   "cena": {
+    "imagem": "imagens/13_arquivo_policia.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.35
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E não explica o Morris, que rastreou a coisa por conta própria desde a morte do irmão.",
+   "cena": {
+    "imagem": "imagens/12_corredor_hospital.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Trauma não deixa rastro em arquivo.",
+   "cena": {
+    "video": "identidade/pecas/checklist4.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "checklist4.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/checklist4.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "A culpa é a comida.",
+   "sons": []
+  },
+  {
+   "fala": "Não é a coisa.",
+   "sons": []
+  },
+  {
+   "fala": "Sobram dois.",
+   "pausa_antes_s": 5.65,
+   "sons": [
+    {
+     "em": null,
+     "som": "placar_d2.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -4.45,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/placar_d2.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/placar_d2.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 4.5,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ]
+  },
+  {
+   "fala": "E eles parecem a mesma coisa."
+  },
+  {
+   "fala": "A corrente tem regra: passe adiante.",
+   "cena": {
+    "imagem": "imagens/15_corrente_de_cartas.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O parasita tem fome.",
+   "cena": {
+    "imagem": "imagens/17_muitas_bocas.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O que decide é uma pergunta só: por que alguém precisa assistir?",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "foco": [
+     [
+      0.55,
+      0.48
+     ],
+     [
+      0.56,
+      0.45
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Se fosse uma corrente, bastava saber.",
+   "cena": {
+    "video": "clipes/C02a_polaroids.mp4",
+    "zoom": [
+     1.04,
+     1.08
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Como a carta que você recebe, como o cachorro que manda espalhar a palavra."
+  },
+  {
+   "fala": "Mas em Sorria, saber não basta.",
+   "cena": {
+    "imagem": "imagens/11_consultorio_vazio.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A Rose sabia de tudo."
+  },
+  {
+   "fala": "E não pegou de quem contou."
+  },
+  {
+   "fala": "Pegou de quem ela viu morrer.",
+   "cena": {
+    "imagem": "imagens/45_polaroid_sorriso.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A coisa precisa de uma morte na frente de alguém.",
+   "cena": {
+    "video": "identidade/pecas/checklist1.mp4",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "tipo_cartao": true,
+    "congelar": true,
+    "sem_look": true,
+    "entrada": "fundir",
+    "duracao_entrada": 0.4
+   },
+   "sons": [
+    {
+     "em": null,
+     "som": "checklist1.mp4.som",
+     "volume_db": -10,
+     "depois": false,
+     "atraso": 0.0,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/checklist1.mp4.som.wav"
+    }
+   ]
+  },
+  {
+   "fala": "E existe um ser vivo que faz exatamente isso.",
+   "sons": []
+  },
+  {
+   "fala": "Na floresta tropical existe um fungo chamado Ophiocordyceps.",
+   "pausa_antes_s": 0.8,
+   "cena": {
+    "imagem": "reais_prontos/fungo_04.jpg",
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 1.0
+   }
+  },
+  {
+   "fala": "Ele infecta formigas.",
+   "cena": {
+    "imagem": "reais_prontos/fungo_01.jpg",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Por dias, a formiga parece normal.",
+   "cena": {
+    "video": "clipes/C03a_formiga.mp4",
+    "zoom": [
+     1.02,
+     1.06
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Mas o fungo está crescendo dentro dela."
+  },
+  {
+   "fala": "Então ela muda.",
+   "cena": {
+    "video": "clipes/C03b_formiga.mp4",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Sai do ninho."
+  },
+  {
+   "fala": "Sobe numa planta, sozinha."
+  },
+  {
+   "fala": "Morde uma folha e trava ali.",
+   "cena": {
+    "imagem": "reais_prontos/fungo_06.jpg",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E morre."
+  },
+  {
+   "fala": "E do corpo dela cresce um talo."
+  },
+  {
+   "fala": "Que solta os esporos em cima das outras formigas que passam por baixo."
+  },
+  {
+   "fala": "A formiga não morre em qualquer lugar.",
+   "cena": {
+    "imagem": "reais_prontos/fungo_08.jpg",
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Ela morre no lugar certo."
+  },
+  {
+   "fala": "Onde as outras vão ver… e vão pegar.",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep06_riacho",
+     "volume_db": -22,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 7.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/21_formiga_floresta.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O veredito: a coisa de Sorria é um parasita.",
+   "sons": [
+    {
+     "em": null,
+     "som": "veredito.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -5.95,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/veredito.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/veredito.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 6.0,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "../../painel/cenarios/abrigo_16x9.png",
+     "vigia": true,
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "foco": [
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.57,
+       0.48
+      ]
+     ],
+     "em": "parasita",
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 6.35
+  },
+  {
+   "fala": "A corrente é só o jeito que ele tem de se reproduzir.",
+   "sons": [
+    {
+     "em": null,
+     "som": "s_rose_joel",
+     "volume_db": 0,
+     "depois": false,
+     "atraso": -6.2,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/filmes_prontos/s_rose_joel.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_rose_joel.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 6.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/52_sorriso_ficha.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 6.6
+  },
+  {
+   "fala": "Por que uma semana?",
+   "sons": [
+    {
+     "em": null,
+     "som": "placar_d3.mp4.som",
+     "volume_db": -9,
+     "depois": false,
+     "atraso": -4.45,
+     "arquivo": "/home/user/jogo/video/episodios/cinema03-sorria/identidade/pecas/placar_d3.mp4.som.wav"
+    }
+   ],
+   "cenas": [
+    {
+     "video": "identidade/pecas/placar_d3.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "tipo_cartao": true,
+     "congelar": true,
+     "sem_look": true,
+     "antecipar": 4.5,
+     "antecipar_fixo": true,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 4.85
+  },
+  {
+   "fala": "É o tempo que o parasita leva pra crescer por dentro.",
+   "cena": {
+    "imagem": "imagens/03_regua_sete_dias.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Como o fungo."
+  },
+  {
+   "fala": "Como o kuru, que esperava."
+  },
+  {
+   "fala": "Por que ele mostra o que você esconde?",
+   "cena": {
+    "imagem": "imagens/04_gravador_cassete.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Porque é disso que ele come."
+  },
+  {
+   "fala": "O Talley disse: ele se alimenta de trauma.",
+   "cena": {
+    "imagem": "imagens/14_cabine_prisao.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "atmos": {
+     "poeira": 0.3
+    },
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Quanto"
+  },
+  {
+   "fala": "mais dói, mais ele cresce."
+  },
+  {
+   "fala": "Por que o sorriso?",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_14.jpg",
+    "zoom": [
+     1.04,
+     1.1
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Porque não é a pessoa sorrindo."
+  },
+  {
+   "fala": "É ele usando o rosto dela.",
+   "cena": {
+    "video": "clipes/C08_espelho.mp4",
+    "zoom": [
+     1.04,
+     1.08
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A boca mexe."
+  },
+  {
+   "fala": "O olho não."
+  },
+  {
+   "fala": "O sorriso de",
+   "cena": {
+    "imagem": "reais_prontos/duchenne_41.jpg",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Duchenne, ao contrário."
+  },
+  {
+   "fala": "Por que alguém precisa ver?",
+   "sons": [
+    {
+     "em": null,
+     "som": "ep09_sn_sussurro_fantasma",
+     "volume_db": -21,
+     "depois": false,
+     "atraso": 0.0,
+     "ate": 4.0,
+     "saida": 2.0,
+     "entrada": 1.2,
+     "_il": true
+    }
+   ],
+   "cena": {
+    "imagem": "imagens/10_estadio_beisebol.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Porque o trauma de quem vê é a porta."
+  },
+  {
+   "fala": "É o esporo caindo.",
+   "cena": {
+    "imagem": "reais_prontos/fungo_05.jpg",
+    "zoom": [
+     1.04,
+     1.1
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E por que no segundo filme ele foi mais cruel?",
+   "cena": {
+    "imagem": "imagens/19_palco_pop.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O próprio diretor disse que, ali, a coisa estava mais selvagem."
+  },
+  {
+   "fala": "Porque um parasita que sobreviveu aprende.",
+   "cena": {
+    "video": "clipes/C05a_palco.mp4",
+    "zoom": [
+     1.04,
+     1.08
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Da Rose ele pulou pra uma pessoa."
+  },
+  {
+   "fala": "Da Skye… ele subiu na folha mais alta que",
+   "cena": {
+    "imagem": "imagens/19_palco_pop.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "existe."
+  },
+  {
+   "fala": "Um palco.",
+   "cena": {
+    "video": "clipes/C05b_palco.mp4",
+    "zoom": [
+     1.04,
+     1.08
+    ],
+    "congelar": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Com milhares embaixo."
+  },
+  {
+   "fala": "O primeiro filme era sobre uma mulher.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "O segundo é sobre uma epidemia."
+  },
+  {
+   "fala": "O diretor diz que não vai explicar a criatura.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "Que dar nome tira os dentes dela."
+  },
+  {
+   "fala": "Eu acho que ela não precisa de nome."
+  },
+  {
+   "fala": "Ela já tem um jeito de viver.",
+   "cena": {
+    "imagem": "reais_prontos/fungo_01.jpg",
+    "zoom": [
+     1.04,
+     1.1
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E ele é antigo como a floresta."
+  },
+  {
+   "fala": "Mas tem uma parte dessa história que não é filme.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "foco": [
+     [
+      0.55,
+      0.48
+     ],
+     [
+      0.56,
+      0.45
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "A parte da ciência."
+  },
+  {
+   "fala": "O contágio existe."
+  },
+  {
+   "fala": "Se você está passando por algo pesado, ou se viu alguma coisa que não sai da sua cabeça, fala com alguém."
+  },
+  {
+   "fala": "Agora."
+  },
+  {
+   "fala": "No Brasil, o CVV atende vinte e quatro horas, de graça, pelo cento e oitenta e oito.",
+   "cena": {
+    "tipo": "texto",
+    "texto": "CVV · 188\nligação gratuita · 24 horas · cvv.org.br",
+    "estilo": "maquina",
+    "vermelho": "188",
+    "cps": 40,
+    "falada": true,
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   },
+   "sem_legenda": true
+  },
+  {
+   "fala": "O contrário do que essa coisa quer… é você não ficar sozinho.",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E me conta nos comentários: qual suspeito você escolheria?",
+   "cena": {
+    "imagem": "../../painel/cenarios/abrigo_16x9.png",
+    "vigia": true,
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "foco": [
+     [
+      0.55,
+      0.5
+     ],
+     [
+      0.57,
+      0.48
+     ]
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "E que filme eu abro no próximo arquivo?"
+  },
+  {
+   "fala": "Boa noite."
+  },
+  {
+   "fala": "E se alguém sorrir pra você no caminho pra casa…",
+   "cena": {
+    "imagem": "imagens/53_sorriso_espelho.png",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "entrada": "fundir",
+    "duracao_entrada": 1.0,
+    "antecipar": 0.25
+   }
+  },
+  {
+   "fala": "olha nos olhos.",
+   "cenas": [
+    {
+     "video": "filmes_prontos/s_fim.mp4",
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "congelar": true,
+     "antecipar": 2.25,
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    },
+    {
+     "imagem": "imagens/45_polaroid_sorriso.png",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "entrada": "fundir",
+     "duracao_entrada": 1.0
+    }
+   ],
+   "pausa_antes_s": 2.6
+  }
+ ]
+}
