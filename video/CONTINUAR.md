@@ -268,3 +268,9 @@ para o usuário baixar — não basta salvar no repositório.
 
 ## Motor de animação local (01/12)
 `painel/ferramentas/animar.py` (rembg + LaMa + efeitos). Usuário: gostou do **corredor que acende** e do **personagem respirando**; o **andando** "não tão bom", mas pode usar no Junji Ito. Melhorar o andar depois (passo mais natural, sem fundo borrado).
+
+## Estado (01/12, 13h40 UTC)
+- **Junji Ito (15/12):** PRONTO e entregue (11 partes, legenda, 3 capas, publicacao/YOUTUBE.md).
+- **Sorria (18/12):** PRONTO e entregue (4 partes, legenda, 3 capas, publicacao/YOUTUBE.md). Polaroid de fundo verde corrigida.
+- Lição: a máquina reinicia quando a sessão fica parada e mata o que roda em segundo plano — render longo só com acompanhamento ativo; disco ~15 GB livres (render longo usa crf 21 e apaga as partes).
+- Próximos: Palhaços (22/12), 29/12 (Espíritos Obscuros/bruxas), Frau Perchta (01/01).

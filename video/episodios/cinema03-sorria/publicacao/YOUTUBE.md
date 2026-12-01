@@ -1,6 +1,6 @@
 # O QUE É A CRIATURA? #3 — Sorria — pacote de publicação (rascunho, 01/12) — sai dia 18/12, 18h
 
-Vídeo final: `O_Que_E_A_Criatura_03_Sorria_1080p.mp4` (fora do git), ~18:40.
+Vídeo final: `O_Que_E_A_Criatura_03_Sorria_1080p.mp4` (fora do git), ~18:20.
 Capítulos: conferir no vídeo final (os tempos abaixo saem do plano da montagem).
 
 ## Título (escolher)
@@ -18,7 +18,7 @@ O filme nunca diz o que é a coisa que sorri. O diretor se recusa a explicar: di
 
 🕯️ No arquivo nº 3 do Vigia: as sete pistas de Sorria (2022) e Sorria 2 (2024), quatro suspeitos — a corrente, o parasita, a morte que ri e a culpa — três provas de fora do filme (o sorriso falso de Duchenne, o efeito Werther e o kuru, a "doença do riso") e o veredito. A resposta vive no meio da floresta.
 
-⚠️ Spoiler dos dois filmes a partir de 11:27. Quem não viu pode pular para o julgamento em 13:33.
+⚠️ Spoiler dos dois filmes a partir de 11:27. Quem não viu pode pular para o julgamento em 13:30.
 
 💬 Me conta nos comentários: qual suspeito você escolheria? E que filme eu abro no próximo arquivo?
 
