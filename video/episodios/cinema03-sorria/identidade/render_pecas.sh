@@ -8,6 +8,7 @@ for n in 1 2 3 4; do jobs_+=("teoria pecas/teoria$n.mp4 $n" "suspeito pecas/susp
 for n in 1 3 4; do jobs_+=("checklist pecas/checklist$n.mp4 $n"); done
 for n in 1 2 3; do jobs_+=("prova pecas/prova$n.mp4 $n"); done
 for j in "${jobs_[@]}"; do
+  [ -f "$(echo $j | cut -d" " -f2).util" ] && { echo "ok (já feita) $j"; continue; }
   while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 2; done
   python3 prontuario.py $j > /tmp/claude-0/sorria/peca_$(echo $j | cut -d' ' -f2 | tr / _).log 2>&1 && echo "ok $j" || echo "FALHOU $j" &
 done
