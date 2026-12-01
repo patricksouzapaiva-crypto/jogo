@@ -265,3 +265,6 @@ para o usuário baixar — não basta salvar no repositório.
 
 ## Calendário (usuário, 30/11): terças e sextas, 18h
 15/12 Junji Ito · 18/12 Sorria · 22/12 Palhaços · 25/12 Krampus (pronto) · 29/12 Espíritos Obscuros ou bruxas · 01/01 Frau Perchta (a bruxa das noites rudes, continuação do Krampus)
+
+## Motor de animação local (01/12)
+`painel/ferramentas/animar.py` (rembg + LaMa + efeitos). Usuário: gostou do **corredor que acende** e do **personagem respirando**; o **andando** "não tão bom", mas pode usar no Junji Ito. Melhorar o andar depois (passo mais natural, sem fundo borrado).
