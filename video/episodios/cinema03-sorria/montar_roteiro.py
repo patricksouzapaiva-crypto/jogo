@@ -383,7 +383,7 @@ for n, txt in enumerate(("Pista um.", "Pista dois.", "Pista três.", "Pista quat
 C(I("A Laura viu o professor"), il("consultorio_vazio", (0.5, 0.5)))
 C(I("A Rose viu a Laura morrer."), il("polaroid_sorriso", (0.45, 0.4), "lado"))
 C(I("Não basta saber da história."), clipe("C02a_polaroids"))
-fala_filme(I("Quando a Rose e o policial Joel"), "p_arquivos"); C(I("Quando a Rose e o policial Joel"), il("arquivo_policia"))
+C(I("Quando a Rose e o policial Joel"), filme("p_arquivos"))  # 01/12: trecho MUDO roda sob a narração (antes: pausa muda com só a trilha, "parece erro")
 C(I("Uma pessoa viu outra morrer."), il("regua_sete_dias", (0.5, 0.5), "entrar"))
 C(I("Uma corrente que vai pra trás"), clipe("C02b_polaroids"))
 fala_filme(I("A Rose vê um paciente"), "p_carl"); C(I("A Rose vê um paciente"), il("consultorio_vazio", (0.4, 0.55), "entrar"))
@@ -393,7 +393,7 @@ C(I("A coisa veste rostos."), il("polaroid_sorriso", (0.5, 0.42), "entrar"))
 C(I("A própria mãe."), il("casa_infancia", (0.5, 0.45)))
 C(I("No segundo filme, a melhor amiga"), il("palco_pop", (0.5, 0.5)))
 C(I("Aparece como alguém em quem"), clipe("C09_bocas"))
-fala_filme(I("A Rose esconde uma coisa"), "p_mae"); C(I("A Rose esconde uma coisa"), il("casa_infancia", (0.55, 0.45), "entrar"))
+C(I("A Rose esconde uma coisa"), filme("p_mae"))  # 01/12: trecho MUDO roda sob a narração (antes: pausa muda com só a trilha, "parece erro")
 C(I("No segundo filme, a cantora Skye"), clipe("C05a_palco"))
 C(I("A coisa sempre acha a ferida."), il("gravador_cassete", (0.5, 0.5), "entrar"))
 fala_filme(I("Na prisão, um homem"), "p_talley"); C(I("Na prisão, um homem"), il("cabine_prisao", (0.5, 0.45), "entrar"))
@@ -424,7 +424,7 @@ C(I("E existe uma história ainda mais estranha."), il("montanhas_papua_nova_gui
 C(I("Ela existiu."), il("montanhas_papua_nova_guine", (0.6, 0.5), "entrar"))
 sob(I("Se Sorria é uma doença"), f"{PC}suspeito3.mp4", ate=I("A quarta resposta"), segurar=0.8)
 # ================================================================ SUSPEITO 4 — A CULPA
-k = I("A quarta resposta"); peca_falada(k, f"{PC}teoria4.mp4"); fala_filme(k, "s_carro"); C(k, il("casa_infancia", (0.5, 0.5), "lado_esq"))
+k = I("A quarta resposta"); peca_falada(k, f"{PC}teoria4.mp4"); C(k, filme("s_carro"))  # 01/12: trecho MUDO roda sob a narração (antes: pausa muda com só a trilha, "parece erro")
 C(I("Ela nunca superou"), il("gravador_cassete", (0.45, 0.45), "lado"))
 C(I("Olha as pistas de novo."), vigia((1.0, 1.05)))
 C(I("O paciente estava dormindo."), clipe("C11_consultorio", (1.03, 1.07)))
@@ -433,7 +433,7 @@ C(I("Talvez a coisa nunca"), il("sorriso_espelho", (0.5, 0.45), "entrar"))
 sob(I("É a resposta mais triste."), f"{PC}suspeito4.mp4", ate=I("Mas, se fosse só a cabeça"), segurar=0.8)
 C(I("Mas, se fosse só a cabeça"), il("cabine_prisao", (0.45, 0.5), "lado"))
 # ================================================================ A CIÊNCIA — DUCHENNE
-k = I("Paris, mil oitocentos"); peca_falada(k, f"{PC}prova1.mp4", entra=2.0); C(k, real("duchenne_46", (1.0, 1.06)))
+k = I("Paris, mil oitocentos"); peca_falada(k, f"{PC}prova1.mp4", entra=4.0); C(k, real("duchenne_46", (1.0, 1.06)))
 C(I("Um médico chamado Duchenne"), il("laboratorio_duchenne", (0.5, 0.5), "entrar"))
 C(I("O rosto obedece."), real("duchenne_04", (1.0, 1.08)))
 C(I("Ele fotografou tudo."), real("duchenne_43", (1.0, 1.06)))
@@ -444,7 +444,7 @@ k = I("O nome disso hoje"); C(k, tabua("SORRISO DE DUCHENNE\no músculo em volta
 fala_filme(I("Agora olha de novo"), "s_fim"); C(I("Agora olha de novo"), clipe("C08_espelho", (1.03, 1.07)))
 C(I("De um rosto sendo usado"), il("sorriso_parede", (0.5, 0.5), "lado"))
 # ================================================================ A CIÊNCIA — WERTHER
-k = I("Alemanha, mil setecentos"); peca_falada(k, f"{PC}prova2.mp4", entra=2.0); C(k, real("werther_00", (1.0, 1.06)))
+k = I("Alemanha, mil setecentos"); peca_falada(k, f"{PC}prova2.mp4", entra=4.0); C(k, real("werther_00", (1.0, 1.06)))
 C(I("Pouco depois, rapazes"), real("werther_36", (1.0, 1.06)))
 C(I("Duzentos anos depois"), real("werther_15", (1.0, 1.06)))
 C(I("Quando uma morte assim"), il("corredor_hospital", (0.5, 0.5), "sair"))
@@ -452,7 +452,7 @@ C(I("A ciência chama de contágio."), clipe("C02b_polaroids", (1.03, 1.07)))
 C(I("É por isso que jornais"), il("arquivo_policia", (0.5, 0.5), "lado"))
 C(I("Sorria não inventou"), il("sorriso_ficha", (0.5, 0.5), "lado"))
 # ================================================================ O CASO REAL — KURU
-k = I("Papua-Nova Guiné, anos cinquenta."); peca_falada(k, f"{PC}prova3.mp4", entra=2.0)
+k = I("Papua-Nova Guiné, anos cinquenta."); peca_falada(k, f"{PC}prova3.mp4", entra=4.0)
 C(k, il("montanhas_papua_nova_guine", (0.5, 0.45), "entrar"))
 k = I("Chamavam de kuru."); C(k, tabua("KURU · \"a doença do riso\"\npovo Fore · Papua-Nova Guiné", "KURU")); falada(k, k + 1)
 C(I("No pior momento"), il("montanhas_papua_nova_guine", (0.4, 0.5), "lado_esq"))
@@ -463,7 +463,7 @@ C(I("O ritual foi proibido"), il("arquivo_policia", (0.45, 0.45), "entrar"))
 C(I("Uma doença que passa do morto"), vigia((1.0, 1.05)))
 # ================================================================ SPOILER
 k = I("Se você ainda não viu os dois filmes"); peca_falada(k, f"{PC}spoiler.mp4", entra=1.2); falada(k)
-fala_filme(I("No fim do primeiro, a Rose volta"), "s_casa"); C(I("No fim do primeiro, a Rose volta"), clipe("C10_casa"))
+C(I("No fim do primeiro, a Rose volta"), filme("s_casa"), (clipe("C10_casa"), "abandonada"))  # 01/12: trecho MUDO roda sob a narração (antes: pausa muda com só a trilha, "parece erro")
 C(I("A coisa aparece como a mãe."), clipe("C12_parede"))
 C(I("A Rose luta."), il("casa_infancia", (0.5, 0.5), "entrar"))
 C(I("E o Joel sorri."), il("sorriso_espelho", (0.5, 0.5), "lado"))
@@ -769,8 +769,20 @@ def camera_3d():
         if "_c3d" not in c:
             continue
         p = c.pop("_c3d")
-        if __import__("os").environ.get("SEM_3D"):        # teste rápido: fica a imagem parada com zoom leve
-            c["zoom"] = [1.0, 1.06]; continue
+        # 01/12 (usuário: "sempre que a imagem se movimenta cria borrões tipo chiado… cortando elas, como se fosse
+        # embaçado"; "borrado nas fotos do canto direito"): a câmera 3D por profundidade rasga as bordas. Agora o
+        # movimento é 2D limpo (zoom e deslize suaves na imagem inteira), nada de inventar pixel.
+        if not __import__("os").environ.get("COM_3D"):
+            fx, fy = p["foco"]; mv = p["mov"]
+            if mv == "entrar":
+                c["zoom"] = [1.0, 1.09]; c["foco"] = [[0.5, 0.5], [fx, fy]]
+            elif mv == "sair":
+                c["zoom"] = [1.09, 1.0]; c["foco"] = [[fx, fy], [0.5, 0.5]]
+            elif mv == "lado":
+                c["zoom"] = [1.08, 1.08]; c["foco"] = [[0.42, fy], [0.58, fy]]
+            else:
+                c["zoom"] = [1.08, 1.08]; c["foco"] = [[0.58, fy], [0.42, fy]]
+            continue
         fim = inicios[k + 1][0] if k + 1 < len(inicios) else t + 20   # a última cena segue por baixo da vinheta falada
         dur = round(max(4.0, fim - t) + 2.5, 1)
         chave = hashlib.md5(json.dumps([c["imagem"], p], sort_keys=True).encode()).hexdigest()[:10]

@@ -5,8 +5,8 @@ cd "$(dirname "$0")"; mkdir -p previas
 R=../../painel/ferramentas/revisar.py
 export PAINEL_SEM_RIFE=1
 SAI=previas/O_Que_E_A_Criatura_03_Sorria_1080p.mp4
-until grep -q FIM /tmp/claude-0/sorria/pecas.log; do sleep 30; done
-grep FALHOU /tmp/claude-0/sorria/pecas.log && { echo "PEÇA FALHOU"; exit 1; }
+until grep -q FIM ${PECAS_LOG:-/tmp/claude-0/sorria/pecas.log}; do sleep 30; done
+grep FALHOU ${PECAS_LOG:-/tmp/claude-0/sorria/pecas.log} && { echo "PEÇA FALHOU"; exit 1; }
 python3 montar_roteiro.py || exit 1
 python3 $R roteiro || echo "!! revisão do roteiro apontou problemas (ver acima)"
 python3 ../../painel/gerar.py roteiro.json $SAI || exit 1

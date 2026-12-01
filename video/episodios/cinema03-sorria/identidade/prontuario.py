@@ -149,7 +149,10 @@ def sorriso_caneta(x, y, tam):
 
 # ------------------------------------------------------------------ ABERTURA
 def abertura(saida, num="3", filme="Sorria"):
-    DUR = 9.2
+    # 01/12 (usuário): "caneta desnecessária", "carimbo não pega na folha", "rápido demais e escuro demais" —
+    # sem caneta (o sorriso vaza na foto sozinho), o carimbo desce devagar e cobre a tinta, tudo 40% mais lento e mais claro
+    LENTO = 1.4
+    DUR = 9.2 * LENTO
     mesa, Mm = fundo("ID41_mesa_1.png")
     fech = carregar("ID50_pasta_fechada_1.png"); aber = Image.open(CAM / "ID50_pasta_aberta_1.png").convert("RGBA")
     pol0 = Image.open(CAM / "ID45_polaroid_1.png").convert("RGBA"); pol1 = Image.open(CAM / "ID45_polaroid_sorriso_1.png").convert("RGBA").resize(pol0.size)
@@ -157,7 +160,11 @@ def abertura(saida, num="3", filme="Sorria"):
     stamp = carimbo_img([f"ARQUIVO Nº {num}"], 620, 150)
     aw, ah = aber.size; ea = 1500 / aw; ef = ea * ah / fech.shape[0]
     pw, ph = pol0.size; ep = 0.40 * ah * ea / ph
-    cache = {}; som = Sons()
+    cache = {}
+
+    class SonsL(Sons):       # o quadro anda em tempo "lento": os sons voltam para o tempo real
+        def __call__(self, t, t0, nome, db): Sons.__call__(self, t * LENTO, t0 * LENTO, nome, db)
+    som = SonsL()
 
     def pasta(ps):        # a pasta aberta com o carimbo na aba esquerda (ps = tinta)
         k = round(ps, 2)
@@ -169,9 +176,7 @@ def abertura(saida, num="3", filme="Sorria"):
     def polaroid(pr):     # o sorriso vermelho aparece da esquerda p/ a direita, seguindo a caneta
         k = round(pr, 2)
         if k not in pc:
-            m = Image.new("L", pol0.size, 0); ImageDraw.Draw(m).rectangle((0, 0, int(pw * (0.25 + 0.55 * pr)) if pr > 0 else 0, ph), fill=255)
-            from PIL import ImageFilter
-            m = m.filter(ImageFilter.GaussianBlur(14)); img = Image.composite(pol1, pol0, m) if pr > 0 else pol0
+            img = Image.blend(pol0, pol1, pr) if pr > 0 else pol0   # sem caneta: o sorriso vaza na foto
             pc[k] = de_pil(img)
         return pc[k]
     tit = Image.new("RGBA", (1800, 420), (0, 0, 0, 0)); tc = {}
@@ -187,7 +192,8 @@ def abertura(saida, num="3", filme="Sorria"):
         return tc[k]
 
     def quadro(t):
-        z = 1.08 - 0.06 * ease(lin(t, 0, DUR)); C = mat_cam(960, 520, z, 0.4 * math.sin(t * 0.35))
+        t = t / LENTO
+        z = 1.08 - 0.06 * ease(lin(t, 0, DUR / LENTO)); C = mat_cam(960, 520, z, 0.4 * math.sin(t * 0.35))
         tela = np.zeros((H, W, 3), np.float32); por(tela, mesa, C @ Mm)
         som(t, 0.0, "ep09_fluorescente", -14)
         u = eout(lin(t, 0.1, 0.9)); som(t, 0.15, "ep09_papel", -12)
@@ -204,24 +210,22 @@ def abertura(saida, num="3", filme="Sorria"):
             Mp = mat_obj(cx + aw * ea * 0.25, cy + 10 - (1 - cai) * 120, ep * (1 + 0.15 * (1 - cai)), 4 - 6 * (1 - cai), pw, ph)
             pr = ease(lin(t, 2.9, 1.5))
             por(tela, polaroid(pr), C @ Mp, alfa=min(1, cai * 3), sombra=1, z=0.25 * (1 - cai) + 0.04)
-            if 2.6 < t < 4.8:      # a caneta passa desenhando
-                som(t, 2.9, "ep08_pincel", -14)
-                px = cx + aw * ea * 0.25 - pw * ep * 0.32 + pw * ep * 0.62 * pr
-                py = cy - ph * ep * 0.12 + 30 * math.sin(pr * math.pi)
-                Mc = mat_obj(px + 330, py - 260, 0.55, -38, can.shape[1], can.shape[0])
-                por(tela, can, C @ Mc, alfa=min(lin(t, 2.6, 0.3), 1 - lin(t, 4.5, 0.3)), sombra=1, z=0.2)
-        desce = lin(t, 4.6, 0.45); sobe = lin(t, 5.3, 0.5)
-        if 4.3 < t < 6.0:
+        desce = lin(t, 4.5, 0.55); sobe = lin(t, 5.45, 0.55)
+        if 4.3 < t < 6.1:          # o carimbo desce, aperta EM CIMA da tinta (mesmo centro e ângulo) e sobe
             som(t, 5.0, "ep08_carimbo", -5)
             alvo = Ma @ np.array([aw * 0.25, ah * 0.32, 1], np.float32)
-            y = alvo[1] - 600 + 600 * ease(desce) - 700 * ease(sobe)
-            por(tela, car, C @ mat_obj(alvo[0], y, 0.62, 0, car.shape[1], car.shape[0]), sombra=1, z=0.5 * (1 - ease(desce)) + 0.06)
+            ec = 620 * ea * 1.08 / car.shape[1]
+            y = alvo[1] - 650 * (1 - ease(desce)) - 750 * ease(sobe)
+            aperta = 0.04 * math.sin(math.pi * lin(t, 4.95, 0.2))
+            por(tela, car, C @ mat_obj(alvo[0], y, ec * (1 + 0.25 * (1 - ease(desce)) - aperta), -9.5, car.shape[1], car.shape[0]),
+                sombra=1, z=0.5 * (1 - ease(desce)) + 0.5 * ease(sobe) + 0.03)
         p1 = lin(t, 6.0, 1.0); p2 = lin(t, 6.9, 0.9)
         if t > 6.0:
             som(t, 6.0, "tecla", -14); som(t, 6.4, "tecla", -14); som(t, 6.8, "tecla", -15); som(t, 7.3, "tecla", -14)
             som(t, 6.0, "ep09_sn_gongo_cinema", -14)
-            tela *= 1 - 0.6 * lin(t, 5.9, 0.6)
+            tela *= 1 - 0.3 * lin(t, 5.9, 0.6)
             por(tela, titulo(p1, p2), mat_obj(960, 860, 1.0, 0, 1800, 420))
+        tela *= 1.3                                     # mais claro (era escuro demais)
         return tela, (960, 520, z, 0)
     renderizar(saida, DUR, quadro, som)
 
@@ -271,8 +275,7 @@ def pista(saida, num, frase):
         por(tela, papel(ps, pt, pc), C @ Mb, sombra=1, z=0.25 * (1 - u) + 0.05)
         if 4.3 < t < 5.8:
             pnt = Mb @ np.array([bw * 0.80, bh * 0.86, 1], np.float32)
-            por(tela, can, C @ mat_obj(pnt[0] + 300, pnt[1] - 240, 0.5, -40, can.shape[1], can.shape[0]),
-                alfa=min(lin(t, 4.3, 0.3), 1 - lin(t, 5.5, 0.3)), sombra=1, z=0.2)
+            pass   # 01/12: sem caneta (usuário: "a caneta é desnecessária")
         return tela, (960, 540, z, 0)
     renderizar(saida, DUR, quadro, som)
 
@@ -369,8 +372,7 @@ def checklist(saida, nome, marcas, apresentacao=False):
         k = sum(1 for x in range(n) if t > tempos[x] - 0.3) - 1
         if 0 <= k < n and t < tempos[-1] + 0.6 and marcas[k] is not None:   # a caneta acompanha a marca
             pnt = Mt @ np.array([bw * 0.085, bh * LINHAS_Y[k], 1], np.float32)
-            por(tela, can, C @ mat_obj(pnt[0] + 330, pnt[1] - 250, 0.5, -38, can.shape[1], can.shape[0]),
-                alfa=min(lin(t, tempos[0] - 0.3, 0.3), 1 - lin(t, tempos[-1] + 0.3, 0.3)), sombra=1, z=0.2)
+            pass   # 01/12: sem caneta (usuário: "a caneta é desnecessária")
         return tela, (960, 540, z, 0)
     renderizar(saida, DUR, quadro, som)
 
