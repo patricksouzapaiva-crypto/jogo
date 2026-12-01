@@ -11,6 +11,13 @@ Efeitos (lista em JSON ou na linha de comando):
   piscar    a luz da região falha (lâmpada, lanterna, vela)
   neblina   neblina rasteira que anda (sobre a imagem toda ou na caixa)
   tremor    tremor nervoso (quase imperceptível) — medo
+  sujeito   PERSONAGEM/OBJETO recortado sozinho (rembg) e o fundo atrás dele refeito (LaMa, ONNX): ele "respira"
+            parado (modo 'parado') ou ANDA devagar pela cena (modo 'andar', com passo e balanço); a caixa diz onde ele está
+            ex.: "sujeito:0.3,0.2,0.6,1:andar,0.12" (anda 12% da largura para a direita; negativo = esquerda)
+  luzes     acha SOZINHO as luzes da imagem (lâmpadas, janelas acesas, velas) e faz elas falharem ('piscar') ou
+            ACENDEREM no meio do plano ('acender'), com brilho em volta. ex.: "luzes:0,0,1,1:acender"
+Modelos (grátis, rodam no processador): rembg isnet-general-use (~180 MB) e LaMa ONNX (~200 MB, Carve/LaMa-ONNX, em
+~/.cache/modelos/lama_fp32.onnx).
 Uso:
   python3 animar.py IMAGEM SAIDA.mp4 --dur 8 --efeito "fluxo:x0,y0,x1,y1:dx,dy" --efeito "piscar:x0,y0,x1,y1" ...
   (ex.: --efeito "esticar:0.4,0.1,0.75,0.6:0.08" --efeito "neblina:0,0.6,1,1" --zoom 1.0,1.05)"""
@@ -42,11 +49,78 @@ def preparar(img):
     return img[y0:y0 + H, x0:x0 + W].astype(np.float32) / 255
 
 
+LAMA = None
+
+
+def lama(img, m):
+    """preenche a região m (0/1) da imagem img (float BGR 0..1) com o LaMa, num recorte em volta da máscara"""
+    global LAMA
+    import onnxruntime as ort, os
+    if LAMA is None:
+        LAMA = ort.InferenceSession(os.path.expanduser("~/.cache/modelos/lama_fp32.onnx"), providers=["CPUExecutionProvider"])
+    ys, xs = np.where(m > 0.5)
+    if len(xs) == 0: return img
+    pad = int(0.25 * max(xs.max() - xs.min(), ys.max() - ys.min())) + 40
+    x0, x1 = max(0, xs.min() - pad), min(W, xs.max() + pad); y0, y1 = max(0, ys.min() - pad), min(H, ys.max() + pad)
+    rec = img[y0:y1, x0:x1]; mr = m[y0:y1, x0:x1]
+    a = cv2.resize(rec, (512, 512))[..., ::-1].transpose(2, 0, 1)[None].astype(np.float32)
+    b = (cv2.resize(mr, (512, 512)) > 0.5).astype(np.float32)[None, None]
+    o = LAMA.run(None, {"image": a, "mask": b})[0][0].transpose(1, 2, 0)[..., ::-1]
+    o = o / 255 if o.max() > 2 else o
+    o = cv2.resize(np.clip(o, 0, 1).astype(np.float32), (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+    mm = cv2.GaussianBlur(mr, (0, 0), 3)[..., None]
+    out = img.copy(); out[y0:y1, x0:x1] = rec * (1 - mm) + o * mm
+    return out
+
+
+def recortar_sujeito(img, caixa):
+    """alfa (0..1) do personagem/objeto principal dentro da caixa (rembg isnet)"""
+    from rembg import remove, new_session
+    from PIL import Image
+    mx, my = 0.15 * (caixa[2] - caixa[0]), 0.15 * (caixa[3] - caixa[1])   # folga: a caixa não pode cortar a cabeça
+    caixa = (max(0, caixa[0] - mx), max(0, caixa[1] - my), min(1, caixa[2] + mx), min(1, caixa[3] + my))
+    x0, y0, x1, y1 = [int(v) for v in (caixa[0] * W, caixa[1] * H, caixa[2] * W, caixa[3] * H)]
+    rec = (img[y0:y1, x0:x1, ::-1] * 255).astype(np.uint8)
+    a = np.asarray(remove(Image.fromarray(rec), session=new_session("isnet-general-use"), only_mask=True)).astype(np.float32) / 255
+    al = np.zeros((H, W), np.float32); al[y0:y1, x0:x1] = a
+    n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0.5).astype(np.uint8))
+    if n > 1:                                   # só o maior pedaço (o personagem), sem sujeira
+        maior = st[1:, cv2.CC_STAT_AREA].max()     # o personagem e as partes dele (cabeça, mão) — tira só a sujeira
+        ok = np.isin(lab, [k for k in range(1, n) if st[k, cv2.CC_STAT_AREA] > 0.02 * maior]).astype(np.uint8)
+        al *= cv2.dilate(ok, np.ones((9, 9))).astype(np.float32)
+    return al
+
+
+def achar_luzes(img, caixa, limiar=0.985):
+    """máscara das fontes de luz: os pontos mais claros da imagem (lâmpada, janela acesa, chama), com halo"""
+    g = cv2.cvtColor((img * 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+    g = cv2.GaussianBlur(g, (0, 0), 3) * mascara(caixa, 0.0)
+    lim = max(0.82, np.quantile(g, limiar))
+    m = (g >= lim).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    keep = np.zeros((H, W), np.float32)
+    for k in range(1, n):
+        if 30 < st[k, cv2.CC_STAT_AREA] < 0.08 * W * H: keep[lab == k] = 1
+    nucleo = cv2.GaussianBlur(keep, (0, 0), 6); halo = cv2.GaussianBlur(keep, (0, 0), 60)
+    return np.clip(nucleo, 0, 1), np.clip(halo / max(1e-6, halo.max()), 0, 1)
+
+
 class Animador:
     def __init__(self, img, efeitos, dur, zoom=(1.0, 1.05), foco=(0.5, 0.5)):
         self.img = preparar(img); self.ef = efeitos; self.dur = dur; self.zoom = zoom; self.foco = foco
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); self.xx, self.yy = xx, yy
         self.cache = {}
+        self.suj = []
+        for e in efeitos:
+            if e["tipo"] == "sujeito":            # recorta, refaz o fundo e guarda o personagem como camada
+                al = recortar_sujeito(self.img, e["caixa"])
+                e["rgba"] = np.dstack([self.img, al]); self.suj.append(e)
+                buraco = cv2.dilate((al > 0.04).astype(np.uint8), np.ones((31, 31))).astype(np.float32)   # folga: nada do original fica de "fantasma"
+                self.img = lama(self.img, buraco)
+            elif e["tipo"] == "luzes":
+                e["nucleo"], e["halo"] = achar_luzes(self.img, e["caixa"])
+                if e.get("modo") == "acender":       # a imagem começa com as luzes APAGADAS
+                    e["base_apagada"] = self.img * 0.5 * (1 - 0.85 * e["nucleo"][..., None]) * (1 - 0.4 * e["halo"][..., None])
         for k, e in enumerate(efeitos):
             e["m"] = mascara(e["caixa"], e.get("borda", 0.06))
             e["n1"] = ruido(H, W, 90, 11 + k); e["n2"] = ruido(H, W, 90, 23 + k)
@@ -86,11 +160,48 @@ class Animador:
                 nevoa = np.maximum(nevoa, m * np.clip(cv2.resize(n, (W, H)) * 0.5 + 0.35, 0, 1) * 0.45 * f)
             elif tipo == "tremor":
                 mx += m * 1.2 * f * math.sin(t * 37); my += m * 1.0 * f * math.cos(t * 41)
+            elif tipo == "luzes":
+                pass                                  # aplicado depois do remap (abaixo)
         # câmera: empurrão lento por cima de tudo
         z = self.zoom[0] + (self.zoom[1] - self.zoom[0]) * (0.5 - 0.5 * math.cos(math.pi * p))
         fx, fy = self.foco[0] * W, self.foco[1] * H
         mapx = fx + (self.xx - fx) / z + mx; mapy = fy + (self.yy - fy) / z + my
-        out = cv2.remap(self.img, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        base = self.img
+        for e in self.ef:
+            if e["tipo"] == "luzes" and e.get("modo") == "acender":   # acende aos 35% do plano (com 2 falhas antes)
+                ta = 0.35 * self.dur; k = 1.0 if t > ta + 0.5 else (0.0 if t < ta else (1.0 if int((t - ta) * 14) % 3 else 0.2))
+                base = e["base_apagada"] * (1 - k) + self.img * k
+        out = cv2.remap(base, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        for e in self.ef:
+            if e["tipo"] == "luzes":
+                ciclo = (t * 1.0) % 3.3
+                if e.get("modo") == "acender":
+                    ta = 0.35 * self.dur; k = 0.0 if t < ta else min(1.0, (t - ta) / 0.6)
+                else:
+                    k = 0.25 if (0.20 < ciclo < 0.27 or 0.40 < ciclo < 0.46 or 2.0 < ciclo < 2.05) else 1.0
+                k *= 1 + 0.05 * math.sin(t * 47)
+                halo = cv2.remap(e["halo"], mapx, mapy, cv2.INTER_LINEAR)
+                out = out + halo[..., None] * 0.22 * k * e.get("forca", 1.0)        # o brilho em volta
+                if e.get("modo") != "acender":
+                    nuc = cv2.remap(e["nucleo"], mapx, mapy, cv2.INTER_LINEAR)
+                    out = out * (1 - (1 - k) * 0.7 * nuc[..., None])
+        for e in self.suj:                    # o personagem por cima do fundo refeito
+            modo = e.get("modo", "parado"); x0, y0, x1, y1 = e["caixa"]
+            pe = ((x0 + x1) / 2 * W, y1 * H)    # o ponto dos pés (âncora)
+            if modo == "andar":
+                desl = e.get("quanto", 0.1) * W * p; passo = abs(math.sin(math.pi * t * 1.7))
+                tx, ty = desl, -5 * passo; ang = 1.2 * math.sin(math.pi * t * 1.7); esc = 1.0 + 0.004 * passo
+            else:
+                tx, ty = 0.6 * math.sin(t * 0.7), 0.0; ang = 0.35 * math.sin(t * 0.9); esc = 1.0 + 0.007 * math.sin(2 * math.pi * t / 3.4)
+            M = cv2.getRotationMatrix2D(pe, ang, 1.0); M[1] = M[1] * 1.0
+            A = np.vstack([M, [0, 0, 1]]) @ np.array([[1, 0, 0], [0, esc, pe[1] * (1 - esc)], [0, 0, 1]], np.float32)
+            A[0, 2] += tx; A[1, 2] += ty
+            cam = np.array([[1 / z, 0, fx - fx / z], [0, 1 / z, fy - fy / z], [0, 0, 1]], np.float32)   # mapa da câmera
+            Mfin = np.linalg.inv(cam) @ A                 # tela ← personagem
+            camada = cv2.warpAffine(e["rgba"], Mfin[:2], (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+            al = camada[..., 3:4]
+            sombra = cv2.GaussianBlur(al[..., 0], (0, 0), 12)[..., None] * 0.25
+            out = out * (1 - sombra); out = out * (1 - al) + camada[..., :3] * al
         out = out * luz[..., None]
         if nevoa.any():
             out = out * (1 - nevoa[..., None]) + 0.78 * nevoa[..., None]
@@ -108,9 +219,14 @@ class Animador:
 def ler_efeito(s):
     partes = s.split(":"); tipo = partes[0]
     e = {"tipo": tipo, "caixa": tuple(float(x) for x in partes[1].split(",")) if len(partes) > 1 else (0, 0, 1, 1)}
+    if tipo in ("sujeito", "luzes") and len(partes) > 2:
+        op = partes[2].split(","); e["modo"] = op[0]
+        if len(op) > 1: e["quanto"] = float(op[1])
+        return e
     if len(partes) > 2:
         v = [float(x) for x in partes[2].split(",")]
         if tipo == "fluxo": e["dir"] = (v[0], v[1]) if len(v) > 1 else (0, -1)
+        elif tipo in ("sujeito", "luzes"): pass
         elif tipo == "esticar": e["quanto"] = v[0]
         else: e["forca"] = v[0]
     return e
