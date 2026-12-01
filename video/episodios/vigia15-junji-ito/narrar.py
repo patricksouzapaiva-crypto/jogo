@@ -10,13 +10,13 @@ import numpy as np
 AQUI = Path(__file__).parent
 N = Path(os.environ.get("JI_TMP", "/tmp/claude-0/ji")) / "narracao"; N.mkdir(parents=True, exist_ok=True)
 FERR = AQUI.parents[1] / "painel" / "ferramentas" / "narrar_fluxo.py"
-BLOCOS = {"b1_abertura": ["## GANCHO", "## VIGIA", "## QUEM É JUNJI ITO"],
-          "b2_janela": ["## 1. A JANELA"],
-          "b3_montanha": ["## 2. A MONTANHA"],
-          "b4_outras": ["## 3. AS OUTRAS", "## O QUE ELE TEM MEDO"],
-          "b5_tomie1": ["## 4. A OBSESSÃO", "### A PRIMEIRA MORTE", "### AS REGRAS"],
-          "b6_tomie2": ["### O RIM", "### A FOTOGRAFIA", "### O PINTOR", "### ATÉ ONDE VAI"],
-          "b7_fecho": ["### O QUE É A TOMIE", "## FECHO"]}
+BLOCOS = {"b1_abertura": ["## GANCHO", "## ABERTURA", "## O MENINO DO TÚNEL"],   # v6 (01/12)
+          "b2_pesadelo": ["## O RESTO DO PESADELO"],
+          "b3_janela": ["## A JANELA DO VIZINHO"],
+          "b4_tomie1": ["## QUEM NÃO VAI EMBORA", "## TOMIE: A MENINA"],
+          "b5_tomie2": ["### A VOLTA"],
+          "b6_regras": ["## AS REGRAS DA TOMIE"],
+          "b7_fecho": ["## FECHO"]}
 NUM = {"1": "um", "2": "dois", "3": "três", "4": "quatro", "5": "cinco", "6": "seis", "7": "sete"}
 
 

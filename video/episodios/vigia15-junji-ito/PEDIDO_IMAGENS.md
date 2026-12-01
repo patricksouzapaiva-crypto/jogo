@@ -1,88 +1,62 @@
-# O Vigia #15 — Junji Ito: pedido de imagens e clipes (Gemini / Nano Banana Pro / Flow)
+# Junji Ito (roteiro v6, 01/12) — PEDIDO DE IMAGENS NOVAS (N01–N18)
 
-O vídeo tem ~22 min, então preciso de bastante imagem: ~60 imagens + 6 clipes. Todas **ilustrações nossas**, no clima
-dos mangás de terror (preto e branco, nanquim, hachura), **sem copiar quadros do Junji Ito** e **sem rosto humano**
-(gente só de costas, em silhueta, sombra ou cortada pelo quadro). 16:9, sem texto escrito.
-Suba numa pasta do Drive `junji_ito/`, com o nome = código (ex.: `J07_janela_vizinha.png`). Se der, 2 versões das que
-estão com ⭐ (são as que aparecem mais tempo na tela).
+**Por que:** as ilustrações atuais são quase todas o mesmo plano (cenário amplo, escuro e vazio). As novas são
+**momentos da história** (alguém fazendo algo), **closes** (mãos, boca, olho, objeto) e a **Tomie** com rosto. O
+usuário liberou rostos aqui porque o estilo mangá em nanquim não fica com aspecto de IA.
 
-**Eu mesmo busco:** capas oficiais dos mangás e 3–4 quadros curtos (citação), a gravura da rokurokubi (Sekien, domínio
-público), paisagem de Gifu, bancada de protético, cartazes dos filmes de Tomie.
+**Formato:** 16:9 (1920×1080 ou maior), PNG. Nome do arquivo = o código + nome (ex.: `N09_tomie_retrato.png`).
+Subir na pasta `junji_ito` do Drive.
 
-**Prefixo para colar antes de cada prompt:**
-```
-Black and white Japanese horror manga illustration, detailed ink linework, dense cross-hatching and screentone shading, high contrast, clean precise lines, unsettling stillness, cinematic 16:9 composition, no text, no speech bubbles, no visible human faces —
-```
+**Estilo (colar no começo de TODO prompt):**
+> Black and white Japanese horror manga illustration, hand-inked with a dip pen, dense cross-hatching and fine line
+> shading, screentone dots, high contrast pure black and white, no gray gradients, no color, slightly unsettling
+> realism in the anatomy, drawn on paper with visible ink texture, 1990s horror manga style, cinematic 16:9 composition.
 
-## A. Identidade do episódio (abertura e cartões de capítulo)
-- **J01 ⭐ A mesa do Vigia:** a wooden desk at night under a single lamp, a stack of old Japanese manga volumes with blank covers, an ink bottle, a dip pen, scattered loose manga pages with empty panel borders, deep shadows.
-- **J02 A página em branco (fundo dos cartões de capítulo):** a single old manga page lying flat, seen from above, empty panel borders drawn in ink, a few ink splatters, yellowed paper, high detail. (Eu escrevo o número e o título do capítulo dentro do quadro.)
-- **J03 A virada de página:** close-up of a hand-drawn manga page being turned in the dark, the next page still hidden in shadow, only fingers visible at the edge.
+**Negativo (se a ferramenta aceitar):**
+> color, photo, photorealistic, 3d render, CGI, smooth airbrush, glossy skin, anime cel shading, chibi, cute, text,
+> speech bubbles, watermark, signature, panel borders, blurry
 
-## B. O gancho e a janela do vizinho
-- **J04 ⭐ As duas casas:** two old Japanese houses built extremely close together at night, a narrow dark gap between them, one window lit warmly, facing a single dark window on the neighbor's wall just an arm's length away.
-- **J05 A janela escura:** a single dark window on an old plaster wall at night, behind the glass only blackness and the faint outline of a smile far too wide pressed against the glass.
-- **J06 A família de mudança:** a family seen from behind carrying cardboard moving boxes into a small old Japanese house in the afternoon, a boy carrying the smallest box.
-- **J07 ⭐ O quarto do menino:** a boy's small bedroom at night, futon on the floor, the curtain closed over the window, a thin strip of darkness visible between the curtain and the neighbor's wall outside.
-- **J08 ⭐ A janela vizinha:** seen from the boy's window, the neighbor's window at night with a figure pressed against the glass, wild messy hair, the face lost completely in black shadow, only the edge of an enormous grin catching the light.
-- **J09 A mão na cortina:** a child's hand gripping the edge of a curtain at night, about to pull it open, moonlight on the fingers.
-- **J10 A vara:** a long wooden pole reaching across the narrow gap between two windows at night, from the dark window toward the lit one.
-- **J11 ⭐ A casa se esticando:** the neighbor's house wall horribly stretched and bent like a long neck, the dark window pushed out into the air across the gap, reaching toward the boy's window, impossible architecture.
-- **J12 A rua das janelas:** a quiet residential street at night, houses packed tightly together, dozens of dark windows facing each other across narrow gaps.
+**Dicas para não ficar com cara de IA:**
+- Rostos: "drawn with fine ink lines, large dark eyes with detailed lashes, sharp jaw" e NUNCA "realistic skin".
+- Peça "visible pen strokes" e "imperfect hand-drawn lines".
+- Se vier cinza ou degradê, peça de novo com "only pure black ink on white paper".
 
-## C. Quem é Junji Ito
-- **J13 ⭐ O túnel do banheiro:** a narrow underground earthen tunnel, a single weak bulb at the far end above a small wooden toilet door, cave crickets clinging to the walls.
-- **J14 Os grilos:** extreme close-up of cave crickets with long legs and antennae clinging to a damp earthen wall, lit by a weak bulb.
+---
 
-## D. A montanha (O Enigma da Falha de Amigara)
-- **J15 A TV:** an old television set in a dark living room, on its screen a cracked mountainside after an earthquake, the glow of the screen on the floor.
-- **J16 A encosta desabada:** a mountainside collapsed after an earthquake, fallen earth and rocks, a sheer wall of bare rock exposed underneath.
-- **J17 ⭐ A parede de buracos:** a huge wall of rock covered with hundreds of holes, each one in the exact shape of a human body, arms and legs outstretched, all different sizes, perfectly dark inside.
-- **J18 ⭐ A multidão:** a crowd of people seen from behind at the foot of the mountain, all staring up at the wall of human-shaped holes.
-- **J19 A moça e o buraco:** a young woman seen from behind, small in front of the wall, pointing a flashlight into one human-shaped hole.
-- **J20 A roupa no chão:** a neat pile of folded clothes and shoes left on the rocks in front of a human-shaped hole.
-- **J21 ⭐ O sonho (gravura antiga):** an old ink woodblock-style illustration, ancient guards with spears pushing a condemned figure into a human-shaped hole in a mountain, seen from behind.
-- **J22 ⭐ Dentro do buraco:** inside a narrow rock tunnel that twists and narrows into darkness, the walls smooth as if shaped around a body.
-- **J23 A parede à noite:** the wall of holes at night lit by scattered flashlights, the crowd thinning out, fewer people each time.
-- **J24 O buraco dele:** a man seen from behind standing before one hole that matches his silhouette exactly, his flashlight hanging at his side.
-- **J25 ⭐ O outro lado:** the other side of the mountain, long twisted holes coming out of the rock, distorted and stretched, darkness inside, something pale and impossibly long barely visible deep inside one of them.
+| Código | Entra em | Prompt (depois do estilo) |
+|---|---|---|
+| **N01** `menino_cortina_manha` | Gancho: a parede esticada vista de dentro | Inside a small Japanese bedroom in the morning, a teenage boy seen from behind is pulling open the curtain; through the window, across a narrow gap, the neighbor house wall is grotesquely stretched and bent toward his window, its single window almost touching his glass; morning light with long harsh shadows |
+| **N02** `cabelos_chao_sala` | Gancho: a promessa da Tomie | Long straight black hair spreading across the wooden floor of an empty Japanese classroom like living tendrils, flowing in from outside the frame between the desks, late afternoon light through the windows |
+| **N03** `menino_lanterna_tunel` | Infância: o túnel do banheiro | A small boy in pajamas seen from behind holding a flashlight at the entrance of a narrow earthen underground tunnel; at the far end a small wooden toilet door; long thin cave crickets on the walls; the flashlight beam is the only light |
+| **N04** `olho_fresta` | Infância: o medo de ser observado | Extreme close-up of a single huge human eye peering through a thin crack in an old wooden wall, detailed iris and lashes, the rest pitch black |
+| **N05** `bancada_protetico` | Infância: o protético | A dental technician's workbench at night under a single desk lamp: rows of plaster dentures and dental molds, small tools, and underneath them a scattered stack of horror manga drawing pages with sketches of monsters |
+| **N06** `vara_vidro_dentro` | Janela: a vara | View from inside a dark bedroom: through the window glass, the tip of a long thin pole crosses the narrow gap from the neighbor's window and touches the glass; the neighbor's window is pitch black with a faint wide smile shape inside |
+| **N07** `maos_vao` | Janela: as mãos que não alcançam | Two thin female hands with long nails stretching out of a dark window across a narrow gap between two old houses, fingers spread, reaching for the window on the other side and falling just a few centimeters short; night |
+| **N08** `caixao_chuva` | Ponte p/ a Tomie: o funeral | A wooden coffin being lowered into a grave in the rain, surrounded by black umbrellas seen from above, Japanese cemetery stones, heavy diagonal rain lines |
+| **N09** `tomie_retrato` | "O nome dela é Tomie." (e no fecho) | Portrait of a beautiful Japanese high school girl with very long straight black hair, sailor school uniform, a small beauty mark under her left eye, a faint cold smile, large dark eyes looking straight at the viewer, elegant and menacing, detailed fine ink lines on the face |
+| **N10** `funeral_escolar` | Tomie: o funeral | A school funeral altar: a framed photograph of a long-haired schoolgirl among white chrysanthemums and incense; students in uniforms seen from behind with heads bowed; one girl in front clutching her skirt |
+| **N11** `penhasco_excursao` | Tomie: a queda | The edge of a mountain cliff at dusk during a school trip; a teenage boy in uniform on his knees looking down in horror; a hair ribbon carried away by the wind over the drop |
+| **N12** `mochilas_embrulhos` | Tomie: os 42 pedaços | A row of school backpacks on the dark forest floor at night, each with a small bundle wrapped in cloth on top, flashlights lying on the ground, shadows of students' legs walking away (no gore) |
+| **N13** `embrulho_ponte` | Tomie: o coração no rio | Close-up of a schoolgirl's trembling hands dropping a small wrapped bundle from the railing of a bridge at night into a dark river far below |
+| **N14** `tomie_porta_sala` | Tomie: "E a Tomie entra." | A Japanese classroom seen from the back: the sliding door is open and the long-haired schoolgirl with the beauty mark stands in the doorway, whole and smiling; all the students are frozen stiff at their desks, seen from behind |
+| **N15** `sussurro_professor` | Tomie: ela sussurra no professor | Side close-up: the lips of the long-haired schoolgirl almost touching the ear of a sweating middle-aged man in a suit and glasses who stares into nothing in terror |
+| **N16** `tomie_ponte` | Tomie: a Reiko vê ela na ponte | A bridge over a river at night under a single street lamp; a schoolgirl with very long black hair stands still at the railing looking down at the water, seen from behind; another girl in the foreground stops, frozen |
+| **N17** `coracao_praia` | Tomie: a última página | A human heart lying on wet sand on a beach at dawn, with tiny arms and strands of black hair growing out of it, sea foam around it, body horror but not bloody |
+| **N18** `tela_segundo_rosto` | Regras: o pintor Mori | A painting on an easel in a dark studio: the portrait of a long-haired young woman, and from inside her cheek a second smaller deformed face is bulging out of the canvas; paint brushes on the floor |
 
-## E. As outras
-- **J26 ⭐ A espiral:** a small old town seen from a hill, the smoke from a crematorium chimney rising in a perfect spiral into the sky.
-- **J27 O cabelo em espiral:** long black hair curling by itself into spirals on a wooden floor, seen from above, no face.
-- **J28 O caracol:** a giant snail shell on a school corridor floor, slime trail, the spiral pattern dominant.
-- **J29 ⭐ O peixe com pernas:** a dead fish walking on rusty metal insect-like legs on a wet asphalt street at night.
-- **J30 A invasão:** dozens of fish on metal legs crawling up a beach toward a town, seen from behind the crowd of fish.
-- **J31 ⭐ O longo sonho:** a hospital room at night, a bed with a sheet covering a shape that is much too long and too thin to be a person.
-- **J32 A fresta:** a dark corridor with a door slightly open, in the black gap a single eye shape (not a realistic face), watching.
+---
 
-## F. Tomie (a parte maior, o final)
-- **J33 ⭐ A sala vazia:** an empty Japanese school classroom at sunset, light coming in sideways, one desk with a vase of white flowers on it.
-- **J34 ⭐ A turma de luto:** a classroom seen from the back, students in uniforms seen only from behind, heads down, one empty desk with flowers.
-- **J35 O penhasco:** the edge of a cliff at dusk, a single school shoe lying in the grass near the edge.
-- **J36 ⭐ A porta da sala:** the classroom sliding door opening, in the corridor only the long shadow of a girl with very long straight black hair, no face visible.
-- **J37 A carteira ocupada:** the desk that had flowers, now the flowers gone and a girl's school bag hanging on the side, the chair pulled out.
-- **J38 ⭐ O cabelo vivo:** long black hair spread across a wooden floor, the strands moving like something alive, no head visible.
-- **J39 Os pedaços:** several school bags lying in different places (a riverbank, a garden, under a floor), each one closed, something dark seeping out.
-- **J40 A gota:** a single drop of blood on a white tiled floor, from which thin black hair-like roots are growing.
-- **J41 O corredor do hospital:** a hospital corridor at night, a metal door at the end, a strip of light underneath it.
-- **J42 ⭐ O tanque:** a glass tank in a dark hospital basement, murky water, the silhouette of a girl sitting inside, long hair floating, face hidden.
-- **J43 O porão depois:** the hospital basement after something happened: broken glass, overturned equipment, lab coats on the floor, no bodies visible.
-- **J44 ⭐ As fotos:** an old film camera on a table, developed photographs scattered, all turned face down, one curling at the corner.
-- **J45 O negativo:** a strip of film negatives held up to a lamp, the shapes on it distorted and wrong, impossible to read.
-- **J46 ⭐ O ateliê:** a painter's studio at night, a large canvas covered by a cloth, brushes on the floor, an empty model's chair.
-- **J47 O quadro rasgado:** the same canvas slashed, paint splattered, the palette knife on the floor.
-- **J48 A caixa de cabelo:** a locked wooden box on a desk in a dark study, long black hair spilling out from under the lid.
-- **J49 O saquê:** wooden sake barrels in a dark cellar, a single red drop falling from a tap.
-- **J50 ⭐ Muitas Tomies:** many identical girls with long black hair seen from behind, standing in a row down a long school corridor.
-- **J51 O fogo:** a small fire burning on the ground at night, black hair curling and disappearing in the flames.
-- **J52 ⭐ A sala de dia:** the same classroom in daylight, rows of empty desks, the desk without flowers now.
-- **J53 ⭐ A sombra no corredor (o fim):** the classroom door half open, in the corridor only the shadow of long hair on the floor.
+**Prioridade (se não der tempo de fazer todas):** N09, N14, N07, N06, N17, N01, N03, N12, N16.
+Essas são as que levam os momentos mais fortes do roteiro.
 
-## G. Clipes (Flow, 5–8 s) — animados a partir das imagens
-- **JV1:** J11 — the stretched wall slowly creaks forward, the dark window comes a little closer.
-- **JV2:** J08 — the figure behind the glass stays still; the grin slowly widens.
-- **JV3:** J38 — the black hair slowly crawls across the floor.
-- **JV4:** J17 — a flashlight beam passes over the human-shaped holes one by one.
-- **JV5:** J26 — the crematorium smoke turns slowly in its spiral.
-- **JV6:** J50 — the camera slides down the corridor past the identical girls; none of them moves.
+**Animação:** depois que chegarem, eu animo no nosso motor local, de graça. A ideia por imagem:
+- N02: o cabelo avançando.
+- N03: a lanterna tremendo.
+- N04: o olho piscando.
+- N07: os dedos esticando.
+- N09: um sorriso respirando.
+- N14: a Tomie parada, respirando.
+- N16: o cabelo ao vento.
+- N17: o coração pulsando.
+
+Não precisa pedir clipe pago.
