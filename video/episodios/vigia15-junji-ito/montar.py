@@ -174,7 +174,7 @@ def vigia(t0, pose, botao=False, dur=8.0):
         if botao and t > t0 + 1.0:
             if _botao is None:
                 b = Image.new("RGBA", (520, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
-                d.rounded_rectangle((0, 0, 519, 119), 22, fill=(204, 18, 18, 235)); d.text((260, 60), "INSCREVA-SE  🔔", font=ImageFont.truetype(FONTE, 58), fill=(255, 255, 255, 255), anchor="mm")
+                d.rounded_rectangle((0, 0, 519, 119), 22, fill=(204, 18, 18, 235)); d.text((260, 60), "INSCREVA-SE", font=ImageFont.truetype(FONTE, 58), fill=(255, 255, 255, 255), anchor="mm")
                 _botao = np.asarray(b).astype(np.float32)[..., [2, 1, 0, 3]] / 255
             k = suave((t - t0 - 1.0) / 0.4); bx, by = W // 2 - 260, int(H - 200 + (1 - k) * 80)
             reg2 = fundo[by:by + 120, bx:bx + 520]; ab = _botao[..., 3:4] * k
@@ -191,9 +191,14 @@ def il(t0, nome, z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, corte=False, dur=8.0, esc
     foto(t0, DRV / f"{nome}.png", z, c0, c1, tipo="nanquim", corte=corte, dur=dur, escuro=escuro)
 
 
+_USO_AN = {}
+
+
 def an(t0, nome, z=(1.0, 1.03), corte=False, escuro=1.0):
     """ilustração animada no motor local; se a animação não existir, a imagem parada com câmera"""
     arq = ANI / f"{nome}.mp4"; INFO.append((t0, nome))
+    _USO_AN[nome] = _USO_AN.get(nome, 0) + 1          # 01/12: o usuário mandou 2 versões de alguns clipes: alterna
+    if _USO_AN[nome] % 2 == 0 and (ANI / f"{nome}_b.mp4").exists(): arq = ANI / f"{nome}_b.mp4"
     if arq.exists(): video(t0, arq, tipo="nanquim", z=z, corte=corte, escuro=escuro, dur=10)
     else: il(t0, nome, (1.0, 1.08), corte=corte, escuro=escuro)
 
@@ -315,7 +320,7 @@ def montar():
     an(a(B5, "E a Reiko"), "N16_tomie_ponte", z=(1.0, 1.08))
     il(a(B5, "A Reiko corre"), "N16_tomie_ponte", (1.15, 1.35), (0.75, 0.5), (0.8, 0.5), dur=3)
     il(a(B5, "Ela e o Yamamoto decidem"), "sombra_porta_entreaberta", (1.0, 1.12))
-    il(a(B5, "E quem aparece e espanta"), "N09_tomie_retrato", (1.05, 1.2), corte=True)
+    an(a(B5, "E quem aparece e espanta"), "N09_tomie_retrato", z=(1.03, 1.08), corte=True)
     an(a(B5, "Depois disso a turma"), "corredor_silhuetas")
     il(a(B5, "A Reiko se muda"), "N13_embrulho_ponte", (1.1, 1.3), (0.5, 0.5), (0.5, 0.65), dur=6)
     an(M["mar_trouxe"] - 0.2, "N17_coracao_praia", z=(1.0, 1.1), corte=True)

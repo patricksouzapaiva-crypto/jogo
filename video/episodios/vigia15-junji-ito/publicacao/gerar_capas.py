@@ -1,7 +1,6 @@
 """Ep. 15 Junji Ito — capas 1280×720 (01/12). As ilustrações em nanquim do usuário + gancho em Anton (branco + vermelho).
-A: o sorriso na janela vizinha — "NÃO OLHE / PRA JANELA."
-B: as Tomies iguais no corredor — "ELA NÃO / MORRE."
-C: a muralha de buracos com formato de gente — "UM DELES / É SEU."
+v6: A a Tomie (N09) — "ELA NÃO / MORRE."; B as mãos no vão (N07) — "ELA QUER / ENTRAR.";
+C a Tomie na porta da sala (N14) — "NÓS MATAMOS / ELA."
 Uso: python3 gerar_capas.py → /tmp/claude-0/ji/capas/"""
 from pathlib import Path
 import numpy as np
@@ -34,8 +33,9 @@ def texto(im, linhas, x, y, tam, lado="esq"):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); im.alpha_composite(cam); return im
 
 
-for nome, arq, kw, linhas, lado in (("A_nao_olhe", "sorriso_janela_vizinha.png", dict(cx=0.72, zoom=1.35, cy=0.45, brilho=1.1), ["NÃO OLHE", "PRA JANELA."], "esq"),
-                                     ("B_nao_morre", "corredor_silhuetas.png", dict(cx=0.7, zoom=1.2, cy=0.5, brilho=1.1), ["ELA NÃO", "MORRE."], "esq"),
-                                     ("C_um_e_seu", "muralha_silhuetas_ocas.png", dict(cx=0.62, zoom=1.15, cy=0.45), ["UM DELES", "É SEU."], "esq")):
+# v6 (01/12): as imagens novas (a Tomie com rosto em nanquim, as mãos no vão, a Tomie na porta da sala)
+for nome, arq, kw, linhas, lado in (("A_nao_morre", "N09_tomie_retrato.png", dict(cx=0.40, zoom=1.2, cy=0.40, brilho=1.05), ["ELA NÃO", "MORRE."], "esq"),
+                                     ("B_quer_entrar", "N07_maos_vao.png", dict(cx=0.38, zoom=1.25, cy=0.5, brilho=1.1), ["ELA QUER", "ENTRAR."], "esq"),
+                                     ("C_nos_matamos", "N14_tomie_porta_sala.png", dict(cx=0.62, zoom=1.15, cy=0.45, brilho=1.05), ["NÓS MATAMOS", "ELA."], "esq")):
     im = texto(base(arq, lado=lado, **kw), linhas, 60, 190, 180, lado)
     im.convert("RGB").save(SAI / f"capa_{nome}.jpg", quality=93); print("ok", nome)
