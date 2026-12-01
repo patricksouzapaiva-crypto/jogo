@@ -63,7 +63,9 @@ def ler():
         if m:
             falas.append(f"Prova {NUM[m.group(1)]}. {m.group(2)}")
             l = m.group(3)
-        l = l.replace("*", "")
+        l = re.sub(r"⚠️\s*(\([^)]*\))?", "", l.replace("*", "")).strip()
+        if not l or l == "(pausa)":
+            continue
         falas.extend(frases(l))
     return falas, secoes, direcoes, som
 
