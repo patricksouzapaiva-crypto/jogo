@@ -59,8 +59,16 @@ def ilustracoes():
         cod, resto = f.stem.split("_", 1)
         shutil.copy(f, IM / f"{cod[1:]}_{resto}.png")
     for cod, nome in (("ID52_sorriso_ficha_1", "52_sorriso_ficha"), ("ID53_sorriso_espelho_1", "53_sorriso_espelho"),
-                      ("ID55_sorriso_parede_1", "55_sorriso_parede"), ("ID45_polaroid_sorriso_1", "45_polaroid_sorriso")):
+                      ("ID55_sorriso_parede_1", "55_sorriso_parede")):
         shutil.copy(DR / "id" / "arquivos" / f"{cod}.png", IM / f"{nome}.png")
+    # 01/12 (rascunho: a Polaroid entrou com o FUNDO VERDE): a Polaroid recortada (identidade/camadas) sobre a mesa de metal
+    mesa = Image.open(DR / "id" / "arquivos" / "ID41_mesa_1.png").convert("RGBA").resize((1920, 1080))
+    pol = Image.open(AQUI / "identidade" / "camadas" / "ID45_polaroid_sorriso_1.png").convert("RGBA")
+    e = 860 / pol.height; pol = pol.resize((int(pol.width * e), 860), Image.LANCZOS).rotate(-4, expand=True, resample=Image.BICUBIC)
+    sombra = Image.new("RGBA", pol.size, (0, 0, 0, 0)); sombra.paste((0, 0, 0, 170), mask=pol.split()[3])
+    x, y = (1920 - pol.width) // 2, (1080 - pol.height) // 2
+    mesa.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(16)), (x + 14, y + 18)); mesa.alpha_composite(pol, (x, y))
+    mesa.convert("RGB").save(IM / "45_polaroid_sorriso.png")
     print("ilustrações:", len(list(IM.glob("*.png"))))
 
 
