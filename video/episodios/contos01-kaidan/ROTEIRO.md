@@ -165,14 +165,13 @@ Uma noite, nas montanhas de Kai, eu me deitei na relva pra dormir, longe de qual
 `[K17: lenhador com machado e lanterna aparecendo na trilha; uma cabana com luz ao fundo, entre árvores]`
 Um lenhador passou e me acordou. Disse que aquele lugar era perigoso. Que havia coisas na montanha.
 E me ofereceu a casa dele pra passar a noite.
-Era uma cabana pobre, no meio das árvores. Lá dentro havia quatro pessoas, homens e mulheres, aquecendo as mãos no fogo.
+Era uma cabana pobre, no meio das árvores. Lá dentro, além dele, havia mais quatro pessoas, homens e mulheres, aquecendo as mãos no fogo.
 Foram muito gentis comigo. Me deram comida. Me deram um quarto.
 O dono da casa me contou que também tinha sido gente importante, um dia. Que tinha feito coisas de que se arrependia,
 e que agora vivia ali, longe de tudo, cumprindo uma penitência.
 Eu prometi que, naquela noite, rezaria por ele.
 Rezei. Fiquei muito tempo acordado, ouvindo a madeira estalar com o frio e um riacho correndo em algum lugar lá fora.
-`[K18: quarto de cabana à luz de lua; cinco corpos deitados em fila sobre esteiras, cobertos, SEM CABEÇA — mostrado com
-discrição: só os ombros sob as cobertas e o vazio onde deviam estar as cabeças]`
+`[K18: quarto de cabana à luz de lua; cinco corpos deitados em fila sobre esteiras, cobertos, SEM CABEÇA — mostrado com discrição: só os ombros sob as cobertas e o vazio onde deviam estar as cabeças]`
 No meio da noite, com sede, eu me levantei pra beber água.
 E, passando pela sala, eu vi os cinco deitados. Dormindo.
 E nenhum deles tinha cabeça.
@@ -240,8 +239,7 @@ Perguntou aonde eu ia. Eu não contei. Tinha prometido.
 Uma noite, os servos do templo me seguiram na chuva.
 E me encontraram sozinho, no cemitério dos Heike, tocando pros túmulos. Cercado de fogos-fátuos.
 Não havia salão. Não havia senhor nenhum. Só os mortos.
-`[K28: o sacerdote pincelando caracteres do sutra em todo o corpo do jovem cego — peito, costas, rosto, mãos;
-caracteres apenas como textura de pinceladas, ilegíveis e borrados]`
+`[K28: o sacerdote pincelando caracteres do sutra em todo o corpo do jovem cego — peito, costas, rosto, mãos; caracteres apenas como textura de pinceladas, ilegíveis e borrados]`
 O sacerdote disse que, se eu voltasse mais uma vez, eles me despedaçariam.
 Então, naquela noite, ele e um ajudante pintaram o sutra em todo o meu corpo. O peito, as costas, o rosto, as mãos,
 a planta dos pés.
