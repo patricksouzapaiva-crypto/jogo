@@ -10,9 +10,9 @@ A primeira pessoa e pequenas falas são adaptação nossa; os acontecimentos seg
 **Regras de narração:** voz baixa, quase confidencial, sem gritar nem nos sustos (o susto é dito MAIS baixo, não mais
 alto); frases curtas; reticências = respiro. Nada de "inscreva-se" no meio. Entre um conto e outro: 6–8 s só de chuva e
 trilha (o ouvinte que está dormindo não pode levar um tranco).
-**Vozes (teste antes de gravar tudo):** Vigia = Algenib (como sempre, mais baixo); mercador = Charon; Minokichi =
-Iapetus; Kwairyō = Algieba; Hōichi = Enceladus (sussurrada); o velho monge = Schedar. Alternativa se as vozes variarem
-demais para quem dorme: todos os contos numa voz só (Enceladus).
+**Voz (02/12, usuário: "não deixe as vozes ruins, ela tem que ter qualidade como a do Vigia"):** o episódio inteiro na
+voz do Vigia (Algenib), calma e baixa (a instrução de estilo é gravada antes e cortada, ver narrar.py). Os contos são em
+primeira pessoa: o Vigia conta "com as palavras de quem viu". As vozes de personagem ficam para os Shorts.
 
 **Títulos (opções):**
 1. **5 Contos de Fantasmas do Japão Antigo para Ouvir no Escuro (chuva e narração calma)** ← sugestão
@@ -36,7 +36,7 @@ Chamavam isso de hyakumonogatari. A noite das cem histórias. A cada conto, apag
 última se apagasse, alguma coisa viria se sentar com quem ainda estivesse acordado.
 Hoje eu acendi só cinco.
 `[K00b: cem velas num quarto de tatame, a maioria já apagada, fumaça subindo]`
-E quem vai contar não sou eu. São eles. As pessoas que viram.
+E eu vou contar do jeito que me contaram. Com as palavras de quem viu.
 Fecha os olhos, se quiser. Eu fico aqui, tomando conta da porta.
 
 ## 1. O ROSTO LISO (Mujina) — conta: o velho mercador
