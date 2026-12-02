@@ -63,7 +63,9 @@ def texto(im, linhas, lado, tam=200, y0=None, larg=0.46):
 
 CAPAS = [  # nome, trecho, momento, cx, cy, zoom, lado do texto, linhas, brilho  (cx=0 encosta a imagem à esquerda)
     ("A_nao_sorria", "p_close", 0.5, 0.41, 0.47, 1.05, "esq", ["NÃO SORRIA", "DE VOLTA."], 1.2),
-    ("B_nao_e_ela", "s_rose_joel", 0.8, 0.27, 0.42, 1.45, "esq", ["ISSO NÃO", "É ELA."], 1.35),
+    # 02/12 (usuário: "a capa B também, mude e melhore"): duas opções
+    ("B1_se_voce_viu", "s_olhos", 0.45, 0.27, 0.5, 1.15, "esq", ["SE VOCÊ VIU,", "JÁ ERA."], 1.1),
+    ("B2_nao_e_ela", "s_boca", 0.65, 0.375, 0.45, 1.6, "esq", ["ISSO NÃO", "É ELA."], 1.45),
     # 02/12 (usuário: "a capa 3 não gostei, quero algo melhor"): no lugar do Carl, duas opções mais fortes
     ("C1_o_que_e_isso", "s_skye", 0.45, 0.64, 0.5, 1.3, "dir", ["O QUE É", "ISSO?"], 1.3),
     ("C2_nao_e_sua_mae", "p_mae", 0.75, 0.40, 0.33, 1.65, "esq", ["ELA NÃO É", "SUA MÃE."], 1.45),

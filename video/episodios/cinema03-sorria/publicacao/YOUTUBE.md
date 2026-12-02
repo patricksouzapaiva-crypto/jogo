@@ -12,7 +12,8 @@ Busca (vidIQ, Brasil): "sorria" ~78 mil buscas/mês no Brasil (81% de toda a bus
 
 ## Capas (1280×720; `gerar_capas.py` v2 → `/tmp/claude-0/sorria/capas/`, fora do git) — quadros do próprio filme
 - A `capa_A_nao_sorria.jpg`: a Laura, o olho e o sorriso — "NÃO SORRIA / DE VOLTA." ← sugestão
-- B `capa_B_nao_e_ela.jpg`: a Rose sorrindo no escuro com o fósforo — "ISSO NÃO / É ELA."
+- B1 `capa_B1_se_voce_viu.jpg`: o olho arregalado com o fogo refletido — "SE VOCÊ VIU, / JÁ ERA." (a regra da maldição)
+- B2 `capa_B2_nao_e_ela.jpg`: a Rose sorrindo no escuro, rosto inteiro + o fósforo — "ISSO NÃO / É ELA."
 - C1 `capa_C1_o_que_e_isso.jpg`: a criatura no palco do Sorria 2 (a própria coisa que sorri) — "O QUE É / ISSO?"
   (casa com o título; mostra a criatura, que é do final do Sorria 2 — spoiler visual leve)
 - C2 `capa_C2_nao_e_sua_mae.jpg`: a "mãe" da Rose sorrindo no escuro — "ELA NÃO É / SUA MÃE."
