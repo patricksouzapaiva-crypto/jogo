@@ -1,53 +1,74 @@
-"""O QUE É A CRIATURA? #3 — Sorria: capas 1280×720 (01/12). Regra do usuário (29/11): em vídeo de filme, a capa é um
-QUADRO DO PRÓPRIO FILME, com gancho (não resumo). Anton, branco + vermelho. Os filmes estão fora do git.
-A: o sorriso da Laura (sem o caco) — "NÃO SORRIA / DE VOLTA."
-B: a Skye sorrindo na arena — "ELA PEGA / PELO OLHAR."
-C: o Carl sorrindo no quarto — "ELE ESTAVA / DORMINDO."
+"""O QUE É A CRIATURA? #3 — Sorria: capas 1280×720 (02/12, v2: "faça as melhores"). Regra do usuário (29/11): em
+vídeo de filme, a capa é um QUADRO DO PRÓPRIO FILME, com gancho (não resumo). Anton, branco + vermelho.
+v2: os quadros saem dos trechos já cortados (filmes_prontos/, o filme dentro da moldura de arquivo: recorta-se só o
+filme), o ROSTO grande ocupando um lado inteiro (olhos e sorriso inteiros, nada cortado por texto), o texto do outro
+lado sobre escuro, um leve vermelho só nas bordas (a marca da série) e o olhar clareado (os olhos é que prendem).
+A: a Laura em close, olhos arregalados — "NÃO SORRIA / DE VOLTA."
+B: a Rose sorrindo no escuro com o fósforo — "ISSO NÃO / É ELA."
+C: o Carl sorrindo — "ELE ESTAVA / DORMINDO."
 Uso: python3 gerar_capas.py → /tmp/claude-0/sorria/capas/"""
 import subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
-AQUI = Path(__file__).parent; SAI = Path("/tmp/claude-0/sorria/capas"); SAI.mkdir(parents=True, exist_ok=True)
+
+AQUI = Path(__file__).parent; FP = AQUI.parent / "filmes_prontos"
+SAI = Path("/tmp/claude-0/sorria/capas"); SAI.mkdir(parents=True, exist_ok=True)
 ANTON = str(AQUI.parents[2] / "painel" / "fontes" / "Anton-400-latin.ttf")
-F = {1: "/tmp/claude-0/sorria/filme/sorria1.mkv", 2: "/tmp/claude-0/sorria/filme/sorria2.mkv"}
 W, H = 1280, 720; VERM, BR = (225, 20, 24), (250, 246, 238)
+FILME = (172, 156, 1588, 984)          # o filme dentro da moldura de arquivo (1920×1080)
 
 
-def quadro(fl, t, rec=None):
-    arq = SAI / f"_q_{fl}_{t}.png"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", F[fl], "-frames:v", "1", str(arq)], check=True)
-    im = Image.open(arq).convert("RGB")
-    return im.crop(rec) if rec else im
+def quadro(nome, frac):
+    v = FP / f"{nome}.mp4"; arq = SAI / f"_q_{nome}_{frac}.png"
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)],
+                             capture_output=True, text=True).stdout)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d * frac:.2f}", "-i", str(v), "-frames:v", "1", str(arq)], check=True)
+    return Image.open(arq).convert("RGB").crop(FILME)
 
 
-def base(im, cx=0.5, cy=0.5, zoom=1.0, lado="esq", contraste=1.15, brilho=1.1):
+def base(im, cx, cy, zoom, lado_texto, brilho=1.15, contraste=1.18, cor=1.1, borda=0.52):
     e = max(W / im.width, H / im.height) * zoom
     im = im.resize((int(im.width * e), int(im.height * e)), Image.LANCZOS)
-    x0 = int(min(max(0, cx * im.width - W / 2), im.width - W)); y0 = int(min(max(0, cy * im.height - H / 2), im.height - H))
-    im = ImageEnhance.Brightness(ImageEnhance.Contrast(im.crop((x0, y0, x0 + W, y0 + H))).enhance(contraste)).enhance(brilho)
+    # x0 pode ficar negativo: a imagem anda pra direita e a sobra (atrás do texto) fica preta
+    x0 = int(min(cx * im.width - W / 2, im.width - W)); y0 = int(min(max(0, cy * im.height - H / 2), im.height - H))
+    im = im.crop((x0, y0, x0 + W, y0 + H))
+    im = ImageEnhance.Color(ImageEnhance.Brightness(ImageEnhance.Contrast(im).enhance(contraste)).enhance(brilho)).enhance(cor)
+    im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     a = np.asarray(im).astype(np.float32); x = np.linspace(0, 1, W)[None, :, None]
-    g = np.clip((0.55 - x) / 0.35, 0, 1) if lado == "esq" else np.clip((x - 0.45) / 0.35, 0, 1)
-    a *= 1 - 0.85 * g ** 1.2
-    yy, xx = np.mgrid[0:H, 0:W]; v = 1 - 0.4 * np.clip(((xx - W / 2) / W) ** 2 * 2 + ((yy - H / 2) / H) ** 2 * 2 - 0.2, 0, 1)
-    return Image.fromarray(np.clip(a * v[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
+    g = np.clip((borda - x) / 0.28, 0, 1) if lado_texto == "esq" else np.clip((x - (1 - borda)) / 0.28, 0, 1)
+    a *= 1 - 0.88 * g ** 1.1                                                   # escuro só do lado do texto
+    yy, xx = np.mgrid[0:H, 0:W]; r = ((xx - W / 2) / W) ** 2 * 2.2 + ((yy - H / 2) / H) ** 2 * 2.2
+    v = np.clip(r - 0.35, 0, 1)[..., None]
+    a = a * (1 - 0.45 * v) + np.array([120, 0, 0], np.float32) * 0.35 * v          # bordas puxando pro vermelho
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def texto(im, linhas, x, y, tam, lado="esq"):
+def texto(im, linhas, lado, tam=200, y0=None, larg=0.46):
     cam = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(cam)
-    for l, c in zip(linhas, [BR, VERM]):
+    fs = []
+    for l in linhas:
         t = tam
-        while d.textlength(l, font=ImageFont.truetype(ANTON, t)) > W * 0.5: t -= 4
-        f = ImageFont.truetype(ANTON, t); xx = x if lado == "esq" else W - x - d.textlength(l, font=f)
-        d.text((xx, y), l, font=f, fill=c + (255,), stroke_width=7, stroke_fill=(5, 2, 2, 255)); y += int(t * 1.05)
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 220), mask=cam.split()[3])
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); im.alpha_composite(cam); return im
+        while d.textlength(l, font=ImageFont.truetype(ANTON, t)) > W * larg: t -= 4
+        fs.append(ImageFont.truetype(ANTON, t))
+    alt = sum(int(f.size * 1.02) for f in fs); y = y0 if y0 is not None else (H - alt) // 2 - 10
+    for k, (l, f) in enumerate(zip(linhas, fs)):
+        lw = d.textlength(l, font=f); x = 56 if lado == "esq" else W - 56 - lw
+        d.text((x, y), l, font=f, fill=(VERM if k == len(linhas) - 1 else BR) + (255,), stroke_width=9, stroke_fill=(5, 2, 2, 255))
+        y += int(f.size * 1.02)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 230), mask=cam.split()[3])
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18))); im.alpha_composite(cam)
+    return im
 
 
-CAPAS = [("A_nao_sorria", quadro(1, 724.0, (0, 0, 1230, 960)), dict(cx=0.66, cy=0.55, zoom=1.3), ["NÃO SORRIA", "DE VOLTA."], "dir"),
-         ("B_pelo_olhar", quadro(2, 7093.6), dict(cx=0.40, cy=0.40, zoom=1.7), ["ELA PEGA", "PELO OLHAR."], "esq"),
-         ("C_dormindo", quadro(1, 1570.0), dict(cx=0.64, cy=0.42, zoom=1.6), ["ELE ESTAVA", "DORMINDO."], "dir")]
-for nome, im, kw, linhas, lado in CAPAS:
-    lado_img = "dir" if lado == "dir" else "esq"
-    c = texto(base(im, lado=lado_img, **kw), linhas, 50, 200, 160, lado)
-    c.convert("RGB").save(SAI / f"capa_{nome}.jpg", quality=93); print("ok", nome)
+CAPAS = [  # nome, trecho, momento, cx, cy, zoom, lado do texto, linhas, brilho  (cx=0 encosta a imagem à esquerda)
+    ("A_nao_sorria", "p_close", 0.5, 0.41, 0.47, 1.05, "esq", ["NÃO SORRIA", "DE VOLTA."], 1.2),
+    ("B_nao_e_ela", "s_rose_joel", 0.8, 0.27, 0.42, 1.45, "esq", ["ISSO NÃO", "É ELA."], 1.35),
+    ("C_dormindo", "g_rosto", 0.5, 0.64, 0.4, 1.15, "dir", ["ELE ESTAVA", "DORMINDO."], 1.4),
+]
+
+if __name__ == "__main__":
+    for nome, trecho, fr, cx, cy, z, lado, linhas, bri in CAPAS:
+        estreito = nome.startswith("A")                     # a Laura: rosto largo, o texto cabe numa faixa menor
+        im = base(quadro(trecho, fr), cx, cy, z, lado, brilho=bri, borda=0.42 if estreito else 0.52)
+        texto(im, linhas, lado, larg=0.38 if estreito else 0.46).convert("RGB").save(SAI / f"capa_{nome}.jpg", quality=94); print("ok", nome)

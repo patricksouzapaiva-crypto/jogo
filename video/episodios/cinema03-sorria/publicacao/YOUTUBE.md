@@ -10,9 +10,9 @@ Capítulos: conferir no vídeo final (os tempos abaixo saem do plano da montagem
 Busca (vidIQ, Brasil): "sorria" ~78 mil buscas/mês no Brasil (81% de toda a busca no mundo é daqui); "sorria 2" ~14 mil.
 → "Sorria" é a primeira palavra do título e da descrição.
 
-## Capas (1280×720; `gerar_capas.py` → `/tmp/claude-0/sorria/capas/`, fora do git) — quadros do próprio filme
-- A `capa_A_nao_sorria.jpg`: o sorriso da Laura — "NÃO SORRIA / DE VOLTA." ← sugestão
-- B `capa_B_pelo_olhar.jpg`: a Skye sorrindo na arena — "ELA PEGA / PELO OLHAR."
+## Capas (1280×720; `gerar_capas.py` v2 → `/tmp/claude-0/sorria/capas/`, fora do git) — quadros do próprio filme
+- A `capa_A_nao_sorria.jpg`: a Laura, o olho e o sorriso — "NÃO SORRIA / DE VOLTA." ← sugestão
+- B `capa_B_nao_e_ela.jpg`: a Rose sorrindo no escuro com o fósforo — "ISSO NÃO / É ELA."
 - C `capa_C_dormindo.jpg`: o Carl sorrindo — "ELE ESTAVA / DORMINDO."
 
 ## Descrição
