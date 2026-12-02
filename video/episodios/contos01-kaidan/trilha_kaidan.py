@@ -41,7 +41,7 @@ YO = ["D3", "E3", "G3", "A3", "B3", "D4", "E4", "G4", "A4", "B4", "D5"]
 LUGARES = {
     "abertura": ([], 0.0, 1.0, "casa"),
     "mujina": (["ep08_campo_noite", "ep09_mata_noite"], 0.35, 0.35, "cidade"),
-    "yukionna": (["ep11_nevasca", "ep11_vento_pinheiros"], 0.55, 0.0, "neve"),
+    "yukionna": (["ep11_nevasca", "ep11_vento_pinheiros"], 1.0, 0.0, "neve"),
     "rokurokubi": (["ep10_arrozal_noite", "ep09_mata_noite"], 0.45, 0.25, "montanha"),   # 02/12: o riacho e a ep06_mata_noite tinham estalos
     "hoichi": (["ep12_mar_noite"], 0.6, 0.55, "mar"),
     "okiku": (["ep10_arrozal_noite", "ep09_mata_noite"], 0.45, 0.2, "poco"),
@@ -107,7 +107,7 @@ def koto(f, vel=0.15, dur=5.0, sawari=0.0):
         buf[k] = 0.997 * 0.5 * (buf[k] + buf[(k + 1) % len(buf)]); pos += curva[i]
     t = np.arange(n) / SR; s = out * np.exp(-t * 0.7)
     if sawari: s = np.tanh(s * (1 + 6 * sawari)) * 0.8 + s * 0.2             # o zumbido da biwa
-    s = sosfilt(butter(2, 4200, fs=SR, output="sos"), s)
+    s = sosfilt(butter(2, 6000, fs=SR, output="sos"), s)   # mais brilho na corda
     return s / (np.abs(s).max() + 1e-9) * vel
 
 
@@ -151,14 +151,39 @@ class Mix:
         if j > i: (self.seco if seco else self.y)[i:j] += x[:j - i] * vel
 
 
-def frase_koto(M, t, escala, vel=0.12, sawari=0.0, oitava=0):
-    """2–5 notas descendo ou subindo por grau, com tempo livre (rubato), às vezes uma nota repetida (eco)"""
-    k = int(rng.integers(3, len(escala) - 3)); n = int(rng.integers(2, 6)); passo = int(rng.choice([-1, -1, 1]))
-    for j in range(n):
-        f = hz(escala[max(0, min(len(escala) - 1, k))]) * 2 ** oitava
-        M.por(koto(f, vel * rng.uniform(0.7, 1.0), dur=5.5, sawari=sawari), t, pan=rng.uniform(-0.35, 0.35))
-        if rng.random() < 0.2: M.por(koto(f * 2, vel * 0.35, dur=4.0), t + 0.09, pan=0.2)   # harmônico
-        t += rng.uniform(0.6, 1.6) * (1 + 0.25 * j); k += passo
+# 02/12 (usuário: "os instrumentos devem ficar mais evidentes… esse de corda é o que eu mais gosto, junto com a
+# flauta"): o koto e o shakuhachi viram os protagonistas — MELODIAS de verdade (motivos fixos que voltam variados, como
+# um tema), em pergunta e resposta: o koto diz a frase, a flauta responde mais lenta.
+# Motivos em graus da escala (índices de MIYAKO/YO: 5 = ré4, 8 = lá4, 10 = ré5)
+MOTIVOS = [[8, 9, 8, 7, 6, 5], [5, 7, 8, 10, 9, 8], [10, 9, 8, 7, 8], [5, 6, 5, 3, 2, 3], [7, 8, 9, 8, 7, 6, 5],
+           [3, 5, 6, 7, 6, 5]]
+
+
+def frase_koto(M, t, escala, vel=0.16, sawari=0.0, oitava=0, motivo=None):
+    """um motivo no koto: tempo livre (rubato), às vezes o trêmolo (a mesma nota repetida rápido, técnica do koto)
+    e a apojatura de cima (o dedo que puxa a corda); acaba numa nota longa"""
+    mot = motivo or MOTIVOS[int(rng.integers(0, len(MOTIVOS)))]
+    if rng.random() < 0.3: mot = mot[:int(rng.integers(3, len(mot) + 1))]          # variação: frase mais curta
+    for j, g in enumerate(mot):
+        f = hz(escala[max(0, min(len(escala) - 1, g))]) * 2 ** oitava; v = vel * rng.uniform(0.8, 1.0)
+        if j and rng.random() < 0.18:                                               # apojatura
+            M.por(koto(f * 2 ** (2 / 12), v * 0.5, dur=1.2, sawari=sawari), t - 0.09, pan=0.1)
+        M.por(koto(f, v, dur=6.0, sawari=sawari), t, pan=rng.uniform(-0.25, 0.25))
+        if rng.random() < 0.12:                                                     # trêmolo
+            for q in range(1, 5): M.por(koto(f, v * (0.6 - 0.1 * q), dur=2.0, sawari=sawari), t + q * 0.11)
+        ult = j == len(mot) - 1
+        t += (rng.uniform(1.6, 2.4) if ult else rng.uniform(0.55, 1.1)) * (1 + 0.08 * j)
+    return t
+
+
+def frase_flauta(M, t, escala, vel=0.12, motivo=None):
+    """a resposta do shakuhachi: 2–4 notas longas, ligadas, com o meri (entra abaixo e sobe) e respiração entre elas"""
+    mot = motivo or MOTIVOS[int(rng.integers(0, len(MOTIVOS)))]
+    k = int(rng.integers(0, max(1, len(mot) - 3))); notas = mot[k:k + int(rng.integers(2, 5))]
+    for g in notas:
+        d = rng.uniform(2.6, 4.8); f = hz(escala[max(0, min(len(escala) - 1, g))])
+        M.por(shakuhachi(f, d + 0.6, vel * rng.uniform(0.85, 1.0)), t, pan=rng.uniform(-0.15, 0.2))
+        t += d + rng.uniform(0.25, 0.7)                                             # o fôlego
     return t
 
 
@@ -181,21 +206,20 @@ def compor(plano, dur, saida):
             o.cresc("vc", "D2" if cor != "neve" else "D3", t, 24, 0.02, 0.07, pan=-0.2)
             if rng.random() < 0.6: o.cresc("vla", rng.choice(["A3", "D4", "G3"]), t + 8, 20, 0.0, 0.035, pan=0.25)
             t += rng.uniform(20, 28)
-        t = a + rng.uniform(5, 12)
-        while t < b - 8:                                                  # koto / biwa
+        t = a + rng.uniform(4, 8); vez = 0
+        while t < b - 10:                                                 # koto (biwa no mar) e a flauta respondendo
+            mot = MOTIVOS[int(rng.integers(0, len(MOTIVOS)))]
             if cor == "mar":
-                t = frase_koto(M, t, esc, vel=0.11, sawari=0.6, oitava=-1)
+                t = frase_koto(M, t, esc, vel=0.17, sawari=0.6, oitava=-1, motivo=mot)
             elif cor == "neve":
-                t = frase_koto(M, t, esc, vel=0.07, oitava=1)              # alto e frágil, como gelo
+                t = frase_koto(M, t, esc, vel=0.13, oitava=1, motivo=mot)  # alto e frágil, como gelo
             else:
-                t = frase_koto(M, t, esc, vel=0.09 if cor != "descanso" else 0.07)
-            t += rng.uniform(14, 32)                                       # ma: o espaço
-        if cor in ("montanha", "mar", "poco", "casa") and b - a > 40:      # shakuhachi, raro
-            t = a + rng.uniform(20, 40)
-            while t < b - 12:
-                nota = rng.choice(["A4", "D5", "G4", "Bb4"] if cor != "descanso" else ["A4", "D5", "B4"])
-                M.por(shakuhachi(hz(nota), rng.uniform(6, 9), 0.05), t, pan=rng.uniform(-0.3, 0.3))
-                t += rng.uniform(55, 95)
+                t = frase_koto(M, t, esc, vel=0.16 if cor != "descanso" else 0.13, motivo=mot)
+            t += rng.uniform(2.5, 5)
+            if t < b - 14 and (vez % 2 == 0 or rng.random() < 0.5):        # a flauta responde (o mesmo motivo)
+                t = frase_flauta(M, t, esc, vel=0.12 if cor != "neve" else 0.1, motivo=mot)
+            vez += 1
+            t += rng.uniform(6, 13)                                        # ma: o espaço
         t = a + rng.uniform(25, 50)
         while t < b - 10:                                                  # sinos, raríssimos
             if rng.random() < 0.5: M.por(rin(hz(rng.choice(["D5", "A5"])), 0.035), t, pan=rng.uniform(-0.5, 0.5))
@@ -208,14 +232,21 @@ def compor(plano, dur, saida):
     ir = rng.standard_normal((ir_n, 2)).astype(np.float32) * np.exp(-tt / 1.0)[:, None]
     ir = sosfilt(butter(2, 3200, fs=SR, output="sos"), ir, axis=0); ir /= np.sqrt((ir ** 2).sum(0))
     mol = np.stack([fftconvolve(M.y[:, c], ir[:, c])[:M.n] for c in range(2)], 1)
-    musica = M.y * 0.6 + mol * 0.9 + orq[:M.n] * 0.5
-    y = amaciar(cama, 9.0) * 0.9 + amaciar(musica, 14.0) * 0.55   # nada pode pular acima do resto (quem dorme acorda)
+    musica = M.y * 0.85 + mol * 0.55 + orq[:M.n] * 0.5
+    import os
+    gc, gm = (0, 1) if os.environ.get("SO_MUSICA") else (1, 0) if os.environ.get("SO_AMBIENTE") else (1, 1)  # conferência
+    yc, ym = amaciar(cama, 9.0) * 0.5 * gc, amaciar(musica, 18.0) * 1.05 * gm   # música na frente, ambiente atrás
+    for nome, a, b in plano:                                               # conferência: música vs ambiente, por parte
+        i_, j_ = int(a * SR), int(b * SR); db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[i_:j_] ** 2)) + 1e-12)
+        print(f"  {nome:11s} música {db(ym):6.1f} dB  ambiente {db(yc):6.1f} dB  ({db(ym) - db(yc):+.1f})", flush=True)
+    y = yc + ym
     y = sosfilt(butter(2, 9000, fs=SR, output="sos"), y, axis=0)           # nada de agudo cortante
     y = sosfilt(butter(2, 35, "hp", fs=SR, output="sos"), y, axis=0)
     y = y / (np.abs(y).max() + 1e-9) * 0.85
     wav = Path(saida).with_suffix(".tmp.wav"); sf.write(str(wav), y, SR)
+    norm = "" if (os.environ.get("SO_MUSICA") or os.environ.get("SO_AMBIENTE")) else "loudnorm=I=-24:TP=-6:LRA=5,"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af",
-                    f"acompressor=threshold=-32dB:ratio=3:attack=8:release=600:makeup=1,alimiter=limit=0.35:attack=3:release=200,loudnorm=I=-24:TP=-6:LRA=5,afade=t=in:d=4,afade=t=out:st={dur - 6:.2f}:d=6", "-b:a", "192k", str(saida)], check=True)
+                    f"acompressor=threshold=-32dB:ratio=3:attack=8:release=600:makeup=1,alimiter=limit=0.35:attack=3:release=200,{norm}afade=t=in:d=4,afade=t=out:st={dur - 6:.2f}:d=6", "-b:a", "192k", str(saida)], check=True)
     wav.unlink(); print("ok", saida, f"{dur:.0f}s")
 
 
