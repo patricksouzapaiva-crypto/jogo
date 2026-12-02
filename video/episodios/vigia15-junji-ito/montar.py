@@ -140,6 +140,57 @@ def foto(t0, arq, z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, tipo="neutro", nev=0.0, 
     PLANOS.append((t0, fn, corte))
 
 
+_ESCRITA = {}
+
+
+def escrita(t0, nome, linhas, ini=0.5, dur_esc=3.0, z=(1.0, 1.08), caixa=(0.258, 0.08, 0.743, 0.692), dur=9.0):
+    """02/12 (usuário: "na cena da folha grande em branco, uma animação de escrita com tinta, de uma frase marcante do
+    narrador"): a frase vai sendo escrita a pincel (Yuji Syuku, caligrafia japonesa) dentro da folha, da esquerda pra
+    direita, linha por linha; a tinta escorre um pouco no traço que acabou de aparecer. A câmera anda com a folha."""
+    from PIL import Image, ImageDraw, ImageFont
+    arq = DRV / f"{nome}.png"; base = carregar(arq); h, w = base.shape[:2]
+    x0, y0, x1, y1 = int(caixa[0] * w), int(caixa[1] * h), int(caixa[2] * w), int(caixa[3] * h)
+    bw, bh = (x1 - x0) * 0.86, (y1 - y0) * 0.84
+    fonte = str(AQUI.parents[1] / "painel" / "fontes" / "YujiSyuku-400.ttf")
+    tams = [t for _, t in linhas]
+    k = 1.0
+    while True:                                          # cabe na folha
+        fs = [ImageFont.truetype(fonte, int(t * k)) for t in tams]
+        larg = max(f.getlength(l) for (l, _), f in zip(linhas, fs)); alt = sum(f.size * 1.25 for f in fs)
+        if larg <= bw and alt <= bh: break
+        k *= 0.95
+    cam = Image.new("L", (w, h), 0); d = ImageDraw.Draw(cam); ordem = np.full((h, w), 9.0, np.float32)
+    y = y0 + ((y1 - y0) - alt) / 2; total = sum(f.getlength(l) for (l, _), f in zip(linhas, fs)); feito = 0.0
+    for (l, _), f in zip(linhas, fs):
+        lw = f.getlength(l); x = x0 + ((x1 - x0) - lw) / 2
+        latim = all(ord(c) < 0x3000 for c in l)          # as letras latinas da fonte são finas: engrossa como pincel
+        d.text((x, y), l, font=f, fill=255, stroke_width=max(2, int(f.size * 0.05)) if latim else 0, stroke_fill=255)
+        ya, yb = int(y), int(min(h, y + f.size * 1.25)); xs = np.arange(w, dtype=np.float32)
+        ordem[ya:yb] = np.minimum(ordem[ya:yb], ((feito + np.clip(xs - x, 0, lw)) / total)[None, :])
+        feito += lw; y += f.size * 1.25
+    alfa = np.asarray(cam).astype(np.float32) / 255
+    rug = cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), 1.2)       # pincel: borda irregular
+    alfa = np.clip(alfa * (0.8 + 0.5 * rug), 0, 1)
+    tinta = np.array([0.05, 0.045, 0.05], np.float32)
+
+    def fn(t, f):
+        p = (t - t0 - ini) / dur_esc
+        if p <= 0: im = base
+        else:
+            chave = (nome, round(min(p, 1.2), 3))
+            if chave not in _ESCRITA:
+                if len(_ESCRITA) > 400: _ESCRITA.clear()
+                frente = np.clip((p - ordem) / 0.015, 0, 1)
+                fresco = np.clip(1 - (p - ordem) / 0.08, 0, 1) * frente                   # o traço recém-feito
+                a_ = alfa * frente
+                a_ = np.maximum(a_, cv2.GaussianBlur(alfa * fresco, (0, 0), 2.2) * 0.55)  # a tinta molhada espalha
+                _ESCRITA[chave] = base * (1 - a_[..., None]) + tinta * a_[..., None]
+            im = _ESCRITA[chave]
+        im = kb(im, suave((t - t0) / dur) * 0.6 + 0.4 * min(1, (t - t0) / dur), z[0], z[1], (0.5, 0.42), (0.5, 0.4))
+        return acabamento(grade(im, "nanquim"), f)
+    INFO.append((t0, nome)); PLANOS.append((t0, fn, False))
+
+
 def video(t0, arq, ini=0.0, vel=1.0, tipo="frio", nev=0.0, z=(1.0, 1.06), escuro=1.0, corte=False, dur=8.0):
     c = Clipe(arq, ini, vel)
 
@@ -222,8 +273,9 @@ def montar():
     vigia(a(B1, "Boa noite Eu sou o Vigia"), "c_serio_frontal")
     il(a(B1, "O homem que desenhou"), "mesa_manga", (1.0, 1.12))
     vigia(a(B1, "Hoje eu quero falar"), "c_falando")
-    il(a(B1, "E as duas têm uma coisa em comum"), "pagina_contaminada", (1.0, 1.12))
-    il(a(B1, "Na casa do lado"), "janela_negra_casas", (1.0, 1.12))
+    t_ = a(B1, "E as duas têm uma coisa em comum")
+    escrita(t_, "pagina_contaminada", [("Elas moram", 260), ("muito perto", 260), ("de você.", 260)], ini=a(B1, "Elas moram muito perto de você") - t_ - 0.2, dur_esc=1.7)
+    il(a(B1, "Na casa do lado") + 0.9, "janela_negra_casas", (1.0, 1.12))
     vigia(a(B1, "Então apaga a luz"), "s_sorriso_sombrio")
     # ---------- O MENINO DO TÚNEL ----------
     il(a(B1, "Ele nasceu em"), "rua_janelas", (1.0, 1.1))
@@ -243,7 +295,7 @@ def montar():
     an(a(B2, "Em Uzumaki"), "espiral_fumaca")
     an(a(B2, "Um homem passa a colecionar"), "cabelos_espirais")
     il(a(B2, "A esposa dele passa"), "concha_corredor", (1.0, 1.12))
-    il(a(B2, "Em Gyo"), "peixe_patas", (1.0, 1.15))
+    il(a(B2, "Em Gyo peixes saem do mar"), "peixe_patas", (1.0, 1.15))
     il(a(B2, "Depois milhares"), "invasao_peixes", (1.0, 1.12))
     il(a(B2, "E tem uma que eu não consigo esquecer"), "escarpa_terremoto", (1.0, 1.12))
     il(a(B2, "E na rocha aparecem"), "muralha_silhuetas_ocas", (1.0, 1.15), corte=True)
@@ -254,7 +306,7 @@ def montar():
     il(M["buraco_vai"] - 0.2, "tunel_estreito", (1.0, 1.4), (0.5, 0.5), (0.5, 0.48), dur=8)
     vigia(a(B2, "Guarda essa sensação"), "s_encarando")
     an(a(B2, "E em O Longo Sonho"), "leito_longo")
-    il(a(B2, "Espirais peixes buracos"), "pagina_contaminada", (1.05, 1.2))
+    escrita(a(B2, "Espirais peixes buracos"), "pagina_contaminada", [("Espirais.", 230), ("Peixes.", 230), ("Buracos.", 230), ("Sonhos.", 230)], ini=0.2, dur_esc=3.2)
     # ---------- A JANELA ----------
     il(M["b3_janela"] - 2.5, "janela_sorriso_estranho", (1.0, 1.1))
     an(a(B3, "Um adolescente se muda"), "mudanca_silenciosa")
@@ -292,7 +344,7 @@ def montar():
     vigia(a(B4, "Mas e se o perigo já estivesse dentro"), "s_encarando")
     an(a(B4, "Imagina guardar um segredo"), "N08_caixao_chuva", z=(1.0, 1.06))
     il(a(B4, "E dias depois no meio de uma aula"), "sombra_porta_sala", (1.0, 1.12))
-    il(a(B4, "Lembra da história que ganhou"), "pagina_contaminada", (1.0, 1.12))
+    escrita(a(B4, "Lembra da história que ganhou"), "pagina_contaminada", [("富江", 420)], ini=1.2, dur_esc=3.5)
     an(a(B4, "O nome dela é Tomie"), "N09_tomie_retrato", z=(1.0, 1.06), corte=True)
     # ---------- TOMIE ----------
     il(a(B4, "A ideia veio de uma coisa real"), "silencio_carteiras_crisantemos", (1.0, 1.12))
