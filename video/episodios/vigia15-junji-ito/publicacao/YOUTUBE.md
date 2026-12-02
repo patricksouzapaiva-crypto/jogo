@@ -2,10 +2,15 @@
 
 Vídeo final: `JunjiIto_rascunho1.mp4` (fora do git), ~19:30.
 
-## Título (escolher)
-1. **O terror de Junji Ito: a vizinha e a Tomie** ← sugestão
-2. A menina que você pode matar… e que sempre volta (Junji Ito)
-3. Por que Junji Ito é tão perturbador? (Tomie e A Janela do Vizinho)
+## Título (vidIQ, 02/12 — nota de clique 0–100)
+1. **Por que Tomie é a personagem mais perturbadora de Junji Ito?** — 88 ← usar
+2. Por que Junji Ito é tão perturbador? (Tomie e mais) — 84
+3. Por que Junji Ito é tão perturbador? (Tomie e A Janela do Vizinho) — 83
+4. O terror de Junji Ito: a vizinha e a Tomie — 82
+(Abaixo de 80: "A menina que você pode matar… e que sempre volta" 79; "Junji Ito: as 2 histórias mais perturbadoras" 77.)
+Busca (vidIQ, Brasil): "tomie" ~37 mil buscas/mês no Brasil — o Brasil é o país nº 1 do mundo nessa busca (32%);
+"junji ito" ~24 mil/mês no Brasil, concorrência alta (62); "junji ito anime" crescendo (+89%).
+→ "Tomie" no começo do título e da descrição.
 
 ## Capas (1280×720; `gerar_capas.py` → `/tmp/claude-0/ji/capas/`, fora do git) — as imagens novas em nanquim
 - A `capa_A_nao_morre.jpg`: a Tomie — "ELA NÃO / MORRE." ← sugestão (a Tomie é quem traz o público)
@@ -14,9 +19,9 @@ Vídeo final: `JunjiIto_rascunho1.mp4` (fora do git), ~19:30.
 - Também servem os 3 rascunhos do usuário no Drive ("ELE DESENHA PESADELOS", "ELA NÃO MORRE", "ELA QUER ENTRAR").
 
 ## Descrição
-Uma casa com uma janela só — apontada pro seu quarto. E uma menina que a turma inteira matou… e que entrou na sala no dia seguinte.
+Por que Tomie é a personagem mais perturbadora de Junji Ito? Uma menina que a turma inteira matou… e que entrou na sala no dia seguinte. E, antes dela, uma casa com uma janela só — apontada pro seu quarto.
 
-🕯️ Neste arquivo do Vigia: o menino que tinha medo das coisas que pareciam reais, o tamanho do pesadelo de Junji Ito (Uzumaki, Gyo, O Enigma da Falha de Amigara, O Longo Sonho), A Janela do Vizinho contada do começo ao fim e, no final, Tomie — a menina que não morre.
+🕯️ Neste arquivo do Vigia: quem é Junji Ito e o medo que ele carrega desde criança (o túnel, os grilos, o medo de ser observado), o tamanho do pesadelo dele (Uzumaki, Gyo, O Enigma da Falha de Amigara, O Longo Sonho), A Janela do Vizinho contada do começo ao fim e, no final, Tomie — a primeira história, as regras dela e por que ela nunca morre.
 
 💬 Me conta nos comentários: o que é pior, alguém que pede pra entrar… ou alguém que nunca vai embora?
 
@@ -44,7 +49,7 @@ CAPÍTULOS
 #junjiito #tomie #terror
 
 ## Tags
-junji ito, tomie, a janela do vizinho, uzumaki, gyo, enigma da falha de amigara, mangá de terror, junji ito explicado, terror japonês, tomie explicada, o vigia, último abrigo, história de terror
+tomie, junji ito, tomie junji ito, tomie explicada, junji ito explicado, junji ito collection, junji ito anime, a janela do vizinho, uzumaki, gyo, enigma da falha de amigara, mangá de terror, junji ito explicado, terror japonês, tomie explicada, o vigia, último abrigo, história de terror
 
 ## Legenda
 `JunjiIto_pt-BR.srt` (legendas.py → `/tmp/claude-0/ji/`, fora do git). No Studio: Legendas → Português (Brasil) →
