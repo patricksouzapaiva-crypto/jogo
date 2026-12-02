@@ -20,6 +20,11 @@ FILME = (172, 156, 1588, 984)          # o filme dentro da moldura de arquivo (1
 
 
 def quadro(nome, frac):
+    if nome.startswith("S2@"):                       # 02/12: direto do Sorria 2 (o filme inteiro, fora do git), no segundo t
+        arq = SAI / f"_q_{nome}.png"; t = float(nome[3:])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", "/tmp/claude-0/sorria/filme/sorria2.mkv",
+                        "-frames:v", "1", str(arq)], check=True)
+        return Image.open(arq).convert("RGB")
     v = FP / f"{nome}.mp4"; arq = SAI / f"_q_{nome}_{frac}.png"
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)],
                              capture_output=True, text=True).stdout)
@@ -69,6 +74,9 @@ CAPAS = [  # nome, trecho, momento, cx, cy, zoom, lado do texto, linhas, brilho 
     # 02/12 (usuário: "a capa 3 não gostei, quero algo melhor"): no lugar do Carl, duas opções mais fortes
     ("C1_o_que_e_isso", "s_skye", 0.45, 0.64, 0.5, 1.3, "dir", ["O QUE É", "ISSO?"], 1.3),
     ("C2_nao_e_sua_mae", "p_mae", 0.75, 0.40, 0.33, 1.65, "esq", ["ELA NÃO É", "SUA MÃE."], 1.45),
+    # 02/12 (usuário: "use imagens do filme 2"): a fã de marias-chiquinhas (38:15) e o rosto da coisa (1:54:00)
+    ("D1_ela_sorriu", "S2@2296", 0, 0.35, 0.36, 1.6, "esq", ["ELA SORRIU", "PRA VOCÊ."], 1.15),
+    ("D2_essa_e_a_coisa", "S2@6840", 0, 0.47, 0.5, 1.4, "esq", ["ESSA É", "A COISA."], 1.35),
 ]
 
 if __name__ == "__main__":
