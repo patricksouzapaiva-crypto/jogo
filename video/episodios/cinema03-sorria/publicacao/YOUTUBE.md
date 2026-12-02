@@ -20,6 +20,7 @@ Busca (vidIQ, Brasil): "sorria" ~78 mil buscas/mês no Brasil (81% de toda a bus
 - (o Carl, "ELE ESTAVA / DORMINDO.", saiu: o usuário não gostou)
 - D1 `capa_D1_ela_sorriu.jpg` (Sorria 2, 38:15): a fã de marias-chiquinhas sorrindo pra câmera — "ELA SORRIU / PRA VOCÊ."
 - D2 `capa_D2_essa_e_a_coisa.jpg` (Sorria 2, 1:54:00): o rosto da coisa, olhos brancos e o sorriso — "ESSA É / A COISA."
+- E `capa_E_todos_sorrindo.jpg` (Sorria 2, 1:23:50): a multidão de fãs sorrindo pra Skye no closet, a cena "exército de sorrisos" dos trailers — "ELES ESTÃO / SORRINDO."
 
 ## Descrição
 Sorria (e Sorria 2) nunca dizem o que é a coisa que sorri. O diretor se recusa a explicar: diz que, se der um nome, ela perde os dentes. Eu fui atrás.

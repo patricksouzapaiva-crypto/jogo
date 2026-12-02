@@ -77,6 +77,8 @@ CAPAS = [  # nome, trecho, momento, cx, cy, zoom, lado do texto, linhas, brilho 
     # 02/12 (usuário: "use imagens do filme 2"): a fã de marias-chiquinhas (38:15) e o rosto da coisa (1:54:00)
     ("D1_ela_sorriu", "S2@2296", 0, 0.35, 0.36, 1.6, "esq", ["ELA SORRIU", "PRA VOCÊ."], 1.15),
     ("D2_essa_e_a_coisa", "S2@6840", 0, 0.47, 0.5, 1.4, "esq", ["ESSA É", "A COISA."], 1.35),
+    # a cena mais icônica do Sorria 2 (pesquisa: "o exército de rostos sorrindo" dos trailers): os fãs no closet (1:23:50)
+    ("E_todos_sorrindo", "S2@5030.5", 0, 0.62, 0.4, 1.45, "dir", ["ELES ESTÃO", "SORRINDO."], 1.45),
 ]
 
 if __name__ == "__main__":
