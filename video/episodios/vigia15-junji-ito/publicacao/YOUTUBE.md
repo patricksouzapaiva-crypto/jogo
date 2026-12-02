@@ -49,7 +49,7 @@ CAPÍTULOS
 #junjiito #tomie #terror
 
 ## Tags
-tomie, junji ito, tomie junji ito, tomie explicada, junji ito explicado, junji ito collection, junji ito anime, a janela do vizinho, uzumaki, gyo, enigma da falha de amigara, mangá de terror, junji ito explicado, terror japonês, tomie explicada, o vigia, último abrigo, história de terror
+tomie, junji ito, tomie junji ito, tomie explicada, junji ito explicado, junji ito collection, junji ito anime, a janela do vizinho, uzumaki, gyo, enigma da falha de amigara, mangá de terror, terror japonês, o vigia, último abrigo, história de terror
 
 ## Legenda
 `JunjiIto_pt-BR.srt` (legendas.py → `/tmp/claude-0/ji/`, fora do git). No Studio: Legendas → Português (Brasil) →
