@@ -274,3 +274,14 @@ para o usuário baixar — não basta salvar no repositório.
 - **Sorria (18/12):** PRONTO e entregue (4 partes, legenda, 3 capas, publicacao/YOUTUBE.md). Polaroid de fundo verde corrigida.
 - Lição: a máquina reinicia quando a sessão fica parada e mata o que roda em segundo plano — render longo só com acompanhamento ativo; disco ~15 GB livres (render longo usa crf 21 e apaga as partes).
 - Próximos: Palhaços (22/12), 29/12 (Espíritos Obscuros/bruxas), Frau Perchta (01/01).
+
+
+## Regra dos Shorts (02/12, usuário)
+"A partir de agora nos próximos vamos trabalhar assim para os shorts terem maior qualidade": Shorts NÃO são recorte do
+vídeo longo (como os do Krampus, cortar_short.py). Cada Short tem roteiro próprio, curto (16–25 s), contado em 1ª pessoa
+por um personagem da história, com VOZ DE PERSONAGEM (não a do Vigia; ex.: Fenrir para menino, Leda para moça),
+montado com as ilustrações/clipes do episódio. Molde: episodios/vigia15-junji-ito/shorts.py (o estilo padrão, que o
+usuário aprovou: gancho em cima, cena no meio, legenda grande embaixo). Alternativa aprovada como extra:
+painel/ferramentas/short_vivo.py (tela cheia, cortes rápidos, impacto, loop) — Junji Short 6.
+Voz: gravar cada bloco/short e conferir o tom (painel/ferramentas/melhor_tomada.py); NUNCA mudar o tom do áudio
+com rubberband (01/12: deixou a voz "extremamente grossa").

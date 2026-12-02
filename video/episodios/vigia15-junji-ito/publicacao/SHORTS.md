@@ -1,4 +1,4 @@
-# Shorts do Junji Ito — 15 a 19/12 (roteiro do usuário, 02/12)
+# Shorts do Junji Ito — 6 Shorts, 15 a 20/12 (roteiro do usuário, 02/12)
 
 Feitos com `shorts.py` → `/tmp/claude-0/ji/shorts/JunjiIto_short_N.mp4` (fora do git). 1080×1920, ~20–25 s.
 Narração nova em primeira pessoa: 1–3 o menino (voz Fenrir), 4–5 a Reiko (voz Leda). Imagens e clipes do episódio.
@@ -14,6 +14,11 @@ Minissérie: 1→3 A Janela do Vizinho, 4→5 a primeira Tomie. Fixar nos coment
 | 3 | qua 17/12, 18h | Acordei e a casa da vizinha tinha crescido na direção do meu quarto #shorts #junjiito |
 | 4 | qui 18/12, 18h | Cada aluno da minha sala levou um pedaço dela pra casa #shorts #tomie |
 | 5 | sex 19/12, 18h | Joguei o coração dela da ponte. Ele está criando braços #shorts #tomie |
+| 6 | sáb 20/12, 18h | Não olhe pra janela da casa do lado #shorts #junjiito |
+
+**Short 6** (`JunjiIto_short_6_vivo.mp4`, `shorts_vivo.py`): a mesma narração do 1, montada no estilo VIVO (tela cheia,
+gancho "NÃO OLHE PRA JANELA." no 1º segundo, cortes rápidos, impacto no "sorrindo", loop). Por repetir a história do 1,
+fica no fim da semana (20/12), quando o 1 já rodou. Descrição igual à dos 1–3.
 
 **Descrição (1–3):**
 A Janela do Vizinho, de Junji Ito, contada por quem mora do lado. A história completa (e a Tomie) está no vídeo do canal.
