@@ -3,10 +3,12 @@
 Vídeo final: `O_Que_E_A_Criatura_03_Sorria_1080p.mp4` (fora do git), ~17:50.
 Capítulos: conferir no vídeo final (os tempos abaixo saem do plano da montagem).
 
-## Título (escolher)
-1. **O que é a coisa que sorri? (Sorria explicado)** ← sugestão
-2. Sorria: o filme nunca explicou a criatura. Eu fui atrás
-3. A criatura de Sorria existe na natureza
+## Título (vidIQ, 02/12 — nota de clique 0–100)
+1. **Sorria: o que é a coisa que sorri? (o filme nunca explicou)** — 92 ← usar
+2. O que é a coisa que sorri em Sorria? O filme nunca explicou — 90
+3. O que é a coisa que sorri? (Sorria explicado) — 87 · Sorria: o filme nunca explicou a criatura. Eu fui atrás — 87
+Busca (vidIQ, Brasil): "sorria" ~78 mil buscas/mês no Brasil (81% de toda a busca no mundo é daqui); "sorria 2" ~14 mil.
+→ "Sorria" é a primeira palavra do título e da descrição.
 
 ## Capas (1280×720; `gerar_capas.py` → `/tmp/claude-0/sorria/capas/`, fora do git) — quadros do próprio filme
 - A `capa_A_nao_sorria.jpg`: o sorriso da Laura — "NÃO SORRIA / DE VOLTA." ← sugestão
@@ -14,7 +16,7 @@ Capítulos: conferir no vídeo final (os tempos abaixo saem do plano da montagem
 - C `capa_C_dormindo.jpg`: o Carl sorrindo — "ELE ESTAVA / DORMINDO."
 
 ## Descrição
-O filme nunca diz o que é a coisa que sorri. O diretor se recusa a explicar: diz que, se der um nome, ela perde os dentes. Eu fui atrás.
+Sorria (e Sorria 2) nunca dizem o que é a coisa que sorri. O diretor se recusa a explicar: diz que, se der um nome, ela perde os dentes. Eu fui atrás.
 
 🕯️ No arquivo nº 3 do Vigia: as sete pistas de Sorria (2022) e Sorria 2 (2024), quatro suspeitos — a corrente, o parasita, a morte que ri e a culpa — três provas de fora do filme (o sorriso falso de Duchenne, o efeito Werther e o kuru, a "doença do riso") e o veredito. A resposta vive no meio da floresta.
 
@@ -58,7 +60,7 @@ Fontes: Wikipedia (Smile, Smile 2, Laura Hasn't Slept, Kuru, Copycat suicide, Ri
 #sorria #smile #terror
 
 ## Tags
-sorria, sorria explicado, smile, smile 2, sorria 2, sorria final explicado, o que é a criatura de sorria, parker finn, filme de terror, terror explicado, criatura de sorria, efeito werther, kuru, duchenne, ophiocordyceps, o vigia, o que é a criatura
+sorria, sorria 2, sorria explicado, smile, smile 2, sorria final explicado, o que é a criatura de sorria, parker finn, filme de terror, terror explicado, criatura de sorria, efeito werther, kuru, duchenne, ophiocordyceps, o vigia, o que é a criatura
 
 ## Legenda
 `legendas_pt-BR.srt` (gerada do vídeo final). No Studio: Legendas → Português (Brasil) → Enviar arquivo → "Com sincronização".
