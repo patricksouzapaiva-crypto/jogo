@@ -1,6 +1,6 @@
 # O Vigia #15 — Junji Ito (v6) — pacote de publicação (01/12) — sai dia 15/12, 18h
 
-Vídeo final: `JunjiIto_rascunho1.mp4` (fora do git), ~19:50.
+Vídeo final: `JunjiIto_rascunho1.mp4` (fora do git), ~19:30.
 
 ## Título (escolher)
 1. **O terror de Junji Ito: a vizinha e a Tomie** ← sugestão
@@ -25,15 +25,15 @@ CAPÍTULOS
 00:47 O Vigia
 01:29 O menino do túnel
 03:21 Uzumaki e Gyo
-03:59 O Enigma da Falha de Amigara
-05:16 A Janela do Vizinho
-06:59 A vara
-10:00 Quem não vai embora
-10:42 Tomie
-13:11 A volta
-15:05 As regras da Tomie
-16:43 O pintor
-17:50 A janela do seu quarto
+04:00 O Enigma da Falha de Amigara
+05:15 A Janela do Vizinho
+06:58 A vara
+09:58 Quem não vai embora
+10:41 Tomie
+13:10 A volta
+15:03 As regras da Tomie
+16:29 O pintor
+17:33 A janela do seu quarto
 
 📌 Fatos citados: Junji Ito (n. 31/07/1963, Gifu); protético dentário antes do mangá; menção honrosa no Prêmio Kazuo Umezu (1987) com Tomie; Tomie (1987–2000), filmes a partir de 1998; Uzumaki; Gyo (inspirado em Tubarão); O Enigma da Falha de Amigara; A Janela do Vizinho (anime Junji Ito Collection, 2018). Fontes: Wikipedia (Junji Ito, Tomie, Uzumaki, Gyo, The Enigma of Amigara Fault), entrevista de 2019 (o túnel e os grilos) e resumos do mangá cruzados.
 

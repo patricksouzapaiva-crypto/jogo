@@ -2283,7 +2283,7 @@
       1.0,
       1.06
      ],
-     "em": "sessenta",
+     "em": "oitocentos",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -2505,7 +2505,7 @@
       1.0,
       1.06
      ],
-     "em": "mil",
+     "em": "setenta",
      "entrada": "fundir",
      "duracao_entrada": 1.0
     }
@@ -2690,7 +2690,7 @@
      "atmos": {
       "neblina": 0.5
      },
-     "em": "cinquenta",
+     "em": "anos",
      "foco": [
       [
        0.5,
@@ -3919,17 +3919,7 @@
    }
   },
   {
-   "fala": "Ele infecta formigas.",
-   "cena": {
-    "imagem": "reais_prontos/fungo_01.jpg",
-    "zoom": [
-     1.0,
-     1.08
-    ],
-    "entrada": "fundir",
-    "duracao_entrada": 1.0,
-    "antecipar": 0.25
-   }
+   "fala": "Ele infecta formigas."
   },
   {
    "fala": "Por dias, a formiga parece normal.",
