@@ -33,10 +33,24 @@ enfermeira do plantão, o policial da ronda — não uma elite de famílias. Ins
 
 Âncoras brasileiras: a criatura de Varginha seria um Contador perdido; as luzes de Colares, a contagem às claras.
 
+### A ELITE (v3, 03/12 — usuário: "quero a elite de aliens que controla o mundo e sempre ocupa os maiores lugares")
+Pirâmide:
+1. **O CONSELHO** — Os Antigos. Poucos, no topo de tudo: as presidências, os conselhos, os comandos, as diretorias.
+   Cada raça tem um assento e responde a eles.
+2. **OS CHEFES** — um de cada raça no topo da sua área (o presidente do banco, o diretor do hospital, o comandante).
+3. **OS DE BAIXO** — os agentes em todos os níveis (gerente, enfermeira, policial da ronda).
+Como os arquivos provam (o melhor material visual):
+- PRA-061 "AS FOTOS DE POSSE": fotos oficiais de diretoria de 1912, 1958, 1987 e 2019 (instituições fictícias):
+  a mesma silhueta na cadeira do meio, sempre. Os rostos sempre tarjados ou em sombra (sem rosto de IA realista).
+- PRA-066 "ELES NÃO ENVELHECEM": a mesma assinatura em atas de 100 anos de diferença.
+- PRA-077 "AS REUNIÕES": a ata de uma reunião do Conselho, marcada para "00:00 do dia do apagão", com a pauta:
+  1. Desligar. 2. Abrir. 3. Contar quem viu.
+Cargos sempre genéricos ("o presidente", "o diretor-geral", "o comandante"), de instituições inventadas.
+
 ### Guarda-corpo (vai no roteiro, não é só regra)
 - Nenhum nome real, nenhum logo/banco/hospital/polícia real reconhecível, nenhum ex-presidente, bilionário, etc.
-- Nada de "famílias", "linhagens", "sangue", povos ou religiões como os donos — isso é a teoria antissemita velha
-  com roupa de alien. Eles estão espalhados em todos os níveis, inclusive nos mais simples.
+- A elite é de ALIENS que ocupam cargos, nunca uma família, linhagem, sobrenome, povo ou religião humana — sem
+  símbolos, sobrenomes ou palavras como "globalistas" que remetam a grupos reais.
 - Um arquivo (PRA-090, assinado por C.) diz com todas as letras: "As teorias que culpavam GENTE — banqueiros,
   famílias, povos — fomos nós que espalhamos. Enquanto vocês se odiavam, ninguém olhava pra cima." Isso vira parte
   da virada (ideia 4) e desarma a leitura errada.
