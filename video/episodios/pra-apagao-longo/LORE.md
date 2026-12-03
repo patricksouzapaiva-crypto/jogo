@@ -209,3 +209,48 @@ que assustou o Conselho". (A versão "humanos não conseguiriam" tira o mérito 
   em 1943). Tratados sempre como humanos que resistiram, nunca como aliens nem como culpados de nada.
 - Tunguska (1908): a única vez que uma nave caiu de verdade. Floresta vazia, ninguém viu de perto.
 - Fora: catástrofes recentes com vítimas reais (guerras, atentados, pandemias, desastres atuais).
+
+## v7 (03/12) — o motivo do vazamento, amarrado (substitui o item 4 da v6 e a virada da v5)
+Usuário: o motivo ainda está fraco; desenvolver "quem sabe vale mais"; tirar um pouco do controle total deles, para o
+vazamento (e os próximos vídeos) serem plausíveis.
+
+### A Lei da Colheita (a regra que move tudo)
+1. Quem SABE a verdade pesa mais. A colheita de quem sabe vale muitas vezes a de quem não sabe.
+2. Mas só se colhe quem NÃO RESISTE no último segundo. Quem sabe pode dizer não. Quem diz não, escapa da luz e fica
+   preso aqui: é o fantasma. Perdido pra eles pra sempre.
+3. Não dá pra colher antes da hora: colheita verde não vale nada, e morte violenta quase sempre falha (vira
+   fantasma). Por isso eles NÃO PODEM simplesmente matar quem sabe: estariam jogando fora a safra mais valiosa.
+Resultado: por milênios o Conselho escolheu a ignorância. Colheita leve, mas quase 100% garantida. Quando gente
+demais começava a saber, vinha uma recontagem (v6).
+
+### A crise: a safra está ficando leve
+- Os Antigos vivem da colheita: é por isso que não envelhecem (as fotos de posse). Sem safra, envelhecem.
+- A vacina funcionou bem demais: tanta teoria absurda que o gado não acredita em mais nada. As consciências estão
+  cada vez mais leves. Somos 8 bilhões, mas a safra nunca valeu tão pouco.
+- Pela primeira vez, os Antigos estão envelhecendo. (PRA-061: na foto de posse de 2019, a silhueta do meio está
+  curvada.)
+
+### O racha: A SAFRA contra o Conselho
+- Uma facção, que se chama A SAFRA, quer o contrário: deixar o gado SABER, engordar a colheita e aceitar perder
+  alguns. Melhor uma safra pesada com perdas do que uma safra leve que não sustenta mais ninguém.
+- Na Safra estão os Que Seguram (são eles que fazem a apagamento de memória na inspeção) e os de Sangue Frio (são
+  eles que controlam a energia).
+- O apagão foi um GOLPE da Safra: os de Sangue Frio desligaram tudo; os Que Seguram transmitiram pela rádio.
+### Por que não apagaram (agora amarrado)
+1. Quem apaga memória são os Que Seguram, e eles estão do lado do vazamento. O Conselho perdeu a borracha.
+2. A fita é analógica: o registro dos Contadores não alcança.
+3. Matar quem sabe é jogar fora a safra mais valiosa, e quase sempre gera fantasma.
+4. A vacina ainda funciona a favor do Conselho: a maioria vai chamar de ficção. Esse é o único contra-ataque que
+   sobra pra eles: rir junto. ("Vai ter um aviso dizendo que é ficção.")
+### C. e a escolha do espectador (a virada final)
+- C. é da Safra. Mas os arquivos deixam uma dúvida: C. está nos engordando ou nos avisando?
+- As duas coisas são verdade. Saber te deixa mais valioso, E te dá o poder de dizer não no último segundo.
+- Frase-tema: "QUEM SABE, PESA. QUEM SABE, PODE DIZER NÃO."
+- Fim: "ESTE É O ARQUIVO PRA-101. Agora você sabe. O que você vai fazer com isso, é com você."
+### O motor da série (os próximos vídeos)
+- A guerra entre a Safra e o Conselho abre brechas: cada lado vaza contra o outro.
+- OS OUVINTES: humanos que gravaram a transmissão em fita e formaram uma rede. Mandam arquivos novos (cada vídeo
+  novo = uma fita nova; abre espaço até para "arquivos enviados por inscritos" no futuro).
+- O Conselho responde com o que tem: mais teorias absurdas, mais "é ficção", e recontagens pequenas (pessoas
+  que somem do registro, mas nunca são mortas).
+- Os fantasmas são humanos que disseram não: possíveis aliados em vídeos futuros (amarra com o terror do canal).
