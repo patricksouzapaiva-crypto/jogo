@@ -27,3 +27,11 @@ Palhaços — imagens BAIXADAS (03/12): 46 arquivos em /tmp/claude-0/pa/imgs
 Rostos nítidos (P08, P24, KC2, X_palhaco_vao_porta, X_palhaco_luz_rua, X_capa_chuva): na montagem
 tratar com grão/VHS/desfoque leve e tela curta — nunca rosto limpo de IA em close.
 Se o container reiniciar, baixar de novo pelo Drive (IDs na pasta "Palhaço").
+
+Skinwalker — imagens BAIXADAS (03/12): 29 arquivos em /tmp/claude-0/sk/imgs (pasta Drive "Skinwalker").
+Vieram: S17–S27 (11 de 28, com nomes próprios do usuário), capas TH01 "NÃO CHAME PELO NOME." e TH02 "ELE NÃO CAIU.",
+e 16 extras X_* (lobo gigante, criatura na janela/telhado/quintal/estrada, coiote ereto, cão sob a mesa, cozinha, estrada).
+Extras cobrem: S02/S03/S04 (lobo, rifle), S05 (estrada), S07 (cozinha), S11/S24 (janela), S12 (cão), S14/S28 (estrada).
+Faltam sem substituto direto: S01 (rancho de dia — usar S17), S06 hogan, S08 animais no morro, S09 pele, S10 casa no deserto,
+S13 olhos vermelhos, S15/S16 luzes (S18/S20 cobrem), S19–S22 do pedido (câmeras/árvore/monitor/térmica — S22_vigilancia e S23 cobrem parte).
+Criatura com rosto humanoide: é monstro, não pessoa real — liberado; mesmo assim tela curta + grão.
