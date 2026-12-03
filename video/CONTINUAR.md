@@ -290,3 +290,9 @@ com rubberband (01/12: deixou a voz "extremamente grossa").
 15/12 Junji Ito · 18/12 Sorria · **22/12 Analog Horror** (vigia16) · 25/12 Krampus · **29/12 Palhaços** (vigia17) ·
 **01/01 Skinwalker** (vigia18). Roteiros do usuário em episodios/vigia16..18/ROTEIRO.md; pedidos de imagens enviados.
 Contos do Abrigo (kaidan): série própria, sai só aos domingos. **#1 (Kaidan) sai DOM 06/12** (usuário, 03/12).
+
+## IDEIA (03/12) — Analog Horror longo "PRA-013 | O Apagão" (planejar depois, com o usuário)
+Short de teste aprovado ("Perfeito"): video/episodios/shorts-pra013-apagao (v2).
+Premissa do usuário: o apagão não foi acidente, foi PLANEJADO por alguém; depois dele, foram soltos no mundo
+arquivos com todas as teorias. O vídeo longo = esses arquivos vazados (ARQUIVOS DA CUSTÓDIA), qualidade máxima.
+Ainda não planejado: estrutura, quem planejou, quantos arquivos, formato de cada um, data no calendário.
