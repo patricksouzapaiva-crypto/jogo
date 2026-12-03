@@ -119,3 +119,61 @@ para esta realidade alternativa.
 
 Fora do vídeo (não adaptar): teorias que culpam grupos humanos reais (as de "banqueiros", "famílias", "substituição"
 etc.), tragédias reais com vítimas (atentados, pandemias, desastres) e qualquer coisa sobre vacina ou remédio real.
+
+## v5 (03/12) — o universo amarrado (substitui o que conflitar acima)
+Usuário: tudo amarrado, achar as falhas de lógica das teorias e responder; nós somos o gado e eles roubam algo
+mais sinistro e valioso que o tempo; identidade visual realista: história proibida, flagra real de aparição.
+
+### O que eles roubam: a nossa MORTE
+Nós não morremos: somos colhidos. No último segundo de vida, o que a pessoa é (a consciência, a "alma", o nome que
+ela sabe que tem) sai do corpo e é levado. É isso que vale. O tempo perdido (v4) passa a ser só a INSPEÇÃO.
+- A colheita só vale madura: quanto mais longa e mais vivida a vida, mais vale. Por isso o gado é bem tratado.
+- Os 21 gramas (experimento de 1907, que mediu o peso perdido na morte): é o peso da colheita.
+- A luz no fim do túnel das experiências de quase-morte é a mesma luz das abduções. Quem voltou, voltou porque a
+  colheita falhou. (Tratar com respeito: o vídeo não diz nada sobre Deus ou religião; diz só que "a luz que alguns
+  veem não é o que eles pensam".)
+- Fantasmas: colheitas que falharam. Ficam presos entre o corpo e a luz (amarra com o resto do canal).
+
+### Por que cada instituição existe (o gado precisa de quê?)
+| O gado precisa | Quem cuida | Disfarce humano |
+|---|---|---|
+| Ser contado e marcado | Contadores | Bancos, cadastros, documentos, CPF, certidão |
+| Viver muito e com saúde | Que Seguram | Hospitais, medicina: a expectativa de vida subindo é a engorda |
+| Ficar calmo e no curral | Parecidos | Polícia, segurança, leis |
+| Ter abrigo, luz e água | Sangue Frio | Energia, saneamento, telefonia |
+| Não olhar pra cima | Antigos | O Conselho que manda em tudo isso |
+| Não fugir | do Frio | Quartéis, fronteiras, bases isoladas |
+| Dormir à noite | de Escuro | A noite em si |
+Tudo que as instituições fazem de bom é real. Elas realmente cuidam de nós: como um fazendeiro cuida do rebanho.
+
+### As falhas de lógica das teorias e a nossa resposta
+| Falha | Resposta da Custódia |
+|---|---|
+| Se são tão avançados, por que deixam rastros (Roswell, fotos, vídeos)? | Os rastros são plantados. Cada teoria absurda é uma vacina: torna a verdade ridícula antes dela aparecer |
+| Por que não invadem de uma vez? | Ninguém invade a própria fazenda |
+| Por que abduzem gente comum, sem importância? | É inspeção do rebanho, por amostragem, como um veterinário. Não importa quem |
+| Por que mutilam gado com precisão cirúrgica e deixam no pasto? | Treino e teste para o que fazem nos hospitais. Deixam ali porque não precisam esconder de quem é gado |
+| Como uma elite secreta controla milhões sem ninguém vazar? | Quase ninguém nas instituições sabe. Os humanos fazem o trabalho achando que é pro bem. Só o topo é deles |
+| Por que os vídeos de OVNI são sempre borrados? | Os nítidos não sobrevivem: os Parecidos recolhem as câmeras. Os borrados são deixados de propósito |
+| Por que governos negam e ao mesmo tempo liberam "arquivos de OVNI"? | Acostumar o gado devagar. Liberação controlada |
+| Por que o céu sem estrelas da foto, se fomos ao espaço? | O céu não é falso (descartado da v4): o buraco é uma NAVE escura na frente das estrelas. A foto mostra a silhueta |
+| Por que as aparições são sempre em lugar remoto, de madrugada? | Inspeção acontece onde não tem testemunha. Só o apagão tirou essa regra |
+| Por que os relatos de abdução se repetem no mundo todo, em culturas que nunca se falaram? | Porque é o mesmo procedimento. Sempre foi |
+| Por que o "tempo perdido" é sempre de madrugada? | O gado é inspecionado dormindo |
+
+### Por que o apagão, por que agora
+Somos 8 bilhões: a fazenda nunca esteve tão cheia nem tão madura. O apagão foi o início da COLHEITA GRANDE. Por 4
+minutos e 12 segundos o disfarce caiu, e a nave abriu no céu (a foto do PRA-013).
+
+### Por que vazaram (a virada final)
+Quem SABE amadurece diferente: a consciência de quem sabe vale mais. C. vazou os arquivos para amadurecer quem lê.
+O vazamento é adubo. Quem chegou ao fim do vídeo foi marcado. "ESTE É O ARQUIVO PRA-101."
+
+### Identidade visual: realista, "história proibida", flagra
+- Câmera de segurança com timestamp, vídeo de celular vertical tremido, câmera de viatura (dashcam), VHS de 1987,
+  foto de jornal antigo, filme de 16 mm de arquivo, scanner de documento com carimbo e tarja, foto forense de
+  pasto, raio-x de hospital, extrato bancário, rádio de viatura.
+- Os aliens podem aparecer realistas (de relance, desfocados, no canto: o flagra é mais forte quando quase não se vê).
+- Humanos: de costas, de longe, borrados, em silhueta ou tarjados. Zero rosto humano realista feito por IA.
+- Obrigatório: "obra de ficção" na descrição e numa cartela rápida no fim, e marcar "conteúdo alterado ou
+  sintético" no upload. Sem isso, o YouTube trata flagra realista como desinformação.
