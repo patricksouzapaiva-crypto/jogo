@@ -6,7 +6,7 @@ A cota é de ~10 pedidos por dia e renova ~08:08 UTC. Ao dar 429/RESOURCE_EXHAUS
 
 Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pasta):
 
-1. [ ] Short 1 do Kaidan (sai dom 06/12) — contos01-kaidan/publicacao/SHORTS_ROTEIRO.md
+1. [ ] Short 1 do Kaidan (sai dom 06/12; voz Achernar; montar com o shorts.py do Sorria adaptado, gravuras k00–k38) — contos01-kaidan/publicacao/SHORTS_ROTEIRO.md
 2. [ ] Operador do PRA-013 (3 falas, Algenib, sem instrução) — shorts-pra013-apagao
 3. [ ] vigia16 Analog Horror — episodios/vigia16-analog-horror/narrar.py (5 blocos) → /tmp/claude-0/ah/narracao
 4. [ ] vigia17 Palhaços — episodios/vigia17-palhacos/narrar.py (5 blocos) → /tmp/claude-0/pa/narracao
