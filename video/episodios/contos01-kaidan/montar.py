@@ -64,7 +64,7 @@ CENAS = [
     ("k32_okiku_prato", "b5_okiku", "O nome dela era Okiku", None),
     ("k33_nevoa_do_poco", "b5_okiku", "toda noite, ela sobe do poço", "nevoa"),
     ("k34_monge_no_poco", "b5_okiku", "Eu me sentei na beira do poço, com a minha lanterna", "brasa"),
-    ("k35_okiku_e_monge", "b5_okiku", "Dez.", "nevoa"),
+    ("k35_okiku_e_monge", "b5_okiku", "Eu disse, bem baixinho: Dez.", "nevoa"),
     ("k36_poco_amanhecer", "b5_okiku", "Desde aquela noite, o poço está quieto", "nevoa"),
     ("k37_ultima_vela", "b5_okiku", "Essas eram as histórias", "brasa"),
     ("k38_chuva_final", "b5_okiku", "@fim", "chuva"),                          # depois da última palavra
