@@ -80,3 +80,42 @@ precisam mais se esconder. O vazamento não é um aviso: é o convite.
 - Shorts: um por raça (8 Shorts), cada um abrindo com a imagem mais forte daquele arquivo.
 
 Pendente com o usuário: aprovar raças e nomes, data no calendário, lista de imagens a pedir (PEDIDO_IMAGENS).
+
+## v4 (03/12) — a revelação e as teorias adaptadas
+Usuário: sem famílias nem nomes humanos; eles são chamados SEMPRE pelo nome da raça. A revelação: achávamos que
+estávamos no controle, mas desde sempre são eles por trás de TODAS as instituições "humanas que cuidam do mundo";
+eles têm uma sociedade própria e nos usam como bem entendem. Usar as teorias da conspiração já prontas, modificadas
+para esta realidade alternativa.
+
+### A sociedade deles
+- **O Conselho dos Antigos** no topo; um assento por raça; a reunião acontece "fora do tempo" (às 00:00, sempre).
+- **Castas:** Antigos (mandam) → Que Seguram (cuidam do corpo humano) → Contadores (registram) → Sangue Frio
+  (mantêm a máquina) → Parecidos (falam com a gente) → do Frio (guardam as portas) → de Escuro (cuidam da noite).
+- **Para que servimos:** eles colhem o nosso TEMPO. Cada hora de sono, cada "tempo perdido", cada déjà-vu é
+  colheita. Somos lavoura. As instituições existem para manter a lavoura calma, contada, saudável e obediente.
+- **A língua:** números. Os Contadores falam contando (o PRA-013 já tem isso: Okiku do Kaidan conta pratos, aqui
+  eles contam pessoas). A regra deles: "o que é contado, é nosso".
+
+### As teorias antigas → a versão da Custódia
+| Teoria conhecida | Na nossa realidade |
+|---|---|
+| Roswell (1947) | Não caiu uma nave: foi uma entrega. O "acidente" foi a desculpa pra trazer um Contador pra dentro |
+| Área 51 | Não é onde escondem aliens dos humanos: é onde escondem os humanos que viram demais. Base dos do Frio |
+| Varginha (1996) | Um Contador se perdeu da contagem; a cidade toda foi "recontada" depois |
+| Operação Prato / luzes de Colares (1977) | A única vez que a colheita foi feita às claras |
+| Abdução e "tempo perdido" | É a colheita. O relógio que pula 3h12 é o quanto levaram |
+| Homens de Preto | Os Parecidos de terno; é a Custódia indo buscar os arquivos |
+| Reptilianos | Os de Sangue Frio existem, mas não mandam: são os operários da máquina, embaixo da cidade |
+| Sociedade secreta / o olho que tudo vê | O olho é dos Antigos. Toda pirâmide com um olho é uma placa de "propriedade" |
+| Céu falso / firmamento | O céu é uma tela dos Antigos. O apagão rasgou um pedaço (a foto do PRA-013) |
+| Efeito Mandela | Quando eles editam o registro, sobra erro na memória de quem não foi recontado direito |
+| Satélite Cavaleiro Negro | O olho deles em órbita; sempre esteve lá |
+| Triângulo das Bermudas | Uma porta dos do Frio que ficou aberta por descuido |
+| Sinal Wow! (1977) | Foi a resposta deles ao nosso primeiro chamado: "já estamos aí" |
+| Projeto Blue Beam | O plano B: se um dia a gente descobrir, eles projetam no céu o que quisermos ver |
+| Experimento Filadélfia | O primeiro humano que viu através do disfarce. Nunca mais voltou inteiro |
+| Pessoas das sombras / paralisia do sono | Os de Escuro sentados no peito, contando a respiração |
+| Gado mutilado | Amostras dos Que Seguram, testando o que depois fariam nos hospitais |
+
+Fora do vídeo (não adaptar): teorias que culpam grupos humanos reais (as de "banqueiros", "famílias", "substituição"
+etc.), tragédias reais com vítimas (atentados, pandemias, desastres) e qualquer coisa sobre vacina ou remédio real.
