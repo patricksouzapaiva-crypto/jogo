@@ -3,7 +3,7 @@ Ideia: usar um vídeo OFICIAL e verdadeiro (GIMBAL, Marinha dos EUA, 2015; liber
 governo americano = domínio público) e relê-lo dentro da ficção: "eles liberaram de propósito"; o objeto é um dos
 CONTADORES (arquivo PRA-021) e está contando. A voz conta de 1 a 3, a fita pula, e de 10 a 12. "A contagem já começou."
 O áudio original (pilotos reais) NÃO é usado. Cartela final: "Ficção. Imagens: Marinha dos EUA (domínio público)."
-Voz: Speko/Azure "Caio" pt-BR (a mesma do operador do PRA-013), por rádio, sem mexer no tom.
+Voz: Gemini "Algenib" (a voz da Custódia, escolhida pelo usuário em 03/12), gravação leve, sem mexer no tom.
 Mídia fora do git: /tmp/claude-0/pra-longo/ (marinha/M1_gimbal.mp4, contagem.wav).
 Uso: python3 montar.py → /tmp/claude-0/pra-longo/PRA-014_Gimbal_short.mp4"""
 import subprocess
@@ -20,13 +20,13 @@ F = lambda peso, t: ImageFont.truetype(MONO + peso + ".ttf", t)
 BR, VERM, VERDE = (238, 236, 228), (226, 32, 32), (120, 255, 170)
 rng = np.random.default_rng(14)
 
-T_GANCHO, T_LIBER, T_LUZ, T_ANAL, T_PULO, T_FIM_CONT, T_JA, T_CARD = 0.0, 2.6, 6.6, 10.4, 16.0, 20.4, 20.4, 24.2
-CA = (0.0, 5.15)            # "Um. Dois. Três." no contagem.wav
-CB = (14.30, 18.31)         # "Dez. Onze. Doze."
-INI_A, INI_B = 10.8, 16.25
-NUM_A = [(0.0, "UM"), (2.575, "DOIS"), (4.30, "TRÊS")]
-NUM_B = [(14.47, "DEZ"), (16.10, "ONZE"), (17.43, "DOZE")]
-T_DOZE = INI_B + (17.43 - CB[0])
+T_GANCHO, T_LIBER, T_LUZ, T_ANAL, T_PULO, T_FIM_CONT, T_JA, T_CARD = 0.0, 2.6, 6.6, 10.4, 15.5, 20.4, 20.4, 24.2
+CA = (0.0, 4.55)            # "Um. Dois. Três." no contagem.wav (Algenib)
+CB = (14.75, 19.33)         # "Dez. Onze. Doze."
+INI_A, INI_B = 10.8, 15.7
+NUM_A = [(0.0, "UM"), (1.476, "DOIS"), (3.343, "TRÊS")]
+NUM_B = [(14.97, "DEZ"), (16.61, "ONZE"), (18.307, "DOZE")]
+T_DOZE = INI_B + (NUM_B[2][0] - CB[0])
 
 
 def ler(p):
@@ -45,8 +45,8 @@ def db(v): return 10 ** (v / 20)
 
 
 def radio(v):
-    v = filtro(v, 320, 2900); v = np.repeat(v[::6], 6)[:len(v)]
-    v = np.tanh(v / np.abs(v).max() * 2.2) / np.tanh(2.2); v = filtro(v, 300, 3200)
+    """gravação de arquivo, leve: tira o grave e o agudo extremos e satura de leve (sem mexer no tom)"""
+    v = filtro(v, 180, 5500); v = np.tanh(v / np.abs(v).max() * 1.4) / np.tanh(1.4)
     return v / np.abs(v).max()
 
 

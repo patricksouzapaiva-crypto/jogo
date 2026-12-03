@@ -14,8 +14,8 @@ def db(v): return 10 ** (v / 20)
 
 
 def radio(v):
-    v = filtro(v, 320, 2900); v = np.repeat(v[::6], 6)[:len(v)]
-    v = np.tanh(v / np.abs(v).max() * 2.2) / np.tanh(2.2); v = filtro(v, 300, 3200)
+    """gravação de arquivo, leve: tira o grave e o agudo extremos e satura de leve (sem mexer no tom)"""
+    v = filtro(v, 180, 5500); v = np.tanh(v / np.abs(v).max() * 1.4) / np.tanh(1.4)
     return v / np.abs(v).max()
 
 

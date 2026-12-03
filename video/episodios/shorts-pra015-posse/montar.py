@@ -3,7 +3,7 @@ Gancho: a mesma figura sem rosto, na mesma cadeira do meio, nas fotos de posse d
 usuário P16–P18). "Mesma cadeira. Cento e sete anos." As fotos estavam anexadas a um ofício CONFIDENCIAL real da
 Aeronáutica (1978, Arquivo Nacional, domínio público; nome e assinatura TARJADOS). "Pela primeira vez, ele está
 envelhecendo." Um Contador aparece por 4 quadros. Fim: "QUEM SABE, PESA."
-Voz: Speko/Azure "Caio" (a voz da Custódia), sem mexer no tom. _util.py = utilitários do Short 2.
+Voz: Gemini "Algenib" (a voz da Custódia, escolhida pelo usuário em 03/12), sem mexer no tom. _util.py = utilitários do Short 2.
 Mídia fora do git: /tmp/claude-0/pra-longo/ (imgs/, reais/docs/, t3/).
 Uso: python3 montar.py → /tmp/claude-0/pra-longo/PRA-015_Fotos_de_Posse_short.mp4"""
 import subprocess
@@ -125,8 +125,8 @@ def camada(t):
             if t > ini + 0.5: cantos(d, W / 2, H * 0.5 + 40, 110)
     if T_ZOOM <= t < T_PISCA:
         cantos(d, W / 2, H * 0.47, 330)
-        centro(d, "MESMA CADEIRA." if t < V1 + 1.9 else "107 ANOS.", F("ExtraBold", 96), 190, BR if t < V1 + 1.9 else VERM)
-        legenda(d, "Mesma cadeira." if t < V1 + 1.9 else "Cento e sete anos.", 1640)
+        centro(d, "MESMA CADEIRA." if t < V1 + 2.0 else "107 ANOS.", F("ExtraBold", 96), 190, BR if t < V1 + 2.0 else VERM)
+        legenda(d, "Mesma cadeira." if t < V1 + 2.0 else "Cento e sete anos.", 1640)
     elif T_PISCA <= t < T_DOC:
         k = int((t - T_PISCA) * 10) % 3; centro(d, ("1912", "1958", "2019")[k], F("ExtraBold", 120), 1560, BR)
         for i, l in enumerate(digitado(TXT["nunca"], INI_TXT["nunca"], t)): centro(d, l, F("ExtraBold", 96), 170 + i * 116, BR if i == 0 else VERM)
