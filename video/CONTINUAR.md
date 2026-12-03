@@ -317,4 +317,6 @@ juntos, com a instrução "tudo na mesma pasta, dois cliques". Partes já cortad
   (ji/narracao/b1_abertura.wav). Script /tmp/claude-0/cb/gerar.py; ~4,5x o tempo real na CPU. Melhor: exaggeration 0.3,
   cfg_weight 0.4 (a 0.4/0.5 embolou palavras). REPROVADO pelo usuário (03/12): erra pronúncia ("TV" vira "Tivi")
   e fala sem sequência. Venv e modelo apagados. Narração segue só com Gemini.
+- REGRA (usuário, 03/12): Gemini 3.8 só com UMA conta do Google (a chave já conectada). Nunca usar/pedir outra conta
+  ou chave para driblar a cota: se acabar, esperar renovar (~08:08 UTC) ou usar o 2.5 da mesma conta.
 - Junji e Kaidan postados pelo usuário (03/12): vídeos e partes apagados daqui.
