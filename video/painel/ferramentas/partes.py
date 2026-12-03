@@ -24,10 +24,11 @@ def cortar(video, pasta):
     video, pasta = Path(video), Path(pasta); pasta.mkdir(parents=True, exist_ok=True)
     nome = video.stem; n = max(1, math.ceil(video.stat().st_size / LIMITE))
     seg = dur(video) / n
-    for i in range(n):
-        saida = pasta / f"{nome}_parte{i:02d}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{i * seg:.3f}", "-i", str(video), "-t", f"{seg:.3f}",
-                        "-c", "copy", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", str(saida)], check=True)
+    # segment muxer: corta no quadro-chave sem repetir trecho (com -ss/-t por parte as emendas se sobrepõem)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-map", "0", "-c", "copy", "-f", "segment",
+                    "-segment_time", f"{seg:.3f}", "-reset_timestamps", "1", "-segment_format_options", "movflags=+faststart",
+                    str(pasta / f"{nome}_parte%02d.mp4")], check=True)
+    for saida in sorted(pasta.glob(f"{nome}_parte*.mp4")):
         if saida.stat().st_size > 400 * 2 ** 20: raise SystemExit(f"{saida.name} passou de 400 MiB: rode de novo com LIMITE menor")
     return nome
 
