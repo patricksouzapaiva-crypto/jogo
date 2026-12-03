@@ -4,18 +4,25 @@ Vídeo final: `/tmp/claude-0/kaidan/ContosDoAbrigo01.mp4` (fora do git), 28:11. 
 Horário sugerido: 21h (é para ouvir na hora de dormir; os vídeos de terça e sexta continuam às 18h).
 
 ## Título (vidIQ, 03/12 — nota de clique 0–100)
-1. **Histórias de Terror Japonesas para Ouvir no Escuro | Contos do Abrigo** — 86 ← usar
+v2 (usuário: deixar nítido que são histórias de terror PRA DORMIR, como os canais do estilo — "Terror e Chuva",
+"Contador de Histórias": "Histórias de Terror Para Dormir ao Som da Chuva"):
+1. **Histórias de Terror Para Dormir: 5 Fantasmas do Japão (com som de chuva)** — 84 ← usar
+2. 5 Histórias de Terror Japonesas Para Dormir ao Som da Chuva — 82
+3. Histórias de Terror Para Dormir ao Som da Chuva | Lendas do Japão Antigo — 80
+v1 (descartadas: não dizem "para dormir" logo de cara):
+- Histórias de Terror Japonesas para Ouvir no Escuro | Contos do Abrigo — 86
 2. Ela Conta os Pratos Toda Noite… e Outros Contos de Terror do Japão Antigo — 81
 3. 5 Histórias de Terror Japonesas para Dormir (com som de chuva) — 81
 4. Histórias de Terror Japonesas para Dormir | Kaidan com Som de Chuva — 80
 5. 5 Contos de Fantasmas do Japão Antigo para Ouvir no Escuro (chuva e narração calma) — 77
 
 ## Capas (1280×720; `gerar_capas.py` → `/tmp/claude-0/kaidan/capas/`, fora do git) — as gravuras do usuário
-- A `capa_A_okiku.jpg`: a Okiku no poço — "ELA CONTA / ATÉ NOVE." ← sugestão
-- B `capa_B_yukionna.jpg`: a Yuki-onna — "NUNCA CONTE / O QUE VIU." (para o teste A/B)
+v2: no padrão do nicho — "5 HISTÓRIAS DE TERROR / PARA DORMIR" grande, selo "SOM DE CHUVA · JAPÃO ANTIGO", chuva na imagem.
+- A `capa_A_okiku.jpg`: a Okiku no poço ← sugestão
+- B `capa_B_yukionna.jpg`: a Yuki-onna (para o teste A/B)
 
 ## Descrição
-Histórias de terror japonesas para ouvir no escuro, com chuva e narração calma. Apague a luz. Cinco fantasmas do Japão antigo, contados por quem os viu.
+Histórias de terror para dormir, ao som da chuva e com narração calma. Apague a luz. Cinco fantasmas do Japão antigo, contados por quem os viu.
 
 🕯️ Nesta primeira noite do Abrigo: o mercador que encontrou uma moça sem rosto na ladeira de Akasaka; o lenhador que prometeu nunca contar o que viu na nevasca; o monge que dormiu numa casa onde as cabeças saem voando à noite; o tocador cego que tocou para uma plateia de mortos; e a moça que toda noite sobe do poço para contar os pratos… e sempre para no nove.
 
