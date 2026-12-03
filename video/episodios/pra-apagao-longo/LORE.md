@@ -13,21 +13,34 @@ REGRAS DO UNIVERSO (não quebrar)
   Roswell 1947, sinal Wow! 1977, Área 51), sem acusar ninguém real.
 - Aviso de ficção na descrição e um rápido na tela. Nenhum rosto humano realista feito por IA.
 
-## As raças (o que dizem os arquivos)
+## As raças (v2, 03/12 — usuário: "quero que eles comandem as coisas do mundo: bancos, hospital, polícia… sem
+citar nomes, mas deixando claro")
+Modelo: "Eles Vivem" (They Live, 1988): eles estão DENTRO das instituições, em todos os níveis — o gerente, a
+enfermeira do plantão, o policial da ronda — não uma elite de famílias. Instituições sempre genéricas e fictícias
+(logos, uniformes e siglas inventados).
 
-| Arquivo | Raça (nome popular → nome na Custódia) | Onde comanda | O que faz | Formato do arquivo |
-|---|---|---|---|---|
-| PRA-021 | Cinzentos → "OS CONTADORES" | O sono. Plantões de madrugada, quartos com a porta entreaberta | Fazem a contagem: visitam, medem e devolvem as pessoas. O "tempo perdido" é a contagem | Transcrição de sessão de hipnose, relógio que pula 3h12 |
-| PRA-034 | Louva-a-deus → "OS QUE SEGURAM" | Os Contadores (são os chefes deles) | Ninguém lembra deles, só das mãos finas segurando a cabeça | Desenhos de crianças de escolas diferentes, todos iguais |
-| PRA-047 | Reptilianos → "OS DE SANGUE FRIO" | O subsolo: túneis, galerias, metrô, cabos | Não estão no topo, estão embaixo. Mantêm a cidade funcionando e ouvem tudo pelos cabos | Fita de inspeção de galeria pluvial, câmera térmica |
-| PRA-058 | Anunnaki → "OS ANTIGOS" | O céu. Montaram a abóbada que vemos à noite | O céu não é o céu de verdade, é uma tela. O pedaço que falta é onde ela rasgou | Placas de observatório comparando 1890 × hoje |
-| PRA-063 | Nórdicos → "OS PARECIDOS" | Os rostos. Passam por humanos perfeitos | Substituem pessoas comuns aos poucos. A família só estranha "um detalhe" | Fotos de família onde uma pessoa nunca pisca, relatos |
-| PRA-071 | Brancos Altos → "OS DO FRIO" | Lugares vazios e gelados: desertos, estações isoladas, serras | Guardam as portas. Toda estação remota é deles | Diário de bordo da própria estação do PRA-013 |
-| PRA-088 | Povo das Sombras → "OS DE ESCURO" | O escuro em si | Só andam quando a luz apaga. O apagão foi feito para eles | Fotos de câmera de segurança durante os 4 minutos |
-| PRA-100 | Homens de Preto → "A CUSTÓDIA" | Os arquivos | A própria organização que guarda tudo isso é de uma das raças | O memorando final |
+| Arquivo | Raça → nome na Custódia | O que comanda | Como aparece nos arquivos |
+|---|---|---|---|
+| PRA-021 | Cinzentos → **OS CONTADORES** | Os bancos e todo cadastro: conta, crédito, número de documento | Eles não querem dinheiro, querem a CONTAGEM: saber onde cada um está. Extrato com saques às 3h12 que ninguém fez; fila de agência onde todos olham pro mesmo lado |
+| PRA-034 | Louva-a-deus → **OS QUE SEGURAM** | Os hospitais | O plantão da madrugada. Prontuários com exames que o paciente não lembra de ter feito; a ala que não aparece na planta |
+| PRA-047 | Reptilianos → **OS DE SANGUE FRIO** | Energia, água, telefonia, os cabos | Foram eles que fizeram o apagão. Fita de inspeção de galeria; a ordem de serviço "desligar às 00:00 — todas as regiões" |
+| PRA-063 | Nórdicos → **OS PARECIDOS** | A polícia e a segurança | O rosto de confiança. O uniforme é o melhor disfarce: ninguém olha duas vezes. Rádio da viatura durante o apagão |
+| PRA-071 | Brancos Altos → **OS DO FRIO** | Os quartéis e as bases isoladas | Guardam as portas. A estação do PRA-013 é deles |
+| PRA-058 | Anunnaki → **OS ANTIGOS** | O céu (observatórios, satélites, as agências do espaço) | O céu é uma tela; o pedaço que falta é onde rasgou |
+| PRA-088 | Povo das Sombras → **OS DE ESCURO** | A noite (as ruas depois da meia-noite) | Só andam no escuro. O apagão foi feito para eles |
+| PRA-095 | (todas) → **A ESCOLA, O JORNAL, O CARTÓRIO** | O resto | Uma página só, a lista: "onde mais estamos" |
+| PRA-100 | Homens de Preto → **A CUSTÓDIA** | Os arquivos | A organização que guarda tudo é de uma das raças |
 
-Âncoras brasileiras: a criatura de Varginha seria um Contador que se perdeu; as luzes de Colares (o "chupa-chupa")
-seriam a contagem feita às claras, uma única vez.
+Âncoras brasileiras: a criatura de Varginha seria um Contador perdido; as luzes de Colares, a contagem às claras.
+
+### Guarda-corpo (vai no roteiro, não é só regra)
+- Nenhum nome real, nenhum logo/banco/hospital/polícia real reconhecível, nenhum ex-presidente, bilionário, etc.
+- Nada de "famílias", "linhagens", "sangue", povos ou religiões como os donos — isso é a teoria antissemita velha
+  com roupa de alien. Eles estão espalhados em todos os níveis, inclusive nos mais simples.
+- Um arquivo (PRA-090, assinado por C.) diz com todas as letras: "As teorias que culpavam GENTE — banqueiros,
+  famílias, povos — fomos nós que espalhamos. Enquanto vocês se odiavam, ninguém olhava pra cima." Isso vira parte
+  da virada (ideia 4) e desarma a leitura errada.
+- Nada de remédio/vacina real: os hospitais são assustadores pelo plantão e pela ala escondida, não por tratamento.
 
 ## O apagão (o centro do vídeo)
 - 4 minutos e 12 segundos, no mundo todo, na mesma hora.
