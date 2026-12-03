@@ -60,6 +60,25 @@ Prefixo pra colar antes de cada prompt:
 **Fechamento**
 - **P24 Do outro lado da rua:** a clown standing still on the other side of a dark city street at night, far away under a streetlight, the white face just a pale shape, rain.
 
+## Novas (roteiro v2, 03/12): P25–P32
+**Gancho / a casa em 1978**
+- **P25 A vigília:** a 1970s police sedan parked at night on a snowy Chicago suburban street, Christmas lights on the ranch houses, the car's windows fogged, watching one house.
+- **P26 A grade do chão:** close-up of a metal floor heating vent in a 1970s bathroom, warm air shimmering out of it, a faint haze, avocado-green tiles, nothing else.
+- **P27 O café:** a 1970s kitchen table with two mugs of coffee and a plate of cookies, a man's friendly hand pouring (no face), Christmas decorations, warm and ordinary.
+- **P28 O alçapão:** an open trapdoor in the floor of a small closet, darkness below, a flashlight on the floor beside it.
+
+**Grimaldi / o pai**
+- **P29 O pedido:** a candlelit 1780s London bedroom, an empty bed with rumpled sheets, a surgeon's leather case on a chair, a woman's hand holding a letter (no faces, nothing graphic).
+
+**Pagliacci / a plateia**
+- **P30 A plateia aplaude:** an 1890s village audience seen from behind, silhouettes clapping in the dark, a lit stage far away with a fallen figure in white.
+
+**O Homem que Ri**
+- **P31 A feira:** a 1690s English fairground at night, torches, a small child seen from behind in a jester costume standing alone on a wooden platform, crowd in shadow.
+
+**2016 / 1981**
+- **P32 A van de 1981:** an old early-1980s van parked by a school fence at dusk, one headlight broken, no hubcaps, side door half open, nobody visible.
+
 ## Clipes curtos (Flow, 5–8 s cada) — se der
 - **V01:** P01 animado: the clown slowly crouches down in the background, balloons sway.
 - **V02:** P02 animado: the painted smile slowly widens a little, the paint cracks.

@@ -53,6 +53,12 @@ Prefixo pra colar antes de cada prompt:
 - **S23 O quintal de novo:** the same ranch pasture from S01 at dusk, empty, a rifle leaning on the fence, the brush still moving where the wolf left.
 - **S24 A batida na janela:** a window at night seen from inside a dark bedroom, curtains half closed, a single soft knock implied by a faint smudge on the glass, desert moonlight.
 
+## Novas (roteiro v2, 03/12): S25–S28
+- **S25 Os cachorros:** three ranch dogs running across a dark pasture toward a small glowing light near the tree line, seen from far behind, night.
+- **S26 As marcas:** dawn in a frosty pasture, three circular scorched marks on the grass in a row, no tracks, the red cliff behind.
+- **S27 A voz na janela:** a dark bedroom seen from the bed, the window with half-open curtains, outside in the moonlight a blurry figure standing still a few meters away (no face, just a shape).
+- **S28 O retrovisor:** a car's side mirror at night on a desert highway, in the mirror a dark four-legged shape running right next to the car, its eyes catching the light.
+
 ## Clipes curtos (Flow, 5–8 s cada) — se der
 - **V01:** S02 animado: the huge wolf slowly turns its head toward the camera, the cattle move away.
 - **V02:** S13 animado: the red eyes blink once and disappear.
