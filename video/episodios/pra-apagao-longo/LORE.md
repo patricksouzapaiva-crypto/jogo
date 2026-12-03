@@ -254,3 +254,33 @@ demais começava a saber, vinha uma recontagem (v6).
 - O Conselho responde com o que tem: mais teorias absurdas, mais "é ficção", e recontagens pequenas (pessoas
   que somem do registro, mas nunca são mortas).
 - Os fantasmas são humanos que disseram não: possíveis aliados em vídeos futuros (amarra com o terror do canal).
+
+## v8 (03/12) — sem "dizer não" e sem fantasma (substitui, na v7: regra 2, item 3 do "por que não apagaram",
+## a frase-tema, o fim e o bullet dos fantasmas)
+Usuário: não gostou de "quem sabe pode dizer não / vira fantasma". Gostou: a Safra quer engordar mais; a dúvida
+"estão nos avisando ou nos preparando?".
+
+### A Lei da Colheita (nova)
+1. Quem SABE pesa mais. A consciência de quem sabe que é gado vale muitas vezes mais na colheita.
+2. O risco não é o indivíduo: é o REBANHO. Um rebanho que sabe deixa de ser rebanho. Para de obedecer, para de
+   trabalhar, para de ter filhos, entra em pânico, quebra o curral. A fazenda inteira pode acabar.
+3. Colheita verde não vale nada: matar antes da hora joga fora a safra. E matar quem sabe, em massa, seria a prova.
+Por isso o Conselho escolheu a ignorância por milênios: safra leve, mas uma fazenda estável, para sempre.
+As recontagens (Idade do Bronze, dilúvio, Alexandria) foram quando o rebanho começou a saber em grupo.
+
+### O que a Safra quer
+Engordar rápido: deixar o rebanho saber, colher a safra mais pesada da história, e não se importar se a fazenda
+acabar depois. Talvez seja a ÚLTIMA colheita. A Safra acha que os Antigos estão velhos demais pra esperar.
+### Por que não apagaram (item 3 novo)
+3. Matar quem sabe é colher verde (não vale nada) e, em massa, vira prova.
+### A dúvida (o coração da série)
+- C. é da Safra. Os arquivos ajudam a gente a entender, a se organizar, a ver o curral. Isso parece um aviso.
+- Mas cada arquivo que você vê te deixa mais pesado. Isso parece engorda.
+- Os dois podem ser verdade, e nenhum vídeo responde de vez.
+- Frase-tema: "QUEM SABE, PESA."
+- Fim do 1º vídeo: "ESTE É O ARQUIVO PRA-101. Agora você sabe. Agora você pesa mais. Eles estão nos avisando… ou
+  nos preparando?"
+### Motor da série (bullet dos fantasmas removido)
+- A Safra vaza para engordar; o Conselho reage para acalmar o rebanho (mais teorias absurdas, "é ficção",
+  pessoas que somem do registro).
+- Os Ouvintes (humanos com as fitas) tentam descobrir de que lado C. está, e se dá pra sair do curral.
