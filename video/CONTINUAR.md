@@ -311,3 +311,9 @@ um deles e quem lê começa a "ver" (o vídeo é o próximo arquivo) ← sugest�
 Sempre: `python3 video/painel/ferramentas/partes.py VIDEO.mp4` → partes < 400 MiB + `juntar_NOME.zip`
 (juntar_windows.bat instala o ffmpeg via winget se faltar; juntar_mac.command). Mandar partes + zip + .srt + capas
 juntos, com a instrução "tudo na mesma pasta, dois cliques". Partes já cortadas: `partes.py --so-zip PASTA NOME`.
+
+- Voz clonada (03/12, teste): Chatterbox Multilingual (MIT, uso comercial ok) num venv à parte /tmp/claude-0/venv_cb
+  (torch 2.6 CPU de download.pytorch.org; NÃO mexer no torch 2.15 do sistema). Referência: 10,9 s do Vigia
+  (ji/narracao/b1_abertura.wav). Script /tmp/claude-0/cb/gerar.py; ~4,5x o tempo real na CPU. Melhor: exaggeration 0.3,
+  cfg_weight 0.4 (a 0.4/0.5 embolou palavras). Aguardando o usuário comparar com o Gemini.
+- Junji e Kaidan postados pelo usuário (03/12): vídeos e partes apagados daqui.
