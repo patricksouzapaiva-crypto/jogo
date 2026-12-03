@@ -296,3 +296,10 @@ Short de teste aprovado ("Perfeito"): video/episodios/shorts-pra013-apagao (v2).
 Premissa do usuário: o apagão não foi acidente, foi PLANEJADO por alguém; depois dele, foram soltos no mundo
 arquivos com todas as teorias. O vídeo longo = esses arquivos vazados (ARQUIVOS DA CUSTÓDIA), qualidade máxima.
 Ainda não planejado: estrutura, quem planejou, quantos arquivos, formato de cada um, data no calendário.
+Detalhe do usuário (03/12): as teorias = aliens vivem entre nós e comandam o mundo; as conspirações antigas se provam
+verdadeiras; os vazamentos citam quem é dessas raças; isso causa algo (ainda não decidido) que muda a humanidade.
+REGRA combinada na proposta: só pessoas/empresas/cargos INVENTADOS (ou nomes tarjados), nunca gente real nem grupos
+reais (banqueiros, famílias, povos: o tropo reptiliano tem raiz antissemita). Teorias famosas (Roswell, Área 51,
+sinal Wow!) podem ser pano de fundo. Aviso de ficção na descrição + tela.
+Opções de "o que muda" propostas: 1 o apagão desligou o disfarce; 2 o céu faltando é uma porta; 3 quem vazou é
+um deles e quem lê começa a "ver" (o vídeo é o próximo arquivo) ← sugestão; 4 as conspirações foram plantadas por eles.
