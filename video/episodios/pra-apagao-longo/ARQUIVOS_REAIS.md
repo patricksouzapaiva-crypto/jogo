@@ -24,3 +24,11 @@ Outros oficiais para depois: NASA STS-48 (1991), STS-75 "tether" (1996); FAB/Arq
 | Pindorama-SP 2024 (gu1VgunmndA) / Contagem-MG 2024 (zlDkvi5HRCo) | 590 mil / 275 mil | celular vertical, interior do Brasil, comentários discutindo: cara de "aconteceu aqui" |
 Padrões: câmera barata e noturna, poucos segundos, algo atravessando o quadro, números/timestamp na tela, áudio
 humano reagindo, e a história de "vazado por alguém".
+
+## Status dos downloads (03/12) — /tmp/claude-0/pra-longo/marinha/
+- M1_gimbal.mp4 — 34 s, 640×480, limpo (só a tela do infravermelho) ✅
+- M2_gofast.mp4 — 34 s, 640×480, limpo ✅
+- M4_esfera_2023.mp4 — 31 s, 1080p, mas vem em moldura vertical do jornal com fundo borrado e selo "Department of
+  Defense": recortar o centro ✅
+- M3 (compilação Live Science com o FLIR/"Tic Tac") — job vidIQ job_b25a37e5-063c-4aec-8bed-fc2b7581dce9 ainda
+  processando; se falhar, refazer pedindo só 1:07–1:50.
