@@ -303,3 +303,6 @@ reais (banqueiros, famílias, povos: o tropo reptiliano tem raiz antissemita). T
 sinal Wow!) podem ser pano de fundo. Aviso de ficção na descrição + tela.
 Opções de "o que muda" propostas: 1 o apagão desligou o disfarce; 2 o céu faltando é uma porta; 3 quem vazou é
 um deles e quem lê começa a "ver" (o vídeo é o próximo arquivo) ← sugestão; 4 as conspirações foram plantadas por eles.
+
+- TTS: quando a cota do gemini-3.8-flash-tts acabar, o gemini-2.5-flash-preview-tts (mesma voz, ex. Algenib) tem cota separada e funcionou (03/12). O 2.5-pro não.
+- PRA-013 teaser 1 v3 renderizado com Algenib (falas em /tmp/claude-0/pra013/v1-3.wav; Caio salvo como *_caio.wav).
