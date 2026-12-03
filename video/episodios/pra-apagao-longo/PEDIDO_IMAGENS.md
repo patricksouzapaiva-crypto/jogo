@@ -64,3 +64,15 @@ Formato: 16:9 (o vídeo longo). Se der, gere também uma versão 9:16 das marcad
 - **P28 Contador:** a grey being with a large hairless head and large completely black eyes, extremely thin, standing in a dark hallway lit only by a camera flash, slightly blurred, realistic skin texture, not cartoonish.
 - **P29 Que Seguram:** a very tall thin being with an elongated insect-like head and long jointed arms, standing in a hospital room doorway, backlit, details lost in shadow.
 - **P30 Parecido:** a man in a dark suit who looks almost human but whose face is subtly wrong (eyes too far apart, no blinking, skin too smooth), photographed through a car window at night, heavily blurred.
+
+## Recebido (03/12): os 3 lotes, P01–P30 em 16:9 (1920×1080) + 10 verticais ★ (1080×1920)
+Em /tmp/claude-0/pra-longo/imgs/ (fora do git). Conferência:
+- Ótimas, o flagra está na imagem: P06 (o cinzento no fim do corredor, pequeno — perfeito), P07 (vulto no vidro),
+  P08 (o homem de cinza borrado), P11 (marcas dos dedos), P16–P18 (a mesma figura sem rosto na cadeira; em 2019
+  curvada), P20 (relógio + luz no chão), P28–P30.
+- Sem o detalhe pedido, eu completo no código (não precisa refazer):
+  - P10: o reflexo da figura de braços longos no vidro → sobreponho a silhueta da P29, bem fraca, no vidro escuro.
+  - P12: os olhos no fundo da galeria → dois pontos de reflexo no escuro, piscando 1 vez.
+  - P14: a sombra errada do policial → estico a sombra no asfalto, alta e fina demais.
+  - P15: os olhos refletindo o flash → brilho nos olhos (o rosto também vai borrado/tarjado).
+- Rostos mais nítidos (P15, P18, P30): sempre com tratamento VHS/CCTV, nunca em close parado.
