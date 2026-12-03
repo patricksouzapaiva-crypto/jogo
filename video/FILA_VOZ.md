@@ -21,3 +21,9 @@ Imagens (usuário, 03/12): ele vai subir no Drive em pastas com o nome do tema (
 Toda rodada diária: procurar essas pastas no Drive; se tiverem imagens, baixar (P01–P32 → /tmp/claude-0/pa/imgs,
 S01–S28 → /tmp/claude-0/sk/imgs) e montar o episódio que já tiver voz. Material livre e trechos já baixados:
 ver PEDIDO_TRECHOS.md de cada pasta (/tmp/claude-0/pa e /tmp/claude-0/sk).
+
+Palhaços — imagens BAIXADAS (03/12): 46 arquivos em /tmp/claude-0/pa/imgs
+(P01–P32, KC1, KC2 e 12 alternativas X_*). Pasta no Drive: "Palhaço" (01_Finais / 02_Versoes_anteriores).
+Rostos nítidos (P08, P24, KC2, X_palhaco_vao_porta, X_palhaco_luz_rua, X_capa_chuva): na montagem
+tratar com grão/VHS/desfoque leve e tela curta — nunca rosto limpo de IA em close.
+Se o container reiniciar, baixar de novo pelo Drive (IDs na pasta "Palhaço").
