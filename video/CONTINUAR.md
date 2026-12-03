@@ -285,3 +285,8 @@ usuário aprovou: gancho em cima, cena no meio, legenda grande embaixo). Alterna
 painel/ferramentas/short_vivo.py (tela cheia, cortes rápidos, impacto, loop) — Junji Short 6.
 Voz: gravar cada bloco/short e conferir o tom (painel/ferramentas/melhor_tomada.py); NUNCA mudar o tom do áudio
 com rubberband (01/12: deixou a voz "extremamente grossa").
+
+## Calendário NOVO (usuário, 03/12): terças e sextas 18h + Contos do Abrigo aos DOMINGOS
+15/12 Junji Ito · 18/12 Sorria · **22/12 Analog Horror** (vigia16) · 25/12 Krampus · **29/12 Palhaços** (vigia17) ·
+**01/01 Skinwalker** (vigia18). Roteiros do usuário em episodios/vigia16..18/ROTEIRO.md; pedidos de imagens enviados.
+Contos do Abrigo (kaidan): série própria, sai só aos domingos.
