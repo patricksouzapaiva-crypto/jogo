@@ -306,3 +306,8 @@ um deles e quem lê começa a "ver" (o vídeo é o próximo arquivo) ← sugest�
 
 - TTS: quando a cota do gemini-3.8-flash-tts acabar, o gemini-2.5-flash-preview-tts (mesma voz, ex. Algenib) tem cota separada e funcionou (03/12). O 2.5-pro não.
 - PRA-013 teaser 1 v3 renderizado com Algenib (falas em /tmp/claude-0/pra013/v1-3.wav; Caio salvo como *_caio.wav).
+
+## PADRÃO de entrega de vídeo longo (usuário, 03/12: "torne padrão aquele zip")
+Sempre: `python3 video/painel/ferramentas/partes.py VIDEO.mp4` → partes < 400 MiB + `juntar_NOME.zip`
+(juntar_windows.bat instala o ffmpeg via winget se faltar; juntar_mac.command). Mandar partes + zip + .srt + capas
+juntos, com a instrução "tudo na mesma pasta, dois cliques". Partes já cortadas: `partes.py --so-zip PASTA NOME`.
