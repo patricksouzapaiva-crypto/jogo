@@ -42,6 +42,6 @@ Ficam em /tmp/claude-0/analog/trechos/ (fora do repo). Links = os créditos da d
 | T05 | T05_gemini_weirdest_animals.mp4 | https://www.youtube.com/watch?v=vyDvpwpRPM4 | 1080p |
 | T06 | T06_walten_files_2.mp4 (a fita 1 recusou; uso a 2, "Relocate Project") | https://www.youtube.com/watch?v=iTFnNOL4hwg | 480p |
 | T07 | T07_backrooms_found_footage.mp4 | https://www.youtube.com/watch?v=H4dGpz6cnHo | 1080p |
-| T08 | pulado (trailer A24, aguardando decisão) | — | — |
+| T08 | T08_backrooms_trailer_a24.mp4 (usuário aprovou 03/12: usar só 2–3 s) | https://www.youtube.com/watch?v=0HjdiohVOik | — |
 | T09 | T09_montana_eas_2013.mp4 | https://www.youtube.com/watch?v=wkf2vhx5p9s | 360p (original) |
 | T10 | T10_max_headroom_wttw.mp4 / T10b_max_headroom_wgn.mp4 | https://www.youtube.com/watch?v=oqgeM6rWSkw · https://www.youtube.com/watch?v=dKnwhokvgxE | 240p / 720p |
