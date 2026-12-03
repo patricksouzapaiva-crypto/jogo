@@ -85,3 +85,21 @@ Toda pergunta que o público pode fazer, com a resposta VERDADEIRA do universo. 
 - Nunca mostrar a colheita acontecendo (só o antes e o depois: o quarto do hospital às 03:12, a luz no corredor).
 - Nunca explicar o mecanismo do "peso": só a balança e o número.
 - Todo documento tem data, número e carimbo coerentes com esta bíblia (o 12, a região, a estação PRA-013).
+
+## 8. A GRANDE DÚVIDA (03/12, usuário: manter sempre)
+"Isso tudo é uma chance de escapar… ou é tudo planejado e nós já somos colheita, sem ter o que fazer?"
+Regra: NENHUM vídeo responde. Toda pista importante precisa servir às DUAS leituras ao mesmo tempo.
+A verdade fica indecidida até o usuário escolher o final da série; até lá, nada pode fechar uma das portas.
+
+| Pista | Leitura 1: dá pra escapar | Leitura 2: já somos colheita |
+|---|---|---|
+| O vazamento | C. abriu uma brecha de verdade | A Safra planejou: saber é a engorda |
+| O apagão de 4min12s | O Conselho perdeu o controle | Foi exatamente o tempo previsto (o 12 de novo) |
+| Quem viu e sumiu do registro | Saiu do curral: fora do cadastro, eles não contam | Foi separado: é o primeiro lote |
+| Os Antigos envelhecendo | Estão fracos, é a hora | Estão com fome, por isso apressaram a colheita |
+| Os Ouvintes (a rede com as fitas) | Uma resistência humana se formando | Um rebanho que se junta sozinho, mais fácil de colher |
+| As recontagens antigas | A humanidade quase escapou várias vezes | Cada vez foi só o fim de uma safra |
+| A nave no céu | Veio porque o Conselho está perdendo | Veio buscar |
+| O fim: "Agora você sabe" | Saber é o primeiro passo pra sair | Saber é o que te deixa pronto |
+Frase que pode fechar vídeos: "ISSO É UMA SAÍDA… OU É A PORTA DO CURRAL?"
+Para os próximos vídeos: alternar arquivos que puxam para um lado e para o outro, nunca dois seguidos do mesmo lado.
