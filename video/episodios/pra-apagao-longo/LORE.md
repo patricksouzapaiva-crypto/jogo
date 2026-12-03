@@ -284,3 +284,26 @@ acabar depois. Talvez seja a ÚLTIMA colheita. A Safra acha que os Antigos estã
 - A Safra vaza para engordar; o Conselho reage para acalmar o rebanho (mais teorias absurdas, "é ficção",
   pessoas que somem do registro).
 - Os Ouvintes (humanos com as fitas) tentam descobrir de que lado C. está, e se dá pra sair do curral.
+
+## v9 (03/12) — imagens: rostos tratados + arquivos "reais"
+### Rostos (exceção SÓ desta série, decisão do usuário)
+- Pode ter rosto quando a cena pede (a testemunha, o funcionário, o "humano" que não é humano).
+- Sempre tratado para não parecer IA perfeita: VHS (sangramento de cor, linhas), câmera de segurança de baixa
+  resolução com compressão, filme 16 mm com grão e risco, foto de jornal em retícula, flash estourado,
+  desfoque de movimento, tarja. Nunca rosto limpo em close.
+- Rosto de pessoa real identificável: nunca. Só pessoas inventadas.
+- Os aliens podem e devem aparecer (de relance, de canto, no infravermelho; às vezes de frente, por um quadro).
+### Arquivos "reais" (o que é material verdadeiro e livre)
+1. Domínio público oficial (o melhor, sem risco): vídeos de UAP da Marinha dos EUA liberados pelo Departamento de
+   Defesa em 2020 (FLIR/"Tic Tac", GIMBAL, GOFAST; obra do governo americano = domínio público); imagens da NASA
+   (ex.: STS-48 de 1991, STS-75 de 1996, o "tether"); documentos brasileiros desclassificados no Arquivo
+   Nacional/FAB (a "Noite Oficial dos OVNIs" de 1986, a Operação Prato de 1977). Na série: "eles liberaram de
+   propósito, como vacina; agora você sabe ler o que tem neles".
+2. Trechos curtos de vídeos virais (vidIQ acha e baixa, como no vigia16): só 2–8 s, com crédito na descrição.
+   Risco maior aqui (dentro de ficção não é comentário). Usar pouco, só os muito famosos.
+3. Recriações nossas: o vidIQ acha os flagras mais vistos; a gente estuda o enquadramento e recria a cena com as
+   imagens do usuário (mesmo tipo de câmera, hora, defeito), encaixada na história (a data, o 12, a região).
+### Como dizer "não é fake" sem virar desinformação
+- Quem diz é C., dentro dos arquivos. A descrição do vídeo continua dizendo "obra de ficção" + créditos/fontes.
+- Nunca afirmar como fato real, fora da ficção, que um vídeo verdadeiro mostra alien; nunca mostrar/nomear o
+  autor ou as pessoas reais de um vídeo viral como testemunhas.
