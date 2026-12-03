@@ -32,3 +32,32 @@ humano reagindo, e a história de "vazado por alguém".
   Defense": recortar o centro ✅
 - M3 (compilação Live Science com o FLIR/"Tic Tac") — job vidIQ job_b25a37e5-063c-4aec-8bed-fc2b7581dce9 ainda
   processando; se falhar, refazer pedindo só 1:07–1:50.
+
+## C. Acervo real livre baixado (03/12) — /tmp/claude-0/pra-longo/reais/ (fora do git)
+Princípio (usuário): o máximo de material REAL e livre, para cara de analog horror profissional (é o que Local 58,
+Mandela Catalogue etc. fazem: filme educativo antigo em domínio público + documento + a nossa camada por cima).
+
+### Documentos oficiais brasileiros (Arquivo Nacional, via archive.org "BrazilianUFOFiles", marca de domínio público;
+### atos oficiais não têm direito autoral no Brasil — Lei 9.610, art. 8º, IV)
+| Arquivo | Págs | O que tem | Uso |
+|---|---|---|---|
+| docs/CENDOC_ENVELOPE_08_1977.pdf | 24 | ofícios CONFIDENCIAL da Aeronáutica, 1977 (época da Operação Prato): carimbos de protocolo, "Objetos aéreos não identificados", e o carimbo da ditadura "ESTE É UM PAÍS QUE VAI PRA FRENTE" | o "registro" dos Contadores; o tom de documento proibido |
+| docs/CENDOC_ENVELOPE_07_1986.pdf | 99 | a "Noite Oficial dos OVNIs" (19/05/1986): transcrições de radar e do controle de tráfego aéreo, horários, "Objetos voadores não identificados" | o apagão / a noite em que viram |
+| docs/varginha_IPM01.pdf, IPM05.pdf | 18 / 39 | o Inquérito Policial Militar do caso Varginha (1996–97): capa "IPM", autuação, portarias, carimbos | o Contador perdido (PRA de Varginha) |
+Regra: TARJA em todo nome e assinatura de pessoa real (oficiais, testemunhas). Usar o documento como textura,
+carimbo, cabeçalho, data e frases técnicas; a nossa história entra em folhas inseridas no meio ("anexos").
+
+### Filmes em domínio público (Prelinger Archives, archive.org)
+| Arquivo | Dur. | O que tem | Uso na série |
+|---|---|---|---|
+| filmes/Usingthe1947.mp4 "Using the Bank" (1947) | 10 min | agência bancária, cofre, caixas, fichas, máquinas de contar, gerente | as instituições "cuidando" do rebanho: Os Contadores |
+| filmes/Survival1951.mp4 "Survival Under Atomic Attack" (1951) | 9 min | defesa civil, sirene, enfermeira, céu clareando, cidade, instruções ao público | "as instituições protegem você" com a nossa voz por cima |
+| filmes/DuckandC1951.mp4 "Duck and Cover" (1951) | 9 min | crianças na escola, sirene, alarme, "proteja-se" | o rebanho treinado desde criança |
+| filmes/Doctorin1946.mp4 "Doctor in Industry" (1946) | 19 min | médico, consultório, exames | os Que Seguram (pouco útil: é drama) |
+Outros para buscar quando precisar: mais Prelinger (hospital, polícia, rádio, eletricidade), Project Blue Book
+(archive.org "bluebook", domínio público: relatórios e fotos de 1947–69), NASA (circuits_in_space = o "tether").
+
+### Sobre "prints de filmes"
+- Filmes com direitos (Contatos Imediatos, Sinais, Arquivo X etc.): NÃO entram como "arquivo real" nesta série. Lá
+  nos vídeos de cinema é comentário (permitido); aqui seria usar a obra de outro como se fosse nossa prova, e o YouTube
+  derruba (o Content ID pega até poucos segundos). Os filmes antigos em domínio público fazem esse papel sem risco.
