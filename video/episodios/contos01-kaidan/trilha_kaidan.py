@@ -223,7 +223,7 @@ def compor(plano, dur, saida):
         t = a + rng.uniform(25, 50)
         while t < b - 10:                                                  # sinos, raríssimos
             if rng.random() < 0.5: M.por(rin(hz(rng.choice(["D5", "A5"])), 0.035), t, pan=rng.uniform(-0.5, 0.5))
-            else: o.golpe("gongo", t, vel=0.12, transp=-12)
+            else: o.golpe("gongo", t, vel=0.035, transp=-12)   # 03/12: usuário achou o gongo forte demais
             t += rng.uniform(60, 110)
     trans = Path(saida).with_suffix(".orq.wav"); o.salvar(str(trans), rev=0.45, corte=dur)
     orq, _ = sf.read(str(trans), always_2d=True); trans.unlink()
