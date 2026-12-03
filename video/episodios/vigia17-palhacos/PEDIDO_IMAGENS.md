@@ -47,7 +47,7 @@ Prefixo pra colar antes de cada prompt:
 - **P16 O balão:** a single red balloon floating in an empty rainy street at dusk.
 
 **2016**
-- **P17 A foto de madrugada:** a grainy phone-camera photo at 2 a.m. of a person in a clown costume walking alone down an empty Green Bay street under a streetlight, far away.
+- **P17 Na beira da estrada:** a grainy phone-camera photo at night taken from a moving car: a person in a clown costume standing perfectly still on the roadside, lit only by the headlights, far away.
 - **P18 A beira do mato:** the edge of a dark forest at night behind an apartment complex, faint green lights blinking between the trees, a silhouette with a clown wig.
 - **P19 O ponto de ônibus:** a Brazilian bus stop at night in a small city, empty bench, a dropped clown wig on the ground, a police car's lights in the distance.
 
