@@ -177,3 +177,35 @@ O vazamento é adubo. Quem chegou ao fim do vídeo foi marcado. "ESTE É O ARQUI
 - Humanos: de costas, de longe, borrados, em silhueta ou tarjados. Zero rosto humano realista feito por IA.
 - Obrigatório: "obra de ficção" na descrição e numa cartela rápida no fim, e marcar "conteúdo alterado ou
   sintético" no upload. Sem isso, o YouTube trata flagra realista como desinformação.
+
+## v6 (03/12) — por que vazou e por que não apagaram + a história antiga
+### Como vazou: a fita
+- Eles editam duas coisas: a MEMÓRIA (um por um, durante o sono, na inspeção) e o REGISTRO (tudo que é digital e
+  conectado: os Contadores recontam). Não conseguem editar o que é ANALÓGICO: fita magnética, papel, filme, disco.
+- No apagão, o digital caiu inteiro. Só o analógico continuou gravando ("O receptor continuou gravando").
+- PRA é prefixo real de rádio brasileiro: a estação do PRA-013 é uma rádio. C. transmitiu os arquivos em ondas
+  curtas DURANTE os 4min12s; milhares de receptores e gravadores velhos gravaram em fita.
+- Isso justifica o próprio gênero: o vídeo é analog horror PORQUE só o analógico sobreviveu.
+### Por que não apagaram nossa memória
+1. Escala: apagar memória é um por um, dormindo. Ninguém apaga milhões de uma vez sem deixar rastro.
+2. Apagar deixa cicatriz: o efeito Mandela. Uma recontagem grande criaria milhões de pessoas lembrando "errado" ao
+   mesmo tempo, e isso seria a prova.
+3. A vacina: não precisam apagar. Basta deixar a verdade junto das mil teorias absurdas que eles mesmos plantaram.
+   "Este vídeo vai ser chamado de ficção. Vai ter um aviso dizendo que é ficção." (o nosso aviso obrigatório vira
+   parte da história: quanto mais ficção parecer, melhor pra eles)
+4. A virada (v5): o Conselho deixou vazar. Quem sabe amadurece e vale mais na colheita grande.
+### A história antiga: nós já fomos livres
+Regra: os feitos antigos são HUMANOS. A virada não é "aliens fizeram as pirâmides"; é "humanos fizeram, e foi isso
+que assustou o Conselho". (A versão "humanos não conseguiriam" tira o mérito de povos reais; a nossa é mais forte.)
+- Antes da fazenda, a humanidade crescia sozinha: pirâmides alinhadas com as estrelas, o mecanismo de Anticítera
+  (um computador grego de 2.000 anos), a Biblioteca de Alexandria. Nós estávamos olhando pra cima.
+- As "recontagens": quando o gado chega perto demais da verdade, o Conselho recomeça a contagem.
+  - O colapso da Idade do Bronze (~1177 a.C.): várias civilizações caindo quase ao mesmo tempo.
+  - O dilúvio que aparece nos mitos de povos que nunca se encontraram.
+  - O incêndio da Biblioteca de Alexandria: o registro apagado.
+  - Atlântida: o mito de uma recontagem que deu certo demais.
+- Os gênios fora do tempo eram humanos que viram através do disfarce (como o Experimento Filadélfia). Arquimedes,
+  Hipátia, Tesla: o trabalho deles foi interrompido ou recolhido (os papéis de Tesla foram mesmo levados pelo governo
+  em 1943). Tratados sempre como humanos que resistiram, nunca como aliens nem como culpados de nada.
+- Tunguska (1908): a única vez que uma nave caiu de verdade. Floresta vazia, ninguém viu de perto.
+- Fora: catástrofes recentes com vítimas reais (guerras, atentados, pandemias, desastres atuais).
