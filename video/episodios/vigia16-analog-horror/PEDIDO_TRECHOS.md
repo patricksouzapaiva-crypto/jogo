@@ -28,3 +28,20 @@ alerta de míssil do Havaí (2018), print da história "Candle Cove" (Kris Strau
 **Risco, pra você decidir:** Local 58, Mandela, Gemini, Walten e Kane Pixels costumam aceitar análise com crédito.
 O trailer da A24 (T08) e as gravações de TV (T09, T10) podem acionar o Content ID; se acionar, no máximo o YouTube
 bloqueia só aquele trecho ou divide a monetização, e eu troco por imagem nossa. Se quiser zero risco, pulamos T08.
+
+## Status (03/12): baixados pelo vidIQ, NÃO precisa subir nada
+Ficam em /tmp/claude-0/analog/trechos/ (fora do repo). Links = os créditos da descrição.
+
+| Código | Arquivo | Original | Qualidade |
+|---|---|---|---|
+| T01 | T01_local58_weather_service.mp4 | https://www.youtube.com/watch?v=M75VLQuFPrY | 1080p |
+| T02 | T02_local58_contingency.mp4 | https://www.youtube.com/watch?v=3c66w6fVqOI | 1080p |
+| T02b | T02b_local58_station_id.mp4 | https://www.youtube.com/watch?v=4MEHCJVhyZ0 | 1080p |
+| T03 | (tentando de novo — o vídeo original recusou o download) | https://www.youtube.com/watch?v=08rj_ioKNSo | — |
+| T04 | T04_mandela_catalogue_vol1.mp4 | https://www.youtube.com/watch?v=C8d12w6pMos | 720p |
+| T05 | T05_gemini_weirdest_animals.mp4 | https://www.youtube.com/watch?v=vyDvpwpRPM4 | 1080p |
+| T06 | T06_walten_files_2.mp4 (a fita 1 recusou; uso a 2, "Relocate Project") | https://www.youtube.com/watch?v=iTFnNOL4hwg | 480p |
+| T07 | T07_backrooms_found_footage.mp4 | https://www.youtube.com/watch?v=H4dGpz6cnHo | 1080p |
+| T08 | pulado (trailer A24, aguardando decisão) | — | — |
+| T09 | T09_montana_eas_2013.mp4 | https://www.youtube.com/watch?v=wkf2vhx5p9s | 360p (original) |
+| T10 | T10_max_headroom_wttw.mp4 / T10b_max_headroom_wgn.mp4 | https://www.youtube.com/watch?v=oqgeM6rWSkw · https://www.youtube.com/watch?v=dKnwhokvgxE | 240p / 720p |
