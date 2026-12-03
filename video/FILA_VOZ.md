@@ -16,3 +16,8 @@ Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pa
 A narração não depende das imagens: narrar 17 e 18 já, e montar quando as imagens chegarem.
 Cada bloco: conferir o tom (painel/ferramentas/melhor_tomada.py) e a transcrição; bloco ruim = regravar (sem mexer no tom).
 Com a cota acabada, usar o resto do dia para montar o que já tem voz + imagens.
+
+Imagens (usuário, 03/12): ele vai subir no Drive em pastas com o nome do tema ("palhaços", "skinwalker").
+Toda rodada diária: procurar essas pastas no Drive; se tiverem imagens, baixar (P01–P32 → /tmp/claude-0/pa/imgs,
+S01–S28 → /tmp/claude-0/sk/imgs) e montar o episódio que já tiver voz. Material livre e trechos já baixados:
+ver PEDIDO_TRECHOS.md de cada pasta (/tmp/claude-0/pa e /tmp/claude-0/sk).
