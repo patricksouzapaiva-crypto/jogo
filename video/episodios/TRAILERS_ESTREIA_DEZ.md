@@ -1,10 +1,27 @@
-# Trailers de estreia — Palhaços (29/12) e Skinwalker (01/01) — plano de 04/12
+# Trailers de estreia — Junji Ito (15/12), Krampus (25/12), Palhaços (29/12) e Skinwalker (01/01) — plano de 04/12
 
 As prévias de tratamento aprovadas (sem narração) viram trailers que chamam o público para o dia e a hora do episódio.
 Ferramenta: `painel/ferramentas/trailers.py` (gera tudo a partir de `/tmp/claude-0/{pa,sk}/previa_tratamento_v*.mp4`).
 Nada é publicado sem o "pode" do usuário.
 
-## Peças
+## Junji Ito e Krampus (episódios já prontos)
+O vídeo final no Drive é grande demais para baixar aqui (Junji 3,4 GB), então `painel/ferramentas/trailer_episodio.py`
+renderiza os trailers direto do `montar.py` de cada episódio: os quadros reais dos melhores trechos + só a música e os
+efeitos do episódio nos mesmos tempos (sem a voz), cartelas digitadas curtas entre os trechos e a mesma cartela de data.
+
+| Peça | Arquivo | Formato |
+|---|---|---|
+| Trailer Junji Ito | `junji_trailer_16x9.mp4` (55 s) | casa que estica → mãos na janela → o olho → buracos com formato de gente → Tomie; "15 DE DEZEMBRO · TERÇA 18H" |
+| Short Junji Ito | `junji_short_trailer.mp4` (34 s) | gancho "SE ACHAR UM BURACO COM O SEU FORMATO, NÃO ENTRE." + "15/12 · 18H" |
+| Trailer Krampus | `krampus_trailer_16x9.mp4` (56 s) | a caixa de cartões → o Krampus → os sinos chegando → três batidas → a cama vazia; "25 DE DEZEMBRO · SEXTA 18H" |
+| Short Krampus | `krampus_short_trailer.mp4` (38 s) | gancho "SE CHEGAR UM CARTÃO DE NATAL SEM REMETENTE, NÃO ABRA A PORTA." + "25/12 · 18H" |
+
+Títulos dos Shorts: **Se achar um buraco com o formato do seu corpo, não entre #shorts #terror** ·
+**Se chegar um cartão de Natal sem remetente, não abra a porta #shorts #terror**.
+Como os dois episódios já estão prontos, as estreias podem ser agendadas JÁ (com o trailer de estreia) e os Shorts
+levam o link desde o primeiro dia.
+
+## Peças (Palhaços e Skinwalker)
 
 | Peça | Arquivo (fora do git, em `previas/`) | Formato | Uso |
 |---|---|---|---|
@@ -43,6 +60,10 @@ Descrição: "Episódio completo: terça, 29/12, às 18h — ative o lembrete: [
 ## Calendário resumido
 | Data | O quê |
 |---|---|
+| sáb 12/12 18h | Short trailer Junji Ito (o link leva à estreia de 15/12) |
+| ter 15/12 18h | Junji Ito (estreia) |
+| qua 23/12 18h | Short trailer Krampus (antevéspera de Natal) |
+| sex 25/12 18h | Krampus (estreia, no dia de Natal) |
 | ter 22/12 18h | vigia16 sai, terminando com o trailer do Palhaços |
 | qui 24/12 21h | Short trailer Palhaços |
 | ter 29/12 18h | Palhaços (estreia), terminando com o trailer do Skinwalker |

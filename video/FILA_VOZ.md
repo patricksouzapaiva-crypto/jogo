@@ -37,3 +37,6 @@ Extras cobrem: S02/S03/S04 (lobo, rifle), S05 (estrada), S07 (cozinha), S11/S24 
 Faltam sem substituto direto: S01 (rancho de dia — usar S17), S06 hogan, S08 animais no morro, S09 pele, S10 casa no deserto,
 S13 olhos vermelhos, S15/S16 luzes (S18/S20 cobrem), S19–S22 do pedido (câmeras/árvore/monitor/térmica — S22_vigilancia e S23 cobrem parte).
 Criatura com rosto humanoide: é monstro, não pessoa real — liberado; mesmo assim tela curta + grão.
+
+Skinwalker (04/12): o usuário subiu no Drive (pasta Skinwalker) as que faltavam: Hogan navajo ao crepúsculo-1, Coiote raposa e coruja-2,
+Gancho vazio na cabana-3, Janela acesa no deserto-4, Dois olhos vermelhos no escuro-5 → baixar como S06, S08, S09, S10, S13 em /tmp/claude-0/sk/imgs.
