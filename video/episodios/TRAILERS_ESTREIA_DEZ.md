@@ -1,0 +1,53 @@
+# Trailers de estreia — Palhaços (29/12) e Skinwalker (01/01) — plano de 04/12
+
+As prévias de tratamento aprovadas (sem narração) viram trailers que chamam o público para o dia e a hora do episódio.
+Ferramenta: `painel/ferramentas/trailers.py` (gera tudo a partir de `/tmp/claude-0/{pa,sk}/previa_tratamento_v*.mp4`).
+Nada é publicado sem o "pode" do usuário.
+
+## Peças
+
+| Peça | Arquivo (fora do git, em `previas/`) | Formato | Uso |
+|---|---|---|---|
+| Trailer Palhaços | `palhacos_trailer_16x9.mp4` (55 s) | 16:9, prévia + cartela "29 DE DEZEMBRO · TERÇA 18H" | trailer da Estreia no YouTube; fim do vigia16 (22/12) |
+| Trailer Skinwalker | `skinwalker_trailer_16x9.mp4` (58 s) | 16:9, prévia + cartela "1º DE JANEIRO · SEXTA 18H" | trailer da Estreia; fim do Palhaços (29/12) |
+| Short Palhaços | `palhacos_short_trailer.mp4` (31 s) | 9:16, gancho em cima, vídeo no meio, "29/12 · 18H" embaixo | Short de chamada |
+| Short Skinwalker | `skinwalker_short_trailer.mp4` (34 s) | 9:16, idem, "01/01 · 18H" | Short de chamada |
+
+Os Shorts seguem `REGRAS_SHORTS.md`: 30–40 s; como não têm narração, a regra/perigo escrita em cima, desde o 1º quadro,
+faz o papel da 1ª frase; feitos do zero a partir dos melhores sustos (não são cortes do episódio); o final fica no ar.
+
+## Como funciona (o funil)
+
+1. **Estreia agendada (Premiere)**: assim que cada episódio estiver montado, subir e agendar como Estreia
+   (Palhaços ter 29/12 18h; Skinwalker sex 01/01 18h). O trailer 16:9 vai como "trailer da estreia" (o YouTube
+   toca ele na página de espera, onde o público clica em "Lembrar"). A página da estreia já fica pública: é o link
+   de todas as outras peças.
+2. **Shorts de chamada** com o "vídeo relacionado" apontando para a página da estreia (quem assiste o Short cai
+   direto no botão de lembrete):
+   - **Palhaços: qui 24/12, 21h** (véspera de Natal — o Short abre no café de Natal de 1978 com as canecas).
+   - **Skinwalker: qua 30/12, 18h** (entre os dois episódios, a dois dias da virada).
+3. **Fim do episódio anterior**: o trailer entra como "próximo episódio" nos últimos ~55 s, com tela final
+   apontando para a estreia:
+   - vigia16 Analog Horror (ter 22/12) → termina com o trailer do Palhaços;
+   - vigia17 Palhaços (ter 29/12) → termina com o trailer do Skinwalker.
+   Assim quem termina um episódio já sai com o lembrete do próximo.
+4. **Comunidade + comentário fixado**: post com a capa escolhida e a data ("Terça, 18h. Ele está sorrindo?" /
+   "Sexta, 18h. Não diga o nome.") e o link da estreia; o mesmo texto fixado no Short.
+
+## Títulos dos Shorts (regra/perigo concreto + #shorts #terror)
+- Palhaços: **Se as canecas de Natal começarem a sorrir, saia da cozinha #shorts #terror**
+- Skinwalker: **Se a câmera de caça disparar sozinha, não olhe a foto #shorts #terror**
+
+Descrição: "Episódio completo: terça, 29/12, às 18h — ative o lembrete: [link da estreia]" (Skinwalker: sexta, 01/01).
+
+## Calendário resumido
+| Data | O quê |
+|---|---|
+| ter 22/12 18h | vigia16 sai, terminando com o trailer do Palhaços |
+| qui 24/12 21h | Short trailer Palhaços |
+| ter 29/12 18h | Palhaços (estreia), terminando com o trailer do Skinwalker |
+| qua 30/12 18h | Short trailer Skinwalker |
+| sex 01/01 18h | Skinwalker (estreia) |
+
+Risco: a estreia só pode ser agendada com o vídeo final pronto (depende da narração da fila de vozes). Se o episódio
+não estiver pronto até o dia do Short, o Short sai mesmo assim com a data na tela e o link entra depois.
