@@ -10,7 +10,8 @@ Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pa
 2. [x] Operador do PRA-013 (04/12: 3 falas no 3.8, Algenib; antigas em /tmp/claude-0/pra013/v38/antigo_v*.wav; tom +1,1/+0,9/+4,1 st — a 3ª ficou mais aguda, regravar se o usuário pedir) — shorts-pra013-apagao
 3. [ ] vigia16 Analog Horror — episodios/vigia16-analog-horror/narrar.py (5 blocos) → /tmp/claude-0/ah/narracao
 4. [ ] vigia17 Palhaços — episodios/vigia17-palhacos/narrar.py (5 blocos) → /tmp/claude-0/pa/narracao
-5. [ ] vigia18 Skinwalker — episodios/vigia18-skinwalker/narrar.py (5 blocos) → /tmp/claude-0/sk/narracao
+5. [x] vigia18 Skinwalker — episodios/vigia18-skinwalker/narrar.py (5 blocos) → /tmp/claude-0/sk/narracao (04/12, a pedido do usuário, antes do 16 e do 17: 5 blocos gravados, transcrição 93–96% igual ao roteiro; tom de casa +0,9 st; b5 regravado e ficou em +0,5)
+   - [ ] PRIMEIRA COISA na próxima cota: regravar o b2_preco (ficou −0,6 st, 1,4 abaixo): `python3 painel/ferramentas/melhor_tomada.py b2_preco.txt b2_preco.wav --alvo 0.8 --n 2 --tol 0.5` em /tmp/claude-0/sk/narracao, depois apagar b2_preco.json e rodar narrar.py b2_preco
 6. [ ] Shorts 2–5 do Kaidan (vozes Sulafat, Iapetus, Puck, Orus)
 
 Shorts: roteiros v2 (04/12) já seguem video/REGRAS_SHORTS.md. Depois de narrar, conferir 30–40 s; passou de 40 s, cortar frase e regravar.
