@@ -197,10 +197,10 @@ def tarja(d, box): d.rectangle(box, fill=(14, 14, 14))
 
 def doc_real(nome, tarjas=(), circulos=(), crop=None):
     im = Image.open(nome).convert("RGB")
-    if crop: im = im.crop(crop)
-    d = ImageDraw.Draw(im)
+    d = ImageDraw.Draw(im)                                   # tarjas e círculos em coordenadas da página inteira, ANTES do recorte
     for b in tarjas: tarja(d, b)
-    for b in circulos: d.ellipse(b, outline=(205, 30, 30), width=max(4, im.width // 300))
+    for b in circulos: d.ellipse(b, outline=(205, 30, 30), width=max(6, im.width // 300))
+    if crop: im = im.crop(crop)
     a = np.asarray(im).astype(np.float32) * np.array([1.0, 0.97, 0.88]) * 0.92 + np.array([10, 8, 2])   # papel velho
     return np.clip(a, 0, 255)
 
@@ -213,26 +213,41 @@ def centro(d, txt, f, y, cor, sombra=True, x=None):
 
 
 VEL = 30.0
-def card(t0, t1, linhas, tam=60, y=None, ult=VERM, cor=BR, vel=VEL, peso="ExtraBold", fundo=True):
-    """cartela digitada; a última linha em vermelho (ult=None: todas em cor)"""
-    linhas = [l for l in linhas]; n = 0
-    for l in linhas:
-        for c in l:
-            if c != " ": aud(t0 + n / vel, "tecla")
-            n += 1
+_rc = np.random.default_rng(99)
+TECLAS_ERRO = "asdfghjklqwertyuiopzxcvbnm"
+def card(t0, t1, linhas, tam=60, y=None, ult=VERM, cor=BR, vel=VEL, peso="ExtraBold", fundo=True, erro=None):
+    """cartela digitada à mão por quem montou a fita: ritmo irregular; às vezes erra e apaga (erro=None: sorteia)"""
+    linhas = list(linhas)
+    if erro is None: erro = _rc.random() < 0.3
+    estados = []; atual = [""] * len(linhas); tt = t0
+    for i, l in enumerate(linhas):
+        pe = int(_rc.integers(2, len(l) - 2)) if (erro and i == len(linhas) - 1 and len(l) > 6) else -1
+        for j, c in enumerate(l):
+            if j == pe:
+                for _ in range(int(_rc.integers(1, 3))):
+                    atual[i] += TECLAS_ERRO[int(_rc.integers(0, 26))]; estados.append((tt, list(atual))); aud(tt, "tecla"); tt += 1.3 / vel
+                tt += 0.45
+                while len(atual[i]) > j:
+                    atual[i] = atual[i][:-1]; estados.append((tt, list(atual))); aud(tt, "tecla"); tt += 2.2 / vel
+                tt += 0.15
+            atual[i] += c; estados.append((tt, list(atual)))
+            if c != " ": aud(tt, "tecla")
+            tt += (0.7 + 0.8 * _rc.random()) / vel + (0.25 if c in ".,?" else 0)
+    tempos = np.array([e[0] for e in estados]); fim = estados[-1][0]
     alt = int(tam * 1.3); y = (H - alt * len(linhas)) / 2 - 20 if y is None else y
+    fonte = F(peso, tam)
     def fn(d, t, u):
         if fundo: d.rectangle((0, 0, W, H), fill=(0, 0, 0, 120))
-        tot = int((t - t0) * vel)
-        for i, l in enumerate(linhas):
-            vis_ = l[:max(0, tot)]; tot -= len(l)
+        k = int(np.searchsorted(tempos, t, side="right")) - 1
+        txt = estados[k][1] if k >= 0 else [""] * len(linhas)
+        jx = int(2.5 * np.sin(t * 13.7)); jy = int(2 * np.sin(t * 9.1 + 1))
+        cur = max([i for i, l in enumerate(txt) if l] or [0])
+        for i, l in enumerate(txt):
             c = ult if (ult and i == len(linhas) - 1 and len(linhas) > 1) else cor
             if len(linhas) == 1 and ult and ult != VERM: c = ult
-            centro(d, vis_, F(peso, tam), y + i * alt, c)
-            if 0 <= tot < 0 or (0 < len(vis_) < len(l)):                    # o cursor
-                break
-        if int(t * 2.5) % 2 == 0:
-            pass
+            x = (W - d.textlength(linhas[i], font=fonte)) / 2 + jx
+            mostra = l + ("█" if i == cur and (t < fim or int(t * 2.2) % 2 == 0) else "")
+            centro(d, mostra, fonte, y + i * alt + jy, c, x=x)
     ov(t0, t1, fn)
 
 
@@ -262,10 +277,47 @@ def bilhete_c(t0, t1, texto, larg=44, tam=40, x0=None, vel=18.0):
     ov(t0, t1, fn)
 
 
+# ------------------------------------------------------------------ a fita é improvisada: emendas, gravado por cima, rebobina
+INTERR, SUBL = [], []
+def interr(t, tipo, d, *a):
+    """tipo: semsinal (chuvisco) · rew (rebobinando o que passou) · porcima (a fita foi gravada por cima: filme velho com o som dele)
+    · nota (quem digitalizou a fita escreveu por cima, na tela azul)"""
+    INTERR.append((t, t + d, tipo, a)); aud(t - 0.35, "fita_para"); aud(t, "corte")
+    if tipo == "semsinal": aud(t, "neve", d)
+    elif tipo == "rew": aud(t, "rebobina", d)
+    elif tipo == "porcima":
+        filme_seg(t, t + d, a[0], a[1]); aud(t, "som_filme", d, a[0], a[1])
+        if len(a) > 2: LEG.append((t + 0.2, t + d, a[2], None))
+    elif tipo == "nota":
+        preto(t, t + d); aud(t, "neve", 0.25)
+        card(t + 0.5, t + d, textwrap.wrap(a[0], 44), tam=40, ult=None, cor=(236, 236, 236), peso="Medium", fundo=False, vel=34, erro=True)
+    return t + d
+
+
+def subl(t, n, txt, som=True):
+    """frase que aparece por n quadros (quase não dá pra ler)"""
+    SUBL.append((t, n, txt))
+    if som: aud(t, "stinger")
+
+
+def em_interr(t):
+    for (a, b, tipo, x) in INTERR:
+        if a <= t < b: return tipo, a, b
+    return None, 0, 0
+
+
 # ------------------------------------------------------------------ HUD da fita (sempre)
 def hud(d, t):
-    if int(t * 1.25) % 2 == 0: d.text((60, 46), "▶ PLAY", font=F("Bold", 34), fill=(235, 235, 230, 220))
-    s = t + 12
+    tipo, a, b = em_interr(t)
+    if tipo == "semsinal":
+        if int(t * 2) % 2 == 0: d.text((60, 46), "CH 03", font=F("Bold", 44), fill=(120, 255, 120, 255))
+        return
+    if tipo == "rew": d.text((60, 46), "◀◀ REW", font=F("Bold", 40), fill=(235, 235, 230, 255))
+    elif int(t * 1.25) % 2 == 0: d.text((60, 46), "▶ PLAY", font=F("Bold", 34), fill=(235, 235, 230, 220))
+    s = t + 12 + 41.0 * sum(1 for (a_, b_, _t, _x) in INTERR if a_ <= t)               # a fita foi cortada: o contador pula
+    for (a_, d_) in TRACK:
+        if a_ <= t < a_ + d_ and int(a_) % 2 == 0:
+            n = int(5 * (t - a_) / d_) + 1; d.text((60, H - 150), "TRACKING " + "▮" * n + "▯" * (5 - n), font=F("Bold", 36), fill=(235, 235, 230, 230))
     d.text((W - 330, 46), f"SP  {int(s // 3600):01d}:{int(s % 3600 // 60):02d}:{int(s % 60):02d}", font=F("Medium", 34), fill=(235, 235, 230, 200))
 
 
@@ -386,7 +438,7 @@ aud(t, "chiado", 40, -27)
 t = voz(t + 7.2, "operador", 1, t_radio, oscil=True) + 1.8
 t = voz(t, "operador", 2, t_radio, oscil=True) + 0.8
 card(t, t + 5.0, ["Tem um pedaço do céu faltando."], tam=58, ult=BR, y=880, fundo=False, peso="Bold"); t += 5.4
-aud(t, "buraco", 1.1); t += 1.1                       # o chiado corta (o grave continua: nunca silêncio)
+subl(t + 0.45, 2, "VOCÊ JÁ FOI CONTADO", som=False); aud(t, "buraco", 1.1); t += 1.1                       # o chiado corta (o grave continua: nunca silêncio)
 aud(t, "estatica", 0.3, -8)
 voz(t + 0.4, "contagem", 1, t_conta, g=-17, leg=False); t += 5.8
 vis_fim_ceu = t
@@ -399,6 +451,10 @@ def titulo(d, tt, u):
     if u > 0.3: centro(d, "QUEM SABE, PESA.", F("Medium", 34), 650, CINZA, False)
     centro(d, "Obra de ficção.", F("Medium", 26), 1000, (130, 130, 128), False)
 ov(t, t + 8.5, titulo); t += 8.5
+aud(t, "boom", -6); preto(t, t + 9.4)
+card(t + 0.4, t + 4.6, ["ISTO NÃO É SOBRE DISCOS VOADORES."], tam=58, ult=BR)
+card(t + 4.8, t + 9.4, ["É SOBRE QUEM CUIDA DE VOCÊ."], tam=64, cor=VERM, ult=VERM); t += 9.6
+t = interr(t, "semsinal", 1.4)
 
 # ---------------- 1:10 ARQUIVO PRA-013 · A ESTAÇÃO
 aud(t, "corte")
@@ -434,6 +490,8 @@ img_seg(t, t + 6.5, "P34_Mesa_dos_Ouvintes_16x9.jpg", z=(1.0, 1.08))
 card(t + 0.3, t + 6.3, ["Quem tinha um rádio velho e um gravador de fita,", "gravou."], tam=50, y=820, fundo=False); t += 6.5
 img_seg(t, t + 7.0, "P26_As_fitas_16x9.jpg", z=(1.0, 1.1))
 card(t + 0.3, t + 6.8, ["Eles se chamam OS OUVINTES.", "Esta é uma das fitas."], tam=56, y=800, fundo=False); t += 7.4
+t = interr(t, "nota", 8.5, "[nota de quem digitalizou: a fita original tem um pedaço emendado com durex aqui. alguém cortou. não sei o que tinha no pedaço que falta.]")
+t = interr(t, "rew", 1.6)
 
 # ---------------- 2:40 OS 4 MINUTOS
 aud(t, "boom", -4); preto(t, t + 7.0)
@@ -462,13 +520,16 @@ t = bloco_voz(t + 0.6, "enfermeira", range(1, 13), t_fita, [
     FIL_(FIL2 / "ArmyNurs1945.mp4", 366.0),
     IMG("P20_O_quarto_as_3h12_16x9.jpg", z=(1.0, 1.1), brilho=0.8),
     PRANCHETA], gap=1.15)
-FITA.append((t0, t, "FITA 07 · LADO A · DEPOIMENTO"))
+FITA.append((t0, t, "FITA 07 · LADO A · DEPOIMENTO")); subl(t - 33.0, 2, "NÃO ACENDA A LUZ")
 FLAG = [(t + 13.5, 3, "P29_Que_Seguram_16x9.jpg")]                         # o vulto no vidro: 3 quadros
 img_seg(t, t + 18.6, "P10_O_plantao_16x9.jpg", z=(1.1, 1.2), brilho=0.35)
 card(t + 0.2, t + 4.4, ["A enfermeira gravou isto 3 dias depois do apagão."], tam=46, ult=BR, peso="Bold")
 card(t + 4.6, t + 9.0, ["No 5º dia, ela não tinha mais registro", "no conselho de enfermagem."], tam=46, ult=BR, peso="Bold")
 card(t + 9.2, t + 13.4, ["Nem conta no banco. Nem CPF."], tam=50, ult=BR, peso="Bold")
 card(t + 13.6, t + 18.6, ["Ela continua viva.", "Só não existe."], tam=60); t += 19.0
+t = interr(t, "semsinal", 1.1)
+t = interr(t, "porcima", 4.4, FIL2 / "Townandt1950.mp4", 41.3, "Minha cidade é um lar, no sentido mais agradável da palavra.")
+t = interr(t, "semsinal", 0.7)
 
 # RELATO 2: O MOTORISTA
 aud(t, "corte")
@@ -488,6 +549,8 @@ t = bloco_voz(t + 0.5, "motorista", range(1, 10), t_celular, [
     IMG(q32, z=(1.0, 1.5), c0=(0.56, 0.47), brilho=1.3)], gap=1.1)
 FITA.append((t0, t, "ÁUDIO DE CELULAR · 00:41"))
 t += 0.6
+t = interr(t, "rew", 1.3)
+t = interr(t, "nota", 8.0, "[nota: a gravação do 190 abaixo foi mandada por alguém de dentro da central. a pessoa parou de responder no dia seguinte.]")
 
 # RELATO 3: A LIGAÇÃO PARA O 190
 aud(t, "corte")
@@ -503,7 +566,7 @@ t = voz(t, "atendente", 2, t_fone, quem="190", oscil=True) + 2.0
 t = voz(t, "atendente", 3, t_fone, quem="190", g=-5, oscil=True) + 0.5
 aud(t, "desliga"); aud(t + 0.15, "ocupado", 3.2)
 voz(t + 3.5, "contagem", 2, t_conta, g=-12, leg=False)
-LIG.append(t + 3.4); VIS[-1] = (VIS[-1][0], t + 3.4, VIS[-1][2]); t += 3.4
+subl(t + 2.1, 3, "1 ACORDADA"); LIG.append(t + 3.4); VIS[-1] = (VIS[-1][0], t + 3.4, VIS[-1][2]); t += 3.4
 FLAG.append((t + 0.9, 5, "P31_Baba_eletronica_16x9.jpg"))
 preto(t, t + 3.0); t += 3.0
 # o boletim
@@ -515,6 +578,7 @@ img_seg(t, t + 6.0, "P31_Baba_eletronica_16x9.jpg", z=(1.08, 1.12), brilho=0.4)
 card(t + 0.2, t + 5.8, ["O boletim existe.", "A ligação não existe no sistema."], tam=56); t += 6.0
 filme_seg(t, t + 7.5, FIL2 / "Sleepfor1950.mp4", 224.0)
 card(t + 0.3, t + 7.3, ["O menino está bem. Ele dorme muito, agora.", "Doze horas por noite."], tam=50, y=840, fundo=False); t += 7.8
+aud(t - 2.5, "batidas"); t = interr(t, "semsinal", 2.0)
 
 # ---------------- 6:30 O QUE ELES SÃO
 aud(t, "boom", -4); preto(t, t + 5.5)
@@ -529,7 +593,7 @@ card(t + 0.5, t + 5.0, ["Esse vídeo é real. Foi liberado em 2020."], tam=46, y
 card(t + 0.5, t + 5.0, ["MARINHA DOS EUA, 2015 · DOMÍNIO PÚBLICO"], tam=28, y=1000, fundo=False, ult=CINZA, peso="Medium")
 bilhete_c(t + 5.4, t + 14.6, "vocês acham que ele voa. ele não voa. ele conta. vocês são 8.000.000.000 e ele sabe onde está cada um.")
 bilhete_c(t + 15.0, t + 23.6, "eles liberaram esse vídeo de propósito. junto com mil vídeos falsos. pra quando o verdadeiro aparecer, ninguém acreditar.")
-voz(t + 21.5, "contagem", 3, t_conta, g=-10, leg=False); t += 26.0
+voz(t + 21.5, "contagem", 3, t_conta, g=-10, leg=False); subl(t + 24.6, 2, "8.000.000.000"); t += 26.0
 # o cadastro
 filme_seg(t, t + 5.0, FIL / "Usingthe1947.mp4", 196.0)
 card(t + 0.3, t + 4.8, ["O CADASTRO"], tam=60, y=900, fundo=False, ult=VERM); t += 5.0
@@ -551,9 +615,15 @@ filme_seg(t, t + 4.0, FIL / "DuckandC1951.mp4", 513.0); t += 4.0
 CONG = (t + 2.5, t + 10.0)                                                  # o quadro parado das crianças em fila
 filme_seg(t, t + 10.0, FIL / "DuckandC1951.mp4", 249.0)
 bilhete_c(t + 0.5, t + 9.8, "é exatamente assim que se cuida de um rebanho."); t += 10.4
+t = interr(t, "porcima", 6.2, FIL / "DuckandC1951.mp4", 27.0, "Ele fez o que todos nós precisamos aprender. Você, e você, e você, e você, e você...")                # a musiquinha de 1951 entra no meio (gravado por cima)
+aud(t, "boom", -3); preto(t, t + 18.0); aud(t + 0.2, "batidas")
+card(t + 0.4, t + 4.4, ["HOSPITAL. BANCO. POLÍCIA. CARTÓRIO."], tam=56, ult=BR)
+card(t + 4.6, t + 9.0, ["NADA DISSO FOI FEITO", "PARA PROTEGER VOCÊ."], tam=60, ult=BR)
+card(t + 9.2, t + 13.4, ["FOI FEITO PARA CONTAR VOCÊ."], tam=62, cor=VERM, ult=VERM)
+card(t + 13.6, t + 18.0, ["GADO CONTADO", "NÃO FOGE."], tam=72); subl(t + 17.6, 2, "REBANHO"); t += 18.2
 # a balança (o relatório REAL de 1907)
 aud(t, "boom", -5); aud(t, "papel")
-p1 = doc_real(P / "reais/docs/1907/p247.jpg", tarjas=[(575, 2160, 965, 2212)], crop=(0, 1600, 1290, 2800))
+p1 = doc_real(P / "reais/docs/1907/p247.jpg", tarjas=[(350, 2166, 1100, 2222), (515, 2230, 935, 2284)], crop=(0, 1600, 1290, 2800))
 doc_seg(t, t + 8.0, mesa(Image.fromarray(p1.astype(np.uint8)), 0.8), c0=(0.5, 0.3), c1=(0.5, 0.55), z=(1.0, 1.08))
 card(t + 0.4, t + 7.8, ["Em 1907, um médico de Massachusetts", "pesou pacientes no momento da morte."], tam=46, y=890, ult=BR, peso="Bold"); t += 8.0
 p2 = doc_real(P / "reais/docs/1907/p248.jpg", circulos=[(1270, 830, 2430, 1080)], crop=(1250, 400, 2534, 1500))
@@ -565,6 +635,10 @@ img_seg(t, t + 9.0, "P22_A_balanca_16x9.jpg", z=(1.0, 1.1), brilho=0.8)
 bilhete_c(t + 0.3, t + 8.8, "vocês chamaram de alma. nós chamamos de safra."); t += 9.0
 preto(t, t + 7.0); aud(t, "boom", -3)
 bilhete_c(t + 0.3, t + 6.8, "vocês não morrem. vocês são colhidos.", tam=52, vel=12); t += 7.0
+preto(t, t + 11.0)
+card(t + 0.3, t + 3.6, ["21 GRAMAS POR PESSOA."], tam=62, ult=BR)
+card(t + 3.8, t + 7.0, ["8 BILHÕES DE PESSOAS."], tam=62, ult=BR)
+card(t + 7.2, t + 11.0, ["FAÇA A CONTA."], tam=80, cor=VERM, ult=VERM); subl(t + 10.6, 4, "171.200 TONELADAS POR SAFRA"); t += 11.2
 doc_seg(t, t + 1.2, None, z=(1.3, 1.3)); VIS[-1] = (t, t + 1.2, lambda tt, u: VIS_PRANCH(tt, u)); aud(t, "estatica", 0.25, -6); t += 1.4
 
 # ---------------- 9:00 PRA-015 · AS FOTOS DE POSSE
@@ -592,6 +666,8 @@ card(t + 1.0, t + 7.8, ["Pela primeira vez,", "ele está envelhecendo."], tam=62
 img_seg(t, t + 21.0, "P19_A_sala_do_Conselho_16x9.jpg", z=(1.0, 1.15), brilho=0.55)
 bilhete_c(t + 0.3, t + 8.8, "a safra está ficando leve. vocês não acreditam em mais nada. nós fizemos vocês não acreditarem em nada.")
 bilhete_c(t + 9.2, t + 20.8, "toda teoria absurda que vocês já ouviram, fomos nós que espalhamos. as que culpavam gente, também. enquanto vocês brigavam entre vocês, ninguém olhava pra cima.", larg=48, tam=36); t += 21.4
+t = interr(t, "rew", 1.2)
+t = interr(t, "nota", 8.0, "[nota: os bilhetes de C. chegaram pelo correio, sem remetente. o carimbo do correio é de uma agência que fechou em 1974.]")
 
 # ---------------- 10:50 QUEM VAZOU
 aud(t, "boom", -5); preto(t, t + 5.5)
@@ -626,6 +702,10 @@ osc_seg(t0, t, "PRA-013 / REGISTRO 31 / ÚLTIMO")
 VIS[-1] = (VIS[-1][0], t, VIS[-1][2])
 aud(t, "corte"); preto(t, t + 6.5)
 card(t + 0.6, t + 6.5, ["Este vídeo tem um aviso", "dizendo que é ficção."], tam=66, ult=VERM); t += 6.8
+t = interr(t, "semsinal", 1.6)
+preto(t, t + 9.4); aud(t, "boom", -4)
+card(t + 0.4, t + 4.6, ["ELES NÃO ESTÃO CHEGANDO."], tam=62, ult=BR)
+card(t + 4.8, t + 9.4, ["ELES NUNCA FORAM EMBORA."], tam=66, cor=VERM, ult=VERM); t += 9.6
 
 # ---------------- 12:20 ARQUIVO PRA-101, o fim
 preto(t, t + 60); aud(t, "chiado", 60, -24); aud(t, "bloop_grave", 50, -17)
@@ -655,6 +735,25 @@ def creditos(d, tt, u):
 ov(t, t + 6.5, creditos); t += 6.5
 DUR = t
 N = int(DUR * SR)
+_rs = np.random.default_rng(1313)
+VINT = [(tt_, tt_ + len(a_[0]) / SR) for (tt_, fn_, a_, k_) in AUD if fn_ == "voz"]
+def livre(x, folga=1.2):
+    if any(a_ - folga < x < b_ + folga for a_, b_ in VINT): return False
+    if LIG[0] - 2 < x < LIG[1] + 2: return False
+    return not any(a_ - 1 < x < b_ + 1 for (a_, b_, _t, _x) in INTERR)
+ESTRANHOS = ["sussurro", "numeros", "respiracao", "modem", "sussurro", "batidas", "numeros", "sussurro", "agulha"]
+x_, i_ = 24.0, 0
+while x_ < DUR - 30:
+    if livre(x_) and livre(x_ + 3):
+        aud(x_, ESTRANHOS[i_ % len(ESTRANHOS)]); i_ += 1; x_ += _rs.uniform(26, 48)
+    else: x_ += 1.5
+TRACK = []
+x_ = 30.0
+while x_ < DUR - 20:
+    TRACK.append((x_, _rs.uniform(0.8, 2.4))); x_ += _rs.uniform(22, 55)
+for (a_, b_, tipo_, _x) in INTERR:
+    if tipo_ in ("rew", "porcima"): TRACK.append((a_, b_ - a_))
+QUEDAS = [x_ for x_ in np.arange(15, DUR - 5, 1.0) if livre(x_, 0.5) and _rs.random() < 0.035]   # falhas de áudio
 
 VIS[BOL_I] = (VIS[BOL_I][0], VIS[BOL_I][1], None); _ = None
 def _docseg_at(i, arr, c0, c1, z):
@@ -691,7 +790,9 @@ def montar_audio():
         s = ruido(d, 500, 9000) * np.exp(-np.arange(int(d * SR)) / (d * SR / 2.5)); put(norm(s), t, db(g))
     # a cama de sempre: o chiado da fita e o grave (nunca silêncio)
     tt = np.arange(N) / SR
-    dr = np.sin(2 * np.pi * 41.2 * tt) + 0.7 * np.sin(2 * np.pi * 41.9 * tt) + 0.5 * np.sin(2 * np.pi * 82.4 * tt)
+    ph = np.cumsum(1 + 0.007 * np.sin(2 * np.pi * 0.37 * tt) + 0.003 * np.sin(2 * np.pi * 3.3 * tt)) / SR      # a fita oscila (wow/flutter, só no grave)
+    dr = np.sin(2 * np.pi * 41.2 * ph) + 0.7 * np.sin(2 * np.pi * 41.9 * ph) + 0.5 * np.sin(2 * np.pi * 82.4 * ph)
+    put(norm(sum(np.sin(2 * np.pi * 60 * h * tt) / h ** 1.5 for h in (1, 2, 3, 5))).astype(np.float32), 0, db(-43))   # zumbido da rede
     dr = dr.astype(np.float32) + filtro(rng.standard_normal(N).astype(np.float32), 50, 240) * 2.0
     put(norm(dr) * (0.75 + 0.25 * np.sin(2 * np.pi * tt / 47)).astype(np.float32), 0, db(-26))
     hiss = filtro(rng.standard_normal(N).astype(np.float32), 900, 7500); hiss = norm(hiss)
@@ -753,11 +854,54 @@ def montar_audio():
         elif fn == "contagem_perto":                # o eco da contagem ao contrário, chegando perto
             v = t_conta(fala("contagem", 4))[::-1]; d = a[0]; s = np.tile(v, int(np.ceil(d * SR / len(v))))[:int(d * SR)]
             put(s * np.interp(np.arange(len(s)) / SR, [0, d], [0.05, 1]).astype(np.float32), t, db(-20))
+        elif fn == "neve":
+            d = a[0]; put(norm(ruido(d, 200, 11000)) * np.interp(np.arange(int(d * SR)) / SR, [0, .03, d - .05, d], [0, 1, 1, 0]).astype(np.float32), t, db(-15))
+        elif fn == "fita_para":
+            x = np.arange(int(0.35 * SR)) / SR; f0 = 120 * (1 - x / 0.35) + 15
+            put((np.sin(2 * np.pi * np.cumsum(f0) / SR) * (1 - x / 0.35)).astype(np.float32), t, db(-18))
+        elif fn == "rebobina":
+            d = a[0]; x = np.arange(int(d * SR)) / SR; f0 = 2600 + 1600 * np.sin(2 * np.pi * 7 * x) + 900 * x
+            s = np.sin(2 * np.pi * np.cumsum(f0) / SR) * 0.5 + ruido(d, 1500, 9000) * 0.6
+            put(norm(s.astype(np.float32)) * np.interp(x, [0, .05, d - .05, d], [0, 1, 1, 0]).astype(np.float32), t, db(-17))
+        elif fn == "som_filme":
+            d, arq, ss = a
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str(d), "-i", str(arq), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+            s = np.frombuffer(raw, np.float32).copy()
+            if len(s): put(norm(np.tanh(norm(filtro(s, 180, 5000)) * 1.5)), t, db(-9))
+        elif fn == "stinger":
+            estatica(t, 0.22, -5); x = np.arange(int(0.25 * SR)) / SR
+            put((np.sin(2 * np.pi * 2970 * x) * np.exp(-x * 9)).astype(np.float32), t, db(-16)); boom(t, -9)
+        elif fn == "sussurro":                      # vozes ao contrário, longe, ninguém sabe de quem
+            src = [("contagem", 4), ("contagem", 1), ("operador", 4), ("enfermeira", 6)][int(t) % 4]
+            v = filtro(fala(*src)[::-1], 450, 2600); v = norm(v) * (0.6 + 0.4 * np.sin(2 * np.pi * 6.5 * np.arange(len(v)) / SR)).astype(np.float32)
+            v = v[:int(4.5 * SR)] * np.interp(np.arange(min(len(v), int(4.5 * SR))) / SR, [0, 1.2, 3.3, 4.5], [0, 1, 1, 0]).astype(np.float32)
+            put(v, t, db(-23))
+        elif fn == "numeros":                       # sinal de intervalo de estação de números (original, desafinado)
+            notas = [523.0, 622.0, 587.0, 466.0, 523.0, 311.0]
+            for j, fq in enumerate(notas):
+                x = np.arange(int(0.42 * SR)) / SR; s = (np.sin(2 * np.pi * fq * 1.013 * x) + 0.3 * np.sin(2 * np.pi * fq * 2.02 * x)) * np.exp(-x * 5)
+                put(norm(filtro(s.astype(np.float32), 300, 3500)), t + j * 0.45, db(-24))
+        elif fn == "respiracao":
+            for j in range(3):
+                d = 1.3; x = np.arange(int(d * SR)) / SR; put(norm(ruido(d, 300, 2200)) * np.sin(np.pi * x / d).astype(np.float32) ** 2, t + j * 1.6, db(-27))
+        elif fn == "modem":
+            d = 0.9; x = np.arange(int(d * SR)) / SR; f0 = 1200 + 900 * np.sign(np.sin(2 * np.pi * 11 * x)) + 600 * np.sin(2 * np.pi * 3 * x)
+            put(filtro((np.sin(2 * np.pi * np.cumsum(f0) / SR)).astype(np.float32), 300, 3400) * np.interp(x, [0, .05, d - .1, d], [0, 1, 1, 0]).astype(np.float32), t, db(-25))
+        elif fn == "agulha":                        # um apito agudo que cresce e some
+            d = 3.0; x = np.arange(int(d * SR)) / SR
+            put((np.sin(2 * np.pi * 7400 * x) * np.interp(x, [0, 2.6, 3.0], [0, 1, 0])).astype(np.float32), t, db(-34))
+        elif fn == "batidas":                       # alguém batendo, longe
+            for j, dt in enumerate((0, 0.42, 0.84, 2.3)):
+                n = int(0.25 * SR); x = np.arange(n) / SR
+                s = (np.sin(2 * np.pi * 70 * x) * 1.0 + ruido(0.25, 80, 900) * 0.6) * np.exp(-x * 28)
+                put(norm(s.astype(np.float32)), t + dt, db(-11 if j < 3 else -15))
         elif fn == "para_tudo":
             i = int(t * SR); mix[i:] *= 0.0; clique(t, -8, 0.02)
             # o grave volta baixo logo depois (nunca silêncio total)
             put(norm(dr[i:]) * np.interp(np.arange(N - i) / SR, [0, 1.0, 2.0], [0, 0, 1]).astype(np.float32), t, db(-30))
             put(hiss[i:] * np.interp(np.arange(N - i) / SR, [0, 0.6, 1.5], [0, 0, 1]).astype(np.float32), t, db(-38))
+    for q in QUEDAS:                                # a fita falha um instante
+        i = int(q * SR); j = i + int(rng.uniform(0.06, 0.16) * SR); mix[i:j] *= 0.12; clique(q, -14, 0.008); clique(q + (j - i) / SR, -16, 0.008)
     pico = np.abs(mix).max(); mix = mix / pico * 0.93
     sf.write(str(E / "audio.wav"), mix, SR)
     np.save(E / "voz_osc.npy", (VOZ / (np.abs(VOZ).max() + 1e-9)).astype(np.float16))
@@ -765,6 +909,50 @@ def montar_audio():
 
 
 # ================================================================== quadro
+YYf, XXf = np.mgrid[0:H, 0:W].astype(np.float32)
+NEVE = [np.random.default_rng(100 + i).random((H // 3, W // 3)).astype(np.float32) for i in range(10)]
+
+
+def base_vis(t):
+    for (a, b, fn) in reversed(VIS):
+        if a <= t < b and fn is not None: return fn(t, (t - a) / max(1e-6, b - a))
+    return np.full((H, W, 3), 5, np.float32)
+
+
+def vhs(img, t, k, falha, rr):
+    """o vídeo virou fita VHS e foi copiado de novo: resolução baixa, a cor vaza, linhas tremem, ruído de troca de cabeça embaixo"""
+    img = cv2.resize(cv2.resize(img, (880, 660), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_LINEAR)
+    Y = img @ np.array([0.299, 0.587, 0.114], np.float32)
+    cr = cv2.blur(img - Y[..., None], (31, 3)); cr = np.roll(cr, 7, axis=1)
+    img = Y[..., None] + cr * 0.8                                                   # cor vazando, meio desbotada
+    img = 13 + img * np.array([0.93, 0.95, 0.88], np.float32) * (1 + 0.035 * np.sin(t * 23) * np.sin(t * 3.7))
+    # linhas tremendo
+    on = cv2.GaussianBlur(rr.normal(0, 1, (H, 1)).astype(np.float32), (1, 0), sigmaX=0, sigmaY=6).ravel() * 9 + np.sin(YYf[:, 0] / 37 + t * 2) * 0.8
+    tr_ = 0.0
+    for (a, d_) in TRACK:
+        if a <= t < a + d_: tr_ = max(tr_, np.sin(np.pi * (t - a) / d_))
+    if tr_ > 0:                                                                     # tracking ruim: uma faixa rolando
+        yc = int((H + 200) * ((t * 0.6) % 1)) - 100; faixa = np.exp(-((YYf[:, 0] - yc) / 45) ** 2)
+        on += faixa * rr.normal(0, 60, H).astype(np.float32) * tr_
+    on[-22:] += 38 + rr.normal(0, 8, 22)                                            # troca de cabeça
+    img = cv2.remap(img, XXf + on[:, None], YYf, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    img[-22:] = img[-22:] * 0.6 + rr.normal(120, 60, (22, W, 1)).astype(np.float32) * 0.4
+    if tr_ > 0:
+        yc = int((H + 200) * ((t * 0.6) % 1)) - 100
+        for _ in range(int(40 * tr_)):
+            y = int(np.clip(yc + rr.normal(0, 30), 0, H - 3)); x = int(rr.integers(0, W - 300)); img[y:y + 2, x:x + int(rr.integers(40, 300))] = 235
+    for _ in range(int(rr.integers(0, 4))):                                         # dropouts (pontos sem fita)
+        y = int(rr.integers(0, H - 2)); x = int(rr.integers(0, W - 200)); img[y:y + 2, x:x + int(rr.integers(15, 160))] = 225
+    g = cv2.resize(GRAO[k % 8], (W, H), interpolation=cv2.INTER_NEAREST)[..., None]
+    img = img * LINHAS * VIN + g * 9.0
+    if falha > 0:
+        for _ in range(int(3 + 6 * falha)):
+            y = rr.integers(0, H - 60); hh = rr.integers(8, 60); dx = int(rr.integers(-90, 90) * falha)
+            img[y:y + hh] = np.roll(img[y:y + hh], dx, axis=1)
+        img[..., 0] = np.roll(img[..., 0], int(14 * falha), axis=1); img[..., 2] = np.roll(img[..., 2], -int(14 * falha), axis=1)
+    return img
+
+
 GRAO = [np.random.default_rng(i).normal(0, 1, (H // 2, W // 2)).astype(np.float32) for i in range(8)]
 LINHAS = (1 - 0.09 * ((np.arange(H) % 4) < 2)).astype(np.float32)[:, None, None]
 yy, xx = np.mgrid[0:H, 0:W]
@@ -775,13 +963,28 @@ VOZO = None
 def quadro(k):
     global VOZO
     t = k / FPS; img = np.full((H, W, 3), 5, np.float32); rr = np.random.default_rng(k)
-    for (a, b, fn) in reversed(VIS):                                          # o que entrou depois fica por cima
-        if a <= t < b and fn is not None: img = fn(t, (t - a) / max(1e-6, b - a)); break
+    img = base_vis(t)
+    tipo, ia, ib = em_interr(t)
+    if tipo == "semsinal":                                                    # chuvisco
+        n = cv2.resize(NEVE[k % 10], (W, H), interpolation=cv2.INTER_NEAREST) * 230
+        img = np.repeat((n * (0.75 + 0.25 * np.sin(YYf / 3 + t * 40)))[..., None], 3, 2)
+    elif tipo == "rew":                                                       # rebobinando: o que já passou, de trás pra frente
+        ref = ia
+        while any(abs(b_ - ref) < 1e-6 for (a_, b_, _t, _x) in INTERR): ref = [a_ for (a_, b_, _t, _x) in INTERR if abs(b_ - ref) < 1e-6][0]
+        img = base_vis(max(0.0, ref - 0.5 - 7.0 * (t - ia)))
+        for j in range(3):
+            yc = int(((t * 1.7 + j / 3) % 1) * H); img[max(0, yc - 30):yc + 30] = np.roll(img[max(0, yc - 30):yc + 30], 120, axis=1) * 0.5 + 90
+    elif tipo == "nota":
+        img = np.full((H, W, 3), (18, 28, 140), np.float32)                   # a tela azul do videocassete
     if CEU_FIM[0] <= t < CEU_FIM[1]:                                          # o buraco maior no fim
         u = (t - CEU_FIM[0]) / (CEU_FIM[1] - CEU_FIM[0]); m = _maior * min(1, u * 1.4)
         z = 1.05 + 0.07 * u * u * (3 - 2 * u); M = np.float32([[z, 0, W / 2 - 0.55 * W * z], [0, z, H / 2 - 0.45 * H * z]])
         img = img * (1 - cv2.warpAffine(m, M, (W, H))[..., None] * 0.97)
-    if CONG[0] <= t < CONG[1]: pass
+    for (a, n, txt) in SUBL:                                                  # a frase de poucos quadros
+        if a <= t < a + n / FPS:
+            img = np.full((H, W, 3), 3, np.float32); ft = F("ExtraBold", 96 if len(txt) < 16 else 66)
+            c = Image.fromarray(img.astype(np.uint8)); dc = ImageDraw.Draw(c); centro(dc, txt, ft, H / 2 - 60, VERM if rr.random() < .5 else BR, False)
+            img = np.asarray(c).astype(np.float32)
     for (a, n, nome) in FLAG:                                                 # o flagra: poucos quadros
         if a <= t < a + n / FPS:
             img = enq(foto(nome, 0.9), 0.5, 0.45, 1.05) * (0.7 + 0.3 * rr.random())
@@ -806,13 +1009,7 @@ def quadro(k):
         if 0 <= t - a < 0.18: falha = max(falha, 1 - (t - a) / 0.18)
     for (a, b) in FALHAS:
         if a <= t < b: falha = max(falha, 0.6 + 0.4 * rr.random())
-    g = cv2.resize(GRAO[k % 8], (W, H), interpolation=cv2.INTER_NEAREST)[..., None]
-    img = img * LINHAS * VIN + g * 7.0
-    if falha > 0:
-        for _ in range(int(3 + 6 * falha)):
-            y = rr.integers(0, H - 60); hh = rr.integers(8, 60); dx = int(rr.integers(-70, 70) * falha)
-            img[y:y + hh] = np.roll(img[y:y + hh], dx, axis=1)
-        img[..., 0] = np.roll(img[..., 0], int(12 * falha), axis=1); img[..., 2] = np.roll(img[..., 2], -int(12 * falha), axis=1)
+    if tipo in ("semsinal", "rew"): falha = max(falha, 0.5)
     # camadas de texto
     cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(cam)
     for (a, b, fn) in OV:
@@ -828,7 +1025,11 @@ def quadro(k):
             s = t - a; d.text((W - 640, 100), f"● {rot}", font=F("Medium", 26), fill=(230, 80, 80, 230))
             d.text((W - 640, 138), f"CONTADOR {int(s * 3.1) % 10000:04d}", font=F("Medium", 26), fill=(220, 220, 215, 220))
     if BABA[0] <= t < BABA[1]: d.text((W - 360, H - 120), "00:02:47", font=F("Bold", 54), fill=(235, 235, 235, 255)); d.text((80, 60), "CAM 1  IR", font=F("Bold", 40), fill=(235, 235, 235, 255))
-    hud(d, t); legenda(d, t)
+    hud(d, t)
+    a = np.asarray(cam).astype(np.float32); al = a[..., 3:4] / 255
+    img = img * (1 - al) + a[..., :3] * al
+    img = vhs(img, t, k, falha, rr)                                           # o texto também está gravado na fita
+    cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(cam); legenda(d, t)   # a legenda fica limpa
     a = np.asarray(cam).astype(np.float32); al = a[..., 3:4] / 255
     img = img * (1 - al) + a[..., :3] * al
     return np.clip(img, 0, 255).astype(np.uint8)
