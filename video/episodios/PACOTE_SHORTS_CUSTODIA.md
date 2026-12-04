@@ -86,3 +86,12 @@ Comentário fixado: **"Quem é ele?"**
 - [ ] "Obra de ficção" na descrição
 - [ ] crédito de domínio público (PRA-014 e PRA-015)
 - [ ] comentário fixado
+
+## Agendados (04/12, via vidIQ, canal Ultimo Abrigo, com o "pode" do usuário)
+| Sai | Short | Link |
+|---|---|---|
+| sáb 05/12 21h | PRA-013 · O Apagão | https://www.youtube.com/watch?v=r1DNbzjIcrU |
+| seg 07/12 21h | PRA-014 · Gimbal | https://www.youtube.com/watch?v=Xc62rGJd3iY |
+| qua 09/12 21h | PRA-015 · Fotos de Posse | https://www.youtube.com/watch?v=1tQa4ZuNCDQ |
+| sex 11/12 21h | O homem que nunca saiu da foto | https://www.youtube.com/watch?v=p5yhdzXVvCg |
+Falta (Studio, usuário): playlist "Arquivos da Custódia", comentários fixados, vídeo relacionado → vigia16.
