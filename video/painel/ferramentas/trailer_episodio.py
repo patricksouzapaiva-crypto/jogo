@@ -50,59 +50,72 @@ def cartela(s, p):
     return np.asarray(im)[..., ::-1]
 
 
-def trilha(stems, ini, dur):
-    """música + efeitos do episódio nesse trecho (sem voz), com rampas curtas pra não estalar"""
-    a, b = int(ini * SR), int((ini + dur) * SR); x = 0
-    for nome, g in (("trilha_musica.wav", 0.55), ("trilha_sfx.wav", 0.9)):
-        y, _ = sf.read(f"{stems}/{nome}", start=a, stop=b, dtype="float32", always_2d=True)
-        y = np.pad(y, ((0, b - a - len(y)), (0, 0))); x = x + y * g
-    r = int(0.03 * SR); e = np.ones(len(x)); e[:r] = np.linspace(0, 1, r); e[-r:] = np.linspace(1, 0, r)
+def ler(arq, ini, dur):
+    a, b = int(ini * SR), int((ini + dur) * SR)
+    y, _ = sf.read(arq, start=a, stop=b, dtype="float32", always_2d=True)
+    return np.pad(y, ((0, b - a - len(y)), (0, 0)))
+
+
+def rampa(x, ms=30):
+    r = int(ms / 1000 * SR); e = np.ones(len(x), np.float32); e[:r] = np.linspace(0, 1, r); e[-r:] = np.linspace(1, 0, r)
     return x * e[:, None]
 
 
-def render(m, ep, plano, arq_mp4):
-    tmp = Path(tempfile.mkdtemp(dir="/tmp/claude-0")); audio = []; ultimo = 0.0
+def achar_musica(stems, dur, passo=2.0):
+    """04/12 (usuário: "a trilha deve ser inteira… tem que dar a sensação que é uma coisa só"): a música é UM trecho
+    contínuo do episódio. Escolhe a janela de `dur` s com mais música (RMS médio), pra não cair num silêncio."""
+    y, sr = sf.read(f"{stems}/trilha_musica.wav", dtype="float32", always_2d=True); y = y.mean(1)
+    blk = int(passo * sr); e = np.sqrt(np.add.reduceat(y[: len(y) // blk * blk] ** 2, np.arange(0, len(y) // blk * blk, blk)) / blk)
+    n = int(np.ceil(dur / passo)); c = np.convolve(e, np.ones(n) / n, "valid")
+    return float(np.argmax(c) * passo)
+
+
+def render(m, plano, arq_mp4):
+    """só o vídeo; devolve a duração e os efeitos (onde entram no trailer, de onde vêm no episódio)"""
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", str(tmp / "v.mp4")],
+                          "-i", "-", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", str(arq_mp4)],
                          stdin=subprocess.PIPE)
+    t, sfx = 0.0, []
     for item in plano:
-        if isinstance(item[0], str):                      # cartela: tela preta digitada, a música continua de onde parou
-            s, d = item
-            for k in range(int(round(d * FPS))): p.stdin.write(cartela(s, k / FPS / d).tobytes())
-            audio.append(trilha(ep["stems"], ultimo, d) * 0.7)
+        if isinstance(item[0], str):                      # cartela: tela preta digitada
+            s, d = item; n = int(round(d * FPS))
+            for k in range(n): p.stdin.write(cartela(s, k / FPS / d).tobytes())
         else:
-            t0, d = item; ultimo = t0 + d
-            for k in range(int(round(d * FPS))):
-                t = t0 + k / FPS; p.stdin.write((np.clip(m.quadro(t, int(t * FPS)), 0, 1) * 255).astype(np.uint8).tobytes())
-            audio.append(trilha(ep["stems"], t0, d))
-    p.stdin.close(); p.wait()
-    x = np.concatenate(audio); x = x / (np.abs(x).max() or 1) * 0.89; sf.write(tmp / "a.wav", x, SR)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp / "v.mp4", "-i", tmp / "a.wav", "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-ar", "48000", "-shortest", str(arq_mp4)], check=True)
-    return tmp
+            t0, d = item; n = int(round(d * FPS)); sfx.append((t, t0, n / FPS))
+            for k in range(n):
+                tt = t0 + k / FPS; p.stdin.write((np.clip(m.quadro(tt, int(tt * FPS)), 0, 1) * 255).astype(np.uint8).tobytes())
+        t += n / FPS
+    p.stdin.close(); p.wait(); return t, sfx
+
+
+def audio(ep, total, sfx, arq):
+    """música contínua (um trecho só, do começo ao fim, com a cartela de data) + os efeitos de cada corte por cima"""
+    m0 = ep.get("musica") if ep.get("musica") is not None else achar_musica(ep["stems"], total)
+    x = ler(f"{ep['stems']}/trilha_musica.wav", m0, total) * 0.75
+    r = int(1.0 * SR); x[:r] *= np.linspace(0, 1, r)[:, None]; r = int(1.2 * SR); x[-r:] *= np.linspace(1, 0, r)[:, None]
+    for t_out, t_src, d in sfx:
+        y = rampa(ler(f"{ep['stems']}/trilha_sfx.wav", t_src, d), 60) * 0.8; i = int(t_out * SR); x[i:i + len(y)] += y[: len(x) - i]
+    x = x / (np.abs(x).max() or 1) * 0.89; sf.write(arq, x, SR); print(f"  música contínua a partir de {m0:.0f}s do episódio")
 
 
 def fazer(nome):
-    ep = EPS[nome]; m = carregar_montar(ep["pasta"]); SAIDA.mkdir(exist_ok=True)
+    ep = EPS[nome]; m = carregar_montar(ep["pasta"]); SAIDA.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp(dir="/tmp/claude-0"))
     enc = ["-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
-    tmp = render(m, ep, ep["trailer"], Path("/tmp/claude-0") / f"_{nome}_trailer_corpo.mp4")
-    # cartela de data (a mesma dos trailers de Palhaços/Skinwalker), com o fim da música do episódio por baixo
-    TR.cartela_data(ep, tmp / "data.png"); fim = ep["trailer"][-1]
-    sf.write(tmp / "data.wav", trilha(ep["stems"], fim[0] + fim[1], 4.0) * 0.8, SR)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", "4", "-i", tmp / "data.png", "-i", tmp / "data.wav",
-                    "-vf", "fade=in:0:6,fade=out:st=3.5:d=0.5", "-af", "afade=t=out:st=3.2:d=0.8", *enc, "-shortest", tmp / "data.mp4"], check=True)
-    corpo = Path("/tmp/claude-0") / f"_{nome}_trailer_corpo.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", corpo, "-i", tmp / "data.mp4", "-filter_complex",
-                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", *enc,
-                    SAIDA / f"{nome}_trailer_16x9.mp4"], check=True)
-    # Short: os trechos do short + data, na moldura vertical
-    curto = Path("/tmp/claude-0") / f"_{nome}_short_corpo.mp4"; render(m, ep, ep["short"], curto)
-    TR.moldura_short(ep, tmp / "moldura.png")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", curto, "-i", tmp / "data.mp4", "-i", tmp / "moldura.png", "-filter_complex",
-                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[c][a];color=black:s=1080x1920:r=24[bg];[c]scale=1080:608[m];"
-                    "[bg][m]overlay=0:656:shortest=1[b];[b][2:v]overlay=0:0[v]", "-map", "[v]", "-map", "[a]", *enc,
-                    SAIDA / f"{nome}_short_trailer.mp4"], check=True)
-    for a in (corpo, curto): a.unlink()
+    TR.cartela_data(ep, tmp / "data.png"); TR.moldura_short(ep, tmp / "moldura.png"); CART = 4.0
+    for tipo in ("trailer", "short"):
+        dur, sfx = render(m, ep[tipo], tmp / "corpo.mp4"); total = dur + CART
+        audio(ep, total, sfx, tmp / "a.wav")
+        base = (f"[0:v]setpts=PTS-STARTPTS[c];[1:v]fade=in:0:6,fade=out:st={CART - 0.5}:d=0.5,setpts=PTS-STARTPTS[d];"
+                "[c][d]concat=n=2:v=1:a=0[v0]")
+        if tipo == "trailer":
+            fil, ins, saida = base + ";[v0]null[v]", [], SAIDA / f"{nome}_trailer_16x9.mp4"
+        else:
+            fil = base + (";color=black:s=1080x1920:r=24[bg];[v0]scale=1080:608[mm];[bg][mm]overlay=0:656:shortest=1[b];"
+                          "[b][3:v]overlay=0:0[v]")
+            ins, saida = ["-i", tmp / "moldura.png"], SAIDA / f"{nome}_short_trailer.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp / "corpo.mp4", "-loop", "1", "-t", str(CART), "-framerate", "24",
+                        "-i", tmp / "data.png", "-i", tmp / "a.wav", *ins, "-filter_complex", fil, "-map", "[v]", "-map", "2:a",
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", *enc, "-shortest", saida], check=True)
     print("ok", nome)
 
 
