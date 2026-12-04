@@ -387,3 +387,47 @@ def respiracao(d, ciclo=3.2, forca=1.0, seed=7):
 
 def chuva(d, forca=1.0, seed=8):
     n = int(d * SR); return (passa(ruido_rosa(n, seed), 900, 9000) * 0.25 * forca).astype(np.float32)
+
+
+# ------------------------------------------------------------------ o susto do flash (Skinwalker v2, 04/12)
+def quase(im, borrao=7, nivel=0.13):
+    """o escuro em que QUASE dá pra ver: forma borrada, contraste esmagado"""
+    return np.clip(cv2.GaussianBlur(im, (0, 0), borrao) * nivel, 0, 1)
+
+
+def arrasto(im, px=40, ang=0.0):
+    """borrão de movimento (ela passou rápido): núcleo de linha na direção ang (graus)"""
+    k = np.zeros((px, px), np.float32); k[px // 2, :] = 1
+    k = cv2.warpAffine(k, cv2.getRotationMatrix2D((px / 2, px / 2), ang, 1), (px, px)); k /= k.sum()
+    return cv2.filter2D(im, -1, k)
+
+
+def revela(im, k, borrao=4.0, px=50, ang=0.0):
+    """os 3 quadros do flash: estouro branco → ela (borrada, arrastada, estourada) → ela mais fraca"""
+    if k <= 0: return flash_branco(im * 1.6, 0.75)
+    b = arrasto(cv2.GaussianBlur(im, (0, 0), borrao), px, ang)
+    luz = 1 + 0.8 * np.clip(1 - _R * 1.2, 0, 1)[..., None] ** 2
+    return np.clip(b * luz * (1.35 if k == 1 else 0.7), 0, 1)
+
+
+def pos_imagem(im, dt, dur=0.5, forca=0.10):
+    """o que fica no olho depois do flash: sombra borrada e fraca que some"""
+    if dt > dur: return np.zeros_like(im)
+    l = cv2.GaussianBlur(lum(im), (0, 0), 22) * forca * (1 - dt / dur) ** 2
+    return np.dstack([l * 0.8, l, l * 0.85])
+
+
+def carga_flash(d=0.7, forca=1.0):
+    """o apito agudo do flash carregando antes do disparo"""
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * np.cumsum(2500 + 5500 * (t / d) ** 1.5) / SR) * (t / d) * 0.035 * forca).astype(np.float32)
+
+
+def passos_rapidos(n=7, passo=0.085, forca=1.0, some=True):
+    """algo correndo de quatro, rápido demais, indo embora"""
+    out = seg(n * passo + 1.0)
+    for i in range(n):
+        m = int(0.12 * SR); t = np.arange(m) / SR; g = (1 - i / n) if some else 1
+        b = passa(RNG.normal(0, 1, m).astype(np.float32), 80, 900) * np.exp(-t * 45) + np.sin(2 * np.pi * 70 * t) * np.exp(-t * 35) * 0.6
+        k = int(i * passo * (1 + RNG.uniform(-0.15, 0.15)) * SR); out[k:k + m] += b * g * 0.5 * forca
+    return reverb(out, 1.0, 0.25)
