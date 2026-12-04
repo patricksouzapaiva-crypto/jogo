@@ -2,6 +2,7 @@
 
 Nada é publicado sem o "pode". Os arquivos ficam em `previas/`, fora do git.
 Use sempre as versões `_fim`, que terminam com a frase de curiosidade.
+Capas em `previas/pacote_custodia/capas/`, geradas por `painel/ferramentas/capas_custodia.py`.
 
 ## Estratégia
 - Usuário (04/12): começar JÁ. É preparação, para medir a aceitação do universo da Custódia antes do longo.
@@ -12,13 +13,13 @@ Use sempre as versões `_fim`, que terminam com a frase de curiosidade.
 - Todo Short da Custódia leva o aviso de ficção na descrição (regra do universo).
 
 ## Calendário
-| Data | Hora | Short | Arquivo | Capa (quadro no app) |
+| Data | Hora | Short | Arquivo | Capa |
 |---|---|---|---|---|
-| sáb 05/12 | 21h | PRA-013 · O Apagão | `PRA-013_O_Apagao_fim.mp4` (34 s) | o céu com o buraco, no 1º segundo |
-| seg 07/12 | 21h | PRA-014 · Gimbal | `PRA-014_Gimbal_fim.mp4` (34 s) | o objeto no visor |
-| qua 09/12 | 21h | PRA-015 · Fotos de Posse | `PRA-015_Fotos_de_Posse_fim.mp4` (34 s) | a foto de 1912 |
-| sex 11/12 | 21h | PRA-013 · O homem que nunca saiu da foto (teste) | `PRA-013_foto_fim.mp4` (16 s) | a abertura (1912 + frase) |
-| seg 14/12 | 21h | só se o teste perder público entre 9 e 14 s | `PRA-013_foto_curta_fim.mp4` (11,5 s) | a abertura |
+| sáb 05/12 | 21h | PRA-013 · O Apagão | `PRA-013_O_Apagao_fim.mp4` (34 s) | `PRA-013_O_Apagao_capa.jpg` |
+| seg 07/12 | 21h | PRA-014 · Gimbal | `PRA-014_Gimbal_fim.mp4` (34 s) | `PRA-014_Gimbal_capa.jpg` |
+| qua 09/12 | 21h | PRA-015 · Fotos de Posse | `PRA-015_Fotos_de_Posse_fim.mp4` (34 s) | `PRA-015_Fotos_de_Posse_capa.jpg` |
+| sex 11/12 | 21h | PRA-013 · O homem que nunca saiu da foto (teste) | `PRA-013_foto_fim.mp4` (16 s) | `PRA-013_foto_capa.jpg` |
+| seg 14/12 | 21h | só se o teste perder público entre 9 e 14 s | `PRA-013_foto_curta_fim.mp4` (11,5 s) | `PRA-013_foto_capa.jpg` |
 
 Comentário fixado: o texto indicado em cada um.
 
