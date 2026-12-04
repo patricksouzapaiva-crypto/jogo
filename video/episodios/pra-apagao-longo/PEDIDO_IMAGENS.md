@@ -83,3 +83,12 @@ Só estas 4 faltam. O resto do episódio usa P01–P30 e o acervo real.
 - **P32 ★ O ônibus da linha 12:** view of the interior rear-view mirror of a city bus at night, cabin lights off, only orange street light passing through the windows. Passengers seated, seen from behind and from the side, blurred by motion. In the back row, three of them have their heads turned straight toward the mirror, faces in total shadow, bodies slightly too tall for the seats.
 - **P33 ★ O quarto 12:** a hospital room door half open in the dark, seen from the corridor at floor level. Inside, only the edge of the bed and an old human hand hanging out from under the sheet, and another hand holding it gently: too long, very thin jointed fingers, pale grey skin. A faint cold light on the floor, nothing else visible.
 - **P34 A mesa dos Ouvintes:** a wooden table at night crowded with old cassette recorders and a reel-to-reel tape machine, dozens of cassette tapes with blank handwritten paper labels (I add the text), a shortwave radio receiver with its dial glowing, a small desk lamp, cigarette burns on the wood, a notebook full of numbers. No people.
+
+## Recebido (04/12): EP01, P31–P34 16:9 + P31–P33 9:16 + P27 V2 — em /tmp/claude-0/pra-longo/imgs/ (fora do git)
+- P31 babá eletrônica: perfeita. O vulto curvado sobre o berço, sem criança visível. Timecode na edição.
+- P32 ônibus: funciona. As três figuras em pé no fundo, de frente para o espelho, sem rosto. Deixo o público achar.
+- P33 quarto 12: a mão que segura saiu HUMANA (não a mão longa). Não precisa refazer: vira o quadro de "quando a luz
+  voltou, eram os médicos" (encaixa melhor no roteiro). No escuro, uso a mesma imagem mais escura com a silhueta da
+  P29 bem fraca no vão da porta.
+- P34 mesa dos Ouvintes: ótima. Etiquetas "PRA-013" e números no caderno entram na edição.
+- P27 V2 receptor: uso a V2 na estação dos Ouvintes e a original na estação PRA-013.
