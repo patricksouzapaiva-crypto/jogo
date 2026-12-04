@@ -431,3 +431,68 @@ def passos_rapidos(n=7, passo=0.085, forca=1.0, some=True):
         b = passa(RNG.normal(0, 1, m).astype(np.float32), 80, 900) * np.exp(-t * 45) + np.sin(2 * np.pi * 70 * t) * np.exp(-t * 35) * 0.6
         k = int(i * passo * (1 + RNG.uniform(-0.15, 0.15)) * SR); out[k:k + m] += b * g * 0.5 * forca
     return reverb(out, 1.0, 0.25)
+
+
+# ------------------------------------------------------------------ o estranho dos palhaços (v2, 04/12)
+def so_vermelho(im, forca=1.0, doente=0.6):
+    """tudo dessatura e adoece (verde-amarelado); só o vermelho fica vivo: nariz, boca, balão, roupa"""
+    hsv = cv2.cvtColor(np.clip(im, 0, 1).astype(np.float32), cv2.COLOR_BGR2HSV)
+    hue = hsv[..., 0]; d = np.minimum(np.abs(hue - 0), np.abs(hue - 360)); verm = np.clip(1 - (d - 12) / 18, 0, 1) * np.clip(hsv[..., 1] * 2.5 - 0.3, 0, 1)
+    l = lum(im)[..., None]; cinza = l * np.float32([0.80, 0.95, 0.92]) * (1 - doente * 0.1) + np.float32([0.0, 0.02, 0.02]) * doente
+    viva = im * np.float32([0.85, 0.85, 1.15])
+    m = verm[..., None] * forca + (1 - forca) * 0.0
+    return cinza * (1 - m) + viva * m if forca else im
+
+
+def sorriso(im, c, r, k):
+    """o sorriso que cresce: estica a boca para os lados e puxa os cantos pra cima (c, r em fração da imagem)"""
+    h, w = im.shape[:2]; cx, cy = c[0] * w, c[1] * h; rx, ry = r[0] * w, r[1] * h
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = (xx - cx) / rx, (yy - cy) / ry; q = np.clip(1 - (dx ** 2 + dy ** 2), 0, 1) ** 1.5
+    mx = cx + (xx - cx) / (1 + k * q)                                    # amostra mais perto do centro = boca mais larga
+    my = yy + k * 0.55 * ry * np.clip(np.abs(dx), 0, 1.2) ** 2 * q * 1.6 # cantos sobem
+    return cv2.remap(im, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def inclina(im, c, raio, ang):
+    """a cabeça que inclina devagar demais (rotação local com borda suave)"""
+    h, w = im.shape[:2]; cx, cy = c[0] * w, c[1] * h
+    rot = cv2.warpAffine(im, cv2.getRotationMatrix2D((cx, cy), ang, 1.0), (w, h), borderMode=cv2.BORDER_REFLECT)
+    m = np.zeros((h, w), np.float32); cv2.circle(m, (int(cx), int(cy)), int(raio * w), 1.0, -1)
+    m = cv2.GaussianBlur(m, (0, 0), raio * w * 0.35)[..., None]; return im * (1 - m) + rot * m
+
+
+def colar(im, peca, c, alt, alpha, borrao=3.0, tom=(0.8, 0.85, 0.9), modo="claro"):
+    """um rosto/figura escondido no escuro do cenário: colado fraco, borrado, sem cor (c, alt em fração da imagem)"""
+    h, w = im.shape[:2]; ph = int(alt * h); pw = int(peca.shape[1] * ph / peca.shape[0])
+    p = cv2.GaussianBlur(cv2.resize(peca, (pw, ph), interpolation=cv2.INTER_AREA), (0, 0), borrao)
+    p = lum(p)[..., None] * np.float32(tom)
+    x0, y0 = int(c[0] * w - pw / 2), int(c[1] * h - ph / 2); x1, y1 = max(0, x0), max(0, y0)
+    x2, y2 = min(w, x0 + pw), min(h, y0 + ph)
+    mm = np.zeros((ph, pw), np.float32); cv2.ellipse(mm, (pw // 2, ph // 2), (int(pw * 0.36), int(ph * 0.38)), 0, 0, 360, 1.0, -1)
+    mm = cv2.GaussianBlur(mm, (0, 0), min(pw, ph) * 0.12)[..., None]
+    out = im.copy(); reg = out[y1:y2, x1:x2]; pp = p[y1 - y0:y2 - y0, x1 - x0:x2 - x0]; mk = mm[y1 - y0:y2 - y0, x1 - x0:x2 - x0] * alpha
+    mix = np.maximum(reg, pp) if modo == "claro" else (np.minimum(reg, pp * 0.55) if modo == "escuro" else pp)
+    out[y1:y2, x1:x2] = reg * (1 - mk) + mix * mk; return out
+
+
+def gagueja(tl, falhas):
+    """a imagem engasga: em cada (t, volta, vezes) o tempo volta 'volta' segundos 'vezes' vezes (o som segue)"""
+    for t0, volta, vezes in falhas:
+        if t0 <= tl < t0 + volta * vezes: return t0 - volta + (tl - t0) % volta
+        if tl >= t0 + volta * vezes: continue
+    return tl
+
+
+def riscar(x, t, trecho=0.18, vezes=3):
+    """disco/fita riscado: repete um trecho de 'trecho' s 'vezes' vezes a partir de t (empurra o resto)"""
+    i = int(t * SR); n = int(trecho * SR); pedaco = x[i:i + n].copy(); rep = np.concatenate([pedaco] * vezes)
+    return np.concatenate([x[:i], rep, x[i + n:]])[: len(x)].astype(np.float32)
+
+
+def buzina(d=1.4, forca=1.0):
+    """buzina de palhaço (fon-fon) lenta e grave demais, como fita esticada"""
+    n = int(d * SR); t = np.arange(n) / SR; f = 260 * (1 - 0.35 * t / d)
+    ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sign(np.sin(ph)) * 0.5 + np.sin(ph * 2) * 0.3
+    x = passa(x.astype(np.float32), 150, 2200) * env(n, 0.05, 0.4) * (1 + 0.3 * np.sin(2 * np.pi * 5 * t))
+    return reverb((x * 0.18 * forca).astype(np.float32), 2.0, 0.4)
