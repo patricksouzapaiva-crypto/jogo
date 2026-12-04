@@ -35,8 +35,8 @@ SHORTS = {
          ("O monge escreveu", "k28_sutra_no_corpo", 0.5, 1.0, 1.08), ("As minhas orelhas", "k29_orelhas", 0.5, 1.0, 1.1)],
         "CONTOS DO ABRIGO · KAIDAN"),
 }
-TRILHA_INI = {1: 0, 2: 25, 3: 50, 4: 70}
-TRILHA = KR / "t.wav"
+TRILHA_INI = {1: 300, 2: 120, 3: 60, 4: 240}   # o LUGAR de cada conto na trilha só de música (demo v2 aprovada)
+TRILHA = KR / "Kaidan_trilha_DEMO_v2_instrumentos.mp3"   # 04/12: t.wav tinha a voz do Vigia junto
 
 
 def norm(w):
