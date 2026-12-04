@@ -76,3 +76,10 @@ Em /tmp/claude-0/pra-longo/imgs/ (fora do git). Conferência:
   - P14: a sombra errada do policial → estico a sombra no asfalto, alta e fina demais.
   - P15: os olhos refletindo o flash → brilho nos olhos (o rosto também vai borrado/tarjado).
 - Rostos mais nítidos (P15, P18, P30): sempre com tratamento VHS/CCTV, nunca em close parado.
+
+## K. Novas para o EP01 "4 minutos e 12 segundos" (04/12) — mesmo prefixo, 16:9; ★ também em 9:16
+Só estas 4 faltam. O resto do episódio usa P01–P30 e o acervo real.
+- **P31 ★ A babá eletrônica (a ligação do 190):** baby monitor night-vision camera image, black and white infrared, grainy, seen from a high corner above a crib in a dark child's room. A very tall, thin, dark figure is bent over the crib, almost no detail, like a denser shadow, its head too close to the blanket. Only the shape of a small body under the blanket, no child visible, no face. No text (I add the timestamp).
+- **P32 ★ O ônibus da linha 12:** view of the interior rear-view mirror of a city bus at night, cabin lights off, only orange street light passing through the windows. Passengers seated, seen from behind and from the side, blurred by motion. In the back row, three of them have their heads turned straight toward the mirror, faces in total shadow, bodies slightly too tall for the seats.
+- **P33 ★ O quarto 12:** a hospital room door half open in the dark, seen from the corridor at floor level. Inside, only the edge of the bed and an old human hand hanging out from under the sheet, and another hand holding it gently: too long, very thin jointed fingers, pale grey skin. A faint cold light on the floor, nothing else visible.
+- **P34 A mesa dos Ouvintes:** a wooden table at night crowded with old cassette recorders and a reel-to-reel tape machine, dozens of cassette tapes with blank handwritten paper labels (I add the text), a shortwave radio receiver with its dial glowing, a small desk lamp, cigarette burns on the wood, a notebook full of numbers. No people.
