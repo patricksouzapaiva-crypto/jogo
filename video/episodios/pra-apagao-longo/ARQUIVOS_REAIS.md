@@ -61,3 +61,84 @@ Outros para buscar quando precisar: mais Prelinger (hospital, polícia, rádio, 
 - Filmes com direitos (Contatos Imediatos, Sinais, Arquivo X etc.): NÃO entram como "arquivo real" nesta série. Lá
   nos vídeos de cinema é comentário (permitido); aqui seria usar a obra de outro como se fosse nossa prova, e o YouTube
   derruba (o Content ID pega até poucos segundos). Os filmes antigos em domínio público fazem esse papel sem risco.
+
+---
+
+## D. VARREDURA AMPLA (04/12): tudo o que é real e podemos usar
+Regras: (1) só o que é domínio público, Public Domain Mark/CC0, ou CC BY com crédito; (2) nome de pessoa real
+sempre TARJADO; (3) o real é textura e prova, a história é nossa; (4) crédito na descrição ("Imagens: …, domínio
+público"). Legenda: ✅ livre · 🟡 livre com crédito / conferir item a item · ⛔ não usar.
+
+### D1. O documento-bomba do EP01: o relatório REAL de 1907 (a balança, "21 gramas") ✅
+- **American Medicine, jan–dez 1907, New Series vol. II** — archive.org `americanmedicine13newyuoft` (scan da
+  Univ. de Toronto, 1907 = domínio público). O artigo está lá, impresso:
+  "HYPOTHESIS CONCERNING SOUL SUBSTANCE TOGETHER WITH EXPERIMENTAL EVIDENCE OF THE EXISTENCE OF SUCH SUBSTANCE",
+  pág. 240–243, e a resposta/polêmica nas páginas seguintes.
+- Frase real que dá pra circular em vermelho: *"we certainly have an inexplicable loss of weight of three-fourths
+  of an ounce. Is it the soul substance? How other shall we explain it?"* (¾ de onça ≈ 21 g).
+- Uso: substitui o "relatório da balança" que eu ia desenhar. Página real, envelhecida, nome do médico tarjado,
+  e o nosso "anexo" grampeado: "21,4 g — QUEM SABE, PESA". É a virada dos 8:20, agora com prova de verdade.
+
+### D2. Documentos oficiais (governo = domínio público)
+| O quê | Onde | Status | Uso na série |
+|---|---|---|---|
+| Project Blue Book, microfilme NARA (rolos), índices 1947–69, ligação com o FBI | archive.org `roll1_BlueBook_nara`, `ProjectBlueBookIndexes`, `ProjectBlueBookFBI` (PD Mark) | ✅ | fichas de caso, carimbos, formulários de avistamento: o "cadastro" dos Contadores |
+| Arquivos do FBI sobre Tesla (1943: o quarto de hotel, o cofre aberto, papéis levados) | vault.fbi.gov "Nikola Tesla" | ✅ (governo EUA) | a pista dos "gênios interrompidos" (PERGUNTAS §6): memorando real com o nosso anexo |
+| CIA CREST, coleção STARGATE (visão remota, sessões transcritas, carimbos "Approved for release", tarjas reais) | cia.gov/readingroom | ✅ (governo EUA) | textura perfeita de documento vazado; as tarjas pretas já vêm de fábrica |
+| Fundo OVNI da Aeronáutica (BR DFANBSB ARX), 740+ documentos digitalizados | Arquivo Nacional, SIAN (precisa login gov.br: é você quem entra e baixa) | ✅ (ato oficial, Lei 9.610 art. 8º) | já temos 1977 e 1986; lá tem mais. Operação Prato pode não estar completa no fundo |
+| NASA: STS-75 (1996, o "tether"), vídeo oficial no NTRS ("Work of the US Gov. Public Use Permitted") | ntrs.nasa.gov / NASA Image and Video Library | ✅ | "os pontos que se mexem" atrás do cabo: um Short PRA novo |
+
+### D3. Filmes antigos (Prelinger Archives, archive.org — conferidos hoje, existem)
+Licença: a maioria é domínio público; conferir o campo de licença de cada página. Crédito sugerido:
+"Archival footage: Internet Archive / Prelinger Archives".
+| Cena que o EP01 precisa | Filme (identificador archive.org) |
+|---|---|
+| A enfermeira / o hospital | `ArmyNurs1945` The Army Nurse (1945) · `mental_hospital` Mental Hospital (1953) · `DreamHos1950` · `MedicalA1950` Medical Aspects of Nuclear Radiation (1950, PD) |
+| O motorista da linha 12 | `BusDrive1946` The Bus Driver (1946) · `Transpor1946` Bus, Truck and Taxi |
+| A ligação do 190 / a central | `Operator1949` Operator Toll Dialing: Cord Signals (1949, telefonistas na mesa) · `Townandt1950` The Town and the Telephone · `0858_How_to_Make_a_Telephone_Call…` (1951) |
+| A estação de rádio / o operador | `Independ1951` Independent Radio Station (1951) · `0919_Sending_Radio_Messages…` (1943) · `RadioatW1944` |
+| A energia (os de Sangue Frio) | `Freedoma1952` Freedom and Power · `we_use_power` We Use Power (1956) · `AtomicPo1958` · `rpelectricitygoesunderground` |
+| O rebanho / a fazenda (a metáfora central) | `200592_Vista_Stock_Shots_Cattle_On_Range…` R1 e R2 · `200596_…Cattle_Handling_Drivers` (gado sendo separado e conduzido) |
+| A instituição que "cuida" | `your_police` Your Police (1953) · `0068ThisIsYourPoliceDepartment` (1951) · `Usingthe1947` (já baixado) |
+| O sono (as 12 h do menino; "quantos estão acordados") | `Sleepfor1950` Sleep for Health (1950) |
+| Abrigo, sirene, "fique calmo" | `DayCalle1955` A Day Called X (PD) · `202269_Occupying_a_Public_Shelter` (1966) · `Survival1951` e `DuckandC1951` (já baixados) |
+| Saúde mental, "você não viu nada" | `MentalHe1952` Mental Health: Keeping Mentally Fit (1952) |
+Mais: **Universal Newsreel** (1929–67), doado sem copyright ao NARA em 1974 → domínio público (multidões, céu,
+cidade à noite, "noticiário oficial"). 🟡 conferir clipe a clipe (pode ter direito de terceiros dentro).
+
+### D4. Fotos e gravuras
+| O quê | Onde | Status | Uso |
+|---|---|---|---|
+| Fotos espíritas de William Hope (1920s): "vultos" ao lado de famílias | Wikimedia Commons, categoria "William Hope"; Public Domain Review | ✅ (autor morto em 1933) | perfeito para as fotos de posse: "a mesma figura atrás das pessoas, 100 anos antes" |
+| Livros de fotografia espírita (1894, 1911, 1923) com dezenas de pranchas | archive.org `veilliftedmoder01taylgoog`, `photographingin00coatgoog`, `caseforspiritpho00doyl` | ✅ | pranchas como "anexos" do dossiê |
+| Nuremberg 1561 e Basileia 1566 (gravuras de objetos no céu, vistos por cidades inteiras) | Public Domain Review / pdimagearchive.org (Public Domain Worldwide) | ✅ | as "recontagens antigas": "já aconteceu antes. Eles desenharam o que viram." |
+| Library of Congress "Free to Use and Reuse" (retratos 1800–1940, famílias, cidades) | loc.gov/free-to-use | ✅ (sem restrição conhecida) | fotos de família antigas para o "registro" das pessoas apagadas |
+| Wellcome Collection: hospitais e asilos 1860–1920 (Public Domain Mark) | wellcomecollection.org (filtrar licença PDM) | ✅ item a item | os Que Seguram: corredores, enfermarias, equipes antigas |
+| Brasiliana Fotográfica (BN + IMS) e Hemeroteca Digital (jornais brasileiros antigos) | brasilianafotografica.bn.gov.br / bndigital.bn.gov.br | 🟡 só o que tem 70+ anos de publicação | o Brasil antigo: "a mesma cadeira" em 1912; recortes de jornal REAIS sobre luzes no céu |
+
+### D5. Sons reais (o que mais assusta em analog horror)
+| Som | Onde | Status | Uso |
+|---|---|---|---|
+| "Bloop" (1997) e "Upsweep" (1991): sons gigantes no oceano, gravados pela Marinha/NOAA | pmel.noaa.gov/acoustics/sounds; Commons `Bloop real.ogg`, `Upsweep 20×.ogg` | ✅ (NOAA, governo EUA) | o som que "não devia existir" por baixo da contagem; "a coisa que conta, ouvida debaixo d'água" |
+| Voyager no espaço interestelar, ondas de plasma (EMFISIS/Van Allen, "coros" e "assobios") | space.physics.uiowa.edu/space-audio; NASA PIA17045 | 🟡 CC BY 4.0: creditar "NASA/JPL-Caltech/University of Iowa" | o "chiado do céu": a cama de som do buraco nas estrelas |
+| Estática de ondas curtas, "estações de números" | freesound.org, filtro CC0 | 🟡 só CC0, conferir cada um | o rádio do operador; a contagem por baixo do chiado |
+| Missões Apollo: áudio ar-terra; a "música do espaço" da Apollo 10 (1969) | NASA / NARA RG 255; Open Culture | ✅ voz da NASA; música de terceiros não | "eles ouviram em 1969 e chamaram de interferência" |
+
+### D6. NÃO usar (⛔) e por quê
+- **Tom real de alerta EAS/EBS** (os dois tons): a FCC proíbe usar fora de emergência e o YouTube pune. Eu faço um
+  alerta próprio, parecido no clima, diferente no som (já é o que o EP01 usa).
+- **The Conet Project** (estações de números gravadas): tem dono (Irdial), já deu processo. Usar só CC0 do Freesound
+  ou gravar o nosso.
+- **Incidente Max Headroom, BBC, British Pathé, Getty, Periscope Film, AV Geeks pagos**: têm direito.
+- **Filmes de cinema** (Contatos Imediatos, Sinais etc.) e **flagras virais** (seção B): só para estudar o clima.
+- **Uploads do YouTube no archive.org** ("youtube-…"): direito incerto, nunca usar.
+
+### D7. Prioridade para o EP01 (o que baixo primeiro, quando você mandar)
+1. As 4 páginas de 1907 (D1), em alta resolução → a cena da balança.
+2. `Operator1949` (telefonistas) → a ligação do 190 ganha a central "real".
+3. `BusDrive1946` → o motorista da linha 12.
+4. `ArmyNurs1945` + `mental_hospital` → o quarto 12.
+5. `200596_…Cattle_Handling` → "é exatamente assim que se cuida de um rebanho".
+6. Bloop + Voyager → cama de som do céu faltando.
+7. Uma foto espírita de William Hope → ponte para as fotos de posse.
+8. Nuremberg 1561 → "já aconteceu antes" (planta a próxima fita).
