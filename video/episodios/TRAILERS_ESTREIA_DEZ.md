@@ -76,10 +76,10 @@ Descrição: "Episódio completo: terça, 29/12, às 18h — ative o lembrete: [
 |---|---|
 | sáb 12/12 18h | Short trailer Junji Ito (o link leva à estreia de 15/12) |
 | ter 15/12 18h | Junji Ito (estreia) |
-| qua 16/12 18h | Short trailer Sorria (o link leva à estreia de 18/12) |
+| qua 16/12 12h | Short trailer Sorria (o link leva à estreia de 18/12) |
 | sex 18/12 18h | Sorria (estreia) |
 | ter 22/12 18h | vigia16 sai, terminando com o trailer do Palhaços |
-| qua 23/12 18h | Short trailer Krampus (antevéspera de Natal) |
+| qua 23/12 21h | Short trailer Krampus (antevéspera de Natal) |
 | qui 24/12 21h | Short trailer Palhaços |
 | sex 25/12 18h | Krampus (estreia, no dia de Natal) |
 | ter 29/12 18h | Palhaços (estreia), terminando com o trailer do Skinwalker |
