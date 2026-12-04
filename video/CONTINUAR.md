@@ -1,5 +1,10 @@
 # Para continuar numa sessão nova
 
+> **REGRA DOS SHORTS (usuário, 04/12): todo Short segue `video/REGRAS_SHORTS.md`** — 30–40 s (nunca > 45),
+> 1ª frase = o perigo falado com quem assiste, escrito do zero (nunca corte do longo), final no ar,
+> título = regra/perigo concreto + #shorts #terror. Avaliar com o checklist antes de narrar e antes de entregar.
+
+
 Leia antes de qualquer coisa: `video/GUIA_DO_EDITOR.md` (regras da casa, seções 11 e 12) e
 `video/ESTUDO_CANAIS_TERROR.md`. O motor está em `video/painel/` (`gerar.py`, `pagina/motor.js`, `render.js`).
 

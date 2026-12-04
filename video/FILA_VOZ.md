@@ -13,6 +13,8 @@ Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pa
 5. [ ] vigia18 Skinwalker — episodios/vigia18-skinwalker/narrar.py (5 blocos) → /tmp/claude-0/sk/narracao
 6. [ ] Shorts 2–5 do Kaidan (vozes Sulafat, Iapetus, Puck, Orus)
 
+Shorts: roteiros v2 (04/12) já seguem video/REGRAS_SHORTS.md. Depois de narrar, conferir 30–40 s; passou de 40 s, cortar frase e regravar.
+
 A narração não depende das imagens: narrar 17 e 18 já, e montar quando as imagens chegarem.
 Cada bloco: conferir o tom (painel/ferramentas/melhor_tomada.py) e a transcrição; bloco ruim = regravar (sem mexer no tom).
 Com a cota acabada, usar o resto do dia para montar o que já tem voz + imagens.
