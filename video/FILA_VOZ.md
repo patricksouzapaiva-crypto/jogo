@@ -4,6 +4,9 @@ Regra do usuário (03/12): usar o MÁXIMO da cota todo dia até a fila acabar. N
 Uma conta do Google só. Não usar a cota de narração no 2.5 (ele achou robótico).
 A cota é de ~6–10 pedidos (04/12: 429 no 7º) por dia e renova ~08:08 UTC. Ao dar 429/RESOURCE_EXHAUSTED: parar e seguir amanhã.
 
+Regra do usuário (04/12): "só me avise completa". Não mandar relatório parcial de narração. Avisar só quando um episódio/Short
+estiver com TODOS os blocos gravados, no mesmo tom (conferido com melhor_tomada.py) e com a transcrição conferida.
+
 Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pasta):
 
 1. [x] Short 1 do Kaidan (04/12: gravado, 36,5 s; montado com contos01-kaidan/shorts.py → Kaidan_short_1.mp4, 39,3 s) (sai dom 06/12; voz Achernar; montar com o shorts.py do Sorria adaptado, gravuras k00–k38) — contos01-kaidan/publicacao/SHORTS_ROTEIRO.md
