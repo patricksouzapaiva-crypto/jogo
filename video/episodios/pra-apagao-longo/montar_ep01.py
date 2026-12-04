@@ -725,14 +725,7 @@ aud(t, "corte"); CEU_FIM = (t, t + 9.0)
 img_seg(t, t + 9.0, CEU, z=(1.05, 1.12), c0=(0.55, 0.45), brilho=7.5, gama=0.85)
 card(t + 2.5, t + 9.0, ["PRÓXIMA FITA: PRA-034 · OS QUE SEGURAM"], tam=40, y=900, ult=BR, peso="Bold", fundo=False)
 card(t + 5.0, t + 9.0, ["QUEM SABE, PESA."], tam=36, y=960, ult=VERM, peso="Bold", fundo=False); t += 9.0
-preto(t, t + 6.5)
-def creditos(d, tt, u):
-    centro(d, "Obra de ficção. Pessoas, lugares e instituições do relato são inventados.", F("Medium", 32), 380, BR, False)
-    centro(d, "Imagens reais em domínio público: Marinha dos EUA (GIMBAL), Arquivo Nacional", F("Medium", 28), 470, CINZA, False)
-    centro(d, "(nomes tarjados), American Medicine (1907), Prelinger Archives / Internet Archive.", F("Medium", 28), 515, CINZA, False)
-    centro(d, "Som: NOAA/PMEL (domínio público).", F("Medium", 28), 560, CINZA, False)
-    centro(d, "ARQUIVOS DA CUSTÓDIA", F("Bold", 40), 680, VERM, False)
-ov(t, t + 6.5, creditos); t += 6.5
+# (sem créditos no vídeo: aviso de ficção e créditos ficam na descrição)
 DUR = t
 N = int(DUR * SR)
 _rs = np.random.default_rng(1313)
