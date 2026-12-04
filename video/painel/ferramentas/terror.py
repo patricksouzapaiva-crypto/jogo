@@ -496,3 +496,16 @@ def buzina(d=1.4, forca=1.0):
     ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sign(np.sin(ph)) * 0.5 + np.sin(ph * 2) * 0.3
     x = passa(x.astype(np.float32), 150, 2200) * env(n, 0.05, 0.4) * (1 + 0.3 * np.sin(2 * np.pi * 5 * t))
     return reverb((x * 0.18 * forca).astype(np.float32), 2.0, 0.4)
+
+
+def revela_longo(im, tq, dur=0.42, borrao=3.0, ang=0.0, anda=(0.0, 0.0)):
+    """flash v3 (usuário: 3 quadros era rápido demais): 1 quadro de estouro, depois ELA visível ~dur s enquanto a luz
+    do flash cai; ela se mexe durante (anda = deslocamento total em px) e o borrão de movimento cresce: dá tempo de
+    assustar, não dá tempo de entender."""
+    if tq < 1 / FPS: return flash_branco(im * 1.6, 0.8)
+    p = min(1.0, tq / dur)
+    M = np.float32([[1, 0, anda[0] * p], [0, 1, anda[1] * p]])
+    b = cv2.warpAffine(cv2.GaussianBlur(im, (0, 0), borrao), M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    b = arrasto(b, int(8 + 70 * p ** 1.5), ang)
+    luz = (1 + 0.9 * np.clip(1 - _R * 1.2, 0, 1)[..., None] ** 2) * (1.5 * (1 - p) ** 1.3 + 0.12)
+    return np.clip(b * luz, 0, 1)
