@@ -1,4 +1,4 @@
-# Trailers de estreia — Junji Ito (15/12), Krampus (25/12), Palhaços (29/12) e Skinwalker (01/01) — plano de 04/12
+# Trailers de estreia — Junji Ito (15/12), Sorria (18/12), Krampus (25/12), Palhaços (29/12) e Skinwalker (01/01) — plano de 04/12
 
 As prévias de tratamento aprovadas (sem narração) viram trailers que chamam o público para o dia e a hora do episódio.
 Ferramenta: `painel/ferramentas/trailers.py` (gera tudo a partir de `/tmp/claude-0/{pa,sk}/previa_tratamento_v*.mp4`).
@@ -20,6 +20,20 @@ Títulos dos Shorts: **Se achar um buraco com o formato do seu corpo, não entre
 **Se chegar um cartão de Natal sem remetente, não abra a porta #shorts #terror**.
 Como os dois episódios já estão prontos, as estreias podem ser agendadas JÁ (com o trailer de estreia) e os Shorts
 levam o link desde o primeiro dia.
+
+## Sorria (episódio pronto, formato cinema)
+O Sorria usa trechos do filme, então o trailer usa SÓ os clipes próprios do episódio (C02 polaroids, C04 corredor,
+C09 bocas, C08 espelho, C12 parede…), sem nenhum trecho do filme. Assim o Short não corre risco de Content ID.
+Por cima: grão e vinheta, a música do episódio (tema_v2), golpes de susto nos cortes e cartelas digitadas.
+Ferramenta: `painel/ferramentas/trailer_clipes.py sorria` (já sai normalizado a -14 LUFS).
+
+| Peça | Arquivo | Formato |
+|---|---|---|
+| Trailer Sorria | `sorria_trailer_16x9.mp4` (52 s) | consultório vazio → polaroids riscadas → a figura no corredor → as bocas → o palco → o sorriso de sangue; "18 DE DEZEMBRO · SEXTA 18H" |
+| Short Sorria | `sorria_short_trailer.mp4` (33 s) | gancho "SE ALGUÉM SORRIR PRA VOCÊ SEM MOTIVO, NÃO SORRIA DE VOLTA." + "18/12 · 18H" |
+
+Título do Short: **Se alguém sorrir pra você sem motivo, não sorria de volta #shorts #terror**.
+O episódio já está pronto, então a estreia pode ser agendada já.
 
 ## Peças (Palhaços e Skinwalker)
 
@@ -62,6 +76,8 @@ Descrição: "Episódio completo: terça, 29/12, às 18h — ative o lembrete: [
 |---|---|
 | sáb 12/12 18h | Short trailer Junji Ito (o link leva à estreia de 15/12) |
 | ter 15/12 18h | Junji Ito (estreia) |
+| qua 16/12 18h | Short trailer Sorria (o link leva à estreia de 18/12) |
+| sex 18/12 18h | Sorria (estreia) |
 | ter 22/12 18h | vigia16 sai, terminando com o trailer do Palhaços |
 | qua 23/12 18h | Short trailer Krampus (antevéspera de Natal) |
 | qui 24/12 21h | Short trailer Palhaços |
