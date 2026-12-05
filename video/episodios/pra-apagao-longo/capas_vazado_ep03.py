@@ -169,7 +169,7 @@ def capa_d():
     carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
     return vhs(np.array(c, np.float32), 0.7)
 
-if __name__ == "__main__" and "--novas" not in __import__("sys").argv:
+if __name__ == "__main__" and not any(x in __import__("sys").argv for x in ("--novas", "--vazadas")):
     for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
 
@@ -241,4 +241,119 @@ if "--novas" in __import__("sys").argv:
         return c
 
     for nome, fn in (("E_rosto", capa_e), ("F_olho", capa_f), ("G_termica", capa_g)):
+        fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
+
+# ======================================================================= capas "vazadas de verdade" (H, I, J)
+# nada de título de thumb: é a foto/scan do arquivo. Órgão inventado (nenhuma agência real escrita).
+import sys as _sys
+if "--vazadas" in _sys.argv:
+    V = "/tmp/claude-0/pra-longo/ep03/imgs/9x16_SHORTS/F11_A_prancha_de_anatomia_9x16.jpg"
+    FMAQ = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf", t)
+    FMAO = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf", t)
+
+    def jpeg(a, q=38, vezes=2):
+        im = np.clip(a, 0, 255).astype(np.uint8)
+        for _ in range(vezes): im = cv2.imdecode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, q])[1], 1)
+        return im.astype(np.float32)
+
+    def foto_criatura(w, h, y0=60, y1=700, x0=230, x1=850, pb=True):
+        """a prancha vira uma "foto" brilhante: contraste alto, grão, pupila em risco"""
+        im = cv2.cvtColor(cv2.imread(V), cv2.COLOR_BGR2RGB).astype(np.float32)
+        for (cx, cy) in ((472, 146), (608, 146)): cv2.ellipse(im, (cx, cy), (6, 20), 0, 0, 360, (12, 10, 8), -1)
+        im = im[y0:y1, x0:x1]; g = im.mean(2, keepdims=True)
+        im = np.clip((g - 150) * 2.0 + 140, 0, 255).repeat(3, 2) if pb else im
+        im = cv2.resize(im, (w, h)) + rng.normal(0, 10, (h, w, 1))
+        return Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))
+
+    def pagina(w=1100, h=1400):
+        pg = papel(w, h, (236, 233, 222), 1.2); d = ImageDraw.Draw(pg)
+        d.text((60, 50), "SERVIÇO DE CUSTÓDIA · DIVISÃO DE ESPÉCIES", font=FMAQ(34), fill=(30, 30, 34))
+        d.text((60, 96), "RELATÓRIO Nº 047 · CÓPIA 3 DE 3", font=FMAQ(34), fill=(30, 30, 34))
+        d.line((60, 150, w - 60, 150), fill=(30, 30, 34), width=3)
+        return pg, d
+
+    def carimbo_doc(c, s, centro, tam, ang, sub=None): carimbo(c, s, centro, tam, ang, sub=sub)
+
+    def perspectiva(img, dst, W_=1280, H_=720, fundo=None):
+        h, w = img.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(dst))
+        out = cv2.warpPerspective(img, M, (W_, H_), borderValue=(0, 0, 0))
+        m = cv2.warpPerspective(np.ones((h, w), np.float32), M, (W_, H_))[..., None]
+        return out * m + (fundo if fundo is not None else 0) * (1 - m)
+
+    def celular(a, quente=True):
+        """foto de celular às escondidas: luz desigual, flash estourado num canto, tremida, ruído, jpeg"""
+        yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32)
+        luz = 0.55 + 0.6 * np.exp(-(((xx - 820) / 520) ** 2 + ((yy - 300) / 380) ** 2))
+        a = a * luz[..., None] + 140 * np.exp(-(((xx - 900) / 90) ** 2 + ((yy - 230) / 60) ** 2))[..., None]
+        a = cv2.filter2D(a, -1, np.ones((1, 5), np.float32) / 5)
+        a = a * (np.array([1.06, 1.0, 0.86], np.float32) if quente else 1) + rng.normal(0, 7, (720, 1280, 1))
+        return jpeg(a, 42)
+
+    def capa_h():
+        """H · foto de celular da pasta aberta na mesa: relatório tarjado, foto da criatura presa com clipe"""
+        pg, d = pagina()
+        tarjado(d, 60, 190, ["DESIGNAÇÃO: OS DE SANGUE FRIO (CASTA 4)", "LOCAL DE COLETA: ARQUIVO -3 · ███████", "ALTURA: 2,10 m (POSTURA BAIXA)",
+                             "TEMPERATURA CORPORAL: AMBIENTE", "ALIMENTO: CALOR HUMANO (RAIVA)", "OBSERVADOS DESDE: ████",
+                             "CONTENÇÃO: NÃO SE APLICA", "DIVULGAÇÃO: PROIBIDA"], FMAQ(30), 980)
+        fo = foto_criatura(560, 620, y0=40, y1=640); fq = Image.new("RGB", (588, 690), (244, 242, 236)); fq.paste(fo, (14, 14))
+        ImageDraw.Draw(fq).text((18, 646), "EV-047-01 · ARQ. -3", font=FMAQ(26), fill=(30, 30, 30))
+        pg.paste(fq.rotate(-4, expand=True, fillcolor=(236, 233, 222)), (470, 600))
+        d = ImageDraw.Draw(pg); clipe(d, 720, 575)
+        d.text((60, 1180), "não era pra sair daqui.", font=FMAO(52), fill=(190, 30, 30))
+        pg = pg.convert("RGB"); carimbo_doc(pg, "SIGILO MÁXIMO", (260, 820), 64, 9, sub="NÃO REPRODUZIR")
+        mesa_ = np.zeros((720, 1280, 3), np.float32) + np.array([58, 44, 32], np.float32) + rng.normal(0, 6, (720, 1280, 1))
+        pasta = np.array(papel(1300, 1500, (178, 146, 94), 1.6)).astype(np.float32)
+        a = perspectiva(pasta, [[150, -90], [1240, -40], [1290, 790], [40, 760]], fundo=mesa_)
+        a = perspectiva(np.array(pg).astype(np.float32), [[330, -60], [1130, -20], [1180, 770], [230, 745]], fundo=a)
+        return Image.fromarray(np.clip(celular(a), 0, 255).astype(np.uint8))
+
+    def capa_i():
+        """I · fax/xerox escaneado torto: página 4 de 12, foto da criatura estourada no toner"""
+        pg, d = pagina(1600, 900)
+        d.rectangle((0, 0, 1600, 34), fill=(20, 20, 20)); d.text((20, 2), "RECEBIDO 03:12  ·  DE: ██████████  ·  PÁG 04/12  ·  ESPÉCIE 047", font=FMAQ(26), fill=(230, 230, 230))
+        fo = foto_criatura(560, 640, y0=40, y1=520, x0=290, x1=790)
+        pg.paste(fo, (60, 200))
+        tarjado(d, 680, 200, ["ITEM: PRANCHA 1 (FRENTE)", "ORIGEM: ARQUIVO -3", "PUPILA: VERTICAL", "FOSSETAS: 2 (CALOR)",
+                              "MUDA: A CADA 7 ANOS", "VISTO EM: ATRÁS DO BALCÃO", "STATUS: ████████"], FMAQ(36), 860)
+        d.text((680, 740), "eles estão em todo lugar", font=FMAO(48), fill=(20, 20, 20))
+        g = np.array(pg.convert("L")).astype(np.float32)
+        g = np.clip((g - 110) * 2.4 + 128, 0, 255)                                     # xerox: contraste de toner
+        g = g + (rng.random(g.shape) < 0.004) * -200 + rng.normal(0, 8, g.shape)
+        for _ in range(6):
+            y = int(rng.integers(0, 900)); g[y:y + 2] *= 0.6                               # riscos do cilindro
+        rgb = np.repeat(g[..., None], 3, 2)
+        a = perspectiva(rgb, [[60, 40], [1250, 10], [1270, 700], [40, 735]], fundo=np.zeros((720, 1280, 3), np.float32) + 18)
+        c = Image.fromarray(np.clip(jpeg(a, 35), 0, 255).astype(np.uint8))
+        carimbo(c, "NÃO ABRA", (1060, 600), 58, -11, sub="CÓPIA VAZADA")
+        return c
+
+    def capa_j():
+        """J · celular filmando um monitor de tubo: a câmera térmica com a criatura fria, moiré e reflexo"""
+        V2 = V; im = cv2.cvtColor(cv2.imread(V2), cv2.COLOR_BGR2RGB).astype(np.float32)
+        g = im.mean(2); fundo = cv2.GaussianBlur(g, (0, 0), 30)
+        corpo = np.clip(cv2.GaussianBlur(np.clip((fundo - g) / 25, 0, 1), (0, 0), 9) * 2.4, 0, 1); corpo[:, :170] = 0; corpo[:, -170:] = 0
+        corpo = cv2.GaussianBlur(np.clip((corpo - 0.3) / 0.7, 0, 1), (0, 0), 3)[40:1460]
+        corpo = cv2.resize(corpo, (int(corpo.shape[1] * 600 / corpo.shape[0]), 600))
+        m = np.zeros((600, 800), np.float32); x = 400 - corpo.shape[1] // 2; m[:, x:x + corpo.shape[1]] = corpo
+        ru = cv2.GaussianBlur(rng.random((600, 800)).astype(np.float32), (0, 0), 20)
+        cal = np.clip(0.7 + 0.35 * (ru - ru.mean()) - 0.7 * m, 0, 1)
+        tela = cv2.applyColorMap((cal * 255).astype(np.uint8), cv2.COLORMAP_JET)[..., ::-1].astype(np.float32)
+        t = Image.fromarray(tela.astype(np.uint8)); d = ImageDraw.Draw(t)
+        d.text((20, 14), "TERM 17.0°C  CAM-12  03:12:00", font=FMAQ(28), fill=(240, 240, 240)); d.text((20, 560), "REC ●  ARQ-047.VHS", font=FMAQ(28), fill=(240, 240, 240))
+        tela = np.array(t).astype(np.float32)
+        yy, xx = np.mgrid[0:600, 0:800].astype(np.float32)
+        tela *= (0.75 + 0.25 * np.sin(yy * np.pi / 2.2))[..., None]                       # linhas do tubo
+        tela *= (1 - 0.55 * np.clip(((xx - 400) / 400) ** 4 + ((yy - 300) / 300) ** 4, 0, 1))[..., None]
+        sala = np.zeros((720, 1280, 3), np.float32) + np.array([14, 14, 18], np.float32)
+        a = perspectiva(tela, [[250, 70], [1080, 110], [1060, 650], [270, 680]], fundo=sala)
+        moi = 0.12 * np.sin((np.mgrid[0:720, 0:1280][1] * 0.9 + np.mgrid[0:720, 0:1280][0] * 0.31))
+        a = a * (1 + moi[..., None])
+        yy2, xx2 = np.mgrid[0:720, 0:1280].astype(np.float32)
+        a += 55 * np.exp(-(((xx2 - 420) / 160) ** 2 + ((yy2 - 200) / 90) ** 2))[..., None]   # reflexo da lâmpada no vidro
+        a = cv2.GaussianBlur(a, (0, 0), 1.1) + rng.normal(0, 9, (720, 1280, 1))
+        c = Image.fromarray(np.clip(jpeg(a, 40), 0, 255).astype(np.uint8))
+        carimbo(c, "NÃO ABRA", (1120, 640), 46, 8, sub="PRA-047")
+        return c
+
+    for nome, fn in (("H_pasta", capa_h),) if "--so-h" in _sys.argv else (("H_pasta", capa_h), ("I_fax", capa_i), ("J_monitor", capa_j)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
