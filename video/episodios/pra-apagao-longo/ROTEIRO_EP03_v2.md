@@ -1,0 +1,88 @@
+# Custódia EP03 v2 · PRA-047 · "Os de Sangue Frio" (reescrita para dar medo)
+
+## Por que a v1 não assusta
+
+1. **A premissa virou piada.** "Sempre falta um documento" e "o sistema caiu" fazem rir: é sátira de repartição, não é terror. A lista de 12 técnicas é a parte mais longa e a menos assustadora.
+2. **Ninguém corre perigo.** O Joel só observa: o cidadão, a Célia, as fichas. Nada acontece com ele. A fala final ("amanhã eu levo essas fita pra minha filha") fecha sem impacto.
+3. **Não tem gancho.** O primeiro minuto é fita e cartela. Quem chega pelo título não tem motivo pra ficar.
+4. **Não tem susto.** O ritmo é igual do começo ao fim, sem nenhum pico.
+5. **14 minutos para pouca história.**
+
+## A virada da v2: as técnicas estão sendo usadas no Joel
+
+O vídeo de treinamento ensina como "amadurecer" o cidadão. As fitas do Joel mostram, noite após noite, as mesmas técnicas sendo aplicadas **nele**, sem ele perceber:
+
+- o rendeiro dele nunca chega;
+- a empresa de vigilância transfere a ligação e depois transfere de novo;
+- sempre falta um papel para ele ser liberado;
+- dizem para ele "voltar amanhã".
+
+Quem assiste percebe antes dele. Cada regra do vídeo vira uma consequência na fita seguinte: é a ironia dramática que dá o pavor. A ficha dele no arquivo diz "23 anos · maduro". O Joel não é testemunha: ele é a colheita.
+
+**Duração alvo: cerca de 9 minutos.** Mantém o que já funciona (o institucional frio, o painel, o ar-condicionado, a luz roxa, a câmera térmica, as fotos) e corta o resto.
+
+---
+
+## Estrutura
+
+### 0:00 · GANCHO (40 s) — a última fita, antes de tudo
+- Tela preta, fita entrando no gravador. Ar-condicionado.
+- **JOEL (cochicho, sem fôlego):** "Ela tá no vidro. Ela tá no vidro da guarita. Eu não peguei senha. Eu juro que eu não peguei senha."
+- **Plim.** PAINEL: "Senha zero quatro sete. Guichê doze."
+- **JOEL:** "...não é a minha. Não é a minha."
+- Silêncio de ar. Bem perto do microfone, sem respiração antes, **CÉLIA:** "Pode sentar, seu Joel."
+- **Corte seco para o preto.** Cartela: **PRA-047 · ÁREA -3 · ARQUIVO MORTO**.
+
+### 0:40 · O VÍDEO DE TREINAMENTO (1 min) — curto e frio
+O institucional (Prelinger, cor lavada, azul). O locutor fala **com quem assiste**, e não com o atendente:
+- "Bom dia. Se esta fita está tocando, você está esperando."
+- "Não se preocupe. Esperar é o que você faz melhor."
+- "O frio é para você ficar calmo. O plim é para você parar de pensar."
+- (1 quadro de 2 frames: o olho N, pupila vertical)
+
+### 1:40 · AS FITAS DO JOEL — 7 noites, cada uma com uma coisa errada e uma regra aplicada nele
+
+| Noite | O que ele vê | O que fazem com ele (regra) | Imagem / susto |
+|---|---|---|---|
+| 1 | As luzes do salão não apagam. O ar liga sozinho, 17 graus. | O rendeiro da manhã não veio. "A empresa mandou aguardar." | Salão vazio, CCTV. Normal demais. |
+| 2 | O homem do grito no guichê 12 sai "murcho, como quem saiu do velório". | Ligou na empresa. **Transferiram. Depois transferiram de novo.** | CCTV: o homem saindo em câmera lenta. |
+| 3 | A Célia não vai embora. Sentada, mesma roupa, às duas da manhã. "Eu sei, seu Joel." Não vira. | Pediram um documento pra liberar o turno dele. "Sempre falta um." | CCTV de trás da Célia. Ela **não se mexe em 40 segundos de fita** (tensão). |
+| 4 | A luz roxa no balcão 12: marcas de escama. | Ele está há **três dias sem ir em casa**. O celular "fica sem sinal só no prédio". | Escamas UV (já pronto). |
+| 5 | O painel chama 047 às 3h12. Tem gente sentada na espera, de costas, parada. **Ao plim, todos levantam a cabeça juntos.** | O Joel percebe que está com raiva. "Eu gritei no telefone. Eu nunca grito." | **SUSTO 1:** as cabeças virando juntas, estalo de áudio. |
+| 6 | Desce no arquivo morto, menos três. Quente. A muda de pele no chão, "fina, que eu achei que era papel". As fichas: tempo de espera e temperatura. | **A ficha dele: "23 anos · maduro · encaminhar 047".** A ficha da filha também está lá: "em espera". | Fichas (já prontas), close no "MADURO". Mão tremendo na lanterna. |
+| 7 | Ele entende. "Vinte e três anos. Eles tavam me deixando quente." | Volta pra guarita e a **câmera térmica** mostra o salão: todo mundo quente, um vulto frio de pé atrás do vidro dele. | **SUSTO 2:** a térmica (já pronta) com o vulto frio *dentro* da guarita, a 1 metro da câmera. |
+
+O locutor entra entre as noites com **uma frase cada**, sempre a regra que acabou de ser usada:
+"Nunca demonstre pressa." · "Transfira a ligação. Depois, transfira de novo." · "Sempre falta um documento." · "Quando ele levantar a voz, não responda. Respire." · "O cidadão maduro deve ser encaminhado."
+
+### 7:30 · A ÚLTIMA FITA (1 min) — o gancho, agora inteiro
+Volta a cena do começo, sem corte:
+- O Joel cochicha que vai mandar as fitas pra filha: "Filha, se você tá ouvindo, **não pega senha. Não senta. Não espera ninguém.**"
+- Plim. "Senha zero quatro sete." "Pode sentar, seu Joel."
+- Cadeira arrastando. Passos devagar. **Uma inspiração longa e lenta, bem perto do microfone** (o respiro). Ela não acaba.
+- Corta para o ar-condicionado.
+- **Nunca mostra a colheita.** Só a ficha: carimbo **EXECUTADO** caindo sobre "JOEL".
+
+### 8:30 · FECHO (40 s) — o golpe em quem assiste
+- O locutor, calmo: "Este vídeo tem nove minutos. Você ficou até o fim. Você não olhou o relógio."
+- "Obrigado por aguardar."
+- Plim. PAINEL: **"Senha zero zero zero. Guichê doze."** (a senha do espectador)
+- Tela da térmica: a sala de espera **vista de onde o espectador estaria**, uma cadeira vazia no meio, quente.
+- Preto. A Grande Dúvida fica aberta.
+
+---
+
+## O que muda na produção
+
+- **Aproveita da v1:** a térmica, as escamas, as fichas, a OS com carimbos, o painel, o plim, o respiro, o pad que desafina, as fotos K–N, o cidadão gritando, as falas da Célia, as falas do painel e cerca de 70% das falas do Joel.
+- **Falas novas:**
+  - Joel: o gancho, o rendeiro e a empresa, o "três dias", "eu nunca grito", a ficha da filha e o recado pra filha. São mais ou menos 10 trechos.
+  - Locutor: 8 frases curtas.
+  - Tudo cabe numa cota diária do Gemini (volta às 08:08 UTC) ou no Speko.
+- **Imagem nova (vidIQ, cerca de 12 créditos cada, opcional):**
+  - CCTV da espera com as cabeças levantando juntas;
+  - a Célia de costas no guichê de madrugada.
+
+  Rostos só tratados ou de costas.
+- **Ritmo:** o pad e o ar-condicionado sobem a cada noite. São dois sustos de verdade (noites 5 e 7) com stinger e estalo, e um silêncio de ar antes de cada um, sem silêncio total. O resto é tensão.
+- **Partes:** cerca de 9 minutos não precisa de partes nem de zip, porque fica abaixo de 10.
