@@ -169,5 +169,76 @@ def capa_d():
     carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
     return vhs(np.array(c, np.float32), 0.7)
 
-for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
-    fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
+if __name__ == "__main__" and "--novas" not in __import__("sys").argv:
+    for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
+        fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
+
+if "--novas" in __import__("sys").argv:
+
+    V = "/tmp/claude-0/pra-longo/ep03/imgs/9x16_SHORTS/F11_A_prancha_de_anatomia_9x16.jpg"
+
+    def rosto(y0=40, y1=420, x0=320, x1=760):
+        """o rosto da prancha (9:16, mais resolução), papel escurecido, pupilas em risco"""
+        im = cv2.cvtColor(cv2.imread(V), cv2.COLOR_BGR2RGB).astype(np.float32)
+        for (cx, cy) in ((472, 146), (608, 146)):                        # a pupila vira um risco vertical
+            cv2.ellipse(im, (cx, cy), (6, 20), 0, 0, 360, (12, 10, 8), -1)
+        return im[y0:y1, x0:x1]
+
+    def tinta_escura(a, frio=True):
+        """traço da gravura em claro sobre fundo quase preto (negativo frio)"""
+        g = a.mean(2); papel_ = cv2.GaussianBlur(g, (0, 0), 25)
+        linha = np.clip((papel_ - g) / 60, 0, 1)                        # o traço
+        base = 8 + 235 * linha ** 0.8
+        cor = np.array([0.80, 0.92, 1.0] if frio else [1.0, 0.92, 0.8], np.float32)
+        return base[..., None] * cor
+
+    def capa_e():
+        """E · o rosto: close da criatura, negativo frio, pupila em risco brilhando"""
+        r = rosto(); r = cv2.resize(r, (int(r.shape[1] * 720 / r.shape[0]), 720), interpolation=cv2.INTER_CUBIC)
+        t = tinta_escura(r); out = np.full((720, 1280, 3), 6, np.float32)
+        x = 1280 - t.shape[1] + 20; out[:, max(0, x):] = t[:, max(0, -x):][:, :1280 - max(0, x)]
+        sc = 720 / 380
+        for (cx, cy) in ((472, 146), (608, 146)):                        # brilho nos olhos
+            px, py = int(x + (cx - 320) * sc), int((cy - 40) * sc)
+            gl = np.zeros((720, 1280), np.float32); cv2.ellipse(gl, (px, py), (int(7 * sc), int(22 * sc)), 0, 0, 360, 1, -1)
+            out += cv2.GaussianBlur(gl, (0, 0), 14)[..., None] * np.array([220, 190, 60], np.float32) * 1.4
+            cv2.ellipse(out, (px, py), (int(4 * sc), int(19 * sc)), 0, 0, 360, (10, 8, 4), -1)
+        c = vhs(out, 0.8); d = ImageDraw.Draw(c)
+        txt(d, (60, 250), "SANGUE FRIO", F("ExtraBold", 96), (236, 240, 244), 7)
+        txt(d, (60, 360), "COME SANGUE", F("ExtraBold", 96), (236, 240, 244), 7)
+        txt(d, (60, 470), "QUENTE.", F("ExtraBold", 96), VERM, 7)
+        txt(d, (44, 34), "▶ PLAY", F("Bold", 34), (236, 236, 232), 4); txt(d, (60, 640), "PRA-047 · USO INTERNO", F("Bold", 30), (200, 205, 210), 4)
+        return c
+
+    def capa_f():
+        """F · o olho: o estudo do olho em tela cheia, frio, a membrana fechando"""
+        im = base("F13_O_olho_estudo_16x9.jpg", ganho=1.0); t = tinta_escura(im) * 0.9
+        m = np.zeros((720, 1280), np.float32); cv2.ellipse(m, (640, 360), (40, 300), 0, 0, 360, 1, -1)
+        t += cv2.GaussianBlur(m, (0, 0), 40)[..., None] * np.array([200, 170, 40], np.float32) * 0.9
+        c = vhs(t, 0.9); d = ImageDraw.Draw(c)
+        txt(d, (60, 520), "ELE SENTE", F("ExtraBold", 84), (236, 240, 244), 7)
+        txt(d, (60, 610), "A SUA RAIVA.", F("ExtraBold", 84), VERM, 7)
+        carimbo(c, "NÃO ABRA", (1080, 110), 50, 10, sub="PRA-047")
+        return c
+
+    def capa_g():
+        """G · a criatura inteira na câmera térmica: azul-fria sobre o fundo quente"""
+        im = cv2.cvtColor(cv2.imread(V), cv2.COLOR_BGR2RGB).astype(np.float32)
+        g = im.mean(2); fundo = cv2.GaussianBlur(g, (0, 0), 30)
+        corpo = cv2.GaussianBlur(np.clip((fundo - g) / 25, 0, 1), (0, 0), 9)
+        corpo = np.clip(corpo * 2.4, 0, 1); corpo[:, :170] = 0; corpo[:, -170:] = 0; corpo[:30] = 0; corpo = cv2.GaussianBlur(np.clip((corpo - 0.3) / 0.7, 0, 1), (0, 0), 3)
+        corpo = corpo[40:1460]; corpo = cv2.resize(corpo, (int(corpo.shape[1] * 720 / corpo.shape[0]), 720))
+        m = np.zeros((720, 1280), np.float32); x = 1280 - corpo.shape[1] - 120; m[:, x:x + corpo.shape[1]] = corpo
+        ruido = cv2.GaussianBlur(np.random.default_rng(3).random((720, 1280)).astype(np.float32), (0, 0), 25)
+        cal = np.clip(0.70 + 0.35 * (ruido - ruido.mean()) - 0.7 * m, 0, 1)
+        out = cv2.applyColorMap((cal * 255).astype(np.uint8), cv2.COLORMAP_JET)[..., ::-1].astype(np.float32)
+        c = vhs(out, 0.8); d = ImageDraw.Draw(c, "RGBA")
+        for y in range(0, 720, 4): d.line((0, y, 1280, y), fill=(0, 0, 0, 40))
+        txt(d, (44, 34), "TERM · 17.0 °C · BALCÃO 12", F("Bold", 30), (236, 236, 232), 4)
+        txt(d, (60, 330), "FRIO COMO", F("ExtraBold", 92), (240, 240, 240), 8)
+        txt(d, (60, 440), "A PAREDE.", F("ExtraBold", 92), (20, 30, 120), 8)
+        carimbo(c, "NÃO ABRA", (300, 620), 52, -8, sub="PRA-047")
+        return c
+
+    for nome, fn in (("E_rosto", capa_e), ("F_olho", capa_f), ("G_termica", capa_g)):
+        fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
