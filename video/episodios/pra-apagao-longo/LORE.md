@@ -307,3 +307,37 @@ acabar depois. Talvez seja a ÚLTIMA colheita. A Safra acha que os Antigos estã
 - Quem diz é C., dentro dos arquivos. A descrição do vídeo continua dizendo "obra de ficção" + créditos/fontes.
 - Nunca afirmar como fato real, fora da ficção, que um vídeo verdadeiro mostra alien; nunca mostrar/nomear o
   autor ou as pessoas reais de um vídeo viral como testemunhas.
+
+## v10 (05/12) — OS DE SANGUE FRIO a fundo (proposta para o EP03, aguardando aprovação)
+Usuário: explorar o que são, o que fazem e qual a função deles no controle da humanidade; manter o ar de
+treinamento de organização estranha, mais pesado.
+### O que são
+- Os operários. A casta mais antiga e mais baixa: construíram e mantêm a máquina do curral, embaixo da cidade.
+- Não produzem calor próprio. Vivem do calor dos outros: dormem enrolados nos cabos, nas subestações, nas galerias,
+  nas caixas d'água aquecidas. A cidade iluminada é, pra eles, uma pedra quente.
+- Não comem da colheita (o tempo é dos Antigos). Comem CALOR: às 3h12 entram nas casas pelos fios e bebem o calor
+  de quem dorme. É por isso que a casa esfria de madrugada e você acorda com frio sem motivo.
+- Trocam de pele: a "pele" seca achada em quadro de luz, poste e caixa de passagem é muda deles.
+- Corpo: comprido, baixo, articulado como o de um lagarto, olhos com membrana; o disfarce humano é "vestido" por
+  cima, como um uniforme.
+### Disfarce
+- O funcionário da companhia: eletricista do caminhão-cesto às 3h, leiturista, técnico de telefone/internet, o da
+  água. "O técnico que você não chamou." Entram em qualquer casa porque a gente abre a porta pro uniforme.
+- Sinais (SÓ inventados/sobrenaturais): não aparecem na câmera térmica (são buracos pretos no meio do quadro);
+  a respiração não embaça vidro; a lâmpada pisca quando passam; o relógio de luz gira ao contrário enquanto estão
+  dentro de casa; deixam geada fina no que tocam; o zumbido da rede fica mais alto perto deles.
+### A função deles no controle (o que a fita revela)
+1. O DISFARCE RODA NA REDE. A máscara de todas as raças é transmitida pela energia. Por isso o apagão derrubou o
+   disfarce: desligar a luz é desligar a máscara. Os de Sangue Frio seguram o disfarce do mundo inteiro.
+2. A LUZ É O RELÓGIO DO REBANHO. A luz elétrica ensinou o gado a dormir na mesma janela, todo mundo junto: a janela
+   da inspeção (3h12). Antes da luz, cada um dormia de um jeito e a inspeção era difícil.
+3. OS FIOS SÃO A CERCA. Onde chega fio, é pasto contado. Onde não chega, é fora do curral (é ali que os do Frio
+   vigiam). Cada casa ligada é uma casa cercada.
+4. O ZUMBIDO É A CANÇÃO DE NINAR. O zumbido de 60 Hz da rede mantém o rebanho sonolento e calmo. Quem mora longe da
+   rede dorme mal e "vê coisas".
+5. A ÁGUA E O CONSUMO SÃO O MAPA. Pelo consumo de luz e água eles sabem quantos moram em cada casa, quem chegou, quem
+   não está dormindo. Passam isso aos Contadores. (Nunca dizer que a água tem substância: nada de saúde pública.)
+### Por que eles entraram na Safra (o drama deles)
+- Seguram o mundo há milênios e nunca recebem colheita: só o calor que sobra. Os Antigos os tratam como máquinas.
+- A Safra prometeu a eles a parte da colheita grande. Por isso desligaram tudo às 00:00. O apagão foi uma greve.
+- Medo: se a rede é deles, eles podem desligar de novo, quando quiserem, por quanto tempo quiserem.
