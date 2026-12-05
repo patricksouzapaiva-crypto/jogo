@@ -124,5 +124,96 @@ def capa_e():
     d = ImageDraw.Draw(c); osd(d, "REC ● 03:12:00", "0:00:52")
     return c
 
-for nome, fn in (("A_prancha", capa_a), ("B_treinamento", capa_b), ("C_olho_verde", capa_c), ("D_espelho", capa_d), ("E_sombra", capa_e)):
+# ---------------- dossiê secreto (F, G, H)
+def papel(w, h, cor=(232, 226, 210), sujo=1.0):
+    a = np.ones((h, w, 3), np.float32) * np.array(cor, np.float32)
+    a += rng.normal(0, 6, (h, w, 1)) * sujo
+    m = cv2.GaussianBlur(rng.random((h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), 3)
+    a *= (0.93 + 0.1 * cv2.resize(m, (w, h)))[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def foto(nome, w, h, ganho=1.0, cinza=True):
+    im = base(nome, ganho=ganho, cinza=cinza)
+    p = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).resize((w, h))
+    q = Image.new("RGB", (w + 24, h + 24), (240, 238, 232)); q.paste(p, (12, 12)); return q
+
+def tarjado(d, x, y, linhas, f, larg):
+    """texto datilografado com tarjas pretas por cima"""
+    for i, l in enumerate(linhas):
+        yy = y + i * int(f.size * 1.45); d.text((x, yy), l, font=f, fill=(34, 30, 30))
+        for _ in range(int(rng.integers(0, 3))):
+            a = int(rng.integers(x, x + larg - 160)); b = a + int(rng.integers(60, 220))
+            d.rectangle((a, yy - 2, min(b, x + larg), yy + f.size + 4), fill=(8, 8, 8))
+
+def sombra_cola(c, el, xy, ang):
+    el = el.convert("RGBA").rotate(ang, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", el.size, (0, 0, 0, 0)); sh.putalpha(el.split()[3].point(lambda v: v * 0.55))
+    sh = Image.merge("RGBA", (*Image.new("RGB", el.size, (0, 0, 0)).split(), sh.split()[3])).filter(ImageFilter.GaussianBlur(8))
+    c.alpha_composite(sh, (xy[0] + 12, xy[1] + 14)); c.alpha_composite(el, xy)
+
+def clipe(d, x, y):
+    d.rounded_rectangle((x, y, x + 34, y + 90), 14, outline=(150, 150, 156), width=5)
+    d.rounded_rectangle((x + 8, y + 12, x + 26, y + 70), 9, outline=(185, 185, 190), width=4)
+
+def capa_f():
+    """F · a pasta: pasta parda aberta, ficha tarjada, 2 fotos de evidência presas, carimbos"""
+    c = papel(1280, 720, (176, 146, 96), 1.6).convert("RGBA")
+    doc = papel(620, 760); d = ImageDraw.Draw(doc)
+    d.text((40, 36), "SERVIÇO DE CUSTÓDIA · DIVISÃO 12", font=F("Bold", 24), fill=(34, 30, 30))
+    d.text((40, 70), "RELATÓRIO DE ESPÉCIE Nº 34", font=F("ExtraBold", 34), fill=(34, 30, 30))
+    d.line((40, 118, 580, 118), fill=(34, 30, 30), width=3)
+    tarjado(d, 40, 140, ["DESIGNAÇÃO: OS QUE SEGURAM", "ALTURA REAL: 2,40 m (dobrada)", "MEMBROS: 6 · DEDOS: 6 FALANGES",
+                         "LOCAL: HOSPITAL ███████ · 11º/12º", "DISFARCE: PESSOAL DE ENFERMAGEM", "OBSERVADOS DESDE: 1974",
+                         "CONTATO: NÃO RECOMENDADO", "TESTEMUNHAS: 1 (N.)", "SITUAÇÃO DA TESTEMUNHA: ████████"], F("Medium", 23), 540)
+    sombra_cola(c, doc, (60, 40), 3)
+    f1 = foto("E01_O_corredor_as_3h12_16x9.jpg", 440, 248, 1.1); dd = ImageDraw.Draw(f1); dd.text((20, 222), "EV-034-A · 03:12", font=F("Bold", 18), fill=(250, 250, 250))
+    sombra_cola(c, f1, (620, 70), -5)
+    f2 = foto("E14_O_raio_x_16x9.jpg", 380, 214, 1.0); dd = ImageDraw.Draw(f2); dd.text((20, 190), "EV-034-F", font=F("Bold", 18), fill=(250, 250, 250))
+    sombra_cola(c, f2, (720, 360), 6)
+    d = ImageDraw.Draw(c); clipe(d, 820, 46); clipe(d, 880, 338)
+    c = c.convert("RGB")
+    carimbo(c, "ULTRASSECRETO", (420, 600), 70, 8, sub="ACESSO NÍVEL 5")
+    carimbo(c, "NÃO ABRA", (1060, 620), 60, -14, sub="CÓPIA VAZADA")
+    return vhs(np.array(c, np.float32), 0.5)
+
+def capa_g():
+    """G · a evidência: prancha da anatomia como foto de evidência, régua, etiqueta, tarjas no rosto"""
+    c = Image.new("RGBA", (1280, 720), (16, 16, 18, 255))
+    p = foto("E11_A_prancha_de_lado_16x9.jpg", 760, 428, 1.0, cinza=False)
+    sombra_cola(c, p, (60, 110), -2)
+    d = ImageDraw.Draw(c)
+    for i in range(0, 21):                                                 # régua
+        x = 90 + i * 34; d.line((x, 580, x, 600 if i % 5 else 612), fill=(230, 230, 220), width=3)
+    d.text((90, 618), "0        5        10       15       20 cm", font=F("Bold", 18), fill=(230, 230, 220))
+    et = papel(380, 230, (240, 236, 220)); de = ImageDraw.Draw(et)
+    de.rectangle((0, 0, 379, 52), fill=(150, 18, 18)); de.text((16, 10), "EVIDÊNCIA", font=F("ExtraBold", 30), fill=(255, 240, 240))
+    tarjado(de, 16, 70, ["CASO: PRA-034", "ITEM: PRANCHA 2 (LATERAL)", "ORIGEM: 12º ANDAR", "NÃO DIVULGAR"], F("Bold", 22), 340)
+    sombra_cola(c, et, (850, 120), 4)
+    c = c.convert("RGB"); d = ImageDraw.Draw(c)
+    txt(d, (850, 370), "ISSO NÃO", F("ExtraBold", 66), (240, 238, 230), 6)
+    txt(d, (850, 445), "ERA PRA", F("ExtraBold", 66), (240, 238, 230), 6)
+    txt(d, (850, 520), "VAZAR.", F("ExtraBold", 66), VERM, 6)
+    carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
+    return vhs(np.array(c, np.float32), 0.7)
+
+def capa_h():
+    """H · o terminal: arquivo do sistema interno, ACESSO NEGADO por cima do raio-x"""
+    im = base("E14_O_raio_x_16x9.jpg", ganho=0.8, cinza=True); im[..., 1] *= 1.08
+    c = vhs(im, 1.0); d = ImageDraw.Draw(c, "RGBA")
+    d.rectangle((0, 0, 1280, 720), fill=(0, 30, 10, 70))
+    for y in range(0, 720, 4): d.line((0, y, 1280, y), fill=(0, 0, 0, 50))
+    G = (120, 255, 150)
+    d.text((40, 90), "> ARQUIVO_CUSTODIA/ESPECIES/034/", font=F("Bold", 30), fill=G)
+    d.text((40, 132), "> abrir protocolo_34_integracao.mp4", font=F("Bold", 30), fill=G)
+    x0, y0, x1, y1 = 300, 250, 980, 470
+    d.rectangle((x0, y0, x1, y1), fill=(10, 0, 0, 225), outline=VERM, width=6)
+    d.text((640, 330), "ACESSO NEGADO", font=F("ExtraBold", 84), fill=VERM, anchor="mm")
+    d.text((640, 410), "NÍVEL 5 · ESTE ACESSO FOI REGISTRADO", font=F("Bold", 28), fill=(240, 220, 220), anchor="mm")
+    d.text((40, 560), "> copiando mesmo assim... 87%", font=F("Bold", 30), fill=G)
+    d.rectangle((40, 606, 700, 636), outline=G, width=3); d.rectangle((44, 610, 44 + int(652 * .87), 632), fill=G)
+    carimbo(c, "NÃO ABRA", (1080, 600), 58, 12, sub="PRA-034")
+    d = ImageDraw.Draw(c); txt(d, (44, 34), "TERMINAL 12 · SEM AUTORIZAÇÃO", F("Bold", 30), (236, 236, 232), 4)
+    return c
+
+for nome, fn in (("A_prancha", capa_a), ("B_treinamento", capa_b), ("C_olho_verde", capa_c), ("D_espelho", capa_d), ("E_sombra", capa_e), ("F_dossie", capa_f), ("G_evidencia", capa_g), ("H_terminal", capa_h)):
     fn().save(OUT + f"capa_ep02_{nome}.jpg", quality=92); print(nome)
