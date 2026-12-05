@@ -101,3 +101,21 @@ Volta a cena do começo, sem corte:
 4. **Voz distorcida.** Na fala "O cidadão maduro deve ser encaminhado", o áudio derrete (wow e flutter forte, saturação, picote de fita) e a palavra "encaminhado" fica repetindo por baixo, de trás pra frente.
 5. **A fita gravada por cima.** No fecho, entre "Obrigado por aguardar" e o plim, uns 2 segundos de outra gravação vazam: a sala de espera real (R01) com o som do gravador do Joel e ele cochichando "não senta". Corta.
 6. **Tracking perdido.** Antes do susto 2 (a térmica), a imagem rola verticalmente e a barra de tracking sobe. Quando estabiliza, o vulto frio já está na guarita.
+
+---
+
+## O que eles comem (explícito; pedido do usuário, 05/12)
+
+**Regra da história, em uma frase:** eles têm sangue frio e não produzem calor próprio. Comem **o calor da raiva humana**. Uma pessoa com raiva esquenta, e eles respiram esse calor de perto, com uma inspiração longa. A pessoa sai **fria, vazia, calma, com sono**. É por isso que a repartição é feita pra irritar: a espera é a lavoura e a raiva é a colheita. "Maduro" é quem acumulou anos de raiva guardada.
+
+Ninguém morre na tela e a colheita nunca é mostrada. Mas o espectador precisa **entender o mecanismo** até o fim da noite 2. Ele é dito três vezes, de três jeitos:
+
+1. **O treinamento diz com todas as letras** (o locutor, logo no começo):
+   "Você não tem calor próprio. O calor de que você precisa está do outro lado do balcão. A raiva é o calor mais fácil de colher. Faça ele esperar. Ele esquenta. Então respire."
+2. **A imagem mostra, sem sangue** (noite 2, o homem do grito): a câmera térmica do salão pega o homem gritando no guichê 12, **vermelho e branco de quente**. A Célia, do outro lado do vidro, é **preta, fria**. Ela se inclina e dá a inspiração longa (o respiro, no áudio). Em 4 segundos o homem vai do vermelho ao azul, e a Célia ganha um contorno laranja. Ele sai andando devagar: "murcho, como quem saiu do velório".
+3. **O Joel entende e fala com as palavras dele** (noite 7):
+   "Eles comem a raiva da gente. O calor. Quando a pessoa grita, ela esquenta, e eles respiram ela. Por isso o ar é gelado, por isso a fila não anda, por isso sempre falta um papel. Vinte e três anos eles me deixando esperar. Eu tô quente, filha. Eu tô maduro."
+
+**Consequência visível em quem foi colhido** (repetida para fixar): sai com a boca roxa de frio em pleno verão, os dedos duros, dorme no banco do ponto de ônibus, não lembra por que veio. Na ficha, a temperatura cai de "38,9" para "34,1" com o carimbo EXECUTADO.
+
+A Grande Dúvida continua em aberto: **quem são eles, de onde vêm e quem mais trabalha pra eles**. Só o que comem fica claro.
