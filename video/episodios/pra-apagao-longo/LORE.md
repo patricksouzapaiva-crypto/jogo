@@ -291,6 +291,10 @@ acabar depois. Talvez seja a ÚLTIMA colheita. A Safra acha que os Antigos estã
 - Sempre tratado para não parecer IA perfeita: VHS (sangramento de cor, linhas), câmera de segurança de baixa
   resolução com compressão, filme 16 mm com grão e risco, foto de jornal em retícula, flash estourado,
   desfoque de movimento, tarja. Nunca rosto limpo em close.
+- (05/12, usuário) **Não borrar rosto sem motivo real.** As imagens do ChatGPT já vêm com textura de fita/filme:
+  usar como estão. Borrar só se houver motivo concreto (parece pessoa real, falha grave da IA).
+- Brilho nos olhos: se for desenhar, conferir que cai exatamente nas pupilas de cada personagem (rosto inclinado
+  engana a máscara). Na dúvida, não desenhar: as imagens já trazem o brilho certo.
 - Rosto de pessoa real identificável: nunca. Só pessoas inventadas.
 - Os aliens podem e devem aparecer (de relance, de canto, no infravermelho; às vezes de frente, por um quadro).
 ### Arquivos "reais" (o que é material verdadeiro e livre)
