@@ -101,5 +101,28 @@ def capa_c():
     d = ImageDraw.Draw(c); osd(d, "FLASH · FOTO DE CONFRATERNIZAÇÃO", "0:06:48")
     return c
 
-for nome, fn in (("A_prancha", capa_a), ("B_treinamento", capa_b), ("C_olho_verde", capa_c)):
+# ---------------- D · o espelho
+def capa_d():
+    im = base("E17_O_espelho_as_3h12_16x9.jpg", ganho=0.9)
+    c = vhs(im, 1.1); d = ImageDraw.Draw(c)
+    d.ellipse((690, 210, 850, 490), outline=VERM, width=7)
+    txt(d, (40, 470), "O REFLEXO", F("ExtraBold", 80), (240, 238, 230), 6)
+    txt(d, (40, 560), "NÃO É DELA.", F("ExtraBold", 80), (240, 238, 230), 6)
+    carimbo(c, "NÃO ABRA", (1010, 590), 64, -10, sub="PRA-034 · USO INTERNO")
+    d = ImageDraw.Draw(c); osd(d, "BANHEIRO DOS FUNCIONÁRIOS · 03:12", "0:07:27")
+    return c
+
+# ---------------- E · a sombra
+def capa_e():
+    im = base("E01_O_corredor_as_3h12_16x9.jpg", ganho=1.0)
+    c = vhs(im, 1.2); d = ImageDraw.Draw(c)
+    d.ellipse((360, 230, 700, 540), outline=VERM, width=7)
+    d.rectangle((40, 96, 520, 146), fill=(0, 0, 0)); d.text((56, 102), "CAM 04 · CORREDOR B", font=F("Bold", 32), fill=(200, 200, 196))
+    txt(d, (760, 400), "CONTE", F("ExtraBold", 84), (240, 238, 230), 7)
+    txt(d, (760, 490), "OS", F("ExtraBold", 84), (240, 238, 230), 7); txt(d, (760, 580), "BRAÇOS.", F("ExtraBold", 84), (240, 238, 230), 7)
+    carimbo(c, "NÃO ABRA", (230, 590), 58, -12, sub="PRA-034")
+    d = ImageDraw.Draw(c); osd(d, "REC ● 03:12:00", "0:00:52")
+    return c
+
+for nome, fn in (("A_prancha", capa_a), ("B_treinamento", capa_b), ("C_olho_verde", capa_c), ("D_espelho", capa_d), ("E_sombra", capa_e)):
     fn().save(OUT + f"capa_ep02_{nome}.jpg", quality=92); print(nome)
