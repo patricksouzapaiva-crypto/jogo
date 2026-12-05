@@ -169,7 +169,7 @@ def capa_d():
     carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
     return vhs(np.array(c, np.float32), 0.7)
 
-if __name__ == "__main__" and not any(x in __import__("sys").argv for x in ("--novas", "--vazadas", "--fotos")):
+if __name__ == "__main__" and not any(x in __import__("sys").argv for x in ("--novas", "--vazadas", "--fotos", "--area")):
     for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
 
@@ -440,4 +440,99 @@ if "--fotos" in _sys.argv:
         return Image.fromarray(np.clip(jpeg(a, 42), 0, 255).astype(np.uint8))
 
     for nome, fn in (("K_autopsia", capa_k), ("L_arquivo_ir", capa_l), ("M_guiche", capa_m), ("N_olho", capa_n), ("O_pasta_foto", capa_o)):
+        fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
+
+# ======================================================================= capas "arquivo sigiloso vazado" com as fotos (P–S)
+# lugar inventado: ÁREA -3 (o arquivo morto). Nenhuma agência real escrita.
+if "--area" in _sys.argv:
+    FP = "/tmp/claude-0/pra-longo/ep03/capa_fotos/"
+    FMAQ = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf", t)
+    FMAO = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf", t)
+
+    def ft(n, w, h, borda=14, legenda=None, pb=False, ganho=1.0):
+        im = cv2.cvtColor(cv2.imread(FP + n), cv2.COLOR_BGR2RGB).astype(np.float32) * ganho
+        H0, W0 = im.shape[:2]; r = w / h
+        if W0 / H0 > r: cw = int(H0 * r); x0 = (W0 - cw) // 2; im = im[:, x0:x0 + cw]
+        else: ch = int(W0 / r); y0 = (H0 - ch) // 2; im = im[y0:y0 + ch]
+        im = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA)
+        if pb: im = im.mean(2, keepdims=True).repeat(3, 2)
+        im = im * np.array([1.03, 1.0, 0.92], np.float32) + rng.normal(0, 7, (h, w, 1))
+        p = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))
+        q = Image.new("RGB", (w + 2 * borda, h + 2 * borda + (40 if legenda else 0)), (242, 240, 234)); q.paste(p, (borda, borda))
+        if legenda: ImageDraw.Draw(q).text((borda + 4, h + borda + 8), legenda, font=FMAQ(24), fill=(30, 30, 30))
+        return q
+
+    def mesa_escura():
+        a = np.zeros((720, 1280, 3), np.float32) + np.array([30, 26, 24], np.float32) + rng.normal(0, 6, (720, 1280, 1))
+        yy, xx = np.mgrid[0:720, 0:1280]; a *= (1 - 0.5 * np.clip(((xx - 640) / 1280) ** 2 * 2 + ((yy - 360) / 720) ** 2 * 1.8, 0, 1))[..., None]
+        return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+
+    def capa_p():
+        """P · o dossiê: pasta 'ÁREA -3', a foto do guichê grande, carimbos"""
+        c = papel(1280, 720, (176, 146, 96), 1.6).convert("RGBA")
+        doc = papel(470, 640); d = ImageDraw.Draw(doc)
+        d.rectangle((0, 0, 470, 60), fill=(150, 18, 18)); d.text((20, 14), "ULTRASSECRETO", font=F("ExtraBold", 32), fill=(255, 240, 240))
+        d.text((24, 80), "ÁREA -3 · ARQUIVO MORTO", font=F("Bold", 22), fill=(34, 30, 30))
+        d.text((24, 112), "PROJETO SANGUE FRIO", font=F("ExtraBold", 28), fill=(34, 30, 30)); d.line((24, 156, 446, 156), fill=(34, 30, 30), width=3)
+        tarjado(d, 24, 176, ["ESPÉCIE: 047 · CASTA 4", "ALTURA: 2,10 m", "SANGUE: FRIO", "ALIMENTO: CALOR HUMANO",
+                             "VISTO EM: ATRÁS DO BALCÃO", "QUANTOS: 1 POR BALCÃO", "CONTENÇÃO: NÃO SE APLICA",
+                             "TESTEMUNHAS: 1 (J.)", "SITUAÇÃO: ████████"], F("Medium", 21), 420)
+        sombra_cola(c, doc, (40, 40), 2)
+        f1 = ft("M_guiche.jpg", 680, 383, legenda="EV-047-03 · GUICHÊ 12 · 03:12"); sombra_cola(c, f1, (520, 60), -3)
+        f2 = ft("N_olho.jpg", 300, 170, legenda="EV-047-04"); sombra_cola(c, f2, (900, 470), 7)
+        d = ImageDraw.Draw(c); clipe(d, 760, 40); clipe(d, 1010, 452)
+        c = c.convert("RGB")
+        carimbo(c, "CLASSIFICADO", (330, 640), 58, 6, sub="ACESSO NÍVEL 5")
+        carimbo(c, "NÃO ABRA", (720, 560), 62, -12, sub="CÓPIA VAZADA")
+        return vhs(np.array(c, np.float32), 0.45)
+
+    def capa_q():
+        """Q · o terminal: a câmera do arquivo -3 aberta num sistema interno, ACESSO NEGADO, copiando mesmo assim"""
+        im = cv2.cvtColor(cv2.imread(FP + "L_arquivo_ir.jpg"), cv2.COLOR_BGR2RGB).astype(np.float32)
+        im = cv2.resize(cv2.resize(im, (640, 360)), (1280, 720))
+        c = vhs(im, 0.9); d = ImageDraw.Draw(c, "RGBA")
+        for y in range(0, 720, 4): d.line((0, y, 1280, y), fill=(0, 0, 0, 45))
+        G = (120, 255, 150)
+        d.rectangle((24, 22, 820, 118), fill=(0, 0, 0, 190))
+        d.text((36, 30), "> ÁREA_-3/ARQUIVO/ESPECIE_047/CAM07/", font=F("Bold", 28), fill=G)
+        d.text((36, 70), "> abrir registro_0312.vhs", font=F("Bold", 28), fill=G)
+        d.ellipse((520, 300, 700, 460), outline=(240, 40, 40, 255), width=7)
+        x0, y0 = 700, 470
+        d.rectangle((x0, y0, 1250, y0 + 150), fill=(10, 0, 0, 230), outline=VERM, width=6)
+        d.text((975, y0 + 50), "ACESSO NEGADO", font=F("ExtraBold", 58), fill=VERM, anchor="mm")
+        d.text((975, y0 + 110), "ESTE ACESSO FOI REGISTRADO", font=F("Bold", 24), fill=(240, 220, 220), anchor="mm")
+        d.rectangle((24, 610, 640, 690), fill=(0, 0, 0, 190))
+        d.text((36, 616), "> copiando mesmo assim... 91%", font=F("Bold", 26), fill=G)
+        d.rectangle((36, 654, 620, 678), outline=G, width=3); d.rectangle((40, 658, 40 + int(576 * .91), 674), fill=G)
+        carimbo(c, "ULTRASSECRETO", (1070, 140), 46, 10)
+        return c
+
+    def capa_r():
+        """R · a evidência: a autópsia como foto de evidência, etiqueta, régua, carimbos"""
+        c = mesa_escura()
+        f1 = ft("K_autopsia.jpg", 800, 450, legenda="EV-047-01 · ÁREA -3 · NÃO DIVULGAR"); sombra_cola(c, f1, (40, 80), -2)
+        et = papel(360, 250, (240, 236, 220)); de = ImageDraw.Draw(et)
+        de.rectangle((0, 0, 359, 52), fill=(150, 18, 18)); de.text((16, 10), "EVIDÊNCIA", font=F("ExtraBold", 30), fill=(255, 240, 240))
+        tarjado(de, 16, 70, ["CASO: PRA-047", "ITEM: ESPÉCIME 1", "ORIGEM: ÁREA -3", "TEMP.: AMBIENTE", "NÃO DIVULGAR"], F("Bold", 22), 320)
+        sombra_cola(c, et, (880, 90), 4)
+        c = c.convert("RGB"); d = ImageDraw.Draw(c)
+        d.ellipse((240, 330, 470, 470), outline=(230, 30, 30), width=7)
+        d.text((880, 380), "achado atrás", font=FMAO(52), fill=(230, 40, 36)); d.text((880, 440), "do balcão 12.", font=FMAO(52), fill=(230, 40, 36))
+        carimbo(c, "CLASSIFICADO", (1040, 610), 54, -8, sub="NÍVEL 5")
+        return vhs(np.array(c, np.float32), 0.6)
+
+    def capa_s():
+        """S · o mural: o olho em tela cheia e as fotos presas por cima, carimbos"""
+        im = cv2.cvtColor(cv2.imread(FP + "N_olho.jpg"), cv2.COLOR_BGR2RGB).astype(np.float32)
+        im = cv2.resize(im, (1280, 720)) * 0.85
+        c = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).convert("RGBA")
+        f1 = ft("M_guiche.jpg", 360, 203, legenda="GUICHÊ 12 · 03:12", ganho=1.1); sombra_cola(c, f1, (850, 40), 6)
+        f2 = ft("L_arquivo_ir.jpg", 330, 186, legenda="CAM 07 · ÁREA -3"); sombra_cola(c, f2, (880, 330), -5)
+        d = ImageDraw.Draw(c); clipe(d, 1010, 22); clipe(d, 1030, 316)
+        c = c.convert("RGB"); d = ImageDraw.Draw(c)
+        d.rectangle((0, 0, 820, 54), fill=(10, 10, 10)); d.text((20, 10), "ESPÉCIE 047 · ÁREA -3 · ARQUIVO VAZADO", font=F("Bold", 30), fill=(240, 240, 235))
+        carimbo(c, "ULTRASSECRETO", (330, 620), 64, 5, sub="NÃO ABRA")
+        return vhs(np.array(c, np.float32), 0.5)
+
+    for nome, fn in (("P_dossie", capa_p), ("Q_terminal", capa_q), ("R_evidencia", capa_r), ("S_mural", capa_s)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
