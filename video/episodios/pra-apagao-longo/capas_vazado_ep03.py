@@ -1,0 +1,173 @@
+"""Capas do EP03 (1280×720) no estilo "vazado / NÃO ABRA" (o EP02 escolhido foi o terminal). Mídia fora do git.
+A = terminal sobre a câmera térmica · B = dossiê (ficha do cidadão, escama, muda) · C = CCTV, senha 047 · D = a prancha como evidência"""
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+P = "/tmp/claude-0/pra-longo/ep03/imgs/16x9_LONGO/"; OUT = "/home/user/jogo/previas/custodia_ep03/"
+MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-"
+def F(peso, tam): return ImageFont.truetype(MONO + peso + ".ttf", tam)
+rng = np.random.default_rng(7)
+VERM = (214, 28, 28)
+
+def base(nome, ganho=1.0, gama=1.0, cinza=False):
+    im = cv2.cvtColor(cv2.imread(P + nome), cv2.COLOR_BGR2RGB).astype(np.float32)
+    im = cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA)
+    im = np.clip((im / 255) ** gama * ganho, 0, 1) * 255
+    if cinza: im = im.mean(2, keepdims=True).repeat(3, 2)
+    return im
+
+def vhs(im, forte=1.0):
+    """chroma borrado, linhas, grão, vinheta, faixa de tracking embaixo"""
+    ycc = cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_RGB2YCrCb).astype(np.float32)
+    for k in (1, 2): ycc[..., k] = np.roll(cv2.blur(ycc[..., k], (21, 3)), 5, 1)
+    im = cv2.cvtColor(np.clip(ycc, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2RGB).astype(np.float32)
+    for y in range(0, 720, 1):                                       # tremor de linha leve
+        if rng.random() < 0.04 * forte: im[y] = np.roll(im[y], int(rng.integers(-6, 7)), 0)
+    y0 = 640; im[y0:y0 + 26] = np.roll(im[y0:y0 + 26], 14, 1) * 0.7 + rng.normal(60, 40, (26, 1280, 1))   # head switching
+    im += rng.normal(0, 9 * forte, (720, 1280, 1))
+    im *= (1 - 0.10 * ((np.arange(720) % 3) == 0))[:, None, None]
+    yy, xx = np.mgrid[0:720, 0:1280]
+    im *= (1 - 0.6 * np.clip(((xx - 640) / 1280) ** 2 * 2 + ((yy - 360) / 720) ** 2 * 1.8, 0, 1))[..., None]
+    return Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))
+
+def txt(d, xy, s, f, cor, borda=5): d.text(xy, s, font=f, fill=cor, stroke_width=borda, stroke_fill=(0, 0, 0))
+
+def carimbo(c, s, centro, tam, ang, cor=VERM, sub=None):
+    """carimbo de borracha: moldura dupla, tinta falhada, girado"""
+    f = F("ExtraBold", tam); w = int(f.getlength(s)) + 60; h = int(tam * 1.25) + 40 + (int(tam * 0.42) if sub else 0)
+    L = Image.new("L", (w, h), 0); d = ImageDraw.Draw(L)
+    d.rectangle((4, 4, w - 5, h - 5), outline=255, width=8); d.rectangle((16, 16, w - 17, h - 17), outline=255, width=3)
+    d.text((30, 18), s, font=f, fill=255)
+    if sub: d.text((w // 2, h - 30), sub, font=F("Bold", int(tam * 0.3)), fill=255, anchor="ms")
+    a = np.array(L, np.float32) / 255
+    falha = cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), 2.2)
+    a *= np.clip((falha - 0.38) * 5, 0, 1) * 0.92
+    L = Image.fromarray((a * 255).astype(np.uint8)).rotate(ang, expand=True, resample=Image.BICUBIC)
+    tinta = Image.new("RGB", L.size, cor)
+    c.paste(tinta, (centro[0] - L.size[0] // 2, centro[1] - L.size[1] // 2), L)
+
+def osd(d, hora, contador="0:04:12"):
+    txt(d, (44, 34), "▶ PLAY", F("Bold", 34), (236, 236, 232), 4)
+    txt(d, (1000, 34), "SP " + contador, F("Bold", 34), (236, 236, 232), 4)
+    txt(d, (44, 676), hora, F("Bold", 26), (236, 236, 232), 4)
+
+
+# ---------------- A · a prancha
+def papel(w, h, cor=(232, 226, 210), sujo=1.0):
+    a = np.ones((h, w, 3), np.float32) * np.array(cor, np.float32)
+    a += rng.normal(0, 6, (h, w, 1)) * sujo
+    m = cv2.GaussianBlur(rng.random((h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), 3)
+    a *= (0.93 + 0.1 * cv2.resize(m, (w, h)))[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def foto(nome, w, h, ganho=1.0, cinza=True):
+    im = base(nome, ganho=ganho, cinza=cinza)
+    p = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).resize((w, h))
+    q = Image.new("RGB", (w + 24, h + 24), (240, 238, 232)); q.paste(p, (12, 12)); return q
+
+def tarjado(d, x, y, linhas, f, larg):
+    """texto datilografado com tarjas pretas por cima"""
+    for i, l in enumerate(linhas):
+        yy = y + i * int(f.size * 1.45); d.text((x, yy), l, font=f, fill=(34, 30, 30))
+        for _ in range(int(rng.integers(0, 3))):
+            a = int(rng.integers(x, x + larg - 160)); b = a + int(rng.integers(60, 220))
+            d.rectangle((a, yy - 2, min(b, x + larg), yy + f.size + 4), fill=(8, 8, 8))
+
+def sombra_cola(c, el, xy, ang):
+    el = el.convert("RGBA").rotate(ang, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", el.size, (0, 0, 0, 0)); sh.putalpha(el.split()[3].point(lambda v: v * 0.55))
+    sh = Image.merge("RGBA", (*Image.new("RGB", el.size, (0, 0, 0)).split(), sh.split()[3])).filter(ImageFilter.GaussianBlur(8))
+    c.alpha_composite(sh, (xy[0] + 12, xy[1] + 14)); c.alpha_composite(el, xy)
+
+def clipe(d, x, y):
+    d.rounded_rectangle((x, y, x + 34, y + 90), 14, outline=(150, 150, 156), width=5)
+    d.rounded_rectangle((x + 8, y + 12, x + 26, y + 70), 9, outline=(185, 185, 190), width=4)
+
+
+def termica():
+    im = base("F16_O_salao_para_a_camera_termica_16x9.jpg"); g = im.mean(2) / 255
+    r, gg, b = im[..., 0], im[..., 1], im[..., 2]
+    verde = np.clip((gg - np.maximum(r, b)) / 40, 0, 1); pessoa = (1 - verde) * np.clip((0.75 - g) * 2.2, 0, 1)
+    yy = np.arange(720)[:, None] / 720
+    cal = 0.28 + 0.12 * g + 0.6 * cv2.GaussianBlur((pessoa * (yy > 0.36)).astype(np.float32), (0, 0), 4)
+    cal[:int(0.36 * 720)] = 0.26 + 0.1 * g[:int(0.36 * 720)]
+    fig = np.zeros((720, 1280), np.float32); cv2.ellipse(fig, (727, 167), (17, 23), 0, 0, 360, 1, -1); cv2.ellipse(fig, (727, 220), (32, 40), 0, 0, 360, 1, -1)
+    cal = cv2.GaussianBlur(np.clip(cal - 0.22 * cv2.GaussianBlur(fig, (0, 0), 3), 0, 1).astype(np.float32), (0, 0), 2)
+    return cv2.applyColorMap((cal * 255).astype(np.uint8), cv2.COLORMAP_JET)[..., ::-1].astype(np.float32)
+
+def capa_a():
+    """A · o terminal: ACESSO NEGADO por cima da câmera térmica (a figura fria atrás do balcão)"""
+    c = vhs(termica(), 0.9); d = ImageDraw.Draw(c, "RGBA")
+    for y in range(0, 720, 4): d.line((0, y, 1280, y), fill=(0, 0, 0, 45))
+    G = (120, 255, 150)
+    d.rectangle((30, 84, 760, 176), fill=(0, 0, 0, 170))
+    d.text((40, 90), "> ARQUIVO_CUSTODIA/ESPECIES/047/", font=F("Bold", 30), fill=G)
+    d.text((40, 132), "> abrir padrao_47_formacao_balcao.mp4", font=F("Bold", 30), fill=G)
+    d.ellipse((672, 112, 782, 290), outline=(255, 255, 255, 255), width=6)
+    x0, y0, x1, y1 = 260, 330, 1020, 530
+    d.rectangle((x0, y0, x1, y1), fill=(10, 0, 0, 225), outline=VERM, width=6)
+    d.text((640, 405), "ACESSO NEGADO", font=F("ExtraBold", 84), fill=VERM, anchor="mm")
+    d.text((640, 480), "CASTA 4 · ESTE ACESSO FOI REGISTRADO", font=F("Bold", 28), fill=(240, 220, 220), anchor="mm")
+    d.rectangle((30, 560, 720, 650), fill=(0, 0, 0, 170))
+    d.text((40, 566), "> copiando mesmo assim... 91%", font=F("Bold", 30), fill=G)
+    d.rectangle((40, 610, 700, 638), outline=G, width=3); d.rectangle((44, 614, 44 + int(652 * .91), 634), fill=G)
+    carimbo(c, "NÃO ABRA", (1080, 620), 56, 12, sub="PRA-047")
+    d = ImageDraw.Draw(c); txt(d, (44, 34), "TERM · 17.0 °C · SEM AUTORIZAÇÃO", F("Bold", 30), (236, 236, 232), 4)
+    return c
+
+def capa_b():
+    """B · o dossiê: ficha do cidadão (MADURO), a escama na luz roxa e a muda, carimbos"""
+    c = papel(1280, 720, (176, 146, 96), 1.6).convert("RGBA")
+    doc = papel(620, 700); d = ImageDraw.Draw(doc)
+    d.text((40, 36), "ARQUIVO -3 · FICHA DO CIDADÃO", font=F("Bold", 24), fill=(34, 30, 30))
+    d.text((40, 70), "ESPÉCIE Nº 47 · CASTA 4", font=F("ExtraBold", 34), fill=(34, 30, 30))
+    d.line((40, 118, 580, 118), fill=(34, 30, 30), width=3)
+    tarjado(d, 40, 140, ["DESIGNAÇÃO: OS DE SANGUE FRIO", "LOCAL: POSTO CENTRAL · BALCÃO 12", "ALIMENTO: CALOR (RAIVA)",
+                         "DISFARCE: ████████████", "MUDA: A CADA 7 ANOS", "TEMPO DE ESPERA: 4.212 H",
+                         "TEMPERATURA: ALTA · MADURO", "TESTEMUNHAS: 1 (J.)"], F("Medium", 23), 540)
+    sombra_cola(c, doc, (60, 40), 3)
+    f1 = foto("F05_A_escama_na_luz_roxa_16x9.jpg", 440, 248, 1.15, cinza=False); dd = ImageDraw.Draw(f1); dd.text((20, 222), "EV-047-A · LUZ NEGRA", font=F("Bold", 18), fill=(250, 250, 250))
+    sombra_cola(c, f1, (620, 70), -5)
+    f2 = foto("F08_A_muda_no_arquivo_morto_16x9.jpg", 380, 214, 1.1); dd = ImageDraw.Draw(f2); dd.text((20, 190), "EV-047-F · A MUDA", font=F("Bold", 18), fill=(250, 250, 250))
+    sombra_cola(c, f2, (720, 360), 6)
+    d = ImageDraw.Draw(c); clipe(d, 820, 46); clipe(d, 880, 338)
+    c = c.convert("RGB")
+    carimbo(c, "ULTRASSECRETO", (420, 610), 70, 8, sub="ACESSO CASTA 4")
+    carimbo(c, "NÃO ABRA", (1060, 630), 60, -14, sub="CÓPIA VAZADA")
+    return vhs(np.array(c, np.float32), 0.5)
+
+def capa_c():
+    """C · a câmera do salão às 3h12, o painel chamando a senha 047"""
+    im = base("F01_Os_doze_guiches_as_3h12_16x9.jpg", ganho=0.9)
+    c = vhs(im, 0.8); d = ImageDraw.Draw(c)
+    d.rectangle((830, 100, 1240, 230), fill=(8, 6, 6), outline=(70, 70, 70), width=4)
+    d.text((850, 108), "SENHA", font=F("Bold", 22), fill=(150, 150, 145)); d.text((1080, 108), "GUICHÊ", font=F("Bold", 22), fill=(150, 150, 145))
+    d.text((846, 132), "047", font=F("ExtraBold", 84), fill=(255, 45, 32)); d.text((1080, 132), "12", font=F("ExtraBold", 84), fill=(255, 45, 32))
+    txt(d, (60, 440), "ELES VIRARAM", F("ExtraBold", 84), (240, 238, 230), 7)
+    txt(d, (60, 540), "PRA CÂMERA.", F("ExtraBold", 84), VERM, 7)
+    txt(d, (44, 34), "CAM 01 · SALÃO DE ATENDIMENTO", F("Bold", 30), (236, 236, 232), 4)
+    txt(d, (980, 676), "03:12:00", F("Bold", 30), (236, 236, 232), 4)
+    carimbo(c, "NÃO ABRA", (1080, 520), 54, -10, sub="PRA-047")
+    return c
+
+def capa_d():
+    """D · a evidência: a prancha de anatomia, etiqueta, "ISSO NÃO ERA PRA VAZAR." """
+    c = Image.new("RGBA", (1280, 720), (16, 16, 18, 255))
+    p = foto("F11_A_prancha_de_anatomia_16x9.jpg", 760, 428, 1.0, cinza=False)
+    sombra_cola(c, p, (60, 110), -2)
+    d = ImageDraw.Draw(c)
+    for i in range(0, 21):
+        x = 90 + i * 34; d.line((x, 580, x, 600 if i % 5 else 612), fill=(230, 230, 220), width=3)
+    d.text((90, 618), "0        5        10       15       20 cm", font=F("Bold", 18), fill=(230, 230, 220))
+    et = papel(380, 230, (240, 236, 220)); de = ImageDraw.Draw(et)
+    de.rectangle((0, 0, 379, 52), fill=(150, 18, 18)); de.text((16, 10), "EVIDÊNCIA", font=F("ExtraBold", 30), fill=(255, 240, 240))
+    tarjado(de, 16, 70, ["CASO: PRA-047", "ITEM: PRANCHA 1 (FRENTE)", "ORIGEM: ARQUIVO -3", "NÃO DIVULGAR"], F("Bold", 22), 340)
+    sombra_cola(c, et, (850, 120), 4)
+    c = c.convert("RGB"); d = ImageDraw.Draw(c)
+    txt(d, (850, 370), "ELE ESTÁ", F("ExtraBold", 66), (240, 238, 230), 6)
+    txt(d, (850, 445), "ATRÁS DO", F("ExtraBold", 66), (240, 238, 230), 6)
+    txt(d, (850, 520), "BALCÃO.", F("ExtraBold", 66), VERM, 6)
+    carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
+    return vhs(np.array(c, np.float32), 0.7)
+
+for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
+    fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
