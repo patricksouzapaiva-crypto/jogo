@@ -86,3 +86,18 @@ Volta a cena do começo, sem corte:
   Rostos só tratados ou de costas.
 - **Ritmo:** o pad e o ar-condicionado sobem a cada noite. São dois sustos de verdade (noites 5 e 7) com stinger e estalo, e um silêncio de ar antes de cada um, sem silêncio total. O resto é tensão.
 - **Partes:** cerca de 9 minutos não precisa de partes nem de zip, porque fica abaixo de 10.
+
+---
+
+## Filmagem real e defeitos da fita (pedido do usuário, 05/12)
+
+**Material real (Prelinger, domínio público):** *Office Courtesy: Meeting the Public* (1952), *Office Etiquette* (1950), *Large Bureaucratic Office* (filme caseiro PA000184), *The Social Security Story* (1962, sem nenhum letreiro de órgão real), *Check... And Let Me Know* (1962). A seleção está em `/tmp/claude-0/pra-longo/ep03/real/cortes.txt` (R01–R20). Esses trechos formam o "vídeo de treinamento" e os respiros entre as fitas. As imagens geradas ficam só para o impossível: olhos, escamas, térmica, a Célia no vidro.
+
+**Defeitos, pontuais e nunca o tempo todo. Cada um acontece uma vez, no momento certo:**
+
+1. **O institucional trava (loop).** Na abertura, a atendente sorrindo (R04/R18) trava e repete o mesmo meio segundo 6 ou 7 vezes. A voz do locutor gagueja junto ("Bom dia. Bom di— Bom di— Bom dia") e desce até ficar arrastada (só velocidade de fita, sem mudar o tom da gravação original). Depois a fita "pega" e segue como se nada tivesse acontecido.
+2. **O quadro que não era pra aparecer.** No meio de uma frase calma do locutor, durante uns 12 quadros, a imagem vira uma foto que não pertence ao vídeo: a prancha F11, a muda no arquivo ou o olho N. Volta normal e o locutor continua.
+3. **Imagem em negativo com o áudio rolando.** Na noite 6, no arquivo morto, a fita entra em negativo por uns 5 segundos sobre os fichários reais (R11/R12). O áudio continua normal. No negativo, os olhos dos atendentes ficam pretos.
+4. **Voz distorcida.** Na fala "O cidadão maduro deve ser encaminhado", o áudio derrete (wow e flutter forte, saturação, picote de fita) e a palavra "encaminhado" fica repetindo por baixo, de trás pra frente.
+5. **A fita gravada por cima.** No fecho, entre "Obrigado por aguardar" e o plim, uns 2 segundos de outra gravação vazam: a sala de espera real (R01) com o som do gravador do Joel e ele cochichando "não senta". Corta.
+6. **Tracking perdido.** Antes do susto 2 (a térmica), a imagem rola verticalmente e a barra de tracking sobe. Quando estabiliza, o vulto frio já está na guarita.
