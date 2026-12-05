@@ -326,8 +326,8 @@ def som():
         F += [(s - 1.9 - DUR_P3, T.carga_flash(0.75, 0.8), 0.9), (s - DUR_P3, T.clique_camera(1.2), 1.0), (s + 0.02 - DUR_P3, T.stinger(0.6), 1.0),
               (s + 0.25 - DUR_P3, T.passos_rapidos(7, 0.085, 0.8), 0.8)]
     ev = lambda b, fr, k=0.0: a(b, fr, ant=0.0) + k - DUR_P3
-    F += [(ev("b1_gancho", "Terry escuta três ganidos", 1.6), T.uivo(0.5, 900, 0.2), 0.5), (ev("b1_gancho", "Terry escuta três ganidos", 2.3), T.uivo(0.45, 950, 0.2), 0.45),
-          (ev("b1_gancho", "Terry escuta três ganidos", 3.0), T.uivo(0.4, 1000, 0.2), 0.4), (ev("b1_gancho", "Skinwalker"), T.stinger(0.9), 0.9),
+    F += [(ev("b1_gancho", "Terry escuta três ganidos", 1.6), T.uivo(1.4, 900, 0.2)[:SR // 2] * np.linspace(1, 0, SR // 2), 0.5), (ev("b1_gancho", "Terry escuta três ganidos", 2.3), T.uivo(1.4, 950, 0.2)[:SR // 2] * np.linspace(1, 0, SR // 2), 0.45),
+          (ev("b1_gancho", "Terry escuta três ganidos", 3.0), T.uivo(1.4, 1000, 0.2)[:SR // 2] * np.linspace(1, 0, SR // 2), 0.4), (ev("b1_gancho", "Skinwalker"), T.stinger(0.9), 0.9),
           (ev("b3_sinais", "Três batidas"), T.batida_madeira(3, 0.55, 0.9), 1.0), (ev("b3_sinais", "Não na porta"), T.stinger(0.5), 0.6),
           (ev("b3_sinais", "Depois, um arranhado"), T.batida_madeira(2, 1.4, 0.5), 0.6), (ev("b3_sinais", "É a voz da sua mãe"), T.subida(2.5, 0.7), 0.6),
           (ev("b3_sinais", "Ninguém se levanta"), T.respiracao(6, 2.8, 0.8), 0.6), (ev("b4_rancho", "Uma noite, Terry estava"), T.subida(4, 0.5), 0.5),
