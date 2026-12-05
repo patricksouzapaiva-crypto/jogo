@@ -48,3 +48,4 @@ Criatura com rosto humanoide: é monstro, não pessoa real — liberado; mesmo a
 
 Skinwalker (04/12): o usuário subiu no Drive (pasta Skinwalker) as que faltavam: Hogan navajo ao crepúsculo-1, Coiote raposa e coruja-2,
 Gancho vazio na cabana-3, Janela acesa no deserto-4, Dois olhos vermelhos no escuro-5 → baixar como S06, S08, S09, S10, S13 em /tmp/claude-0/sk/imgs.
+(05/12: BAIXADAS. Skinwalker tem voz e imagens completas; montagem travada pelo disco: ~100 MB livres. Pedir ao usuário para liberar renders antigos já entregues.)
