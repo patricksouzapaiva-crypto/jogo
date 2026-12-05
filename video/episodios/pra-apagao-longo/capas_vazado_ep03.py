@@ -169,7 +169,7 @@ def capa_d():
     carimbo(c, "CLASSIFICADO", (470, 150), 56, -8)
     return vhs(np.array(c, np.float32), 0.7)
 
-if __name__ == "__main__" and not any(x in __import__("sys").argv for x in ("--novas", "--vazadas")):
+if __name__ == "__main__" and not any(x in __import__("sys").argv for x in ("--novas", "--vazadas", "--fotos")):
     for nome, fn in (("A_terminal", capa_a), ("B_dossie", capa_b), ("C_senha047", capa_c), ("D_evidencia", capa_d)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
 
@@ -356,4 +356,88 @@ if "--vazadas" in _sys.argv:
         return c
 
     for nome, fn in (("H_pasta", capa_h),) if "--so-h" in _sys.argv else (("H_pasta", capa_h), ("I_fax", capa_i), ("J_monitor", capa_j)):
+        fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
+
+# ======================================================================= capas com FOTO da criatura (K–O)
+# fotos geradas no vidIQ (05/12) em /tmp/claude-0/pra-longo/ep03/capa_fotos/. Tratamento de vazamento, pouco texto.
+if "--fotos" in _sys.argv:
+    FP = "/tmp/claude-0/pra-longo/ep03/capa_fotos/"
+    FMAQ = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf", t)
+    FMAO = lambda t: ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf", t)
+
+    def ler(n, ganho=1.0):
+        im = cv2.cvtColor(cv2.imread(FP + n), cv2.COLOR_BGR2RGB).astype(np.float32)
+        return cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA) * ganho
+
+    def jpeg(a, q=45, vezes=2):
+        im = np.clip(a, 0, 255).astype(np.uint8)
+        for _ in range(vezes): im = cv2.imdecode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, q])[1], 1)
+        return im.astype(np.float32)
+
+    def filme(a):
+        """foto de filme dos anos 90 escaneada: grão, cor puxada, vinheta"""
+        a = a * np.array([1.04, 1.0, 0.9], np.float32) + rng.normal(0, 9, (720, 1280, 1))
+        yy, xx = np.mgrid[0:720, 0:1280]
+        a *= (1 - 0.45 * np.clip(((xx - 640) / 1280) ** 2 * 2 + ((yy - 360) / 720) ** 2 * 1.8, 0, 1))[..., None]
+        return jpeg(a, 50)
+
+    def data_laranja(d, s, x=850, y=645):
+        """a data da câmera de filme, em laranja"""
+        f = F("Bold", 40)
+        for k in (6, 3): d.text((x, y), s, font=f, fill=(255, 120, 20, 60), stroke_width=k, stroke_fill=(255, 100, 0, 40))
+        d.text((x, y), s, font=f, fill=(255, 150, 40))
+
+    def capa_k():
+        c = Image.fromarray(np.clip(filme(ler("K_autopsia.jpg")), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(c, "RGBA")
+        d.text((205, 735 * 720 // 1152), "047", font=FMAO(46), fill=(30, 30, 30))
+        data_laranja(d, "'97 12 05  03:12")
+        return c
+
+    def capa_l():
+        a = ler("L_arquivo_ir.jpg"); a = cv2.resize(cv2.resize(a, (640, 360)), (1280, 720))
+        c = Image.fromarray(np.clip(jpeg(a + rng.normal(0, 10, (720, 1280, 1)), 35), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(c)
+        txt(d, (40, 30), "CAM 07 · ARQUIVO -3", F("Bold", 36), (236, 236, 232), 4)
+        txt(d, (900, 30), "● REC", F("Bold", 36), (230, 50, 50), 4)
+        txt(d, (780, 660), "05-12-20██  03:12:44", F("Bold", 34), (236, 236, 232), 4)
+        d.ellipse((515, 320, 690, 450), outline=(230, 40, 40), width=6)
+        return c
+
+    def capa_m():
+        c = Image.fromarray(np.clip(filme(ler("M_guiche.jpg", 0.95)), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(c, "RGBA")
+        data_laranja(d, "'98 03 12  03:12")
+        return c
+
+    def capa_n():
+        c = Image.fromarray(np.clip(filme(ler("N_olho.jpg")), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(c, "RGBA")
+        d.rectangle((0, 0, 1280, 46), fill=(10, 10, 10, 230)); d.text((20, 8), "EV-047-04  ·  ARQ. -3  ·  NÃO DIVULGAR", font=FMAQ(28), fill=(235, 235, 230))
+        data_laranja(d, "'97 12 05  03:14")
+        return c
+
+    def capa_o():
+        """O · a pasta fotografada com o celular, com a foto do guichê presa no relatório"""
+        pg = papel(1100, 1400, (236, 233, 222), 1.2); d = ImageDraw.Draw(pg)
+        d.text((60, 50), "SERVIÇO DE CUSTÓDIA · DIVISÃO DE ESPÉCIES", font=FMAQ(34), fill=(30, 30, 34))
+        d.text((60, 96), "RELATÓRIO Nº 047 · CÓPIA 3 DE 3", font=FMAQ(34), fill=(30, 30, 34)); d.line((60, 150, 1040, 150), fill=(30, 30, 34), width=3)
+        tarjado(d, 60, 190, ["DESIGNAÇÃO: OS DE SANGUE FRIO (CASTA 4)", "LOCAL: POSTO CENTRAL · BALCÃO 12", "TEMPERATURA CORPORAL: AMBIENTE",
+                             "ALIMENTO: CALOR HUMANO (RAIVA)", "DIVULGAÇÃO: PROIBIDA"], FMAQ(30), 980)
+        ft = Image.fromarray(np.clip(filme(ler("M_guiche.jpg")), 0, 255).astype(np.uint8)).resize((900, 506))
+        fq = Image.new("RGB", (928, 560), (244, 242, 236)); fq.paste(ft, (14, 14)); ImageDraw.Draw(fq).text((18, 524), "EV-047-03 · GUICHÊ 12 · 03:12", font=FMAQ(24), fill=(30, 30, 30))
+        pg.paste(fq.rotate(-3, expand=True, fillcolor=(236, 233, 222)), (80, 430))
+        d = ImageDraw.Draw(pg); clipe(d, 520, 405)
+        d.text((80, 1080), "não era pra sair daqui.", font=FMAO(56), fill=(190, 30, 30))
+        pg = pg.convert("RGB"); carimbo(pg, "SIGILO MÁXIMO", (800, 1250), 60, -7, sub="NÃO REPRODUZIR")
+        mesa_ = np.zeros((720, 1280, 3), np.float32) + np.array([58, 44, 32], np.float32) + rng.normal(0, 6, (720, 1280, 1))
+        pasta = np.array(papel(1300, 1500, (178, 146, 94), 1.6)).astype(np.float32)
+        def persp(img, dst, fundo):
+            h, w = img.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(dst))
+            out = cv2.warpPerspective(img, M, (1280, 720)); m = cv2.warpPerspective(np.ones((h, w), np.float32), M, (1280, 720))[..., None]
+            return out * m + fundo * (1 - m)
+        a = persp(pasta, [[150, -90], [1240, -40], [1290, 790], [40, 760]], mesa_)
+        a = persp(np.array(pg).astype(np.float32), [[300, -150], [1110, -110], [1160, 820], [210, 790]], a)
+        yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32)
+        a = a * (0.6 + 0.55 * np.exp(-(((xx - 760) / 560) ** 2 + ((yy - 330) / 400) ** 2)))[..., None]
+        a = cv2.filter2D(a, -1, np.ones((1, 4), np.float32) / 4) * np.array([1.06, 1.0, 0.86], np.float32) + rng.normal(0, 7, (720, 1280, 1))
+        return Image.fromarray(np.clip(jpeg(a, 42), 0, 255).astype(np.uint8))
+
+    for nome, fn in (("K_autopsia", capa_k), ("L_arquivo_ir", capa_l), ("M_guiche", capa_m), ("N_olho", capa_n), ("O_pasta_foto", capa_o)):
         fn().save(OUT + f"capa_ep03_{nome}.jpg", quality=92); print(nome)
