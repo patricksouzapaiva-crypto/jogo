@@ -308,7 +308,7 @@ acabar depois. Talvez seja a ÚLTIMA colheita. A Safra acha que os Antigos estã
 - Nunca afirmar como fato real, fora da ficção, que um vídeo verdadeiro mostra alien; nunca mostrar/nomear o
   autor ou as pessoas reais de um vídeo viral como testemunhas.
 
-## v10 (05/12) — OS DE SANGUE FRIO a fundo (proposta para o EP03, aguardando aprovação)
+## v10 (05/12) — DESCARTADA pelo usuário (ver v11)
 Usuário: explorar o que são, o que fazem e qual a função deles no controle da humanidade; manter o ar de
 treinamento de organização estranha, mais pesado.
 ### O que são
@@ -341,3 +341,43 @@ treinamento de organização estranha, mais pesado.
 - Seguram o mundo há milênios e nunca recebem colheita: só o calor que sobra. Os Antigos os tratam como máquinas.
 - A Safra prometeu a eles a parte da colheita grande. Por isso desligaram tudo às 00:00. O apagão foi uma greve.
 - Medo: se a rede é deles, eles podem desligar de novo, quando quiserem, por quanto tempo quiserem.
+
+## v11 (05/12) — OS DE SANGUE FRIO, nova proposta (SUBSTITUI a v10 inteira; usuário não gostou da rede de fios)
+Pedido: algo mais plausível e cotidiano, adaptando teorias que já existem.
+### Teorias reais usadas como base (adaptadas)
+- Reptilianos que trocam de forma e "falham" no vídeo (a pupila vertical piscando nos vídeos virais "reptoid").
+- Cidades subterrâneas (Lacerta, 1999; Dulce; a "cidade dos lagartos" sob Los Angeles, 1934).
+- "Loosh": a ideia de que algo se alimenta da nossa energia emocional; os Arcontes como "gerência do meio".
+- FORA: a parte das "linhagens de famílias reais/elite" (tem fundo antissemita); nenhuma pessoa real.
+### O que são
+- A gerência do meio. Não mandam (quem manda é o Conselho) e não colhem (a colheita grande é dos Antigos): fazem
+  a máquina do dia a dia rodar. São os que mantêm a ROTINA do rebanho.
+- Sangue frio de verdade: não sentem pressa, tédio ou raiva. Ficam horas parados sem piscar, como lagarto no sol.
+- Comem CALOR, e o calor que eles comem é o nosso sangue quente: a raiva, a irritação, a impaciência.
+  Frase: "SANGUE FRIO COME SANGUE QUENTE."
+- Moram embaixo: o andar -3, o arquivo morto no subsolo de todo prédio de repartição, a garagem que ninguém usa.
+### Disfarce
+- O atendente do guichê, o gerente, o RH, o fiscal, o síndico, o funcionário que diz "volte amanhã" sem mudar o tom.
+- Sinais (SÓ inventados/sobrenaturais): na luz negra de conferir dinheiro a pele deles mostra escamas; em vídeo
+  antigo a pupila vira um risco vertical por um quadro; a sombra no chão demora para acompanhar quando se mexem;
+  o relógio da parede atrás do guichê anda mais devagar; o café perto deles esfria em segundos; pedaços de pele
+  seca na gaveta do guichê (troca de pele).
+### A função deles no controle
+1. O RELÓGIO DE PONTO: inventaram o horário. O rebanho que bate ponto é rebanho contado e no lugar.
+2. A ESPERA É O DÍZIMO: a colheita grande (tempo) é dos Antigos, de madrugada. De dia, os de Sangue Frio podem
+   recolher as sobras: cada minuto em fila, sala de espera, trânsito, música de espera, senha. "Quanto tempo você
+   esperou hoje?"
+3. O CANSAÇO É A CERCA: formulário, protocolo, carimbo, "falta um documento". Quem está cansado não olha pra cima.
+4. A RAIVA É A COMIDA: o atendimento é feito pra irritar; o cidadão nervoso está "maduro". Eles bebem o calor e
+   o cidadão sai vazio, calmo, conformado. É o "loosh", na versão da Custódia.
+5. O APAGÃO foi uma ordem de serviço deles: um protocolo assinado e carimbado, "DESLIGAR ÀS 00:00 · TODAS AS
+   REGIÕES · 4'12"". A burocracia que nos cansa foi a mesma que desligou o mundo.
+### Por que entraram na Safra
+- Seguram a rotina do mundo há milênios e só ganham sobras (minutos de fila e raiva). A Safra prometeu parte da
+  colheita grande. O apagão foi uma greve da gerência.
+### EP03 (formato)
+- Parte 1: câmera de segurança de uma repartição inventada, de madrugada: os funcionários continuam nos guichês às
+  3h12, parados, sem piscar. Diário de um vigia noturno (humano) que desce ao arquivo morto.
+- Parte 2: vídeo de treinamento interno anos 80/90, "PADRÃO DE ATENDIMENTO Nº 47": como fazer esperar, a senha,
+  "nunca demonstre pressa", "o cidadão irritado está maduro", "beba devagar". No fim, a ordem de serviço do apagão.
+- Fechamento: "QUANTO TEMPO VOCÊ ESPEROU HOJE? E QUEM ESTAVA DO OUTRO LADO DO BALCÃO?"
