@@ -1,0 +1,189 @@
+[
+ {
+  "id": "B1",
+  "t": 32.5,
+  "caixa": [
+   34.5,
+   35.0,
+   19.5,
+   51.0
+  ],
+  "conf": "alta",
+  "zoom": 1.23,
+  "fator": 1.5,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "B2",
+  "t": 90.215,
+  "caixa": [
+   37.5,
+   35.5,
+   7.0,
+   10.0
+  ],
+  "conf": "baixa",
+  "zoom": 2.5,
+  "fator": 1.75,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "B3",
+  "t": 90.215,
+  "caixa": [
+   38.4,
+   37.2,
+   2.8,
+   4.4
+  ],
+  "conf": "baixa",
+  "zoom": 2.5,
+  "fator": 1.75,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "D1",
+  "t": 7.207,
+  "caixa": [
+   77.5,
+   60.0,
+   2.6,
+   3.4
+  ],
+  "conf": "baixa",
+  "zoom": 2.5,
+  "fator": 1.75,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "D2",
+  "t": 100.5,
+  "caixa": [
+   75.5,
+   35.0,
+   5.0,
+   8.0
+  ],
+  "conf": "média",
+  "zoom": 4.0,
+  "fator": 1.5,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "E1",
+  "t": 116.72,
+  "caixa": [
+   28.0,
+   0.0,
+   42.0,
+   45.0
+  ],
+  "conf": "alta",
+  "zoom": 1.0,
+  "fator": 1.5,
+  "cantos_ok": true,
+  "margem_ok": null,
+  "circulo_no_zoom": null,
+  "circulo_no_quadro": false
+ },
+ {
+  "id": "E2",
+  "t": 142.8,
+  "caixa": [
+   28.0,
+   38.0,
+   20.0,
+   40.0
+  ],
+  "conf": "média",
+  "zoom": 1.56,
+  "fator": 1.5,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "F1",
+  "t": 285.318,
+  "caixa": [
+   83.0,
+   33.0,
+   7.0,
+   22.0
+  ],
+  "conf": "baixa",
+  "zoom": 2.5,
+  "fator": 1.75,
+  "cantos_ok": true,
+  "margem_ok": true,
+  "circulo_no_zoom": true,
+  "circulo_no_quadro": true
+ },
+ {
+  "id": "F2a",
+  "t": 285.318,
+  "caixa": [
+   75.0,
+   4.0,
+   17.0,
+   51.0
+  ],
+  "conf": "alta",
+  "zoom": 1.0,
+  "fator": 1.42,
+  "cantos_ok": true,
+  "margem_ok": null,
+  "circulo_no_zoom": null,
+  "circulo_no_quadro": null
+ },
+ {
+  "id": "F2b",
+  "t": 285.318,
+  "caixa": [
+   17.0,
+   0.0,
+   38.0,
+   75.0
+  ],
+  "conf": "alta",
+  "zoom": 1.0,
+  "fator": 1.42,
+  "cantos_ok": true,
+  "margem_ok": null,
+  "circulo_no_zoom": null,
+  "circulo_no_quadro": null
+ },
+ {
+  "id": "F2c",
+  "t": 285.318,
+  "caixa": [
+   92.0,
+   0.0,
+   8.0,
+   60.0
+  ],
+  "conf": "média",
+  "zoom": 1.0,
+  "fator": 1.42,
+  "cantos_ok": true,
+  "margem_ok": null,
+  "circulo_no_zoom": null,
+  "circulo_no_quadro": null
+ }
+]
