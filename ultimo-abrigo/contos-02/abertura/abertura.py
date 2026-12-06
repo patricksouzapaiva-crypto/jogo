@@ -59,9 +59,9 @@ class Paisagem:
 
 
 class Interior:
-    chama = (955, 552); pavio = (955, 610); livro = (1291, 826)
+    chama = (953, 545); pavio = (953, 603); livro = (1291, 826)
     def __init__(s):
-        s.tex = ler(f"{HD}/E02.png", f"{P}/E02_interior.jpg")
+        s.tex = ler(f"{HD}/E02_semchama.png", f"{P}/E02_interior.jpg")   # a chama pintada foi apagada (prep semchama)
         d = np.load(f"{PR}/prof_E02.npy").astype(np.float32)
         s.dep = cv2.GaussianBlur(cv2.resize(d, (s.tex.shape[1], s.tex.shape[0])), (0, 0), 3)
         b = cv2.resize(s.tex, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
@@ -91,7 +91,7 @@ class Interior:
         fr *= (1 + (cb - 1) * 2.2 * lt)[:, :, None]
         dd = 0.35
         px, py, e = s.tela(s.pavio, dd, c, Z, a)
-        fr = desenha_chama(fr, s.chama_spr, px, py, 0.66 * e, t, 7)
+        fr = desenha_chama(fr, s.chama_spr, px, py, 0.72 * e, t, 7)
         fx, fy, _ = s.tela(s.chama, dd, c, Z, a)
         fr = brilho(fr, fx, fy, 60 * e, (70, 160, 255), 0.30 * cb)
         fr = s.poeira.desenha(fr, t, lambda x, y: s.tela((x, y), 0.3, c, Z, a), luz=lt, cor=(120, 190, 255), forca=0.55)
@@ -170,27 +170,95 @@ def render(saida, t0=0.0, t1=None, quadros=None):
     c3, Z3, _ = chao.cam(0)
     s3 = ((chao.chama[0] - c3[0]) * Z3 + W / 2, (chao.chama[1] - c3[1]) * Z3 + H / 2)
     Zf = 1.7 * 1.6
-    inte.fim_c = (inte.chama[0] - (s3[0] - W / 2) / Zf, inte.chama[1] - (s3[1] - H / 2) / Zf)
+    inte.fim_c = (inte.chama[0], inte.chama[1] + 25)   # a câmera entra direto na chama (a luz cobre o corte)
+
+    # 06/12 (usuário: "a chama e a vela se duplicam"): as duas passagens agora não mostram duas velas.
+    # 1) porta -> sala: dissolve CASADO — a vela e o livro de fora e de dentro são levados um sobre o outro
+    #    (semelhança por 2 pontos: pavio e livro), as duas imagens deformando-se ao mesmo tempo, sem fantasma.
+    # 2) sala -> chão: a câmera entra na chama; o brilho dela cobre a tela, e o chão nasce de dentro da luz.
+    pA = [(947, 666), (947, 719)]           # E01 (1920): pavio, tampo da mesinha
+    pB = [inte.pavio, (956, 770)]           # E02
+
+    def proj(cena, p, t, dd):
+        c, Z, a = cena.cam(t); x, y, _ = cena.tela(p, dd, c, Z, a); return np.array([x, y])
+
+    def semelhanca(a1, a2, b1, b2):
+        va, vb = a2 - a1, b2 - b1
+        k = np.linalg.norm(vb) / np.linalg.norm(va); ang = math.atan2(vb[1], vb[0]) - math.atan2(va[1], va[0])
+        R = k * np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+        return np.hstack([R, (b1 - R @ a1)[:, None]])
+
+    def parcial(Mx, x):                      # caminho de I até Mx (escala em log, translação linear)
+        k = math.hypot(Mx[0, 0], Mx[1, 0]); ang = math.atan2(Mx[1, 0], Mx[0, 0])
+        kx = k ** x; ax = ang * x
+        R = kx * np.array([[math.cos(ax), -math.sin(ax)], [math.sin(ax), math.cos(ax)]])
+        # mantém fixo o centro da tela no caminho; a translação cresce até a de Mx
+        cen = np.array([W / 2, H / 2]); alvo = Mx[:, :2] @ cen + Mx[:, 2]
+        return np.hstack([R, ((cen + (alvo - cen) * x) - R @ cen)[:, None]])
+
+    def borrao_zoom(fr, cx, cy, forca):
+        """borrão radial de movimento (a câmera avançando rápido), centrado na vela"""
+        if forca <= 0.01: return fr
+        acc = np.zeros_like(fr); n = 9
+        for k in range(n):
+            e = 1 + forca * 0.12 * k / (n - 1)
+            M = np.float32([[e, 0, cx * (1 - e)], [0, e, cy * (1 - e)]])
+            acc += cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return acc / n
+
+    # corte no movimento: no instante T_I a vela de dentro nasce no mesmo lugar e tamanho da de fora
+    _m = {}
+    def casamento():
+        if "M" not in _m:
+            a1, a2 = proj(pai, pA[0], T_I, 0.45), proj(pai, pA[1], T_I, 0.45)
+            b1, b2 = proj(inte, pB[0], 0.6, 0.35), proj(inte, pB[1], 0.6, 0.35)
+            _m["M"] = cv2.invertAffineTransform(semelhanca(a1, a2, b1, b2)); _m["c"] = a1
+        return _m["M"], _m["c"]
+
+    def entrada(t):
+        Mba, (cx, cy) = casamento()
+        if t < T_I:
+            fr = pai.quadro(t); f = ease(seg(t, T_I - 0.45, T_I))
+            return borrao_zoom(fr, cx, cy, 1.6 * f)
+        tb = t - T_I + 0.6; x = ease2(seg(t, T_I, T_I + 1.1))
+        fb = inte.quadro(tb)
+        fb = cv2.warpAffine(fb, parcial(Mba, 1 - x), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        fr = borrao_zoom(fb, cx, cy, 1.6 * (1 - ease(seg(t, T_I, T_I + 0.45))))
+        if t < T_I + 0.12:                                  # 4 quadros de cruzamento, escondidos no borrão
+            fa = borrao_zoom(pai.quadro(t), cx, cy, 1.6); y = seg(t, T_I, T_I + 0.12)
+            fr = fa * (1 - y) + fr * y
+        return fr
+
+    def luz_da_chama(fr, cx, cy, g):
+        if g <= 0: return fr
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r2 = ((xx - cx) ** 2 + (yy - cy) ** 2)
+        sig = 60 + 1500 * g ** 1.6
+        m = np.exp(-r2 / (2 * sig ** 2)) * min(1.0, 1.15 * g)
+        cor = np.array([150, 215, 255], np.float32) * (0.9 + 0.1 * g)
+        return fr * (1 - m[:, :, None]) + cor * m[:, :, None]
 
     def quadro(t):
         quente = 0.0
-        if t < T_I + 0.6:
+        if t < T_I - 0.45:
             fr = pai.quadro(t)
             fr *= ease(seg(t, 0, 2.2))           # abre do preto
-            b = ease(seg(t, 9.8, T_I + 0.6)) ** 1.5
-            fr = fr * (1 + b * np.array([0.05, 0.18, 0.32], np.float32))
-            if t >= T_I - 0.6:
-                fi = inte.quadro(t - T_I + 0.6); x = ease(seg(t, T_I - 0.6, T_I + 0.6))
-                fr = fr * (1 - x) + fi * x
-            quente = 0.2
+            b = ease(seg(t, 9.0, T_I + 0.6)) ** 1.5
+            fr = fr * (1 + b * np.array([0.05, 0.18, 0.32], np.float32)); quente = 0.2
+        elif t < T_I + 1.2:
+            fr = entrada(t)
+            b = ease(seg(t, 9.0, T_I)) ** 1.5 * (1 - ease(seg(t, T_I, T_I + 1.2)))
+            fr = fr * (1 + b * np.array([0.05, 0.18, 0.32], np.float32)); quente = 0.25
         elif t < T_C:
-            fr = inte.quadro(t - T_I + 0.6)
-            if t > T_C - 1.0:
-                fc, _ = chao.quadro(0.0); x = ease(seg(t, T_C - 1.0, T_C))
-                fr = fr * (1 - x) + fc * x
-            quente = 0.35
+            tl = t - T_I + 0.6
+            fr = inte.quadro(tl)
+            g = ease(seg(t, T_C - 1.1, T_C))
+            c, Z, a = inte.cam(tl); fx, fy, _ = inte.tela(inte.chama, 0.35, c, Z, a)
+            fr = luz_da_chama(fr, fx, fy, g); quente = 0.35
         else:
             fr, q = chao.quadro(t - T_C); quente = 0.35 * q
+            g = 1 - ease(seg(t, T_C, T_C + 1.4))
+            fr = luz_da_chama(fr, s3[0], s3[1], g)
         return pos(fr, t, quente=quente)
 
     if quadros:

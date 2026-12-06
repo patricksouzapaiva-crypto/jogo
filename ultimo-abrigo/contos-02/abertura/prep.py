@@ -75,7 +75,25 @@ def profundidade(nomes):
         cv2.imwrite(f"{O}/prof_{n}.png", (np.clip(dep, 0, 1) * 255).astype(np.uint8))
         print("prof", n)
 
+def sem_chama(src, dst, caixa, linha_pavio):
+    """06/12 (usuário: "a chama e a vela se duplicam"): apaga a chama PINTADA (a animada é desenhada por cima, no
+    pavio). caixa = (x0, x1, y0, y1) em coordenadas 1920x1080; linha_pavio = y (1920) abaixo do qual nada é apagado
+    (o pavio e o topo da vela ficam)."""
+    a = cv2.imread(src); s = a.shape[1] / 1920
+    x0, x1, y0, y1 = [int(v * s) for v in caixa]; yp = int(linha_pavio * s)
+    cr = a[y0:y1, x0:x1].astype(np.float32)
+    m = ((cr.mean(2) > 165) | ((cr[:, :, 2] > 175) & (cr[:, :, 2] - cr[:, :, 0] > 70))).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)   # só a chama (maior pedaço)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    m[yp - y0:] = 0
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(4 * s), int(4 * s))))
+    M = np.zeros(a.shape[:2], np.uint8); M[y0:y1, x0:x1] = m * 255
+    cv2.imwrite(dst, cv2.inpaint(a, M, int(6 * s), cv2.INPAINT_TELEA)); print("ok", dst)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "semchama":
+        sem_chama(f"{B}/hd/E02.png", f"{B}/hd/E02_semchama.png", (905, 1005, 470, 640), 627); sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == "capa": capa(int(sys.argv[1])); sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == "prof":
         profundidade([("E01", f"{P}/E01_paisagem.jpg"), ("E02", f"{P}/E02_interior.jpg")]); sys.exit()
