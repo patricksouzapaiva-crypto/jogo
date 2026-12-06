@@ -88,7 +88,7 @@ Cenas: k24 Hōichi na varanda → k26 salão fantasma → k27 cemitério na chuv
 > Uma delas parou de rir.
 > E veio direto pro meu pescoço.
 
-Cenas: k16 monge na montanha → k18a corpos dormindo → k20 cabeças no bosque → k21 a cabeça ataca.
+Cenas: k16 monge na montanha → k18a corpos dormindo → k18 os mesmos corpos sem cabeça (no "Nenhum deles") → k20 cabeças no bosque → k21 a cabeça ataca.
 
 ## Descrição (todos)
 Contos do Abrigo: histórias de terror japonesas para ouvir no escuro, contadas por quem viu. O conto inteiro (e mais quatro) está no vídeo do canal.

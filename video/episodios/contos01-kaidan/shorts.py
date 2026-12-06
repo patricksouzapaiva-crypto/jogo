@@ -35,7 +35,8 @@ SHORTS = {
          ("O monge escreveu", "k28_sutra_no_corpo", 0.5, 1.0, 1.08), ("As minhas orelhas", "k29_orelhas", 0.5, 1.0, 1.1)],
         "CONTOS DO ABRIGO · KAIDAN"),
     5: (("AS CABEÇAS", "VOAM À NOITE."),
-        [(None, "k16_monge_montanha", 0.5, 1.0, 1.08), ("Os cinco dormiam", "k18a_corpos_dormindo", 0.5, 1.0, 1.08),
+        [(None, "k16_monge_montanha", 0.5, 1.0, 1.08), ("Os cinco dormiam", "k18a_corpos_dormindo", 0.5, 1.0, 1.04),
+         ("Nenhum deles", "k18_corpos_sem_cabeca", 0.5, 1.04, 1.1),
          ("Lá fora", "k20_cabecas_no_bosque", 0.5, 1.0, 1.1), ("Uma delas", "k21_cabeca_ataca", 0.5, 1.0, 1.12)],
         "CONTOS DO ABRIGO · KAIDAN"),
 }
