@@ -187,6 +187,23 @@ def transicao(d=17.0):
     st *= env_ar(N, 0.8, 1.2)[:, None]
     return st
 
+def encerramento(d=17.0):
+    """fim do conto 5: volta ao livro, a capa fecha devagar (baque macio), só a vela fica e escurece."""
+    N = int(d * SR); seco = np.zeros(N)
+    base = sala(d) * 0.045 + crepitar(d, 2.0) * 0.06 + lp(grilos(d, 3), 1500) * 0.04
+    base *= 1 - np.clip((tt(d)[:N] - 12.0) / 4.5, 0, 1) ** 1.5      # o ambiente some junto com a imagem
+    pos_(seco, pad(d - 1.0, [50, 57, 62, 65], 2.5, 5.0) * 0.08, 0)
+    pos_(seco, rin(392, 6) * 0.08, 1.2)             # sai do conto, volta ao livro
+    pos_(seco, papel(0.5, 0.06), 7.5)               # dedos na capa
+    pos_(seco, papel(2.6, 0.10), 7.7)               # a capa vem fechando
+    pos_(seco, baque() * 0.09, 10.5)                # a capa assenta
+    pos_(seco, koto(hz(69), 4) * 0.12, 10.8)        # cadência: lá -> ré
+    pos_(seco, koto(hz(62), 5) * 0.15, 11.6)
+    pos_(seco, rin(294, 8) * 0.10, 12.6)            # só a vela fica
+    st = reverb(seco, 0.34) + np.c_[base, np.roll(base, 240)]
+    st *= env_ar(N, 0.8, 2.0)[:, None]
+    return st
+
 def sala_velas(ep=2, d=27.0):
     N = int(d * SR); seco = np.zeros(N)
     base = sala(d) * 0.05 + crepitar(d, 6.0) * 0.07 + lp(grilos(d, 3), 1200) * 0.03
@@ -203,6 +220,6 @@ def sala_velas(ep=2, d=27.0):
 
 if __name__ == "__main__":
     qual, saida = sys.argv[1], sys.argv[2]
-    x = abertura() if qual == "abertura" else transicao() if qual == "transicao" else sala_velas(int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+    x = abertura() if qual == "abertura" else transicao() if qual == "transicao" else encerramento() if qual == "encerramento" else sala_velas(int(sys.argv[3]) if len(sys.argv) > 3 else 2)
     x = x / max(1e-6, np.abs(x).max()) * 0.5     # pico -6 dB; a mixagem final ajusta
     sf.write(saida, x.astype(np.float32), SR)
