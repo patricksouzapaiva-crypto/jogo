@@ -1,104 +1,116 @@
-# Arquivos do SNA — bíblia da série (rascunho 2, 06/12/2026)
+# Arquivos do SNA — bíblia da série (rascunho 3, 06/12/2026)
 
-> **A lei do mundo, em três frases:**
-> **O que o povo conta com a regra certa, fica preso na regra.**
-> **O que o povo para de contar, se solta.**
-> **O que o povo começa a contar, nasce.**
+> **Em uma frase:** as criaturas do folclore tinham um acordo antigo com quem vivia aqui. Nos anos 70, o Brasil
+> quebrou esse acordo com fogo e com água — e elas se voltaram contra todos nós. O governo prendeu, tentou criar
+> armas, perdeu o controle. **As fitas do SNA contam essa guerra e ensinam a sobreviver. Mas contam do jeito que
+> convém ao SNA.**
 
-Não é "governo malvado que esconde monstro e os arquivos vazaram". O folclore **é** o sistema de contenção. As
-lendas, com suas regras ("não durma de barriga cheia", "não saia na sexta-feira", "não responda quando chamarem
-seu nome no mato"), são instruções de segurança que funcionam **enquanto alguém conta**. O SNA é a repartição que
-cuida disso — como quem cuida da água ou da vacina. Não é herói nem vilão: é uma burocracia mantendo de pé uma
-infraestrutura que ninguém sabe que existe.
-
-E os vídeos **não vazaram**. São distribuídos de propósito. Quem assiste e aprende a regra **vira parte da
-contenção**.
-
-Tudo é ficção. Os fatos marcados **[real]** são âncoras; nenhuma pessoa real integra o programa.
+Tudo é ficção. Fatos marcados **[real]** são âncoras; nenhuma pessoa real integra o programa.
 
 ---
 
-## 1. Por que isso é plausível (dentro do mundo) e único
+## 1. As duas histórias da série
 
-- **O Brasil teve mesmo um órgão para "defender o folclore".** **[real]** Comissão Nacional de Folclore (1947) e
-  **Campanha de Defesa do Folclore Brasileiro** (1958, Ministério da Educação). Na série, "defesa" sempre quis
-  dizer **defesa da população *pelo* folclore**. O nome nunca foi metáfora.
-- **Lendas nascem de notícia.** **[real]** A Perna Cabeluda nasceu nos jornais e no rádio do Recife em 1975–76.
-  **[real]** O general Pierre Labatut virou nome de monstro no Ceará depois de 1832. Na série, esses são os dois
-  casos que provam a terceira frase da lei: contar **cria**.
-- **O SNA mede crença como o IBGE mede gente.** Os recenseadores levavam perguntas a mais, disfarçadas. O resultado
-  é o **índice de crença** de cada município. Quando cai abaixo do limite, a criatura daquela região se solta.
-  (Isso amarra o motivo da **contagem** que já tínhamos.)
-- **O inimigo não é o governo. É o esquecimento.** A TV, o êxodo rural e a cidade grande dos anos 60–80 fizeram o
-  país parar de contar histórias. O SNA perde a guerra por falta de quem conte, não por maldade.
+A série tem **duas camadas**. O público começa acreditando na primeira e vai descobrindo a segunda, fita por fita.
 
----
-
-## 2. Linha do tempo
-
-| Ano | O que aconteceu |
-|---|---|
-| **1564 / 1576** | **[real]** O Ipupiara é morto em São Vicente e Gândavo publica a descrição. **Na série:** o livro é o primeiro "abrigo" escrito. Enquanto o texto for lido, o corpo salgado não acorda. |
-| **1832–33** | **[real]** O general Labatut reprime o Ceará. O povo passa a contar que ele era um bicho. **Na série:** de tanto contarem, um bicho com o nome dele nasceu na Chapada do Apodi. É o primeiro caso registrado de **criação**. |
-| **1938** | **[real]** A Missão de Pesquisas Folclóricas grava cantos e rezas no Norte e Nordeste. **Na série:** é o primeiro "censo de crença" do Brasil. |
-| **1947 / 1958** | **[real]** Comissão Nacional de Folclore; Campanha de Defesa do Folclore. **Na série:** a fachada pública. Por trás, o **Serviço** (depois SNA, em 1971). |
-| **1960–70s** | O índice de crença despenca. O SNA reage de três jeitos: (1) **contadores** de campo — cordelistas, radialistas, professoras, rezadeiras pagas para manter as histórias vivas; (2) **campanhas de rádio** com as regras disfarçadas de conselho de saúde; (3) quando a história de uma região morre, a criatura é levada ao **Abrigo 7**. |
-| **1973** | O **Abrigo 7**, na Serra do Roncador (MT). Em cada cela, um alto-falante toca **a lenda daquela criatura, em loop, 24 horas**. São as **fitas de contenção**. A cela não prende; quem prende é a história. |
-| **1975** | A **Seção de Aproveitamento** testa a terceira frase da lei: planta uma história nos jornais do Recife. Nasce a Perna. Funciona — e não tem como desfazer. |
-| **1977–84** | O Aproveitamento cria **guardiões**: criaturas novas, de regra simples, feitas para caçar as que se soltam. Os Encourados. O Inquilino. É a lógica da vacina, e é o erro da série. |
-| **14/03/1985** | **[real]** O presidente eleito é internado na véspera da posse. **Na série:** naquela noite, em meio à transição, a energia do Abrigo 7 cai e o gerador não entra. **Os loops param.** Sem ninguém contando, 23 celas se abrem. O SNA é extinto no papel meses depois. |
-| **Hoje** | O que sobrou do Serviço descobriu o único meio de contar para milhões ao mesmo tempo: vídeo. **Os episódios são as novas fitas de contenção.** Cada um termina com **a regra**, dita devagar, para o público decorar. |
+| | **O que as fitas dizem (versão oficial)** | **O que aconteceu (revelado aos poucos)** |
+|---|---|---|
+| **As criaturas** | Hostis, irracionais, 100% más. Atacaram a população sem aviso. | Eram a outra parte de um **acordo**. As regras das lendas ("peça licença à Caipora", "deixe fumo no tronco", "não pesque na lua cheia") eram os **termos** desse acordo. Quem cumpria, vivia. |
+| **O começo** | "A Noite das Águas" (1977): um ataque simultâneo em todo o país, sem motivo. | Foi uma **resposta**. O fogo da abertura das estradas na Amazônia (1972) e a represa que alagou **a Morada** (1977) — o lugar mais antigo delas — quebraram o acordo de uma vez. |
+| **O SNA** | Protegeu a população, prendeu as criaturas, salvou milhões. | Sabia da Morada **antes** da obra. O mapa do folclore existia desde os anos 50. A represa foi feita mesmo assim. |
+| **As criações** | Armas criadas para defender o povo. | Feitas com pedaços das criaturas presas — e usadas também contra **gente** que se recusava a sair das terras alagadas. |
+| **A fuga (1985)** | Uma falha técnica. | Elas saíram **com mais ódio**, porque viram o que foi feito com as outras dentro das celas. Agora não distinguem mais quem cumpre e quem não cumpre o acordo. |
+| **As fitas** | Orientação ao cidadão. | Orientam, sim — e **escondem**. Algumas regras ensinadas nas fitas protegem você. Pelo menos uma foi escrita para que o acordo **nunca** volte. |
 
 ---
 
-## 3. A virada da temporada (não revelar antes do ep. 8)
+## 2. Âncoras reais (o que deixa plausível)
 
-O Serviço diz que os vídeos contêm. Mas a lei tem três frases, e o Aproveitamento nunca foi fechado. No ep. 8, o
-espectador entende que **a temporada inteira também estava contando uma história nova — a do Inquilino — para
-milhões de pessoas ao mesmo tempo**. Os episódios contêm as criaturas antigas **e estão criando uma nova dentro da
-casa de quem assiste**. Último cartão: *"Se a contagem der o número certo, confira quem está faltando."*
-
----
-
-## 4. Regras do universo
-
-- **Toda criatura tem uma regra**, tirada da lenda real. A regra é a cela.
-- **Ninguém é vilão de desenho.** Os funcionários do SNA são cansados, técnicos, às vezes cruéis por necessidade,
-  às vezes heroicos sem saber. O horror vem do sistema, não de um malvado.
-- **Nunca explicar tudo.** Fita cortada, ficha com tarja, o bipe de censura (ver `SOM.md`).
-- **Formato:** fitas de contenção, rolos de rádio, fichas, fotos de arquivo. A voz institucional do SNA abre todo
-  episódio com: *"Este material não foi vazado. Ele é de distribuição pública. Assista até o fim. E aprenda a regra."*
-- **Todo episódio termina com a regra** da criatura, num cartão, lida devagar. É o "abrigo" do episódio — e o
-  público tende a repetir nos comentários (o que, dentro da série, *funciona*).
+- **[real]** Anos 70: a era das grandes obras — Transamazônica (aberta a fogo a partir de 1970–72), as grandes
+  represas que alagaram cidades inteiras e mudaram rios de lugar (Sobradinho alagou quatro cidades no fim dos anos
+  70; Itaipu cobriu as Sete Quedas em 1982). **Na série**, a represa da Morada é **fictícia** (*Represa do
+  Jacuí-Açu*, 1977), mas o país em volta dela é esse.
+- **[real]** As regras das lendas são mesmo trocas: o caçador deixa **fumo** para a Caipora; pede-se licença para
+  entrar na mata; não se pesca em certas noites. Na série, isso é literalmente um acordo.
+- **[real]** Comissão Nacional de Folclore (1947) e Campanha de Defesa do Folclore Brasileiro (1958). **Na série**,
+  é aqui que o Estado mapeia as moradas das criaturas — o mapa que depois foi ignorado.
+- **[real]** O Ipupiara de São Vicente (1564, descrito por Gândavo em 1576) e o general Labatut (Ceará, 1832).
+- **[real]** 14/03/1985: o presidente eleito é internado na véspera da posse (só como notícia de rádio).
 
 ---
 
-## 5. Temporada 1 (8 fitas, ~12–15 min cada)
+## 3. Linha do tempo
 
-| # | Título | Criatura | A história | A regra no fim |
+| Ano | Versão oficial (fitas) | O que se revela depois |
+|---|---|---|
+| **1564** | O primeiro "ataque" registrado: o Ipupiara em São Vicente. | Foi o primeiro acordo quebrado: ele foi morto na praia por quem tinha acabado de chegar. |
+| **1950s** | — (as fitas não falam disso) | O Estado faz o **mapa das moradas** sob o nome de "levantamento do folclore". |
+| **1972** | Primeiros "incidentes" na Transamazônica. | O fogo da abertura das estradas. As criaturas avisam antes de atacar — os avisos estão nos relatórios, e foram ignorados. |
+| **1977** | **A Noite das Águas**: ataques em todo o Brasil na mesma noite. | A represa termina de alagar a Morada. |
+| **1977–81** | O SNA (criado em 1971 para "estudo do folclore") vira órgão de contenção. Abrigo 7, Serra do Roncador. | As celas prendem com o que funciona: **as próprias regras do acordo**, recitadas em loop pelos alto-falantes. |
+| **1979–84** | A Seção de Aproveitamento cria defensores. | As **criações** (Encourados, a Perna, o Inquilino) são feitas com as presas. Parte delas foi usada para esvaziar vales a serem alagados. |
+| **14/03/1985** | Falha de energia. 23 fugas. | As criaturas presas viram, por anos, o que era feito nas celas vizinhas. Saem com ódio de todos, sem acordo nenhum. |
+| **Hoje** | O SNA distribui as fitas para orientar a população. | O SNA continua existindo e continua escolhendo o que contar. |
+
+---
+
+## 4. A escada de revelações (temporada 1)
+
+Cada fita conta a sua criatura do jeito oficial e **deixa escapar uma coisa** que não bate. O público junta.
+
+| # | Fita | Criatura | O que a fita diz | O que escapa |
 |---|---|---|---|---|
-| 1 | **Abrigo 7** | (todas) | A noite de 14/03/1985 pela fita de rolo da guarita: a notícia no rádio, a luz que pisca, a energia que cai, **os loops parando um por um**. Termina com a equipe de 1986: **"Faltam 23."** | *"Se ouvir uma história sendo contada sozinha, não desligue."* |
-| 2 | **Encourados** | Corpo-Seco (criação) | Rondônia, 1986. Uma família hospeda "uns soldados" que não comem, não dormem e não envelhecem. Eram guardiões; ficaram sem ordem. | *"Não dê água a quem a terra devolveu."* |
-| 3 | **A Casa de Repouso** | Capelobo | São Luís, 1990. A última velha que contava a história do Capelobo morre num asilo. Na semana seguinte, os outros idosos começam a sumir no mato. | *"Quem ouvir o nome dele, conta para um neto."* |
-| 4 | **A Perna** | Perna Cabeluda (criação) | Recife, 1975. O teste do Aproveitamento: uma notícia plantada que deu certo demais. A cidade ria. O SNA não. | *"Não ria de notícia que você não entende."* |
-| 5 | **Barriga Cheia** | Pisadeira | Uma campanha de rádio de 1972 sobre "não deitar logo depois de comer" mantinha a Pisadeira presa no interior paulista. Em 1985 o programa sai do ar. | *"Não durma de barriga cheia. Nunca de barriga pra cima."* |
-| 6 | **Apodi** | Labatut | A expedição de 1974 que foi conferir se o primeiro caso de criação ainda estava vivo. Ninguém conseguiu prender: ele não tem lenda com regra — só medo. | *(sem regra — e é por isso que é o pior)* |
-| 7 | **Espécime nº 1** | Ipupiara | O mais antigo, preso por um livro de 1576. Quando ninguém mais lê, ele acorda. Foi o primeiro a se mexer em 1985. | *"Leia em voz alta o que está escrito sobre ele."* |
-| 8 | **O Inquilino** | Inquilino (criação) | O guardião que a temporada inteira estava ajudando a nascer. | *"Se a contagem der um a mais, não recomece."* |
+| 1 | **Abrigo 7** | (todas) | A noite da fuga. Um vigia herói tenta segurar tudo sozinho. | O que ele recita no microfone não são histórias de terror: são **pedidos de licença**. Os que ele erra, abrem. |
+| 2 | **Encourados** | Corpo-Seco (criação) | Soldados especiais criados para defender o povo. | Uma família de Rondônia conta que os "soldados" chegaram **antes** das criaturas, para tirar todo mundo da terra. |
+| 3 | **A Casa de Repouso** | Capelobo | Uma criatura que sequestra idosos. | Todos os idosos levados eram os últimos que sabiam **os termos do acordo** da região. Ele não estava matando: estava salvando quem lembrava. |
+| 4 | **A Perna** | Perna Cabeluda (criação) | A primeira arma do SNA, 1975. | O teste foi feito numa cidade inteira, sem aviso, e a "piada" dos jornais foi plantada para ninguém levar a sério. |
+| 5 | **Barriga Cheia** | Pisadeira | Ataca quem dorme. | Ela só sobe no peito de **quem comeu o que não era seu**. Na ficha, todas as vítimas são donos de terras da represa. |
+| 6 | **Apodi** | Labatut | O mais violento de todos. A prova de que elas são más. | É o **único que não é do acordo**: nasceu do medo de um homem cruel (o general). O SNA usa o único monstro feito por gente como o rosto de todas. |
+| 7 | **Espécime nº 1** | Ipupiara | O primeiro ataque da história, 1564. | Ele não atacou. Saiu do mar para olhar. A gravura de 1576 mostra quem estava com a espada. |
+| 8 | **O Inquilino** | Inquilino (criação) | A criação mais perigosa: entra nas casas e substitui alguém. | Foi feito para **vigiar** as famílias que ainda cumpriam o acordo. E as fitas ensinam uma regra que só serve a ele: *"Se a contagem der um a mais, não recomece."* |
 
-O roteiro já escrito de *SNA · Fita 01: O Inquilino* (pasta `sna01-o-inquilino`) vira material do ep. 8.
+**Fim da temporada:** a regra que o SNA mandou o público decorar em todas as fitas tinha uma frase trocada. A T2
+começa com as fitas **de outra pessoa**: alguém de dentro que passa a contar a outra versão — e que também pode
+estar mentindo.
 
 ---
 
-## 6. Shorts e trailers
+## 5. Regras do universo
 
-- **"O Iceberg do Folclore Proibido"**: um nível por Short, terminando no nível 5 ("as que foram criadas").
-- **"A regra da semana"**: 30 s, só a ficha e a regra, voz institucional. São Shorts de "contenção".
-- **Trailer**: os loops das celas parando um por um, cada um no meio de uma frase de lenda diferente.
+- **Cada criatura tem os termos do acordo** (tirados da lenda real). Cumprir os termos protegia — até 1985. Depois
+  da fuga, algumas não respeitam mais acordo nenhum. **O medo da série é esse: as regras antigas pararam de
+  funcionar, e as novas vêm de quem mente.**
+- **O SNA nunca mente de forma descarada.** Ele omite, corta (bipe de censura), escolhe palavras ("ocorrência",
+  "remoção", "reassentamento"). Toda revelação já estava na fita desde o começo, escondida. Reassistir recompensa.
+- **Nenhuma criatura é boazinha.** Elas matam, e matam muito. O horror é saber que **a gente deu o motivo**.
+- **Formato:** fitas institucionais, rolos de rádio, fichas, fotos, câmeras de segurança. Abertura fixa:
+  *"Este material é de distribuição pública. Assista até o fim. E aprenda a regra."*
+- **Todo episódio termina com a regra oficial** (o público decora) — e a T1 mostra, no fim, que nem todas são verdade.
+
+---
+
+## 6. Ideias extras para o universo
+
+- **Os mapas:** cada fita mostra um pedaço do mapa das moradas dos anos 50. Juntando todos, o público vê que cada
+  morada tem uma obra em cima: estrada, represa, garimpo, cidade.
+- **Os "avisos":** antes de cada ataque, sempre houve um aviso (fumo espalhado, rastro em volta da casa, galinha
+  morta na porta). As fitas mencionam os avisos como "sinais de ataque iminente". Não são: são **a última chance
+  de pedir desculpas**.
+- **Os moradores antigos:** em vários episódios aparece gente que nunca foi atacada — ribeirinhos, sertanejos,
+  rezadeiras. As fitas tratam como "sorte". Não é.
+- **O narrador do SNA:** na T1 ele é só uma voz. Na última fita, alguém o chama pelo nome.
 
 ## 7. Cuidados
 
-- **Crianças:** nenhuma vítima criança mostrada (Quibungo, Cabra Cabriola e Papa-Figo ficam fora da T1).
-- **Nenhum nome real** de militar, funcionário ou vítima. O fato real de 14/03/1985 aparece só como notícia de rádio.
-- **Crenças indígenas e afro-brasileiras vivas** não viram espécime.
-- **Detalhes de cada lenda** checados em fonte antes de cada roteiro.
+- Crianças nunca como vítimas mostradas. Nenhum nome real de militar, funcionário ou vítima.
+- A represa e as remoções são **fictícias**, inspiradas na época; nada de acusar obra real de fato inventado.
+- Crenças indígenas e afro-brasileiras vivas não viram "espécime". Os povos indígenas aparecem como quem **cumpria**
+  o acordo, com respeito, nunca como exótico.
+- Detalhes de cada lenda checados em fonte antes de cada roteiro.
+
+## 8. O que muda no que já está pronto
+
+- **Fita 01 (Abrigo 7):** quase nada. As histórias que o Valdir recita viram **os termos do acordo** de cada
+  criatura (ex.: "a gente pede licença, deixa o fumo, não deita de barriga cheia…"), e o SNA, por cima da fita,
+  chama isso de "procedimento de contenção". A revelação do ep. 1 fica plantada aí.
+- **Prompts de imagem e som:** continuam valendo.
