@@ -2,6 +2,8 @@
 Linguagem tirada dos canais de "flagrantes" que mais retêm: gancho com cortes rápidos, passada limpa curta,
 volta/avanço de fita no OSD, câmera lenta, congelar com pancada, UMA marcação por vez (círculo à mão; retângulo só
 nas aberturas de Neverland), zoom lento, clarear com legenda, silêncio antes da revelação, número na tela.
+v2: identidade do episódio (P1/P1b/P3/P9/P10, fichas reais, carimbos P5, VT323), casos C/D/F trocados por
+virais mais fortes (Cork, Kentucky, Manchester), trilha tensa e baixa, aviso final em duas telas.
 Uso: python3 montar.py [--so-audio] [--trecho INI FIM]   saída em $ABRIGO_TMP/Registros01_previa.mp4"""
 import math, os, subprocess, sys, wave
 from multiprocessing import Pool
@@ -18,24 +20,21 @@ TMP = M.TMP; TMP.mkdir(parents=True, exist_ok=True)
 # ---------------------------------------------------------------- medidas (marcações conferidas, % do quadro)
 A = dict(arq="A_hampton.mp4", reg="01-A", cred="Imagens: Historic Royal Palaces")
 B = dict(arq="B_209.mp4", reg="01-B", cred="Imagens: Jimmynut22 (YouTube)", recorte=(0, 4.72, 100, 96.94))
-C = dict(arq="C_caic.mp4", reg="01-C", cred="Imagens: vídeo que circulou nas redes em março de 2017")
-D = dict(arq="D_santafe.mp4", reg="01-D", cred="Imagens: câmera do fórum de Santa Fé, via Santa Fe New Mexican e KRQE")
+VIR = os.environ.get("ABRIGO_VIRAIS", "/tmp/claude-0/abrigo/virais") + "/"
+C = dict(arq=VIR + "V_deerpark_cork.mp4", reg="01-C", cred="Imagens: Deerpark CBS, Cork (2017)")
+D = dict(arq=VIR + "V_kentucky.mp4", reg="01-D", cred="Imagens: morador de Morehead, via Paranormality Magazine")
 E = dict(arq="E_finochietto.mp4", reg="01-E", cred="Imagens: Sanatório Finochietto, via TN", recorte=(0, 0, 100, 80))
-Fn = dict(arq="F_neverland.mp4", reg="01-F", cred="Imagens: CNN / Larry King Live")
+Fn = dict(arq=VIR + "V_manchester.mp4", reg="01-F", cred="Imagens: câmeras do escritório, Manchester (2012)")
 A1, A2, A3 = (49, 27, 23, 36), (48, 29, 24, 43), (54.0, 30.8, 3.4, 6.0)
 B1, B2, B3 = (34.5, 35, 19.5, 51), (37.5, 35.5, 7, 10), (38.4, 37.2, 2.8, 4.4)
-C1 = (57.5, 40, 20, 29)
-D2 = (75.5, 35, 5, 8)
-D1_CH = [(4.60, 86.6, 41.2), (5.00, 86.0, 45.4), (5.81, 84.2, 52.1), (6.00, 82.1, 55.4), (6.41, 82.1, 55.4),
-         (6.81, 78.8, 61.7), (7.21, 78.8, 61.7), (7.41, 76.6, 65.0), (7.61, 74.6, 69.1), (8.01, 74.6, 69.1),
-         (8.21, 73.0, 72.3), (8.61, 72.4, 73.2), (9.01, 71.0, 77.0), (9.21, 69.2, 80.4), (9.61, 69.2, 80.4),
-         (9.81, 67.4, 82.9), (10.01, 65.8, 83.5), (10.21, 65.8, 83.5), (10.61, 63.2, 84.0), (11.01, 60.4, 84.2),
-         (11.41, 57.3, 83.5), (12.21, 51.0, 84.0), (12.81, 48.2, 83.8)]
-D1_KEYS = [(t, x - 1.3, y - 1.7, 2.6, 3.4) for t, x, y in D1_CH]
+# Cork: a placa de piso molhado (parada, voando, o lugar vazio)
+C1, C2, C3 = (33, 72, 6, 21), (27, 70, 12, 18), (30, 69, 11, 25)
+CK = [(82.9, 33, 72, 6, 21), (83.2, 27, 70, 12, 18), (83.5, 22, 75, 14, 17), (83.8, 19, 84, 12, 15)]
+# Kentucky: a figura (de longe, no meio, de perto)
+K0, K12, K21, K26 = (34, 46, 8, 14), (47, 39, 11, 19), (26, 26, 20, 52), (63, 50, 17, 40)
 E1, E2 = (28, 0, 42, 45), (28, 38, 20, 40)
-F1_KEYS = [(285.05, 88, 33, 7, 21), (285.32, 83, 33, 7, 22), (285.59, 78, 32, 8, 23), (285.85, 81, 34, 7, 18)]
-F1 = (83, 33, 7, 22)
-F2A, F2B = (75, 4, 17, 51), (17, 0, 38, 75)
+# Manchester: papel no chão da recepção, a explosão, o cartaz da empresa
+M1, M2, M3 = (50, 62, 14, 12), (20, 15, 45, 70), (84, 40, 15, 23)
 
 
 def fonte(c): return M.F(c["arq"], c.get("recorte"))
@@ -143,51 +142,57 @@ def preto(dur, falas=(), trilha=None, silencio=True, sfx=()):
     return add(Beat(dur, lambda tl, i: np.zeros((H, W, 3), np.uint8), falas, sfx, (), trilha, silencio))
 
 
-def ficha(reg, linhas, falas=(), minimo=0.0, trilha="mesma", lamp=None, carimbo_em=None, extra_sfx=()):
-    n = sum(len(l) for l in linhas); cps = 26; t_tec = n / cps
-    fim_lamp = (lamp[1] + lamp[2] * (lamp[0] - 1) + 0.6) if lamp else 0
-    dur = falas_dur(falas, max(minimo, (0.6 + t_tec + 1.2) if not lamp else fim_lamp))
+def ficha(reg, linhas=(), falas=(), minimo=0.0, trilha="mesma", lamp=None, carimbo_em=None, extra_sfx=()):
+    """a ficha real do pacote no mata-borrão: o texto é datilografado (ou, com lamp, as lamparinas nascem)"""
+    letra = reg[-1]; t_tec = 3.4
+    fim_lamp = (lamp[1] + lamp[2] * (lamp[0] - 1) + 0.8) if lamp else 0
+    dur = falas_dur(falas, max(minimo, (0.6 + t_tec + 1.6) if not lamp else fim_lamp))
     sf = [(0.5, "datilo")] if not lamp else [(lamp[1] + k * lamp[2], "estalo") for k in range(lamp[0])]
     sf += list(extra_sfx)
-    if carimbo_em is not None: sf.append((carimbo_em, "carimbo")); dur = max(dur, carimbo_em + 1.4)
 
     def fn(tl, i):
-        nc = n if lamp else int(max(0, tl - 0.5) * cps)
-        ck = suave((tl - carimbo_em) / 0.18) if carimbo_em is not None else None
-        p = M.ficha_img(reg, linhas, nc, lamp, tl, ck if ck and ck > 0 else None)
-        return M.na_mesa(p, tl)
-    b = add(Beat(dur, fn, falas, sf, (), trilha)); b.n_car = n; return b
+        dig = 1.0 if lamp else (tl - 0.5) / t_tec
+        return M.na_mesa(M.cartao(letra, dig, lamp, tl), tl)
+    b = add(Beat(dur, fn, falas, sf, (), trilha)); b.n_car = int(t_tec * 24); return b
 
 
 def entra(c, t, falas=(), minimo=2.5, liga=True, trilha="mesma"):
-    """da mesa para dentro do monitor (a câmera se aproxima e a tela acende)"""
-    dur = falas_dur(falas, minimo); dz = min(2.2, dur * 0.8)
+    """a moldura P3: o tubo acende e a câmera entra no vidro até o clipe encher o quadro"""
+    dur = falas_dur(falas, minimo); dz = min(2.4, dur * 0.8)
 
     def fn(tl, i):
-        k = suave(tl / dz); tela = tela_de(c, t, "pausa", tl, seed=i)
-        if tl < 0.35: tela = (tela * (tl / 0.35)).astype(np.uint8); tela[SH // 2 - 3:SH // 2 + 3] = 255
-        mon = M.monitor(tela, seed=i)
-        if k >= 0.999: return mon
-        esc = 0.46 + 0.54 * k; cx = 1180 + (960 - 1180) * k; cy = 470 + (540 - 470) * k
-        out = M.MESA.copy(); mw, mh = int(W * esc), int(H * esc)
-        mini = cv2.resize(mon, (mw, mh), interpolation=cv2.INTER_AREA)
-        x0, y0 = int(cx - mw / 2), int(cy - mh / 2)
-        xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + mw), min(H, y0 + mh)
-        out[ya:yb, xa:xb] = mini[ya - y0:yb - y0, xa - x0:xb - x0]; return out
+        tela = tela_de(c, t, "pausa", tl, seed=i)
+        if tl < 0.4: tela = (tela * (tl / 0.4)).astype(np.uint8); tela[SH // 2 - 3:SH // 2 + 3] = 255
+        k = (tl - 0.3) / dz
+        if k >= 1: return M.monitor(tela, seed=i)
+        out = M.p3_zoom(tela, max(0.0, k))
+        if k > 0.85: out = cv2.addWeighted(M.monitor(tela, seed=i), (k - 0.85) / 0.15, out, 1 - (k - 0.85) / 0.15, 0)
+        return out
     return add(Beat(dur, fn, falas, [(0.0, "liga")] if liga else [], (), trilha))
 
 
-def mesa(falas=(), minimo=3.0, tela_fn=None, fichas=0, trilha="mesma", empurra=0.04, luz=None, sfx=()):
+def mesa(falas=(), minimo=3.0, tela_fn=None, fichas=0, trilha="mesma", empurra=0.04, luz=None, sfx=(), cena_nome=None):
+    """P1 (tubo desligado), P1b (ligado, com o clipe no vidro) ou P9 (as seis fichas), com empurrão lento"""
     dur = falas_dur(falas, minimo)
+    nome = cena_nome or ("P9" if fichas else ("P1b" if tela_fn else "P1"))
+    centro = M.centro_tela("P1b")
 
     def fn(tl, i):
-        mon = M.monitor(tela_fn(tl, i), seed=i) if tela_fn else None
-        img = M.mesa_monitor(mon, fichas=fichas)
-        s = 1 + empurra * tl / dur; img = cv2.resize(img, None, fx=s, fy=s)
-        y0, x0 = (img.shape[0] - H) // 2, (img.shape[1] - W) // 2; img = img[y0:y0 + H, x0:x0 + W]
+        img = M.cena(nome, tela_fn(tl, i) if tela_fn else None, 1 + empurra * tl / dur, centro)
         if luz: img = (img * luz(tl, dur)).astype(np.uint8)
         return img
     return add(Beat(dur, fn, falas, sfx, (), trilha))
+
+
+def ronda(c, inicios, falas, fatia_min=1.6):
+    """ronda pelas câmeras: cada trecho em velocidade normal, corte seco entre eles"""
+    dur = falas_dur(falas); fatia = max(fatia_min, dur / len(inicios))
+    dur = max(dur, fatia * len(inicios))
+
+    def fn(tl, i):
+        k = min(len(inicios) - 1, int(tl / fatia)); lt = tl - k * fatia
+        return tela_de(c, inicios[k] + lt, "normal", tl, seed=i)
+    return add(Beat(dur, fn, falas, [(k * fatia, "corte") for k in range(1, len(inicios))], (), "mesma"))
 
 
 def colagem(lista, falas):
@@ -206,44 +211,48 @@ def monitor_tela(beat_fn):
     return lambda tl, i: M.monitor(beat_fn(tl, i), seed=i)
 
 
-def selo(texto_s, dur=2.6, falas=(), sfx_t=0.0):
+def selo(texto_s="REGISTRO 01", dur=2.6, falas=(), sfx_t=0.0):
+    """a abertura do pacote: o carimbo P5 REGISTRO 01 bate no escuro"""
+    fundo = np.zeros((H, W, 3), np.float32); fundo[:] = M.FUNDO_ESCURO
+    final = M.png("Abertura_Registro_01.png")[..., :3]
+
     def fn(tl, i):
-        img = np.zeros((H, W, 3), np.uint8); k = suave((tl - sfx_t) / 0.16)
-        if k <= 0: return img
-        p = np.zeros((300, 1100, 3), np.uint8); cv2.rectangle(p, (10, 10), (1090, 290), M.VERM, 14)
-        M.texto(p, texto_s, (550, 150), 150, cor=M.VERM, f=M.F_SERIF, sombra=False, ancora="mm")
-        esc = 1 + 0.5 * (1 - k); R = cv2.getRotationMatrix2D((550, 150), -6, esc); R[0, 2] += W / 2 - 550; R[1, 2] += H / 2 - 150
-        return cv2.warpAffine(p, R, (W, H))
-    return add(Beat(max(dur, falas_dur(falas)), fn, falas, [(sfx_t, "carimbo")], (), None, True))
+        k = (tl - sfx_t) / 0.16
+        if k >= 1.4: return final.copy()
+        img = M.bate_carimbo(fundo, "P5_REGISTRO_01_transparente.png", min(1.0, k), largura=760)
+        if k > 1: img = cv2.addWeighted(final, (k - 1) / 0.4, img, 1 - (k - 1) / 0.4, 0)
+        return img
+    return add(Beat(max(dur, falas_dur(falas)), fn, falas, [(sfx_t, "carimbo"), (sfx_t, "impacto")], (), None, True))
 
 
 def etiqueta(img, s, k):
     """tarja de número na tela (estilo dos canais de flagrantes)"""
     if k <= 0: return img
-    x, y = 120, 140 + int(30 * (1 - k)); fz = 44
+    x, y = 120, 150 + int(30 * (1 - k)); fz = 60
     ft = M.fonte(M.F_MONO, fz); w = int(ft.getlength(s)) + 50
-    cam = img.copy(); cv2.rectangle(cam, (x, y), (x + w, y + 76), (25, 25, 190), -1)
+    cam = img.copy(); cv2.rectangle(cam, (x, y), (x + w, y + 80), M.VERM, -1)
     img[:] = cv2.addWeighted(cam, 0.9 * k, img, 1 - 0.9 * k, 0)
-    M.texto(img, s, (x + 25, y + 38), fz, ancora="lm", alfa=k); return img
+    M.texto(img, s, (x + 25, y + 40), fz, ancora="lm", alfa=k); return img
 
 
 # ---------------------------------------------------------------- o episódio
 def abertura():
-    cortes = [(A, 19.0, A2, 1.5), (B, 90.215, B2, 1.75), (C, 47.0, C1, 1.5), (D, 7.207, (77.5, 60, 2.6, 3.4), 1.75),
-              (E, 142.8, E2, 1.5), (Fn, 285.318, F1, 1.75)]
+    preto(0.9, trilha=None)                                                       # preto e chiado
+    cortes = [(A, 19.0, A2, 1.5), (B, 90.215, B2, 1.75), (C, 83.3, C2, 1.4), (D, 21.4, K21, 1.2),
+              (E, 142.8, E2, 1.5), (Fn, 257.7, M2, 1.1)]
     for k, (c, t, cx, fa) in enumerate(cortes):
         d = 0.62
         add(Beat(d, (lambda c, t, cx, fa, k: lambda tl, i: M.monitor(
-            tela_de(c, t, "pausa", tl, marca=dict(caixa=cx, fator=fa, t0=0.12, seed=10 + k), seed=i,
+            tela_de(c, t, "pausa", tl, marca=dict(caixa=cx, fator=fa, t0=0.1, seed=10 + k), seed=i,
                     volta=tl < 0.06, sem_osd=True), seed=i))(c, t, cx, fa, k),
-                 sfx=[(0, "corte"), (0.12, "caneta")], trilha="coracao"))
+                 sfx=[(0, "corte"), (0.1, "caneta")], trilha="coracao"))
     preto(1.1)
     selo("REGISTRO 01", 3.0, falas=[(0.9, "ab1")], sfx_t=0.0)
-    mesa([(0.3, "ab2")], trilha="coracao")
-    colagem([(A, 13.5), (B, 20.0), (C, 40.0), (D, 4.5), (E, 139.84), (Fn, 280.0)],
+    mesa([(0.3, "ab2")], trilha="coracao", empurra=0.07)                          # P1, tubo desligado, zoom lento
+    colagem([(A, 13.5), (B, 20.0), (C, 80.0), (D, 12.0), (E, 139.84), (Fn, 248.0)],
             [(0.2, "ab3"), (0.4 + dur_fala("ab3"), "ab4")])
-    ficha("01-?", ["Escala do Abrigo:", "de 1 a 5 lamparinas,", "pelo quanto o registro perturba."],
-          falas=[(0.2, "ab5")], lamp=(5, 2.6, 0.9))
+    TL[-1].sfx += [(0.0, "clique"), (0.0, "liga")]
+    ficha("01-?", falas=[(0.2, "ab5")], lamp=(5, 2.6, 0.9))
     entra(A, 13.5, [(0.2, "ab6")], minimo=3.2, trilha="cordas")
 
 
@@ -280,26 +289,29 @@ def caso1():
 
 
 def retrato(fid):
-    img = cv2.imread(str(Path("/tmp/claude-0/abrigo/ret/catarina.jpg")))
-    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY); g = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
-    sep = np.clip(g * np.array([0.78, 0.92, 1.05]), 0, 255).astype(np.uint8)
-    papel = M.PAPEL.copy(); r = cv2.resize(sep, (400, 403))
-    papel[110:513, 70:470] = r; cv2.rectangle(papel, (64, 104), (476, 519), (60, 60, 70), 3)
-    cv2.rectangle(papel, (200, 88), (260, 130), (150, 150, 160), -1)                       # clipe
-    M.texto(papel, "CATARINA HOWARD", (520, 170), 40, cor=(30, 30, 40), f=M.F_MAQ, sombra=False)
-    for k, s in enumerate(["5ª esposa de Henrique VIII", "presa em Hampton Court", "executada em 1542",
-                           "", "retrato atribuído a", "Hans Holbein (dom. público)"]):
-        M.texto(papel, s, (520, 240 + 46 * k), 28, cor=(40, 40, 50), f=M.F_MAQ, sombra=False)
-    add(Beat(falas_dur([(0.4, fid)]), lambda tl, i: M.na_mesa(papel, tl, ang=1.5), [(0.4, fid)], [], (), "cordas"))
+    img, m = M.retrato()
+
+    def fn(tl, i):
+        out = M.na_mesa(img, tl, ang=1.5, mascara=m)
+        return M.texto(out, "CATARINA HOWARD · RETRATO IMAGINADO", (W // 2, H - 40), 44, ancora="md", cor=(225, 225, 225))
+    add(Beat(falas_dur([(0.4, fid)]), fn, [(0.4, fid)], [], (), "cordas"))
 
 
 def fecha_ficha(reg, linhas, n, intervalo, fid, trilha="mesma", treme=False, t_fala=None):
-    t_ini = 0.6; fim = t_ini + intervalo * (n - 1) + 0.5
+    """as lamparinas nascem uma a uma (seis quadros cada), e depois bate ARQUIVADO"""
+    letra = reg[-1]; t_ini = 0.6; fim = t_ini + intervalo * (n - 1) + 0.5
     tf = t_fala if t_fala is not None else fim
-    b = ficha(reg, linhas + ["", "ESCALA DO ABRIGO:"], falas=[(tf, fid)], lamp=(n, t_ini, intervalo, treme), trilha=trilha)
-    car = b.dur + 0.2
-    ficha(reg, linhas + ["", "ESCALA DO ABRIGO:"], lamp=(n, -10, 0, False), carimbo_em=0.35, minimo=1.8, trilha=trilha)
-    TL[-1].sfx = [(0.35, "carimbo")]
+    lamp = (n, t_ini, intervalo)
+    dur = falas_dur([(tf, fid)], fim + 0.6)
+    sf = [(t_ini + k * intervalo, "estalo") for k in range(n)]
+    add(Beat(dur, lambda tl, i: M.na_mesa(M.cartao(letra, 1, lamp, tl), tl), [(tf, fid)], sf, (), trilha))
+    t_base = dur
+
+    def fn(tl, i):
+        k = suave((tl - 0.35) / 0.12) if tl >= 0.35 else 0
+        tre = 9 * max(0.0, 1 - (tl - 0.35) / 0.25) if tl >= 0.35 else 0
+        return M.na_mesa(M.cartao(letra, 1, lamp, t_base + tl, k), t_base + tl, tremor=tre)
+    add(Beat(1.9, fn, (), [(0.35, "carimbo")], (), trilha))
 
 
 def transicao(fid, c, t, trilha="drone"):
@@ -338,65 +350,45 @@ def caso2():
 
 def caso3():
     f = C
-    ficha("01-C", ["CAIC de Araucária, região", "metropolitana de Curitiba (PR).", "Março de 2017.",
-                   "Fonte: vídeo de celular que", "viralizou nas redes."], falas=[(0.8, "c1")], trilha="caixinha")
-    entra(f, 36.5, [(0.4, "c2")], minimo=3)
-    toca(f, 36.5, 47.5, audio=0.9, silencio=True, trilha=None)                     # passada limpa, som original
-    # a batida três vezes em câmera lenta, som grave e arrastado
-    fita(f, 47.5, 42.9, 0.6, trilha=None, silencio=True)
-    toca(f, 42.9, 43.7, vel=0.25, audio=0.9, audio_grave=True, falas=[(0.3, "c3")], silencio=True, trilha=None)
-    TL[-1].dur = 3.2
-    fita(f, 43.7, 42.9, 0.4, trilha=None, silencio=True)
-    toca(f, 42.9, 43.7, vel=0.25, audio=0.9, audio_grave=True, silencio=True, trilha=None)
-    fita(f, 43.7, 42.9, 0.4, trilha=None, silencio=True)
-    resta = max(3.2, dur_fala("c3") + 0.3 - (3.2 + 0.4 + 3.2 + 0.4))
-    toca(f, 42.9, 43.7, vel=0.25, audio=0.9, audio_grave=True, minimo=resta, silencio=True, trilha=None)
-    toca(f, 45.0, 47.0, vel=0.25, silencio=True, trilha=None)
-    congela(f, 47.0, falas=[(3.6, "c4")], minimo=5, marca=dict(caixa=C1, fator=1.5, t0=0.35), z1=2.17, zt0=1.0,
-            alvo0=C1, alvo1=C1, clarear=1.0, cl_t0=3.0, alvo_cl=C1, trilha="pulso")
-    toca(f, 36.5, 42.0, falas=[(0.2, "c5")], trilha="pulso")
-    congela(f, 42.0, minimo=2.0, pancada=False, silencio=True, trilha=None)
-    toca(f, 36.5, 47.4, audio=0.5, falas=[(0.3, "c6")], trilha=None)
-    congela(f, 47.0, falas=[(0.5, "c7")], minimo=7.5, z1=2.17, zt0=0.2, zd=3.0, alvo0=C1, alvo1=C1, clarear=1.0,
-            cl_t0=0.5, alvo_cl=C1, pancada=False, trilha="pulso",
-            sfx=[(1.0, "batida1"), (3.2, "batida2"), (5.4, "batida3")])
-    congela(f, 47.0, falas=[(1.2, "c8")], minimo=4, marca=dict(caixa=C1, fator=1.5, t0=-1, pulsa=True), z0=2.17,
-            z1=2.17, alvo0=C1, alvo1=C1, pancada=False, silencio=True, trilha=None)
-    fecha_ficha("01-C", ["CAIC, Araucária (PR). 2017."], 3, 0.8, "c9", trilha="pulso")
-    transicao("c10", f, 47.0, trilha="theremin")
+    ficha("01-C", falas=[(0.8, "c1")], trilha="caixinha")
+    entra(f, 60.0, [(0.4, "c2")], minimo=3)
+    toca(f, 60.0, 72.0, falas=[(0.4, "c3"), (1.6 + dur_fala("c3"), "c4")], marca=dict(caixa=C1, fator=1.7, t0=0.4),
+         trilha="vidro")
+    # a espera e a placa: subida que corta seco, silêncio, impacto grave quando ela é arrancada
+    toca(f, 79.7, 86.0, sfx=[(0.0, "sobe"), (3.3, "impacto")], silencio=True, trilha=None)
+    fita(f, 86.0, 82.6, 0.6, trilha=None, silencio=True)
+    toca(f, 82.6, 84.2, vel=0.25, falas=[(0.3, "c5")], segue=dict(chaves=CK, fator=1.6), trilha="drone")
+    congela(f, 83.3, minimo=3.6, marca=dict(caixa=C2, fator=1.5, t0=0.35), z1=2.0, zt0=0.8, alvo0=C2, alvo1=C2,
+            clarear=0.8, cl_t0=1.5, alvo_cl=C2, pancada=False, silencio=True, trilha=None)
+    d6 = dur_fala("c6")
+    b = mesa([(0.3, "c6")], tela_fn=lambda tl, i: tela_de(f, 83.3, "pausa", tl, seed=i), empurra=0.08, trilha="drone")
+    base_fn = b.fn
+    b.fn = lambda tl, i: etiqueta(base_fn(tl, i), "PEGADINHA OU POLTERGEIST?", suave((tl - 0.3 - d6 * 0.2) / 0.3))
+    toca(f, 2.0, 2.0 + dur_fala("c7") + 0.8, falas=[(0.3, "c7")], trilha="caixinha")
+    toca(f, 86.0, 98.0, falas=[(0.3, "c8")], marca=dict(tipo="ret", caixa=C3, t0=0.3 + dur_fala("c8") * 0.55, seed=31),
+         trilha="vidro")
+    congela(f, 83.3, falas=[(1.2, "c9")], minimo=4, marca=dict(caixa=C2, fator=1.5, t0=-1, pulsa=True), z0=2.0,
+            z1=2.0, alvo0=C2, alvo1=C2, clarear=0.8, alvo_cl=C2, pancada=False, silencio=True, trilha=None)
+    fecha_ficha("01-C", [], 3, 0.8, "c10", trilha="caixinha")
+    transicao("c11", f, 86.0, trilha="vento")
 
 
 def caso4():
     f = D
-    ficha("01-D", ["Fórum de Santa Fé, Novo México,", "Estados Unidos. 15 de junho de 2007.",
-                   "Fonte: câmera de segurança do fórum,", "via Santa Fe New Mexican e KRQE."],
-          falas=[(0.8, "d1")], trilha="theremin")
-    entra(f, 3.4, [(0.6, "d2")], minimo=3)
-    toca(f, 3.4, 12.9)                                                            # passada limpa
-    fita(f, 12.9, 4.4)
-    toca(f, 4.4, 12.85, z=1.5, alvo=(48, 41, 39, 43), falas=[(0.2, "d3")],
-         segue=dict(chaves=D1_KEYS, fator=1.75))                                 # o círculo segue a luz
-    pts = [(x, y) for _, x, y in D1_CH]
-    b = congela(f, 12.81, falas=[(0.8, "d4")], minimo=6, z0=1.5, z1=1.5, alvo0=(48, 41, 39, 43), alvo1=(48, 41, 39, 43))
-    # o trajeto é desenhado na própria tela (antes do monitor)
-    def fn(tl, i):
-        fo = fonte(f); tela, jan = M.tela_clipe(fo, 12.81, 1.5, (48, 41, 39, 43))
-        p = np.array([M.para_tela(fo, jan, x * fo.w / 100, y * fo.h / 100) for x, y in pts], np.float32)
-        M.linha_trajeto(tela, p, suave((tl - 0.6) / 3.0))
-        M.osd(tela, f["reg"], f["cred"], "pausa", 12.81, tl)
-        return M.monitor(tela, seed=i)
-    b.fn = lambda tl, i: fn(tl, i); b.sfx.append((0.6, "caneta"))
-    toca(f, 99.0, 100.5, vel=0.25, falas=[(0.3, "d5")], trilha="theremin")
-    TL[-1].fn = (lambda tl, i, d=TL[-1].dur: tela_de(f, min(100.5, 99.0 + tl * 0.25), "lento" if tl < 6 else "pausa", tl,
-                                                     zoom_em(tl, 1.0, 4.0, 0.0, 2.8), D2, seed=i))
-    congela(f, 100.5, minimo=3.5, marca=dict(caixa=D2, fator=1.5, t0=0.35), z0=4.0, z1=4.0, alvo0=D2, alvo1=D2,
-            silencio=True, trilha=None)
-    toca(f, 3.4, 12.9, falas=[(0.2, "d6")], trilha="tique")
-    toca(f, 21.7, 24.6, falas=[(0.3, "d7")], trilha="tique")
-    congela(f, 100.5, falas=[(1.2, "d8")], minimo=4, marca=dict(caixa=D2, fator=1.5, t0=-1, pulsa=True), z0=4.0,
-            z1=4.0, alvo0=D2, alvo1=D2, pancada=False, silencio=True, trilha=None)
-    fecha_ficha("01-D", ["Fórum de Santa Fé, EUA. 2007."], 2, 1.1, "d9", trilha="tique")
-    transicao("d10", f, 12.9, trilha="bip")
+    ficha("01-D", falas=[(0.8, "d1")], trilha="vento")
+    entra(f, 2.0, [(0.4, "d2")], minimo=2.4)
+    congela(f, 2.0, falas=[(0.3, "d3")], minimo=4, marca=dict(caixa=K0, fator=1.7, t0=0.4), z1=1.6, zt0=1.0,
+            alvo0=K0, alvo1=K0, pancada=False, trilha="vento")
+    toca(f, 6.0, 19.6, falas=[(0.3, "d4")], sfx=[(10.4, "sobe")], trilha="vidro")
+    toca(f, 19.6, 24.0, sfx=[(0.75, "impacto")], silencio=True, trilha=None)           # ela chega perto
+    toca(f, 20.4, 23.0, vel=0.4, z=1.25, alvo=K21, clarear=0.6, alvo_cl=K21, falas=[(0.3, "d5")], trilha="drone")
+    mesa([(0.3, "d6")], tela_fn=lambda tl, i: tela_de(f, 21.4, "pausa", tl, seed=i), empurra=0.08, trilha="vento")
+    toca(f, 24.0, 32.5, falas=[(0.3, "d7")], trilha="vento")
+    congela(f, 26.0, falas=[(0.3, "d8")], minimo=3, z1=1.3, zt0=0.5, alvo0=K26, alvo1=K26, pancada=False, trilha="vento")
+    congela(f, 21.4, falas=[(1.2, "d9")], minimo=4, marca=dict(caixa=K21, fator=1.25, t0=-1, pulsa=True), z0=1.25,
+            z1=1.25, alvo0=K21, alvo1=K21, clarear=0.6, alvo_cl=K21, pancada=False, silencio=True, trilha=None)
+    fecha_ficha("01-D", [], 4, 0.7, "d10", trilha="vento")
+    transicao("d11", f, 21.4, trilha="bip")
 
 
 def caso5():
@@ -427,51 +419,51 @@ def caso5():
 
 def caso6():
     f = Fn
-    ficha("01-F", ["Rancho Neverland, Califórnia,", "Estados Unidos. Julho de 2009.",
-                   "Fonte: equipe do programa", "Larry King Live, da CNN."], falas=[(0.8, "f1")], trilha="celesta")
-    entra(f, 276.0, [(0.4, "f2")], minimo=3)
-    toca(f, 276.0, 288.0)                                                         # passada limpa
-    fita(f, 288.0, 282.5, 0.6)
-    toca(f, 282.5, 286.3, falas=[(0.2, "f3")], trilha=None, silencio=True)       # a celesta para
-    fita(f, 286.3, 284.6, 0.5, trilha=None, silencio=True)
-    toca(f, 284.6, 285.318, vel=0.25, segue=dict(chaves=F1_KEYS, fator=1.75), trilha=None, silencio=True)
-    congela(f, 285.318, falas=[(3.8, "f4")], minimo=5, marca=dict(caixa=F1, fator=1.75, t0=-1), z1=2.5, zt0=0.8,
-            alvo0=F1, alvo1=F1, clarear=1.0, cl_t0=3.0, alvo_cl=F1, trilha="vento")
-    d5 = dur_fala("f5")
-    congela(f, 285.318, falas=[(0.3, "f5")], minimo=4, pancada=False, z0=2.5, z1=1.0, zt0=0.0, zd=1.5, alvo0=F1, alvo1=F1,
-            marca=dict(tipo="ret", caixa=F2A, t0=1.6, seed=21, some=1.6 + d5 * 0.5), trilha="vento")
-    b = TL[-1]; base = b.fn
-    def dois(tl, i, base=base, d5=d5):
-        if tl < 1.6 + d5 * 0.5 + 0.3: return base(tl, i)
-        return tela_de(f, 285.318, "pausa", tl, marca=dict(tipo="ret", caixa=F2B, t0=1.6 + d5 * 0.5 + 0.3, seed=22), seed=i)
-    b.fn = dois; b.sfx += [(1.6, "caneta"), (1.9 + d5 * 0.5, "caneta")]
-    toca(f, 286.5, 288.0, vel=0.25, falas=[(3.0, "f6")], minimo=6, trilha="vento")
-    congela(f, 285.318, falas=[(1.2, "f7")], minimo=4, marca=dict(caixa=F1, fator=1.75, t0=-1, pulsa=True), z0=2.5,
-            z1=2.5, alvo0=F1, alvo1=F1, clarear=1.0, alvo_cl=F1, pancada=False, silencio=True, trilha=None)
-    fecha_ficha("01-F", ["Neverland, Califórnia. 2009."], 4, 0.7, "f8", trilha="vento")
+    ficha("01-F", falas=[(0.8, "f1")], trilha="tique")
+    entra(f, 0.5, minimo=2.2)
+    ronda(f, [2.5, 6.0, 21.0, 26.0, 36.5, 41.5, 46.5], [(0.2, "f2")])
+    toca(f, 247.3, 251.0, falas=[(0.3, "f3")], marca=dict(caixa=M1, fator=1.6, t0=1.6), trilha="tique")
+    # "E então…": a fileira de arquivos, o corte para a recepção e os papéis explodindo
+    toca(f, 253.0, 262.0, falas=[(0.2, "f4")], sfx=[(1.2, "sobe"), (4.4, "impacto")], silencio=True, trilha=None)
+    fita(f, 262.0, 257.2, 0.6, trilha=None, silencio=True)
+    toca(f, 257.2, 258.4, vel=0.15, falas=[(0.4, "f5")], marca=dict(tipo="ret", caixa=M2, t0=1.4, seed=41), trilha="drone")
+    mesa([(0.3, "f6")], tela_fn=lambda tl, i: tela_de(f, 257.8, "pausa", tl, seed=i), empurra=0.08, trilha="tique")
+    toca(f, 0.0, 3.4, falas=[(0.3, "f7")], marca=dict(tipo="ret", caixa=M3, t0=0.3 + dur_fala("f7") * 0.3, seed=42),
+         trilha="tique")
+    congela(f, 257.8, falas=[(1.2, "f8")], minimo=4, marca=dict(tipo="ret", caixa=M2, t0=-1, pulsa=True, seed=41),
+            pancada=False, silencio=True, trilha=None)
+    fecha_ficha("01-F", [], 4, 0.7, "f9", trilha="tique")
 
 
 def fecho():
-    tf = lambda tl, i: tela_de(Fn, 287.5, "pausa", tl, seed=i, sem_osd=True)
+    tf = lambda tl, i: tela_de(Fn, 257.8, "pausa", tl, seed=i, sem_osd=True)
     mesa([(0.5, "z1"), (1.4 + dur_fala("z1"), "z2"), (2.2 + dur_fala("z1") + dur_fala("z2"), "z3")], tela_fn=tf,
-         fichas=6, trilha="drone_cordas", empurra=0.06)
-    mesa([(0.3, "z4")], minimo=4.5, tela_fn=tf, fichas=6, luz=lambda tl, d: 1 - suave((tl - 2.8) / 1.2))
-    def selo_vazio(tl, i):
-        img = np.zeros((H, W, 3), np.uint8); k = suave(tl / 0.16)
-        if k > 0:
-            r = int(160 * (1 + 0.4 * (1 - k))); cv2.circle(img, (W // 2, H // 2), r, M.VERM, 14, cv2.LINE_AA)
-            cv2.circle(img, (W // 2, H // 2), r - 26, M.VERM, 5, cv2.LINE_AA)
-        return img
-    add(Beat(2.2, selo_vazio, (), [(0, "carimbo")], (), None, True))
-    preto(3.0)
+         fichas=6, trilha="drone_cordas", empurra=0.05)
+    # o carimbo sobre as seis fichas (P9), e a fala final
+    d4 = falas_dur([(0.3, "z4")], 4.0)
+    def p9(tl, i):
+        img = M.cena("P9", tf(tl, i))
+        return M.bate_carimbo(img.astype(np.float32), "P5_ARQUIVADO_transparente.png",
+                              suave((tl - d4 + 1.4) / 0.14) if tl > d4 - 1.4 else 0, largura=430, cx=952, cy=835, ang=4)
+    add(Beat(d4, p9, [(0.3, "z4")], [(d4 - 1.4, "carimbo")], (), "drone_cordas"))
+    # corte seco para P10 com o clique, 1,5 s de silêncio, preto, o carimbo de moldura vazia
+    add(Beat(1.5, lambda tl, i: M.cena("P10", tf(tl, i)), (), [(0.0, "clique")], (), None, True))
+    preto(1.0)
+    fundo = np.zeros((H, W, 3), np.float32); fundo[:] = M.FUNDO_ESCURO
+    final = M.png("Fecho_Carimbo_Vazio.png")[..., :3]
+    def vazio(tl, i):
+        k = (tl - 0.2) / 0.16
+        if k >= 1.4: return final.copy()
+        img = M.bate_carimbo(fundo, "P5_Vazio_transparente.png", min(1.0, k), largura=760)
+        return cv2.addWeighted(final, (k - 1) / 0.4, img, 1 - (k - 1) / 0.4, 0) if k > 1 else img
+    add(Beat(2.6, vazio, (), [(0.2, "carimbo")], (), None, True))
+    # as duas telas de aviso (modelo SVG do pacote), com a voz lendo
+    d5 = dur_fala("z5"); txt = [x for k, x in __import__("falas").BLOCOS["fecho"] if k == "z5"][0]
+    corte = txt.index("Se você"); t1 = 0.6 + d5 * corte / len(txt)
     def aviso(tl, i):
-        img = np.zeros((H, W, 3), np.uint8); a = suave(tl / 0.8)
-        for k, s in enumerate(["Os trechos usados aqui pertencem a quem os gravou ou publicou,",
-                               "e aparecem para análise e comentário. Se você é dono de algum desses vídeos",
-                               "e não quer que ele apareça, entre em contato pelo e-mail da descrição."]):
-            M.texto(img, s, (W // 2, 470 + 56 * k), 30, cor=(220, 220, 220), f=M.F_MONO, ancora="mm", alfa=a)
-        return img
-    add(Beat(falas_dur([(0.6, "z5")], 8.0), aviso, [(0.6, "z5")], (), (), None, True))
+        n = 0 if tl < t1 else 1; t0 = 0 if n == 0 else t1
+        a = suave((tl - t0) / 0.6); return (M.tela_aviso(n) * a).astype(np.uint8)
+    add(Beat(max(0.6 + d5 + 2.5, t1 + 6.0), aviso, [(0.6, "z5")], (), (), None, True))
 
 
 def montar_tl():
@@ -530,14 +522,10 @@ def montar_audio(total):
     def pos(t, x, tr):
         p = int(t * SR); m = min(len(x), n - p)
         if m > 0: tr[p:p + m] += x[:m]
-    batida = ler_audio("C_caic.mp4", 43.05, 43.6)
     for b in TL:
         for o, fid in b.falas: pos(b.ini + o, fala_wav(fid), voz)
         for o, nome in b.sfx:
             if nome == "datilo": x = S.datilografia(getattr(b, "n_car", 60))
-            elif nome.startswith("batida"):
-                v = {"batida1": 0.6, "batida2": 0.45, "batida3": 0.35}[nome]
-                x = ler_audio("C_caic.mp4", 43.05, 43.6, v, True) * 0.9
             else: x = S.EFEITOS[nome]()
             pos(b.ini + o, x, fx)
         for o, arq, t0, t1, vel, g, grave in b.clip_audio:
@@ -556,12 +544,13 @@ def montar_audio(total):
     for k, a, z in marcas:
         x = S.TRILHAS[k](z - a + 0.6); e = S.env(len(x), 0.6, 0.6); pos(a, x * e, mus)
     # mixagem: trilha abaixa sob a voz e some nos silêncios; chiado de fita sempre baixo, mais alto no silêncio
-    env_v = np.convolve(np.abs(voz), np.ones(4800) / 4800, "same"); duck = 1 - 0.55 * np.clip(env_v / 0.03, 0, 1)
+    # v2: o leito nunca some de vez sob a voz (abaixa 45%); nos silêncios sai a trilha e fica só o chiado da fita
+    env_v = np.convolve(np.abs(voz), np.ones(4800) / 4800, "same"); duck = 1 - 0.45 * np.clip(env_v / 0.03, 0, 1)
     sil_s = np.convolve(sil, np.ones(9600) / 9600, "same")
-    mus *= duck * (1 - sil_s) * 0.55
-    chi = S.chiado(n / SR, 0.010) * (1 + 3.0 * sil_s)
+    mus *= duck * (1 - sil_s) * 0.42
+    chi = S.chiado(n / SR, 0.008) * (1 + 2.5 * sil_s)
     voz = S.norm(voz, 0.85) if np.abs(voz).max() > 0 else voz
-    mix = voz + clip * 0.9 + fx * 0.8 + mus + chi[:n]
+    mix = voz + clip * 0.6 + fx * 0.75 + mus + chi[:n]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     out = TMP / "audio_previa.wav"
     with wave.open(str(out), "wb") as w:

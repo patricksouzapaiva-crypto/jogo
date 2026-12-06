@@ -1,6 +1,8 @@
-"""Motor da prévia dos Registros do Abrigo: monitor de tubo, fichas, lamparinas, carimbo, marcação feita à mão
-(UM círculo, ou um retângulo, por vez, só nos quadros que o roteiro pede), zoom, câmera lenta, congelar, clarear,
-trilha e efeitos sintetizados. As medidas vêm de marcacoes.py (todas em % do quadro do clipe original)."""
+"""Motor da prévia dos Registros do Abrigo (v2, com o pacote de identidade do episódio): o clipe ocupa o quadro
+inteiro com tratamento de tubo (varredura 8%, bordas curvas, vinheta); a mesa é P1/P1b/P9/P10 com o clipe encaixado
+na máscara do vidro; a entrada no monitor é um zoom na moldura P3; as fichas são as 01-A..F reais sobre o mata-borrão
+P2 (lamparinas nascem em seis quadros, depois ARQUIVADO); carimbos P5; OSD em VT323; vermelho #E0261B.
+Marcação feita à mão: UM círculo, ou um retângulo, por vez. Medidas de clipe em % do quadro original."""
 import math, os, subprocess, wave
 from collections import OrderedDict
 from pathlib import Path
@@ -10,11 +12,13 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1920, 1080, 30, 48000
 TMP = Path(os.environ.get("ABRIGO_TMP", "/tmp/claude-0/abrigo/previa"))
 VID = Path(os.environ.get("ABRIGO_VID", "/tmp/claude-0/abrigo/videos"))
+ID = Path(os.environ.get("ABRIGO_ID", "/tmp/claude-0/abrigo/identidade"))
+FD = Path(os.environ.get("ABRIGO_FONTES", "/tmp/claude-0/abrigo/fontes"))
 NARR = TMP / "narracao"
-F_MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf"
-F_MAQ = "/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf"
-F_SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
-VERM = (38, 30, 222)  # BGR
+F_MONO = str(FD / "VT323-Regular.ttf")             # OSD (identidade)
+F_MAQ = str(FD / "SpecialElite-Regular.ttf")       # máquina de escrever das fichas
+F_AVISO = str(FD / "CourierPrime-Regular.ttf")     # aviso final
+VERM = (27, 38, 224)  # #E0261B em BGR
 _fontes = {}
 
 
@@ -36,7 +40,7 @@ def texto(img, s, xy, tam, cor=(235, 235, 235), f=F_MONO, sombra=True, ancora="l
     bx0, by0 = max(0, bx0), max(0, by0); bx1, by1 = min(img.shape[1], bx1), min(img.shape[0], by1)
     if bx1 <= bx0 or by1 <= by0: return img
     reg = Image.fromarray(img[by0:by1, bx0:bx1][..., ::-1].copy()); d = ImageDraw.Draw(reg)
-    if sombra: d.text((x - bx0 + 2, y - by0 + 2), s, font=ft, fill=(0, 0, 0), anchor=ancora)
+    if sombra: d.text((x - bx0 + 3, y - by0 + 3), s, font=ft, fill=(0, 0, 0), anchor=ancora)
     d.text((x - bx0, y - by0), s, font=ft, fill=tuple(int(c) for c in cor[::-1]), anchor=ancora)
     novo = np.asarray(reg)[..., ::-1]
     img[by0:by1, bx0:bx1] = novo if alfa >= 0.99 else (img[by0:by1, bx0:bx1] * (1 - alfa) + novo * alfa).astype(np.uint8)
@@ -83,61 +87,122 @@ def realce(fr, forte=True):
     return (np.clip(out ** (0.7 if forte else 0.85), 0, 1) * 255).astype(np.uint8)
 
 
-# ---------------------------------------------------------------- cenário fixo: sala escura e monitor de tubo
-SX0, SY0, SX1, SY1 = 175, 52, 1745, 1028          # tela do monitor (área de imagem)
-SW, SH = SX1 - SX0, SY1 - SY0
+# ---------------------------------------------------------------- o tubo: o clipe no quadro inteiro
+SX0, SY0, SX1, SY1 = 0, 0, W, H
+SW, SH = W, H
 
 
-def _cenario():
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    bg = np.zeros((H, W, 3), np.float32)
-    bez = np.array([38, 40, 44], np.float32) / 255     # plástico escuro
-    g = 0.75 + 0.35 * (1 - y / H) ** 1.5
-    bg[:] = bez * g[..., None]
-    rng = np.random.default_rng(3); bg += rng.normal(0, 0.012, (H, W, 1)).astype(np.float32)
-    # chanfro em volta da tela
-    m = np.zeros((H, W), np.uint8)
-    cv2.rectangle(m, (SX0 - 26, SY0 - 26), (SX1 + 26, SY1 + 26), 255, -1)
-    m = cv2.GaussianBlur(m, (0, 0), 14).astype(np.float32) / 255
-    bg *= (1 - 0.45 * m)[..., None]
-    bg = np.clip(bg, 0, 1)
-    out = (bg * 255).astype(np.uint8)
-    cv2.circle(out, (1840, 1052), 6, (30, 30, 200), -1, cv2.LINE_AA)     # led
-    cv2.circle(out, (1840, 1052), 14, (20, 20, 90), 2, cv2.LINE_AA)
-    # máscara da tela com cantos arredondados (vidro curvo)
-    tela = np.zeros((SH, SW), np.uint8); r = 70
-    cv2.rectangle(tela, (r, 0), (SW - r, SH), 255, -1); cv2.rectangle(tela, (0, r), (SW, SH - r), 255, -1)
-    for cx, cy in [(r, r), (SW - r, r), (r, SH - r), (SW - r, SH - r)]: cv2.circle(tela, (cx, cy), r, 255, -1, cv2.LINE_AA)
-    tela = tela.astype(np.float32) / 255
-    yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
-    d = ((xx - SW / 2) / (SW / 2)) ** 2 + ((yy - SH / 2) / (SH / 2)) ** 2
-    vin = np.clip(1.0 - 0.32 * d ** 1.6, 0.25, 1)                   # vidro: cantos mais escuros
-    linhas = np.where((yy.astype(int) % 3) == 0, 0.86, 1.0)          # linhas de varredura
-    reflexo = np.clip(0.06 * np.exp(-(((xx - SW * 0.28) / (SW * 0.22)) ** 2 + ((yy - SH * 0.18) / (SH * 0.16)) ** 2)), 0, 1)
-    return out, tela, (vin * linhas).astype(np.float32), reflexo.astype(np.float32)
+def _tubo():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    u, v = (xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)
+    r2 = u * u + v * v; k = 0.035                                   # bordas levemente curvas
+    mx = (u * (1 + k * r2)) * (W / 2) + W / 2; my = (v * (1 + k * r2)) * (H / 2) + H / 2
+    d = r2 / 2
+    vin = np.clip(1.0 - 0.30 * d ** 1.5, 0.3, 1)
+    linhas = np.where((yy.astype(int) % 3) == 0, 0.92, 1.0)          # varredura discreta (8%)
+    fora = ((mx < 0) | (mx > W - 1) | (my < 0) | (my > H - 1)).astype(np.float32)
+    canto = cv2.GaussianBlur(1 - fora, (0, 0), 3)
+    return mx, my, (vin * linhas * canto).astype(np.float32)
 
 
-CEN, TELA_M, TELA_V, TELA_R = _cenario()
+MAPX, MAPY, TUBO_V = _tubo()
 
 
-def monitor(tela_img, ruido=0.02, seed=0):
-    """tela_img: SHxSW BGR → quadro 1920x1080 com o monitor"""
-    t = tela_img.astype(np.float32) / 255 * TELA_V[..., None]
+def monitor(tela_img, ruido=0.018, seed=0):
+    """tela_img: HxW BGR → o mesmo quadro com cara de tubo"""
+    t = cv2.remap(tela_img, MAPX, MAPY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(np.float32)
+    t *= TUBO_V[..., None] / 255
     if ruido:
         rng = np.random.default_rng(seed)
-        t += rng.normal(0, ruido, (SH // 2, SW // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)
-    t += TELA_R[..., None]
-    t = np.clip(t, 0, 1) * TELA_M[..., None]
-    out = CEN.copy().astype(np.float32) / 255
-    reg = out[SY0:SY1, SX0:SX1]; out[SY0:SY1, SX0:SX1] = reg * (1 - TELA_M[..., None]) + t
-    return (np.clip(out, 0, 1) * 255).astype(np.uint8)
+        t += rng.normal(0, ruido, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)
+    return (np.clip(t, 0, 1) * 255).astype(np.uint8)
+
+
+# ---------------------------------------------------------------- cenas do pacote (P1, P1b, P9, P10, P2, P3)
+_CENAS = {}
+ARQ_CENA = {"P1": "P1_Mesa_Mestra_CRT_Desligado.jpg", "P1b": "P1b_Mesa_Mestra_CRT_Ligado.jpg",
+            "P9": "P9_Fechamento_Seis_Fichas.jpg", "P10": "P10_Luminaria_Apagada.jpg",
+            "P2": "P2_Mata_Borrao_Vista_de_Cima.jpg"}
+MASCARA = {"P1": "P1b", "P1b": "P1b", "P9": "P9", "P10": "P10"}
+
+
+def cena_base(nome):
+    if nome not in _CENAS:
+        img = cv2.resize(cv2.imread(str(ID / ARQ_CENA[nome])), (W, H), interpolation=cv2.INTER_AREA)
+        m = bb = None
+        if nome in MASCARA:
+            mk = cv2.imread(str(ID / "mask" / f"{MASCARA[nome]}.png"), 0)
+            mk = cv2.resize(mk, (W, H), interpolation=cv2.INTER_AREA)
+            bb = cv2.boundingRect((mk > 127).astype(np.uint8))
+            m = cv2.GaussianBlur(mk.astype(np.float32) / 255, (0, 0), 1.2)
+        _CENAS[nome] = (img, m, bb)
+    return _CENAS[nome]
+
+
+def _encaixe(conteudo, bw, bh):
+    """o quadro 16:9 dentro do vidro 4:3, com faixas pretas, como um vídeo largo num tubo"""
+    e = min(bw / W, bh / H); cw, ch = max(2, int(W * e)), max(2, int(H * e))
+    out = np.full((bh, bw, 3), 8, np.uint8)
+    out[(bh - ch) // 2:(bh - ch) // 2 + ch, (bw - cw) // 2:(bw - cw) // 2 + cw] = cv2.resize(conteudo, (cw, ch), interpolation=cv2.INTER_AREA)
+    return out
+
+
+def cena(nome, conteudo=None, zoom=1.0, centro=None, brilho=1.0):
+    """a cena com o clipe (HxW) aceso no vidro; zoom digital lento em volta de centro (px)"""
+    img, m, bb = cena_base(nome)
+    out = img.copy()
+    if conteudo is not None and m is not None:
+        x, y, bw, bh = bb
+        tela = _encaixe(conteudo, bw, bh).astype(np.float32)
+        tela = cv2.GaussianBlur(tela, (0, 0), 0.8)
+        tela[::3] *= 0.9
+        tela = tela * 0.93 + np.array([14, 12, 10], np.float32)               # vidro aceso nunca é preto
+        mm = m[y:y + bh, x:x + bw, None]
+        out[y:y + bh, x:x + bw] = np.clip(out[y:y + bh, x:x + bw] * (1 - mm) + tela * mm, 0, 255).astype(np.uint8)
+    if brilho != 1.0: out = np.clip(out.astype(np.float32) * brilho, 0, 255).astype(np.uint8)
+    if zoom != 1.0:
+        cx, cy = centro or (W / 2, H / 2)
+        M = np.float32([[zoom, 0, W / 2 - zoom * cx], [0, zoom, H / 2 - zoom * cy]])
+        M[0, 2] = min(0, max(W - zoom * W, M[0, 2])); M[1, 2] = min(0, max(H - zoom * H, M[1, 2]))
+        out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR)
+    return out
+
+
+def centro_tela(nome):
+    _, _, (x, y, bw, bh) = cena_base(nome); return x + bw / 2, y + bh / 2
+
+
+_P3 = {}
+
+
+def p3_zoom(conteudo, k):
+    """a moldura frontal P3 com o clipe no vidro; k=0 moldura inteira, k=1 o vidro enche o quadro"""
+    if not _P3:
+        _P3["img"] = cv2.imread(str(ID / "P3_Moldura_Frontal_do_CRT.jpg"))
+        mk = cv2.imread(str(ID / "mask" / "P3.png"), 0); _P3["bb"] = bb = cv2.boundingRect((mk > 127).astype(np.uint8))
+        x, y, bw, bh = bb; _P3["m"] = cv2.GaussianBlur(mk.astype(np.float32) / 255, (0, 0), 2)[y:y + bh, x:x + bw, None]
+    img, (x, y, bw, bh), mm = _P3["img"], _P3["bb"], _P3["m"]
+    s0, s1 = W / img.shape[1], W / bw; k = suave(k)
+    s = s0 * (s1 / s0) ** k
+    cx = img.shape[1] / 2 + (x + bw / 2 - img.shape[1] / 2) * k; cy = img.shape[0] / 2 + (y + bh / 2 - img.shape[0] / 2) * k
+    # recorta só o que vai aparecer, para não compor a moldura 4K inteira
+    hw, hh = W / 2 / s + 4, H / 2 / s + 4
+    x0, y0 = int(max(0, cx - hw)), int(max(0, cy - hh)); x1, y1 = int(min(img.shape[1], cx + hw)), int(min(img.shape[0], cy + hh))
+    reg = img[y0:y1, x0:x1].astype(np.float32)
+    tela = _encaixe(conteudo, bw, bh).astype(np.float32); tela[::3] *= 0.92; tela = tela * 0.94 + 10
+    ax0, ay0, ax1, ay1 = max(x, x0), max(y, y0), min(x + bw, x1), min(y + bh, y1)
+    if ax1 > ax0 and ay1 > ay0:
+        t = tela[ay0 - y:ay1 - y, ax0 - x:ax1 - x]; m = mm[ay0 - y:ay1 - y, ax0 - x:ax1 - x]
+        r = reg[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0]; reg[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = r * (1 - m) + t * m
+    M = np.float32([[s, 0, W / 2 - s * (cx - x0)], [0, s, H / 2 - s * (cy - y0)]])
+    return np.clip(cv2.warpAffine(reg, M, (W, H), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
 
 
 # ---------------------------------------------------------------- clipe dentro da tela, com zoom e marcação
 def area_clipe(f):
-    bw, bh = f.base[2], f.base[3]; mw, mh = SW - 120, SH - 150
-    e = min(mw / bw, mh / bh); cw, ch = int(bw * e), int(bh * e)
-    return ((SW - cw) // 2, (SH - ch) // 2 - 10, cw, ch)
+    bw, bh = f.base[2], f.base[3]
+    e = min(SW / bw, SH / bh); cw, ch = int(bw * e), int(bh * e)
+    return ((SW - cw) // 2, (SH - ch) // 2, cw, ch)
 
 
 def janela(f, z, cx, cy):
@@ -220,26 +285,26 @@ def tela_clipe(f, t, z=1.0, alvo=None, clarear=0.0, alvo_clarear=None, tremor=0.
         fr = (fr * (1 - m) + en * m).astype(np.uint8)
     ax, ay, aw, ah = area_clipe(f); x, y, vw, vh = jan
     M = np.float32([[aw / vw, 0, -x * aw / vw], [0, ah / vh, -y * ah / vh]])
-    img = cv2.warpAffine(fr, M, (aw, ah), flags=cv2.INTER_LINEAR if z < 1.6 else cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+    img = cv2.warpAffine(fr, M, (aw, ah), flags=cv2.INTER_CUBIC if z < 2.2 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     tela = np.zeros((SH, SW, 3), np.uint8)
-    if aw < SW * 0.7:   # clipe vertical: fundo borrado e escuro
-        fundo = cv2.resize(cv2.GaussianBlur(cv2.resize(fr, (64, 40)), (0, 0), 3), (SW, SH)) // 4
+    if aw < SW * 0.97:   # clipe vertical ou 4:3: laterais com o próprio clipe borrado e escuro
+        fundo = cv2.resize(cv2.GaussianBlur(cv2.resize(fr, (64, 36)), (0, 0), 3), (SW, SH)) // 3
         tela[:] = fundo
     tela[ay:ay + ah, ax:ax + aw] = img
     return tela, jan
 
 
 def osd(tela, reg, credito, modo, tc, t_beat, clareada=False, extra=None):
-    """letreiros do aparelho: registro, modo (▶ 1x / ▶ 0,25x / ❚❚ / ◀◀ / ▶▶), contador, crédito"""
-    texto(tela, f"REG {reg}", (60, 40), 30)
+    """letreiros do aparelho em VT323: registro, modo (▶ 1x / ▶ 0,25x / ❚❚ / ◀◀ / ▶▶), contador, crédito"""
+    texto(tela, f"REG {reg}", (80, 60), 58)
     pisca = modo == "pausa" and (t_beat * 2) % 1 < 0.5
-    rot = {"normal": "▶ 1x", "lento": "▶ 0,25x", "pausa": "▌▌ PAUSA", "volta": "◀◀", "avanca": "▶▶", "ao vivo": ""}[modo]
-    texto(tela, rot, (SW - 60, 40), 30, ancora="ra", cor=(80, 80, 240) if modo == "pausa" else (235, 235, 235))
+    rot = {"normal": "PLAY ▶", "lento": "0,25x ▶", "pausa": "PAUSA ▌▌", "volta": "◀◀ REW", "avanca": "FF ▶▶", "ao vivo": ""}[modo]
+    texto(tela, rot, (SW - 80, 60), 58, ancora="ra", cor=VERM if modo == "pausa" else (235, 235, 235))
     if not pisca:
-        m, s = divmod(max(0.0, tc), 60); texto(tela, f"{int(m):02d}:{s:05.2f}".replace(".", ","), (SW - 60, SH - 40), 30, ancora="rd")
-    texto(tela, credito, (60, SH - 40), 24, ancora="ld", cor=(210, 210, 210))
-    if clareada: texto(tela, "IMAGEM CLAREADA", (60, SH - 80), 26, ancora="ld", cor=(120, 210, 255))
-    if extra: texto(tela, extra, (SW // 2, SH - 40), 30, ancora="md", cor=(255, 255, 255))
+        m, s = divmod(max(0.0, tc), 60); texto(tela, f"{int(m):02d}:{s:05.2f}".replace(".", ","), (SW - 80, 118), 46, ancora="ra")
+    texto(tela, credito, (80, 118), 36, ancora="la", cor=(215, 215, 215))
+    if clareada: texto(tela, "IMAGEM CLAREADA", (80, 162), 40, ancora="la", cor=(120, 210, 255))
+    if extra: texto(tela, extra, (SW // 2, SH - 60), 50, ancora="md", cor=(255, 255, 255))
     return tela
 
 
@@ -252,117 +317,170 @@ def faixas_rebobina(tela, seed):
     return tela
 
 
-# ---------------------------------------------------------------- mesa, ficha, lamparinas, carimbo
-def _papel(w, h, seed):
-    rng = np.random.default_rng(seed)
-    p = np.zeros((h, w, 3), np.float32); p[:] = np.array([168, 196, 214], np.float32) / 255   # bege (BGR)
-    n = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 18)
-    p *= (1 + 0.05 * n / (n.std() + 1e-6))[..., None]; p += rng.normal(0, 0.018, (h, w, 1)).astype(np.float32)
-    yy, xx = np.mgrid[0:h, 0:w]; d = ((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2
-    p *= (1 - 0.18 * d ** 2)[..., None]
-    return (np.clip(p, 0, 1) * 255).astype(np.uint8)
+# ---------------------------------------------------------------- fichas reais sobre o mata-borrão P2
+CW, CH = 1600, 1000                                  # fichas do pacote (3200x2000) pela metade
+LAMPS = [(x // 2, 1539 // 2, 172 // 2, 242 // 2) for x in (1577, 1889, 2202, 2515, 2827)]
+CARIMBO = (1782 // 2 - 10, 688 // 2 - 10, 1197 // 2 + 20, 369 // 2 + 20)
+_FICHAS = {}
 
 
-def _mesa():
-    rng = np.random.default_rng(7); y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    veio = np.sin(y / 9 + 3 * np.sin(x / 300) + rng.normal(0, 0.2)) * 0.5 + 0.5
-    base = np.stack([0.06 + 0.03 * veio, 0.09 + 0.04 * veio, 0.13 + 0.05 * veio], -1)
-    luz = np.exp(-(((x - W * 0.45) / (W * 0.5)) ** 2 + ((y - H * 0.45) / (H * 0.55)) ** 2))
-    base *= (0.25 + 0.95 * luz)[..., None]
-    return (np.clip(base, 0, 1) * 255).astype(np.uint8)
+def _ler(p, alfa=False):
+    i = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
+    i = cv2.resize(i, (CW, CH), interpolation=cv2.INTER_AREA)
+    if not alfa and i.ndim == 3 and i.shape[2] == 4: i = i[..., :3]
+    return i
 
 
-MESA = _mesa()
-PAPEL = _papel(980, 700, 11)
+def _mascara_cartao():
+    g = cv2.cvtColor(_ler(ID / "P4_Ficha_em_Branco.png"), cv2.COLOR_BGR2GRAY)
+    m = (g > 24).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m); k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    return cv2.GaussianBlur((lab == k).astype(np.float32), (0, 0), 1.0)
 
 
-def ficha_img(reg, linhas, n_car, lamp=None, t_lamp=0.0, carimbo=None, seed=0):
-    """o papel da ficha (980x700). n_car: quantos caracteres das linhas já foram datilografados"""
-    p = PAPEL.copy()
-    texto(p, "ÚLTIMO ABRIGO · ARQUIVO DE REGISTROS", (50, 50), 22, cor=(60, 70, 80), f=F_MAQ, sombra=False)
-    cv2.line(p, (50, 88), (930, 88), (70, 80, 95), 2, cv2.LINE_AA)
-    texto(p, f"REGISTRO {reg}", (50, 115), 64, cor=(30, 30, 150), f=F_MAQ, sombra=False)
-    y, resto = 225, n_car
-    for ln in linhas:
-        if resto <= 0: break
-        s = ln[:resto]; resto -= len(ln)
-        texto(p, s, (50, y), 30, cor=(35, 35, 40), f=F_MAQ, sombra=False); y += 52
-    if lamp is not None: lamparinas(p, lamp[0], lamp[1], lamp[2], t_lamp, lamp[3] if len(lamp) > 3 else False)
-    if carimbo is not None: carimbar(p, carimbo)
-    return p
+def _linhas_texto(alfa):
+    """grupos de linhas datilografadas (y0, y1, x0, x1) na camada de texto"""
+    rows = np.where((alfa > 40).sum(1) > 0)[0]
+    if not len(rows): return []
+    g, s, p = [], rows[0], rows[0]
+    for r in rows[1:]:
+        if r > p + 4: g.append((s, p)); s = r
+        p = r
+    g.append((s, p)); out = []
+    for y0, y1 in g:
+        xs = np.where((alfa[y0:y1 + 1] > 40).sum(0) > 0)[0]; out.append((y0, y1 + 1, xs.min(), xs.max() + 1))
+    return out
 
 
-def lamparinas(p, n_acesas, t_ini, intervalo, t, treme_ultima=False):
-    """5 lamparinas a óleo no rodapé da ficha; acendem uma a uma a partir de t_ini"""
-    for i in range(5):
-        cx, base_y = 140 + i * 175, 640
-        acesa = i < n_acesas and t >= t_ini + i * intervalo
-        cor = (60, 95, 120) if acesa else (120, 125, 128)
-        cv2.ellipse(p, (cx, base_y), (52, 16), 0, 0, 360, cor, -1, cv2.LINE_AA)               # pé
-        cv2.ellipse(p, (cx, base_y - 30), (42, 26), 0, 0, 360, cor, -1, cv2.LINE_AA)          # bojo
-        cv2.rectangle(p, (cx - 10, base_y - 58), (cx + 10, base_y - 46), cor, -1)
-        vidro = np.array([[cx - 22, base_y - 58], [cx - 30, base_y - 100], [cx - 16, base_y - 140],
-                          [cx + 16, base_y - 140], [cx + 30, base_y - 100], [cx + 22, base_y - 58]], np.int32)
-        cv2.polylines(p, [vidro], True, (90, 95, 100) if not acesa else (70, 120, 150), 3, cv2.LINE_AA)
-        if acesa:
-            dt = t - (t_ini + i * intervalo); k = min(1.0, dt / 0.25)
-            fl = 1 + 0.12 * math.sin(t * 23 + i * 2) + 0.08 * math.sin(t * 37 + i)
-            if treme_ultima and i == n_acesas - 1 and dt < 1.2: fl *= 0.5 + 0.5 * abs(math.sin(dt * 18))
-            hh = int(30 * k * fl); ww = int(9 * k * fl)
-            brilho = np.zeros(p.shape[:2], np.float32)
-            cv2.circle(brilho, (cx, base_y - 95), int(60 * k), 1, -1); brilho = cv2.GaussianBlur(brilho, (0, 0), 25)
-            p[:] = np.clip(p + brilho[..., None] * np.array([40, 120, 170]) * 0.5 * k, 0, 255).astype(np.uint8)
-            if hh > 2:
-                cv2.ellipse(p, (cx, base_y - 88), (ww, hh), 0, 0, 360, (40, 140, 245), -1, cv2.LINE_AA)
-                cv2.ellipse(p, (cx, base_y - 82), (max(1, ww // 2), max(1, hh // 2)), 0, 0, 360, (170, 235, 255), -1, cv2.LINE_AA)
+def camada(linhas):
+    """camada de texto nova (para a ficha da Escala): lista de (y_topo_4k, texto, tamanho_4k)"""
+    m = Image.new("L", (3200, 2000), 0); d = ImageDraw.Draw(m)
+    for item in linhas:
+        y, s_, tam = item[:3]; x = item[3] if len(item) > 3 else 226
+        ft = fonte(F_MAQ, tam); d.text((x, y - ft.getbbox("D")[1]), s_, font=ft, fill=255)
+    a = cv2.resize(np.asarray(m), (CW, CH), interpolation=cv2.INTER_AREA)
+    out = np.zeros((CH, CW, 4), np.uint8); out[..., :3] = (18, 23, 26); out[..., 3] = a
+    return out
 
 
-_TINTA = None
+def ficha_dados(letra):
+    if letra in _FICHAS: return _FICHAS[letra]
+    nov = ID / "novas"
+    if letra in "CDF":
+        ini, arq, txt = nov / f"01-{letra}_Inicio.png", nov / f"01-{letra}_Arquivado.png", nov / f"01-{letra}_Apenas_Texto.png"
+    elif letra in "ABE":
+        n = {"A": 4, "B": 5, "E": 5}[letra]
+        ini, arq, txt = ID / f"01-{letra}_Inicio.jpg", ID / f"01-{letra}_Arquivado_{n}_Lamparinas.jpg", ID / f"01-{letra}_Apenas_Texto.png"
+    base = _ler(ID / "P4_Ficha_em_Branco.png")
+    base[CH * 740 // 1000:CH * 915 // 1000, 770:1520] = _ler(ID / "01-A_Inicio.jpg")[CH * 740 // 1000:CH * 915 // 1000, 770:1520]
+    if letra == "?":                                     # a ficha da Escala, na abertura
+        t = camada([(250, "ESCALA DO ABRIGO", 96, 429), (638, "De 1 a 5 lamparinas,", 75),
+                    (708, "pelo quanto o registro perturba.", 75), (1620, "ESCALA DO ABRIGO", 60)])
+        al = t[..., 3:4].astype(np.float32) / 255; inicio = (base * (1 - al) + t[..., :3] * al).astype(np.uint8)
+        arquivado = inicio.copy(); src = _ler(ID / "01-B_Arquivado_5_Lamparinas.jpg")
+        for x, y, w, h in LAMPS: arquivado[y - 12:y + h + 8, x - 14:x + w + 14] = src[y - 12:y + h + 8, x - 14:x + w + 14]
+    else:
+        t = _ler(txt, True); inicio, arquivado = _ler(ini), _ler(arq)
+    _FICHAS[letra] = d = dict(base=base, txt=t, ini=inicio, arq=arquivado, linhas=_linhas_texto(t[..., 3]))
+    return d
 
 
-def carimbar(p, k):
-    """carimbo ARQUIVADO torto; k de 0 a 1 (bate rápido: grande → tamanho final)"""
-    global _TINTA
-    if k <= 0: return
-    if _TINTA is None:
-        rng = np.random.default_rng(5); t = np.zeros((200, 640), np.uint8)
-        cv2.rectangle(t, (8, 8), (632, 192), 255, 12); cv2.rectangle(t, (26, 26), (614, 174), 255, 4)
-        im = Image.fromarray(t); ImageDraw.Draw(im).text((320, 104), "ARQUIVADO", font=fonte(F_SERIF, 118), fill=255, anchor="mm")
-        t = np.asarray(im).astype(np.float32) / 255
-        grao = cv2.GaussianBlur(rng.uniform(0, 1, t.shape).astype(np.float32), (0, 0), 1.5)
-        _TINTA = t * (grao > 0.42) * (0.75 + 0.25 * rng.uniform(0, 1, t.shape))
-    esc = 1 + 0.6 * (1 - suave(k)); ang = -9
-    M = cv2.getRotationMatrix2D((320, 100), ang, esc); M[0, 2] += 560 - 320; M[1, 2] += 330 - 100
-    m = cv2.warpAffine(_TINTA, M, (p.shape[1], p.shape[0])) * min(1, k * 1.5) * 0.85
-    tinta = np.array([40, 30, 170], np.float32)
-    p[:] = (p * (1 - m[..., None]) + tinta * m[..., None]).astype(np.uint8)
+MASC_CARTAO = None
 
 
-def na_mesa(papel, t, ang=-2.0, esc=1.0, dx=0, dy=0, fundo=None, sombra=True):
-    """põe a ficha na mesa com um empurrão lento de câmera"""
-    out = (MESA if fundo is None else fundo).copy()
-    h, w = papel.shape[:2]; s = esc * (1.0 + 0.02 * t)
+def cartao(letra, dig=1.0, lamp=None, t=0.0, carimbo=None):
+    """a ficha (CHxCW): dig = fração datilografada; lamp = (n, t_ini, intervalo); carimbo = 0..1"""
+    d = ficha_dados(letra)
+    if dig >= 1: img = d["ini"].copy()
+    else:
+        img = d["base"].copy(); al = np.zeros((CH, CW), np.float32)
+        tot = sum(x1 - x0 for _, _, x0, x1 in d["linhas"]); falta = dig * tot
+        for y0, y1, x0, x1 in d["linhas"]:
+            w = x1 - x0; v = int(min(w, max(0, falta))); falta -= w
+            if v > 0: al[y0:y1, x0:x0 + v] = d["txt"][y0:y1, x0:x0 + v, 3] / 255.0
+        img = (img * (1 - al[..., None]) + d["txt"][..., :3] * al[..., None]).astype(np.uint8)
+    if lamp:
+        n, t0, it = lamp[:3]
+        for i in range(n):
+            k = (t - (t0 + i * it)) / 0.2                        # a chama nasce em seis quadros
+            if k <= 0: continue
+            k = min(1.0, k) * (0.9 + 0.1 * math.sin(t * 21 + i * 1.7) * math.sin(t * 13 + i))
+            x, y, w, h = LAMPS[i]; sl = (slice(y - 12, y + h + 8), slice(x - 14, x + w + 14))
+            img[sl] = (img[sl] * (1 - k) + d["arq"][sl] * k).astype(np.uint8)
+    if carimbo is not None and carimbo > 0:
+        x, y, w, h = CARIMBO; sl = (slice(y, y + h), slice(x, x + w)); k = min(1.0, carimbo)
+        img[sl] = (img[sl] * (1 - k) + d["arq"][sl] * k).astype(np.uint8)
+    return img
+
+
+def na_mesa(papel, t, ang=-1.2, esc=1.0, dx=0, dy=0, tremor=0.0, mascara=None):
+    """põe a ficha (ou o retrato) no mata-borrão P2, com sombra e um empurrão lento de câmera"""
+    global MASC_CARTAO
+    if mascara is None:
+        if MASC_CARTAO is None: MASC_CARTAO = _mascara_cartao()
+        mascara = MASC_CARTAO
+    out = cena_base("P2")[0].astype(np.float32)
+    h, w = papel.shape[:2]; s = esc * (1.0 + 0.012 * t) * min(1460 / w, 940 / h)
+    if tremor: dx += tremor * math.sin(t * 90); dy += tremor * math.cos(t * 77)
     M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, s); M[0, 2] += W / 2 - w / 2 + dx; M[1, 2] += H / 2 - h / 2 + dy
-    m = cv2.warpAffine(np.ones((h, w), np.float32), M, (W, H))
-    if sombra:
-        sm = cv2.GaussianBlur(np.roll(np.roll(m, 18, 0), 12, 1), (0, 0), 14); out = (out * (1 - 0.6 * sm[..., None])).astype(np.uint8)
-    pw = cv2.warpAffine(papel, M, (W, H))
-    return (out * (1 - m[..., None]) + pw * m[..., None]).astype(np.uint8)
+    m = cv2.warpAffine(mascara, M, (W, H))
+    sm = cv2.GaussianBlur(np.roll(np.roll(m, 22, 0), 14, 1), (0, 0), 16); out *= (1 - 0.65 * sm[..., None])
+    pw = cv2.warpAffine(papel, M, (W, H)).astype(np.float32)
+    luz = np.float32(0.92)
+    return np.clip(out * (1 - m[..., None]) + pw * luz * m[..., None], 0, 255).astype(np.uint8)
 
 
-def mesa_monitor(quadro_monitor, esc=0.46, cx=1180, cy=470, fichas=0, luz=1.0):
-    """plano aberto da mesa: o monitor menor, pilha de fitas e fichas (quadro_monitor = saída de monitor() ou None=desligado)"""
-    out = MESA.copy()
-    if quadro_monitor is None: quadro_monitor = monitor(np.full((SH, SW, 3), 6, np.uint8), ruido=0)
-    mw, mh = int(W * esc), int(H * esc); mini = cv2.resize(quadro_monitor, (mw, mh), interpolation=cv2.INTER_AREA)
-    x0, y0 = cx - mw // 2, cy - mh // 2
-    cv2.rectangle(out, (x0 - 30, y0 - 30), (x0 + mw + 30, y0 + mh + 60), (22, 24, 27), -1)        # gabinete
-    out[y0:y0 + mh, x0:x0 + mw] = mini
-    for i in range(4):   # fitas VHS empilhadas
-        y = 860 - i * 46; cv2.rectangle(out, (180 + i * 6, y), (520 + i * 6, y + 40), (18, 18, 20), -1)
-        cv2.rectangle(out, (230 + i * 6, y + 8), (430 + i * 6, y + 30), (70, 82, 92), -1)
-    for i in range(fichas):  # fichas carimbadas
-        p = PAPEL.copy(); carimbar(p, 1.0); p = cv2.resize(p, (300, 214), interpolation=cv2.INTER_AREA)
-        x, y = 120 + (i % 3) * 40, 180 + i * 70
-        out[y:y + 214, x:x + 300] = p
-    return (out * luz).astype(np.uint8)
+_RET = {}
+
+
+def retrato():
+    if not _RET:
+        i = cv2.imread(str(ID / "P7_Retrato_Imaginado_Catarina_Howard.jpg")); i = cv2.resize(i, (750, 1000), interpolation=cv2.INTER_AREA)
+        g = cv2.cvtColor(i, cv2.COLOR_BGR2GRAY); m = (g > 22).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(m); k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        m = cv2.morphologyEx((lab == k).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        _RET["img"], _RET["m"] = i, cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)
+    return _RET["img"], _RET["m"]
+
+
+# ---------------------------------------------------------------- telas cheias: abertura, carimbos, aviso
+_PNG = {}
+
+
+def png(nome, tam=None):
+    if (nome, tam) not in _PNG:
+        i = cv2.imread(str(ID / nome), cv2.IMREAD_UNCHANGED)
+        _PNG[(nome, tam)] = cv2.resize(i, tam or (W, H), interpolation=cv2.INTER_AREA)
+    return _PNG[(nome, tam)]
+
+
+FUNDO_ESCURO = (10, 11, 11)                          # #0B0B0A
+
+
+def bate_carimbo(fundo, nome_png, k, largura=820, cx=W / 2, cy=H / 2, ang=0.0):
+    """um carimbo P5 (transparente) batendo: grande → tamanho final em k 0..1"""
+    if k <= 0: return fundo
+    st = png(nome_png, (largura, largura // 3)); al = st[..., 3].astype(np.float32) / 255 * min(1, k * 1.6)
+    esc = 1 + 0.55 * (1 - suave(k)); h, w = st.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, esc); M[0, 2] += cx - w / 2; M[1, 2] += cy - h / 2
+    a = cv2.warpAffine(al, M, (W, H))[..., None]; c = cv2.warpAffine(st[..., :3], M, (W, H)).astype(np.float32)
+    return np.clip(fundo * (1 - a) + c * a, 0, 255).astype(np.uint8)
+
+
+AVISO = [["Os trechos usados aqui pertencem", "a quem os gravou ou publicou, e", "aparecem para análise e comentário."],
+         ["Se você é dono de algum desses vídeos", "e não quer que ele apareça, entre em contato",
+          "conosco pelo e-mail que está na descrição."]]
+_AV = {}
+
+
+def tela_aviso(n):
+    """as telas finais do modelo SVG: fundo #0B0B0A, Courier Prime 104 px em 4K, #EDE6D6 a 85%, linhas a cada 150 px
+    começando em y=935 (aqui tudo pela metade, em 1080p)"""
+    if n not in _AV:
+        bg = np.array([11, 11, 10], np.float32); fg = np.array([237, 230, 214], np.float32)
+        cor = tuple(int(c) for c in bg + 0.85 * (fg - bg))
+        im = Image.new("RGB", (W, H), (11, 11, 10)); d = ImageDraw.Draw(im); ft = fonte(F_AVISO, 52)
+        for k, s_ in enumerate(AVISO[n]): d.text((W / 2, 467.5 + 75 * k), s_, font=ft, fill=cor, anchor="ms")
+        _AV[n] = np.asarray(im)[..., ::-1].copy()
+    return _AV[n]

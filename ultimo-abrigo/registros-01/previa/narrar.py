@@ -8,6 +8,11 @@ import numpy as np, requests
 sys.path.insert(0, str(Path(__file__).parent))
 from falas import BLOCOS
 
+# Falas reescritas em blocos já gravados (as transições que citavam os casos trocados) saem num pedido só.
+TODAS = {i: t for v in BLOCOS.values() for i, t in v}
+BLOCOS = dict(BLOCOS, trocas=[(i, TODAS[i]) for i in ("b11", "e12", "z1")],
+              trocas2=[(i, TODAS[i]) for i in ("f6",)])
+
 N = Path(os.environ.get("ABRIGO_TMP", "/tmp/claude-0/abrigo/previa")) / "narracao"; N.mkdir(parents=True, exist_ok=True)
 MODELO = os.environ.get("MODELO", "gemini-3.8-flash-lite-tts")
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent"

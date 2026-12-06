@@ -1,6 +1,7 @@
 """Registros do Abrigo 01 — falas da prévia, tiradas do roteiro do Claude Docs, com os ajustes que a conferência
 dos arquivos pediu (Santa Fé sem "saguão/madrugada", Neverland sem "atravessa a parede", 209 com o vulto depois
-do grito). Cada bloco vira um pedido de voz; cada fala tem um id usado pela montagem."""
+do grito). Na v2, os casos fracos (CAIC, Santa Fé, Neverland) saíram para dar lugar a três vídeos virais mais fortes:
+a escola de Cork, a criatura de Kentucky e o poltergeist de Manchester. Cada bloco vira um pedido de voz; cada fala tem um id usado pela montagem."""
 
 BLOCOS = {
     "abertura": [
@@ -59,48 +60,54 @@ BLOCOS = {
                "naquela noite?"),
         ("b10", "Cinco lamparinas. Por causa desse grito, e por causa de todo mundo que jurou ter dormido naquele "
                 "quarto. Você daria menos?"),
-        ("b11", "O próximo registro não veio de hotel nenhum. Foi gravado com celular, de noite, dentro de uma escola "
-                "pública no Paraná. E quem estava filmando parecia apavorado."),
+        ("b11", "O próximo registro também é de uma câmera de segurança. Só que ela fica dentro de uma escola, às "
+                "três da manhã. E ela pegou alguma coisa se mexendo sozinha."),
     ],
     "caso3": [
-        ("c1", "Março de 2017. É noite em Araucária, colada em Curitiba. O complexo do CAIC, que reúne escola e "
-               "creche, está vazio. Os alunos foram embora há horas."),
-        ("c2", "Quem filma está num corredor de uma antiga unidade de saúde, dentro do complexo."),
-        ("c3", "As luzes começam a piscar. E na parede, a portinha de metal da caixa do hidrante abre… e bate. Com "
-               "força. De novo. E de novo."),
-        ("c4", "Segundo a Gazeta do Povo, o vídeo viralizou numa segunda-feira, 13 de março. E correu o país como o "
-               "fantasma de uma escola de Araucária."),
-        ("c5", "Uma caixa vermelha de hidrante, igual à de qualquer escola do Brasil. Num corredor igual ao que você "
-               "frequentou."),
-        ("c6", "Repara de novo na portinha. Ela não abre uma vez só. Ela abre, bate e volta a abrir, como se alguma "
-               "coisa lá dentro quisesse sair."),
-        ("c7", "Uma porta de metal, pesada, batendo sem parar. E do outro lado do celular, alguém que não parava de "
-               "filmar."),
-        ("c8", "A pergunta que fica: quantas noites aquela caixa já tinha passado batendo antes de alguém resolver "
-               "filmar?"),
-        ("c9", "Três lamparinas. Mas eu sei que, pra quem estudou numa escola igual, essa porta pode valer mais. Qual "
-               "é a sua nota?"),
-        ("c10", "O próximo registro é o mais silencioso desta lista. Não tem grito, não tem porta batendo. Só uma luz "
-                "que não deveria estar ali."),
+        ("c1", "Domingo, primeiro de outubro de 2017. Três da manhã. Uma escola em Cork, no sul da Irlanda, a "
+               "Deerpark. Prédio trancado, alarme ligado, nenhum aluno, nenhum funcionário."),
+        ("c2", "A câmera de segurança olha para um corredor. Armários, uma estante, e no meio do chão, uma placa "
+               "amarela de piso molhado."),
+        ("c3", "Fica de olho na placa."),
+        ("c4", "Durante mais de um minuto, nada acontece. E então…"),
+        ("c5", "A placa é arrancada do lugar. Ela atravessa o corredor deslizando, como se alguém tivesse chutado, "
+               "e sai do quadro. E não tem ninguém ali."),
+        ("c6", "No dia seguinte, a própria escola postou o vídeo, com uma pergunta: pegadinha ou poltergeist? Segundo "
+               "o diretor, foram os sensores de movimento que dispararam naquela madrugada. Foi assim que eles foram "
+               "olhar a gravação."),
+        ("c7", "O vídeo correu a Irlanda e depois o mundo. E aí vieram os céticos. Sites de checagem apontaram sinais "
+               "de que a imagem podia ter sido editada. E lembraram que a escola preparava um evento de Halloween "
+               "naquele mês."),
+        ("c8", "Talvez seja isso. Mas os sensores dispararam. E a placa não está mais no lugar onde estava."),
+        ("c9", "A pergunta que fica: se foi montagem, por que tanta gente que estudou ali jura que aquele corredor "
+               "sempre foi estranho de noite?"),
+        ("c10", "Três lamparinas. Pode ser brincadeira, mas eu não ia querer passar por esse corredor às três da "
+                "manhã. E você, quantas daria?"),
+        ("c11", "O próximo registro não tem corredor nenhum. É uma rua, de noite, nos Estados Unidos. E o que "
+                "aparece nela anda de um jeito que nenhuma pessoa anda."),
     ],
     "caso4": [
-        ("d1", "Junho de 2007. A câmera de segurança do fórum de Santa Fé. Imagem fixa, ninguém por perto, nada se "
-               "mexe."),
-        ("d2", "Até que uma luz aparece."),
-        ("d3", "Ela não anda em linha reta. Flutua, para no ar, muda de direção como se estivesse procurando alguma "
-               "coisa. E depois some."),
-        ("d4", "O vídeo foi divulgado pelo jornal da cidade e se espalhou pelo mundo. Para muita gente, era a prova "
-               "que faltava: um espírito gravado por uma câmera oficial, num prédio do governo, sem ninguém por perto "
-               "para armar nada."),
-        ("d5", "E o que mais incomoda é o jeito como ela se move. Não cai, não sobe, não segue linha nenhuma. Para no "
-               "meio do caminho, como se estivesse olhando em volta."),
-        ("d6", "Agora olha de novo. Devagar."),
-        ("d7", "Ninguém por perto. Só a câmera estava lá para ver essa luz passear."),
-        ("d8", "A pergunta que fica: se ela estava procurando alguma coisa ali, será que encontrou?"),
-        ("d9", "Duas lamparinas. É o mais calmo da lista, e mesmo assim eu não queria estar sozinho ali. E você, "
-               "quantas daria?"),
-        ("d10", "O próximo caso não tem luz flutuando. Tem um vigia de hospital, de carne e osso, atendendo alguém "
-                "que a câmera não mostra."),
+        ("d1", "Julho de 2022. Morehead, uma cidade pequena no estado de Kentucky. Um homem da região posta no "
+               "Facebook a imagem de uma câmera, gravada de noite, perto de casa."),
+        ("d2", "Olha para o meio da rua."),
+        ("d3", "Tem alguma coisa ali. Branca, pálida, sem roupa nenhuma. Agachada, com as pernas dobradas de um jeito "
+               "errado."),
+        ("d4", "E ela anda. Torta. Devagar. Em direção ao carro."),
+        ("d5", "Quando a imagem chega mais perto, dá pra ver melhor. Os braços compridos demais. A cabeça baixa. O "
+               "corpo inteiro torto, como se não soubesse ficar de pé."),
+        ("d6", "A gravação foi compartilhada por páginas de mistério e se espalhou rápido. Nos comentários, muita "
+               "gente lembrou de uma lenda antiga das montanhas americanas: criaturas pálidas, magras, que andam "
+               "abaixadas. Gente que jurou já ter visto uma na beira da estrada."),
+        ("d7", "Os céticos têm a sua resposta. A imagem treme demais para uma câmera fixa, o que sugere que alguém "
+               "filmou a tela com o celular. E aquilo poderia ser uma pessoa com uma roupa colada, fazendo uma "
+               "brincadeira de mau gosto."),
+        ("d8", "Pode ser. Mas até onde eu consegui verificar, ninguém nunca apareceu dizendo: era eu, naquela rua, "
+               "naquela noite."),
+        ("d9", "A pergunta que fica: se era uma pessoa, por que ela não andava como uma?"),
+        ("d10", "Quatro lamparinas. É a imagem desta lista que eu menos queria ver de novo antes de dormir. E pra "
+                "você?"),
+        ("d11", "O próximo caso também tem alguém que a câmera não explica. Só que, dessa vez, quem está na imagem é "
+                "um vigia de hospital. E a pessoa que ele atende… não aparece."),
     ],
     "caso5": [
         ("e1", "Novembro de 2022. Um hospital particular em Buenos Aires. Três da manhã de um sábado."),
@@ -119,29 +126,30 @@ BLOCOS = {
         ("e10", "A pergunta que fica: se ninguém chegou ao hospital naquela madrugada, de quem era o nome que o vigia "
                 "anotou?"),
         ("e11", "Cinco lamparinas. Escreve nos comentários se você concorda, ou se pra você esse é o pior de todos."),
-        ("e12", "O último registro de hoje é o mais visto desta lista. Foi gravado por uma equipe de televisão "
-                "profissional, dentro da casa de um dos homens mais famosos do planeta, poucas semanas depois da "
-                "morte dele."),
+        ("e12", "O último registro de hoje também é de madrugada, num prédio vazio. Só que lá não foi uma câmera. "
+                "Foram várias. E todas viram a mesma coisa acontecer."),
     ],
     "caso6": [
-        ("f1", "Michael Jackson morreu em 25 de junho de 2009. Algumas semanas depois, uma equipe do programa Larry "
-               "King Live, da CNN, entrou em Neverland, o rancho onde ele tinha vivido, para gravar imagens da casa "
-               "vazia."),
-        ("f2", "Câmera profissional. Equipe experiente. Nada de celular tremendo."),
-        ("f3", "Em um dos corredores, lá no fundo, uma sombra aparece. Escura, com forma de gente. E em menos de um "
-               "segundo, desaparece."),
-        ("f4", "O trecho foi parar na internet e virou um fenômeno. Segundo o site canadense The Tyee, ele passou de "
-               "onze milhões de visualizações. Muita gente disse ter reconhecido a silhueta. Muita gente disse que "
-               "era ele."),
-        ("f5", "Muita gente tentou achar alguém da equipe naquele corredor, na hora da sombra. Até onde eu consegui "
-               "verificar, ninguém da equipe veio a público dizer que era a própria sombra. Ela nunca ganhou um nome."),
-        ("f6", "E a casa continua lá. Do mesmo jeito."),
-        ("f7", "A pergunta que fica: se não era ninguém da equipe, quem ainda andava pelos corredores de Neverland?"),
-        ("f8", "Quatro lamparinas. E a sua nota, qual é?"),
+        ("f1", "Madrugada de primeiro de novembro de 2012. Manchester, na Inglaterra. Um prédio comercial na Liverpool "
+               "Road, onde funciona o escritório de uma empresa. Todo mundo já foi para casa."),
+        ("f2", "As câmeras de visão noturna continuam ligadas. Uma em cada sala. Corredores vazios, mesas vazias, "
+               "cadeiras no lugar."),
+        ("f3", "Mas olha o chão da recepção. Tem papel espalhado. E ninguém entrou ali."),
+        ("f4", "E então…"),
+        ("f5", "Os papéis explodem no ar. Voam de cima do balcão, rodopiam, se espalham pela sala inteira. Sem vento, "
+               "sem janela aberta, sem ninguém."),
+        ("f6", "O vídeo foi parar na internet com o nome de poltergeist de Manchester e correu o mundo. Ele é montado com várias câmeras, uma depois da outra, como uma ronda pelo escritório "
+               "vazio."),
+        ("f7", "Os céticos desconfiaram na hora. O escritório era de uma empresa, e as paredes estavam cheias de "
+               "cartazes com a marca dela. Para muita gente, aquilo tinha cara de propaganda. Mas ninguém nunca "
+               "mostrou como os papéis foram jogados."),
+        ("f8", "A pergunta que fica: se foi uma brincadeira, quem ficou escondido a noite inteira naquele "
+               "escritório, esperando a câmera certa?"),
+        ("f9", "Quatro lamparinas. E a sua nota, qual é?"),
     ],
     "fecho": [
-        ("z1", "Uma porta corta-fogo. Um corredor de hotel. Uma caixa de hidrante. Uma luz num fórum. Um vigia "
-               "atendendo ninguém. Uma sombra numa casa sem dono. Tudo isso fica aqui agora, na estante, junto com o "
+        ("z1", "Uma porta corta-fogo. Um corredor de hotel. Uma placa atravessando uma escola vazia. Uma coisa "
+               "pálida numa rua de Kentucky. Um vigia atendendo ninguém. Papéis voando num escritório sem ninguém. Tudo isso fica aqui agora, na estante, junto com o "
                "resto."),
         ("z2", "Agora é com você. Qual desses casos não vai te deixar dormir hoje? Me conta nos comentários. E se "
                "tiver um que você acha que devia estar nessa estante, conta também."),
