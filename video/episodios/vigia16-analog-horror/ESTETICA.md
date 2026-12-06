@@ -83,3 +83,14 @@ Prehistoric Emergence, Magnitoshakhtinskaia, Tales of Two Earths, E.L.B.E.R.R, J
   J1 foto do quarto · J2 foto de família de 1937 ("a vó riscou todo mundo, menos ele") · J3 retrato composto (NÃO RECONHECER) ·
   J4 relance na fita · J5 close do canto do teto.
 - O desenho a caneta (Parte 3) continua valendo como **anexo da testemunha**; a colagem é a **prova**.
+
+## Parte 5: técnica mista (06/12 — a colagem da Parte 4 foi recusada: "não tudo de recorte, misture")
+
+- **Ideia:** o Inquilino não tem corpo; ele **começa pelas roupas penduradas no quarto** e cresce uma noite por vez.
+  Na 3ª noite as mãos alcançam o travesseiro de quem dorme.
+- **Mistura:** foto real (FSA, quarto de 1939, domínio público) + roupas esticadas dentro da própria foto + braços pintados com a
+  textura do casaco e sombra + mãos reais escurecidas + rosto em rastro de exposição longa, sem olhos, com um olho só (pupila vermelha
+  com brilho) + caneta azul/vermelha + folha de contato com lápis dermatográfico + fita VHS.
+- **Na fita:** o quarto aparece vazio; ele só existe **dentro da faixa de tracking** (o defeito é o que mostra).
+- Peças (`mock_inquilino_misto.py`): K1 folha de contato (3 noites, fotograma 6 não revelou), K2 ampliação na ficha
+  ("mãe, pai, eu, Lia + 1"), K3 fita com a faixa, K4 fotograma 5 em tela cheia.
