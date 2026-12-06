@@ -94,3 +94,16 @@ Prehistoric Emergence, Magnitoshakhtinskaia, Tales of Two Earths, E.L.B.E.R.R, J
 - **Na fita:** o quarto aparece vazio; ele só existe **dentro da faixa de tracking** (o defeito é o que mostra).
 - Peças (`mock_inquilino_misto.py`): K1 folha de contato (3 noites, fotograma 6 não revelou), K2 ampliação na ficha
   ("mãe, pai, eu, Lia + 1"), K3 fita com a faixa, K4 fotograma 5 em tela cheia.
+
+## Parte 6 — peças geradas na IA montadas na foto real (v2 do gancho)
+
+As 8 peças do PEDIDO_PARTES_IA.md (Drive, pasta "Inquilino 1939") foram recortadas com rembg (isnet-general-use) e encaixadas na foto FSA do quarto por transformações de semelhança (dois pontos de referência por peça), com alfa firme, sombra de contato e tom rebaixado.
+
+- **P06 camisa listrada** no prego: as mangas crescem a cada noite (escala vertical 0,70 → 0,88 → 1,10 só abaixo dos ombros).
+- **P08 sombra** na parede da direita: fraca na 2ª noite e mais nítida na 3ª.
+- **P03 mãos** saindo dos punhos, deitadas na cama (com achatamento de perspectiva), só na 3ª noite.
+- **P05 pescoço** sai de dentro da gola e sobe até o forro.
+- **P01 rosto** deitado no forro, com o **P02 olho** colado na testa e a pupila vermelha.
+- **P07 boca** e **P04 braço** entram como lampejos de dois quadros dentro do chiado entre as noites.
+
+No gancho v2, a 3ª noite é uma subida lenta de câmera (da cama ao canto do teto), e a faixa de tracking revela mãos, mangas, camisa e rosto, nessa ordem. Scripts: `misto_ia.py` (substitui `noite()`) e `gancho_inquilino_ia.py`. As peças ficam fora do repositório (mídia).
