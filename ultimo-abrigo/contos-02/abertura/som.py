@@ -133,41 +133,58 @@ def melodia(seco, t0, t1, seed, g=0.16, grave=False):
         t += r.choice([1.4, 1.8, 2.2, 2.8, 3.4])
 
 
-def abertura(d=42.2):
+def abertura(d=41.4, TI=10.0, TC=19.4):
     N = int(d * SR); seco = np.zeros(N); amb = np.zeros((N, 2))
     # vale (0-11): grilos, rio, vento
-    vale = np.zeros(N); v_len = 11.6
+    vale = np.zeros(N); v_len = TI + 1.6
     g = grilos(v_len) * 0.10 + rio(v_len) * 0.07 + vento(v_len) * 0.06
     g *= env_ar(len(g), 2.5, 1.0); pos_(vale, g, 0)
     # interior (10.9-20.2): sala, grilos abafados, vela
     i_len = 10.0
     gi = lp(grilos(i_len, 4) * 0.08, 1800) + sala(i_len) * 0.05 + crepitar(i_len) * 0.05
-    gi *= env_ar(len(gi), 0.8, 1.2); pos_(vale, gi, 10.6)
+    gi *= env_ar(len(gi), 0.8, 1.2); pos_(vale, gi, TI - 0.3)
     # chão + livro (20.2-42.2)
     c_len = 22.0
     gc = lp(grilos(c_len, 3) * 0.05, 1500) + sala(c_len) * 0.045 + crepitar(c_len, 2.0) * 0.06
-    gc *= env_ar(len(gc), 1.0, 2.5); pos_(vale, gc, 19.8)
+    gc *= env_ar(len(gc), 1.0, 2.5); pos_(vale, gc, TC - 0.4)
     amb += np.c_[vale, np.roll(vale, 240)]
     # música: pad muito baixo + koto esparso
     pos_(seco, pad(20, [50, 57, 62]) * 0.10, 0.5)
-    pos_(seco, pad(23, [51, 55, 62, 67]) * 0.09, 19.0)
-    melodia(seco, 2.0, 10.0, 3)
-    melodia(seco, 12.5, 19.5, 8, g=0.12)
+    pos_(seco, pad(23, [51, 55, 62, 67]) * 0.09, TC - 1.2)
+    melodia(seco, 2.0, TI - 1.0, 3)
+    melodia(seco, TI + 1.6, TC - 0.7, 8, g=0.12)
     # efeitos
     pos_(seco, rin(392, 6) * 0.10, 1.0)
-    pos_(seco, subida(1.4) * 0.12, 9.6)
-    pos_(seco, rin(587, 5) * 0.07, 10.95)
-    pos_(seco, papel(0.8, 0.10), 20.2 + 5.3)          # dedos na capa
-    pos_(seco, papel(2.6, 0.16), 20.2 + 5.8)          # capa abrindo
-    pos_(seco, baque() * 0.16, 20.2 + 8.85)           # capa assenta
-    pos_(seco, papel(0.6, 0.08), 20.2 + 9.0)
-    pos_(seco, koto(hz(62), 4) * 0.2, 20.2 + 9.2)     # título aparece
-    pos_(seco, koto(hz(69), 4) * 0.14, 20.2 + 9.6)
-    pos_(seco, subida(3.0) * 0.06, 20.2 + 13.8)
-    pos_(seco, rin(294, 7) * 0.12, 20.2 + 16.6)      # a ilustração vira o mundo
-    pos_(seco, koto(hz(74), 4) * 0.16, 20.2 + 16.7)
+    pos_(seco, subida(1.4) * 0.12, TI - 1.3)
+    pos_(seco, rin(587, 5) * 0.07, TI + 0.05)
+    pos_(seco, papel(0.8, 0.10), TC + 5.3)          # dedos na capa
+    pos_(seco, papel(2.6, 0.16), TC + 5.8)          # capa abrindo
+    pos_(seco, baque() * 0.16, TC + 8.85)           # capa assenta
+    pos_(seco, papel(0.6, 0.08), TC + 9.0)
+    pos_(seco, koto(hz(62), 4) * 0.2, TC + 9.2)     # título aparece
+    pos_(seco, koto(hz(69), 4) * 0.14, TC + 9.6)
+    pos_(seco, subida(3.0) * 0.06, TC + 13.8)
+    pos_(seco, rin(294, 7) * 0.12, TC + 16.6)      # a ilustração vira o mundo
+    pos_(seco, koto(hz(74), 4) * 0.16, TC + 16.7)
     st = reverb(seco, 0.32) + amb
     st *= env_ar(N, 0.01, 1.5)[:, None]
+    return st
+
+def transicao(d=17.0):
+    N = int(d * SR); seco = np.zeros(N)
+    base = sala(d) * 0.045 + crepitar(d, 2.0) * 0.06 + lp(grilos(d, 3), 1500) * 0.04
+    pos_(seco, pad(d, [50, 57, 62, 65], 2.5, 3.0) * 0.08, 0)
+    pos_(seco, rin(392, 6) * 0.08, 1.2)             # sai do conto, volta ao livro
+    pos_(seco, papel(0.5, 0.08), 6.6)               # dedos na folha
+    pos_(seco, papel(2.4, 0.15), 6.8)               # a página vira
+    pos_(seco, baque() * 0.10, 9.0)
+    pos_(seco, koto(hz(62), 4) * 0.18, 9.3)          # novo título
+    pos_(seco, koto(hz(69), 4) * 0.12, 9.7)
+    pos_(seco, subida(3.0) * 0.06, 12.4)
+    pos_(seco, rin(294, 7) * 0.11, 15.2)             # a ilustração vira o mundo
+    pos_(seco, koto(hz(74), 4) * 0.14, 15.3)
+    st = reverb(seco, 0.32) + np.c_[base, np.roll(base, 240)]
+    st *= env_ar(N, 0.8, 1.2)[:, None]
     return st
 
 def sala_velas(ep=2, d=27.0):
@@ -186,6 +203,6 @@ def sala_velas(ep=2, d=27.0):
 
 if __name__ == "__main__":
     qual, saida = sys.argv[1], sys.argv[2]
-    x = abertura() if qual == "abertura" else sala_velas(int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+    x = abertura() if qual == "abertura" else transicao() if qual == "transicao" else sala_velas(int(sys.argv[3]) if len(sys.argv) > 3 else 2)
     x = x / max(1e-6, np.abs(x).max()) * 0.5     # pico -6 dB; a mixagem final ajusta
     sf.write(saida, x.astype(np.float32), SR)
