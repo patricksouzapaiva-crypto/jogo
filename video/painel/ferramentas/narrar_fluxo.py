@@ -3,7 +3,7 @@ cai por inatividade (a chamada normal com ~14 min de texto dá 502 depois de ~30
 Uso: python3 narrar_fluxo.py texto.txt saida.wav   — NÃO TESTADO ATÉ O FIM ainda (cota acabou em 09/11)."""
 import json, sys, time, base64, io, wave, requests, numpy as np
 texto = open(sys.argv[1]).read(); saida = sys.argv[2]
-url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:streamGenerateContent?alt=sse"
+url = "https://generativelanguage.googleapis.com/v1beta/models/" + __import__("os").environ.get("MODELO", "gemini-3.8-flash-tts") + ":streamGenerateContent?alt=sse"
 corpo = {"contents": [{"parts": [{"text": texto}]}],
          "generationConfig": {"responseModalities": ["AUDIO"],
                               "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": __import__("os").environ.get("VOZ", "Algenib")}}}}}
