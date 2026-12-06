@@ -1,6 +1,6 @@
 # Registros do Abrigo 01 — descrição do vídeo
 
-> O texto abaixo é colado no fim da descrição do YouTube. Troque `[E-MAIL DE CONTATO]` pelo e-mail de contato do canal antes de publicar.
+> O texto abaixo é colado no fim da descrição do YouTube.
 
 ---
 
@@ -12,7 +12,7 @@
 
 Os trechos usados aqui pertencem a quem os gravou ou publicou, e aparecem para análise e comentário.
 
-Se você é dono de algum desses vídeos e não quer que ele apareça, entre em contato conosco pelo e-mail: [E-MAIL DE CONTATO]
+Se você é dono de algum desses vídeos e não quer que ele apareça, entre em contato conosco pelo e-mail: ultimoabrigoofc@gmail.com
 
 **Créditos dos trechos**
 
