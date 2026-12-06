@@ -77,6 +77,8 @@ def profundidade(nomes):
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "capa": capa(int(sys.argv[1])); sys.exit()
+    if len(sys.argv) > 2 and sys.argv[2] == "prof":
+        profundidade([("E01", f"{P}/E01_paisagem.jpg"), ("E02", f"{P}/E02_interior.jpg")]); sys.exit()
     capa(int(sys.argv[1]) if len(sys.argv) > 1 else 2); aberto(); velas()
     profundidade([("E01", f"{P}/E01_paisagem.jpg"), ("E02", f"{P}/E02_interior.jpg"),
                   ("K00a", f"{B}/k/K00a.png"), ("E06", f"{P}/E06_salao.jpg")])

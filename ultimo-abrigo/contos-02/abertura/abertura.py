@@ -9,7 +9,8 @@ CONTO1 = ("K01", "O Rosto na Xícara")
 
 
 class Paisagem:
-    janela = (1138, 662); lua = (1238, 134)
+    """casa calma, porta de correr aberta; a câmera avança e atravessa a porta."""
+    porta = (950, 640); lua = (1555, 130); lanterna = (173, 706); vela = (948, 690)
     def __init__(s):
         s.tex = ler(f"{HD}/E01.png", f"{P}/E01_paisagem.jpg")
         d = np.load(f"{PR}/prof_E01.npy").astype(np.float32)
@@ -17,13 +18,13 @@ class Paisagem:
         s.dep = cv2.GaussianBlur(s.dep, (0, 0), 3)
         s.nev = [textura_nevoa(1440, 540, 3), textura_nevoa(1440, 540, 9)]
         r = np.random.default_rng(5)
-        s.vaga = np.c_[r.uniform(250, 1750, 26), r.uniform(700, 1040, 26), r.uniform(0, 6.28, 26), r.uniform(0.15, 0.35, 26)]
+        s.vaga = np.c_[r.uniform(150, 1800, 22), r.uniform(760, 1040, 22), r.uniform(0, 6.28, 22), r.uniform(0.2, 0.45, 22)]
     def cam(s, t):
-        u = ease2(seg(t, 0, 10.2))
-        Z = lerp(1.0, 2.05, u)
-        if t > 9.6: Z *= 1 + 2.4 * seg(t, 9.6, 11.2) ** 2.6
-        cx = lerp(960, s.janela[0], ease2(seg(t, 0.5, 10.4))); cy = lerp(560, s.janela[1], ease2(seg(t, 0.5, 10.4)))
-        a = lerp(0.0, 0.5, ease(seg(t, 0, 11)))
+        u = ease2(seg(t, 0, 8.8))
+        Z = lerp(1.0, 1.85, u)
+        if t > 8.0: Z *= 1 + 1.0 * ease(seg(t, 8.0, 10.6)) ** 1.6
+        cx = lerp(960, s.porta[0], ease2(seg(t, 0.3, 9.0))); cy = lerp(545, s.porta[1], ease2(seg(t, 0.3, 9.0)))
+        a = lerp(0.0, 0.42, ease(seg(t, 0, 11)))
         return (cx, cy), Z, a
     def tela(s, p, d, c, Z, a):
         f = c; wx = f[0] + (p[0] - f[0]) * (1 + a * d); wy = f[1] + (p[1] - f[1]) * (1 + a * d)
@@ -34,30 +35,31 @@ class Paisagem:
         fr = fr.astype(np.float32)
         sx = s.tex.shape[1] / W
         d = cv2.remap(s.dep, px * sx, py * sx, cv2.INTER_LINEAR)
-        # névoa no vale, em duas camadas que correm devagar
-        for i, (vel, esc, forca) in enumerate([(9.0, 0.75, 0.30), (-5.0, 1.1, 0.22)]):
+        # névoa baixa atrás da casa e entre as árvores
+        for i, (vel, esc, forca) in enumerate([(7.0, 0.75, 0.26), (-4.0, 1.1, 0.18)]):
             nv = s.nev[i]
             mx = ((px * esc * 0.75 + t * vel) % 1440).astype(np.float32); my = np.clip(py * esc * 0.5, 0, 539).astype(np.float32)
             n = cv2.remap(nv, mx, my, cv2.INTER_LINEAR)
-            banda = np.clip(1 - np.abs(d - 0.28) / 0.22, 0, 1) * np.clip(1 - np.abs(py - 600) / 300, 0, 1)
+            banda = np.clip(1 - np.abs(d - 0.18) / 0.16, 0, 1) * np.clip(1 - np.abs(py - 700) / 320, 0, 1)
             al = (np.clip(n - 0.35, 0, 1) * 1.6) ** 1.3 * banda * forca
             fr = fr * (1 - al[:, :, None]) + np.array([196, 182, 160], np.float32) * al[:, :, None]
-        # lua e janela
         lx, ly, _ = s.tela(s.lua, 0.0, c, Z, a)
-        fr = brilho(fr, lx, ly, 70 * Z, (150, 200, 235), 0.10 + 0.02 * math.sin(t * 0.7))
-        jx, jy, e = s.tela(s.janela, 0.35, c, Z, a)
-        fr = brilho(fr, jx, jy, 34 * e, (60, 150, 255), 0.22 * chama_brilho(t, 4))
-        # vaga-lumes
+        fr = brilho(fr, lx, ly, 80 * Z, (150, 200, 235), 0.09 + 0.02 * math.sin(t * 0.7))
+        cb = chama_brilho(t, 4)
+        vx, vy, e = s.tela(s.vela, 0.45, c, Z, a)
+        fr = brilho(fr, vx, vy, 60 * e, (60, 150, 255), 0.16 * cb)
+        kx, ky, e2 = s.tela(s.lanterna, 0.7, c, Z, a)
+        fr = brilho(fr, kx, ky, 26 * e2, (60, 150, 255), 0.18 * chama_brilho(t, 9))
         for x, y, ph, dd in s.vaga:
             xx = x + 40 * math.sin(t * 0.31 + ph) + 8 * math.sin(t * 1.7 + ph * 2); yy = y + 18 * math.sin(t * 0.43 + ph * 1.3) - 4 * t
-            vx, vy, e = s.tela((xx, yy), dd + 0.4, c, Z, a)
+            gx, gy, e = s.tela((xx, yy), dd + 0.4, c, Z, a)
             b = max(0.0, math.sin(t * 0.9 + ph)) ** 6
-            if b > 0.02: fr = brilho(fr, vx, vy, 3.2 * e, (90, 230, 255), 0.9 * b)
+            if b > 0.02: fr = brilho(fr, gx, gy, 3.0 * e, (90, 230, 255), 0.8 * b)
         return fr
 
 
 class Interior:
-    chama = (963, 595); pavio = (963, 655)
+    chama = (955, 552); pavio = (955, 610); livro = (1291, 826)
     def __init__(s):
         s.tex = ler(f"{HD}/E02.png", f"{P}/E02_interior.jpg")
         d = np.load(f"{PR}/prof_E02.npy").astype(np.float32)
@@ -67,12 +69,12 @@ class Interior:
         s.luz = cv2.GaussianBlur(quente, (0, 0), 40)
         s.luz /= s.luz.max()
         s.chama_spr = cv2.imread(f"{PR}/chama.png", cv2.IMREAD_UNCHANGED)
-        s.poeira = Poeira(70, (650, 300, 1300, 900), 21, (1.0, 2.4))
+        s.poeira = Poeira(70, (600, 250, 1450, 950), 21, (1.0, 2.4))
         s.fim_c = None
     def cam(s, t):
         u = ease2(seg(t, 0, 8.6))
-        Z = lerp(1.0, 1.95, u); a = lerp(0.05, 0.55, u)
-        alvo = (s.chama[0], s.chama[1] + 40)
+        Z = lerp(1.0, 1.7, u); a = lerp(0.05, 0.45, u)
+        alvo = (1060, 660)
         c = (lerp(960, alvo[0], u), lerp(540, alvo[1], u))
         if t > 8.2:
             v = ease(seg(t, 8.2, 9.6)); Z *= 1 + 0.6 * v
@@ -89,7 +91,7 @@ class Interior:
         fr *= (1 + (cb - 1) * 2.2 * lt)[:, :, None]
         dd = 0.35
         px, py, e = s.tela(s.pavio, dd, c, Z, a)
-        fr = desenha_chama(fr, s.chama_spr, px, py, 0.6 * e, t, 7)
+        fr = desenha_chama(fr, s.chama_spr, px, py, 0.66 * e, t, 7)
         fx, fy, _ = s.tela(s.chama, dd, c, Z, a)
         fr = brilho(fr, fx, fy, 60 * e, (70, 160, 255), 0.30 * cb)
         fr = s.poeira.desenha(fr, t, lambda x, y: s.tela((x, y), 0.3, c, Z, a), luz=lt, cor=(120, 190, 255), forca=0.55)
@@ -162,12 +164,12 @@ class Chao:
 
 def render(saida, t0=0.0, t1=None, quadros=None):
     pai, inte, chao = Paisagem(), Interior(), Chao()
-    T_I, T_C = 10.9, 20.2           # início do interior e do chão
+    T_I, T_C = 10.0, 19.4           # início do interior e do chão
     DUR = T_C + 22.0
     # alinha a chama do interior com a do chão no corte
     c3, Z3, _ = chao.cam(0)
     s3 = ((chao.chama[0] - c3[0]) * Z3 + W / 2, (chao.chama[1] - c3[1]) * Z3 + H / 2)
-    Zf = 1.95 * 1.6
+    Zf = 1.7 * 1.6
     inte.fim_c = (inte.chama[0] - (s3[0] - W / 2) / Zf, inte.chama[1] - (s3[1] - H / 2) / Zf)
 
     def quadro(t):
@@ -175,16 +177,14 @@ def render(saida, t0=0.0, t1=None, quadros=None):
         if t < T_I + 0.6:
             fr = pai.quadro(t)
             fr *= ease(seg(t, 0, 2.2))           # abre do preto
-            b = ease(seg(t, 9.9, T_I)) ** 1.5
-            fr = fr * (1 - b * 0.85) + np.array([170, 225, 255], np.float32) * b * 0.85
-            if t >= T_I:
-                fi = inte.quadro(t - T_I); x = ease(seg(t, T_I, T_I + 0.6))
+            b = ease(seg(t, 9.8, T_I + 0.6)) ** 1.5
+            fr = fr * (1 + b * np.array([0.05, 0.18, 0.32], np.float32))
+            if t >= T_I - 0.6:
+                fi = inte.quadro(t - T_I + 0.6); x = ease(seg(t, T_I - 0.6, T_I + 0.6))
                 fr = fr * (1 - x) + fi * x
             quente = 0.2
         elif t < T_C:
-            fr = inte.quadro(t - T_I)
-            b = 1 - ease(seg(t, T_I + 0.6, T_I + 1.8))
-            fr = fr * (1 - b * 0.6) + np.array([170, 225, 255], np.float32) * b * 0.6
+            fr = inte.quadro(t - T_I + 0.6)
             if t > T_C - 1.0:
                 fc, _ = chao.quadro(0.0); x = ease(seg(t, T_C - 1.0, T_C))
                 fr = fr * (1 - x) + fc * x
