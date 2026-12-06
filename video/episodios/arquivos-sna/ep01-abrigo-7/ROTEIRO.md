@@ -1,6 +1,6 @@
 # Arquivos do SNA · Fita 01 — **Abrigo 7** (roteiro 1, 06/12/2026)
 
-~1.900 palavras faladas · **~13 min** · regras de som em `../SOM.md` · imagens em `../PROMPTS_IA.md` (A01–A13 + A14–A16 novas no fim)
+~980 palavras faladas, ditas devagar, + momentos só de som · **~10–11 min** · regras de som em `../SOM.md` · imagens em `../PROMPTS_IA.md` (A01–A13 + A14–A16 novas no fim)
 
 **Elenco de vozes (Gemini; as da amostra aprovada)**
 | Voz | Quem | Voz do Gemini | Como passa pela mídia |
@@ -159,6 +159,36 @@ ele…
 
 **ALARME:** *(mais longe)* Atenção. Nível quatro. Dirigir-se ao ponto de contagem.
 
+**VALDIR:** *(fora do microfone, contando para si)* Uma aberta. Uma.
+Calma. Calma, Valdir. Uma.
+*(no microfone, mais firme)* Nível três, cela vinte. Essa tá escrita. Essa tem livro.
+*(papel, página virando)* "No ano de mil quinhentos e sessenta e quatro, na capitania de São Vicente… saiu do mar
+um monstro marinho… que os índios da terra chamam em sua língua Ipupiara, que quer dizer demônio d'água."
+
+`[SOM no fundo, pelos canos da base, um gemido longo, como de baleia, que vai baixando… e para. O pulso desacelera.]`
+
+**VALDIR:** *(quase rindo, nervoso)* Tá vendo? Quando tá escrito, segura.
+O que não tá escrito… é o que a gente esquece.
+
+`[IMG A16b — corredor do nível três, câmera, duas portas abertas]`
+
+**VALDIR:** Nível três, cela vinte e dois. *(silêncio longo)* Labatut.
+*(baixo)* Esse não tem regra. A velha da fita dele só dizia que ele é grande, que ele tem um olho só, que ele come
+gente, e que ninguém nunca escapou.
+Não tem "não faça isso". Não tem "faça aquilo". É só… medo.
+*(conta mesmo assim, devagar)* Lá na chapada do Apodi tem um bicho… do tamanho de duas casas…
+
+`[SOM a cada frase dele, o zumbido não desacelera: acelera. Muito fundo, quase abaixo do que o microfone pega, um urro longe.]`
+
+**VALDIR:** *(para no meio)* Tá piorando. Tá piorando contando.
+
+**SNA:** *(por cima da fita)* Nota do Serviço. Uma ocorrência sem regra não é contida pela história. É alimentada
+por ela.
+
+`[SOM a trava da cela vinte e dois não se ouve abrindo. Ela já estava aberta. Ela sempre esteve.]`
+
+**VALDIR:** *(contando para si)* Duas. Ou três. Eu não sei mais quantas.
+
 `[IMG A08 — a mão comprida na porta, câmera]`
 
 **SNA:** *(por cima da fita, seco)* O vigia Valdir permaneceu ao microfone por seis horas e onze minutos.
@@ -248,6 +278,7 @@ Se ouvir uma história sendo contada sozinha… não desligue.
 | A14 | M-ARQ | An old reel-to-reel tape inside a clear plastic evidence bag lying on a metal table, a typed paper label with no readable text, hard flash |
 | A15 | — | *(eu faço: cartão preto com a regra)* |
 | A16 | — | *(eu faço: ficha datilografada da próxima fita)* |
+| A16b | M-CFTV | Corredor do nível três no vermelho da emergência, duas portas de aço abertas, o fim do corredor escuro *(sem criatura)* |
 | A17 | M-ARQ | A guard-room swivel chair turned toward an open steel door, a sound mixing desk with its small indicator lights still on, a microphone on a gooseneck stand bent toward the empty chair, darkness beyond the door *(sem criatura)* |
 
 ## Notas de produção
@@ -256,6 +287,8 @@ Se ouvir uma história sendo contada sozinha… não desligue.
   história num microfone**. O medo não é ele morrer: é ele **esquecer**.
 - **Cada erro do Valdir = uma trava abrindo.** O som da trava é sempre o mesmo, sempre baixo, sempre longe. O
   público aprende a contar as travas.
+- **Citação de Gândavo** (ato 3): conferir o texto original de 1576 antes de gravar e usar a grafia da época se ficar bom.
+- **A cela 22 (Labatut) sempre esteve vazia** — ele nunca foi preso (ep. 6). Valdir não sabe disso.
 - **A cela 7 é do Inquilino** — a única criatura sem história de vó (veio "pronta", da Seção de Aproveitamento).
   Planta a virada do ep. 8 sem explicar.
 - **"Recomeça do meio"** no fim do ato 4 quebra a instrução nº 4 (nunca do meio) e é a última coisa que se ouve
