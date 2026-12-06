@@ -4,7 +4,43 @@
 
 ---
 
-(Resumo do episódio e capítulos entram aqui.)
+## Título (escolha um)
+1. 6 gravações de câmera que ninguém conseguiu explicar (recomendado: a capa já pergunta "O QUE É ISSO?")
+2. Registros do Abrigo #1: 6 vídeos paranormais REAIS, quadro por quadro
+3. Milhões juraram que essas 6 gravações eram reais
+
+## Capa
+`publicacao/capa.py` → `/tmp/claude-0/abrigo/capa/capa_registros01.jpg` (1280×720, fora do git). Quadro de Morehead,
+Kentucky (19,2 s), sem a marca d'água, com círculo vermelho: "O QUE É ISSO?" e "6 GRAVAÇÕES REAIS".
+
+## Descrição
+
+Seis gravações. Milhões de pessoas juraram que eram reais.
+
+🕯️ No primeiro Registros do Abrigo, seis vídeos que rodaram o mundo são olhados de perto, quadro por quadro: a figura de casaco comprido que fecha a porta corta-fogo de Hampton Court, o grito do quarto 209, a placa que atravessa sozinha uma escola trancada às três da manhã, a coisa pálida que anda torta numa rua de Kentucky, o vigia de hospital que atende alguém que a câmera não mostra e os papéis que explodem num escritório vazio em Manchester.
+
+Pra cada um: de onde veio, quem filmou, o que contaram depois e o que dizem os céticos. No fim, cada registro recebe de uma a cinco lamparinas na Escala do Abrigo.
+
+💬 Qual desses não vai te deixar dormir hoje? Deixa a sua nota pra cada um nos comentários.
+
+📼 Filmou alguma coisa que não sai da sua cabeça? Manda pra ultimoabrigoofc@gmail.com. Talvez entre na próxima pilha de fitas.
+
+CAPÍTULOS
+00:00 Seis gravações
+00:55 01-A Hampton Court, Inglaterra (2003)
+03:53 01-B Quarto 209, Illinois
+06:04 01-C Escola Deerpark, Irlanda (2017)
+08:12 01-D Morehead, Kentucky (2022)
+10:11 01-E Sanatório Finochietto, Buenos Aires (2022)
+12:17 01-F Escritório em Manchester (2012)
+13:57 Arquivado
+
+🤖 Transparência: a narração deste vídeo é feita com inteligência artificial. As gravações são as originais, com os créditos abaixo.
+
+#paranormal #videosreais #ultimoabrigo
+
+## Tags
+vídeos paranormais reais, gravações reais, câmera de segurança, fantasma real, hampton court skeletor, quarto 209, ghost screaming hotel, deerpark poltergeist, morehead kentucky criatura, finochietto fantasma, manchester poltergeist, último abrigo, registros do abrigo, terror real, mistério
 
 ---
 
