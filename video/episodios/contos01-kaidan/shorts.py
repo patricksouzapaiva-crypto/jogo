@@ -34,8 +34,12 @@ SHORTS = {
         [(None, "k24_hoichi_varanda", 0.5, 1.0, 1.08), ("Um dia me seguiram", "k27_cemiterio_chuva", 0.5, 1.0, 1.08),
          ("O monge escreveu", "k28_sutra_no_corpo", 0.5, 1.0, 1.08), ("As minhas orelhas", "k29_orelhas", 0.5, 1.0, 1.1)],
         "CONTOS DO ABRIGO · KAIDAN"),
+    5: (("AS CABEÇAS", "VOAM À NOITE."),
+        [(None, "k16_monge_montanha", 0.5, 1.0, 1.08), ("Os cinco dormiam", "k18a_corpos_dormindo", 0.5, 1.0, 1.08),
+         ("Lá fora", "k20_cabecas_no_bosque", 0.5, 1.0, 1.1), ("Uma delas", "k21_cabeca_ataca", 0.5, 1.0, 1.12)],
+        "CONTOS DO ABRIGO · KAIDAN"),
 }
-TRILHA_INI = {1: 300, 2: 120, 3: 60, 4: 240}   # o LUGAR de cada conto na trilha só de música (demo v2 aprovada)
+TRILHA_INI = {1: 300, 2: 120, 3: 60, 4: 240, 5: 180}   # o LUGAR de cada conto na trilha só de música (demo v2 aprovada)
 TRILHA = KR / "Kaidan_trilha_DEMO_v2_instrumentos.mp3"   # 04/12: t.wav tinha a voz do Vigia junto
 
 

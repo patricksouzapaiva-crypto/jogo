@@ -39,7 +39,7 @@ Cenas: k31 poço do castelo → k32 Okiku e o prato → k33 névoa do poço → 
 **Gancho na tela:** NUNCA CONTE / O QUE VIU.
 > Se uma mulher bater na sua porta numa noite de neve, não deixe entrar.
 > Naquela noite, eu entrei sozinha na cabana. Soprei no velho, e ele não acordou mais.
-> Você, eu deixei viver. Era tão jovem.
+> Você, eu deixei viver.
 > Só pedi uma coisa: nunca contar o que viu.
 > Um ano depois, eu bati na sua porta. Você abriu. Casou comigo.
 > Dez anos à luz da lamparina… até a noite em que você me contou tudo.
