@@ -75,6 +75,23 @@ def paralaxe(tex, dep, c, Z, a, foco=None):
     return cv2.remap(tex, px * sx, py * sx, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), (px, py)
 
 
+def onde(mapa, p, chute, r=80):
+    """06/12: posição EXATA na tela de um ponto p da imagem, lida do próprio mapa da paralaxe (px, py): o pixel da
+    tela cujo ponto de origem é o mais perto de p. Assim a chama fica colada no pavio pintado, qualquer que seja a
+    profundidade."""
+    px, py = mapa; x0, y0 = int(chute[0]), int(chute[1])
+    xa, xb = max(0, x0 - r), min(W, x0 + r); ya, yb = max(0, y0 - r), min(H, y0 + r)
+    if xa >= xb or ya >= yb: return chute
+    dx = px[ya:yb, xa:xb] - p[0]; dy = py[ya:yb, xa:xb] - p[1]; d2 = dx * dx + dy * dy
+    i = int(np.argmin(d2)); yy, xx = divmod(i, xb - xa)
+    # refina com o gradiente local (subpixel)
+    J = np.array([[px[ya + yy, min(xa + xx + 1, W - 1)] - px[ya + yy, xa + xx], px[min(ya + yy + 1, H - 1), xa + xx] - px[ya + yy, xa + xx]],
+                  [py[ya + yy, min(xa + xx + 1, W - 1)] - py[ya + yy, xa + xx], py[min(ya + yy + 1, H - 1), xa + xx] - py[ya + yy, xa + xx]]])
+    try: dl = np.linalg.solve(J, -np.array([dx.flat[i], dy.flat[i]]))
+    except np.linalg.LinAlgError: dl = np.zeros(2)
+    return (xa + xx + float(np.clip(dl[0], -1, 1)), ya + yy + float(np.clip(dl[1], -1, 1)))
+
+
 # ---------- atmosfera ----------
 def textura_nevoa(w=1440, h=540, seed=3):
     r = np.random.default_rng(seed); acc = np.zeros((h, w), np.float32)

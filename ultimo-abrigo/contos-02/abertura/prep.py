@@ -75,25 +75,54 @@ def profundidade(nomes):
         cv2.imwrite(f"{O}/prof_{n}.png", (np.clip(dep, 0, 1) * 255).astype(np.uint8))
         print("prof", n)
 
-def sem_chama(src, dst, caixa, linha_pavio):
-    """06/12 (usuário: "a chama e a vela se duplicam"): apaga a chama PINTADA (a animada é desenhada por cima, no
-    pavio). caixa = (x0, x1, y0, y1) em coordenadas 1920x1080; linha_pavio = y (1920) abaixo do qual nada é apagado
-    (o pavio e o topo da vela ficam)."""
+def sem_chama(src, dst, caixa, linha_pavio=None):
+    """06/12 (usuário: "a chama e a vela se duplicam" / "a chama aparece torta"): apaga a chama E o pavio PINTADOS
+    (a chama animada traz o próprio pavio e é plantada na cera). caixa = (x0, x1, y0, y1) em 1920x1080.
+    Preenchimento linha a linha (interpola entre a borda esquerda e a direita de cada linha: as tábuas e os
+    caixilhos horizontais continuam) + a textura fina da vizinhança, em vez do borrão do inpaint."""
     a = cv2.imread(src); s = a.shape[1] / 1920
-    x0, x1, y0, y1 = [int(v * s) for v in caixa]; yp = int(linha_pavio * s)
-    cr = a[y0:y1, x0:x1].astype(np.float32)
-    m = ((cr.mean(2) > 165) | ((cr[:, :, 2] > 175) & (cr[:, :, 2] - cr[:, :, 0] > 70))).astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)   # só a chama (maior pedaço)
-    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
-    m[yp - y0:] = 0
+    x0, x1, y0, y1 = [int(v * s) for v in caixa]
+    cr = a[y0:y1, x0:x1].astype(np.float32); L = cr.mean(2)
+    m = ((L > 165) | ((cr[:, :, 2] > 175) & (cr[:, :, 2] - cr[:, :, 0] > 70))).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
+    # o topo da cera: abaixo da chama, primeira linha clara e larga na coluna do pavio
+    ys, xs = np.nonzero(m); xc = int(np.median(xs)); fundo = ys.max()
+    topo = next(y for y in range(fundo + 3, m.shape[0]) if (L[y, max(0, xc - 25):xc + 25] > 150).mean() > 0.6)
+    # o pavio: escuro, na coluna do meio, entre a chama e a cera
+    pav = np.zeros_like(m); faixa = slice(max(0, xc - int(9 * s)), xc + int(9 * s))
+    pav[ys.min():topo - 1, faixa] = (L[ys.min():topo - 1, faixa] < 110)
+    m = cv2.morphologyEx(m | pav, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    m[topo - 1:] = 0
     m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(4 * s), int(4 * s))))
-    M = np.zeros(a.shape[:2], np.uint8); M[y0:y1, x0:x1] = m * 255
-    cv2.imwrite(dst, cv2.inpaint(a, M, int(6 * s), cv2.INPAINT_TELEA)); print("ok", dst)
+    out = cr.copy(); R = int(5 * s)                 # amostra as bordas FORA do halo laranja da chama
+    fria = cr.copy(); quente = (cr[:, :, 2] - cr[:, :, 0]) > 25
+    for y in range(m.shape[0]):
+        xx = np.nonzero(m[y])[0]
+        if not len(xx): continue
+        a0, b0 = xx.min(), xx.max()
+        def borda(x, passo):
+            for k in range(60):
+                xk = int(np.clip(x + passo * k, 0, m.shape[1] - 1))
+                if not quente[y, xk] or k == 59:
+                    seg_ = cr[y, max(0, xk - R // 2 * (passo < 0)):xk + 1 + R // 2 * (passo > 0)] if passo > 0 else cr[y, max(0, xk - R):xk + 1]
+                    return seg_.reshape(-1, 3).mean(0) if len(seg_) else cr[y, xk]
+        ce, cd = borda(a0 - 2, -1), borda(b0 + 2, +1)
+        u = (np.arange(a0, b0 + 1) - a0) / max(1, b0 - a0)
+        base = ce[None] * (1 - u[:, None]) + cd[None] * u[:, None]
+        viz = cr[y, min(m.shape[1] - 1, b0 + 30):min(m.shape[1], b0 + 31 + (b0 - a0))]
+        if len(viz) == b0 - a0 + 1:
+            base = base + (viz - cv2.GaussianBlur(viz[None], (0, 0), 6)[0]) * 0.7
+        out[y, a0:b0 + 1] = np.where(m[y, a0:b0 + 1, None] > 0, base, cr[y, a0:b0 + 1])
+    out = np.where(m[:, :, None] > 0, cv2.GaussianBlur(out, (0, 0), 1.2), out)
+    a[y0:y1, x0:x1] = np.clip(out, 0, 255).astype(np.uint8)
+    # costura suave
+    mm = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2)
+    cv2.imwrite(dst, a); print("ok", dst, "topo da cera (1920):", round((y0 + topo) / s, 1), "pavio x:", round((x0 + xc) / s, 1))
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "semchama":
-        sem_chama(f"{B}/hd/E02.png", f"{B}/hd/E02_semchama.png", (905, 1005, 470, 640), 627); sys.exit()
+        sem_chama(f"{B}/hd/E02.png", f"{B}/hd/E02_semchama.png", (905, 1005, 470, 660)); sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == "capa": capa(int(sys.argv[1])); sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == "prof":
         profundidade([("E01", f"{P}/E01_paisagem.jpg"), ("E02", f"{P}/E02_interior.jpg")]); sys.exit()

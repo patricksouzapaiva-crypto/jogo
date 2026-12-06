@@ -15,7 +15,21 @@ class Paisagem:
         s.tex = ler(f"{HD}/E01.png", f"{P}/E01_paisagem.jpg")
         d = np.load(f"{PR}/prof_E01.npy").astype(np.float32)
         s.dep = cv2.resize(d, (s.tex.shape[1], s.tex.shape[0]), interpolation=cv2.INTER_LINEAR)
+        # 06/12 (usuário: "a casa corta a parte esquerda da parede enquanto dá zoom"): o salto de profundidade
+        # entre a parede da frente e o fundo da sala rasgava a borda; profundidade bem suavizada = deformação macia
         s.dep = cv2.GaussianBlur(s.dep, (0, 0), 3)
+        # a casa inteira (telhado, paredes, varanda e o fundo da sala) vira UM bloco rígido: dentro dele a
+        # profundidade é constante (linhas retas continuam retas); a transição fica toda do lado de fora,
+        # nas árvores e no jardim, onde a deformação não aparece.
+        k = s.tex.shape[1] / 1920
+        casa = np.array([(225, 372), (940, 104), (1685, 372), (1585, 392), (1585, 915), (335, 915), (335, 392)], np.float32) * k
+        Mh = np.zeros(s.dep.shape, np.uint8); cv2.fillPoly(Mh, [casa.astype(np.int32)], 1)
+        dcasa = float(np.median(s.dep[Mh > 0]))
+        dm = np.where(Mh > 0, dcasa, s.dep).astype(np.float32)
+        dm = cv2.GaussianBlur(dm, (0, 0), 22 * k)
+        dentro = cv2.erode(Mh, np.ones((int(9 * k), int(9 * k)), np.uint8)).astype(np.float32)
+        dentro = cv2.GaussianBlur(dentro, (0, 0), 3 * k)
+        s.dep_n = dm * (1 - dentro) + dcasa * dentro
         s.nev = [textura_nevoa(1440, 540, 3), textura_nevoa(1440, 540, 9)]
         r = np.random.default_rng(5)
         s.vaga = np.c_[r.uniform(150, 1800, 22), r.uniform(760, 1040, 22), r.uniform(0, 6.28, 22), r.uniform(0.2, 0.45, 22)]
@@ -24,14 +38,14 @@ class Paisagem:
         Z = lerp(1.0, 1.85, u)
         if t > 8.0: Z *= 1 + 1.0 * ease(seg(t, 8.0, 10.6)) ** 1.6
         cx = lerp(960, s.porta[0], ease2(seg(t, 0.3, 9.0))); cy = lerp(545, s.porta[1], ease2(seg(t, 0.3, 9.0)))
-        a = lerp(0.0, 0.42, ease(seg(t, 0, 11)))
+        a = lerp(0.0, 0.34, ease(seg(t, 0, 6))) * (1 - 0.45 * ease(seg(t, 6, 10.5)))
         return (cx, cy), Z, a
     def tela(s, p, d, c, Z, a):
         f = c; wx = f[0] + (p[0] - f[0]) * (1 + a * d); wy = f[1] + (p[1] - f[1]) * (1 + a * d)
         return (wx - c[0]) * Z + W / 2, (wy - c[1]) * Z + H / 2, Z * (1 + a * d)
     def quadro(s, t):
         c, Z, a = s.cam(t)
-        fr, (px, py) = paralaxe(s.tex, s.dep, c, Z, a)
+        fr, (px, py) = paralaxe(s.tex, s.dep_n, c, Z, a)
         fr = fr.astype(np.float32)
         sx = s.tex.shape[1] / W
         d = cv2.remap(s.dep, px * sx, py * sx, cv2.INTER_LINEAR)
@@ -59,7 +73,7 @@ class Paisagem:
 
 
 class Interior:
-    chama = (953, 545); pavio = (953, 603); livro = (1291, 826)
+    chama = (956, 560); pavio = (956, 637); livro = (1291, 826)   # pavio = topo da cera (prep semchama)
     def __init__(s):
         s.tex = ler(f"{HD}/E02_semchama.png", f"{P}/E02_interior.jpg")   # a chama pintada foi apagada (prep semchama)
         d = np.load(f"{PR}/prof_E02.npy").astype(np.float32)
@@ -85,14 +99,15 @@ class Interior:
         return (wx - c[0]) * Z + W / 2, (wy - c[1]) * Z + H / 2, Z * (1 + a * d)
     def quadro(s, t):
         c, Z, a = s.cam(t)
-        fr, _ = paralaxe(s.tex, s.dep, c, Z, a); fr = fr.astype(np.float32)
+        fr, mapa = paralaxe(s.tex, s.dep, c, Z, a); fr = fr.astype(np.float32)
         cb = chama_brilho(t, 7)
         lt = placa((s.luz * 255).astype(np.uint8), c, Z).astype(np.float32) / 255
         fr *= (1 + (cb - 1) * 2.2 * lt)[:, :, None]
-        dd = 0.35
+        dd = 0.59                                  # profundidade real do pavio no mapa (era 0.35: a chama escorregava)
         px, py, e = s.tela(s.pavio, dd, c, Z, a)
+        px, py = onde(mapa, s.pavio, (px, py))     # colada no pavio pintado
         fr = desenha_chama(fr, s.chama_spr, px, py, 0.72 * e, t, 7)
-        fx, fy, _ = s.tela(s.chama, dd, c, Z, a)
+        fx, fy = px, py - (s.pavio[1] - s.chama[1]) * e
         fr = brilho(fr, fx, fy, 60 * e, (70, 160, 255), 0.30 * cb)
         fr = s.poeira.desenha(fr, t, lambda x, y: s.tela((x, y), 0.3, c, Z, a), luz=lt, cor=(120, 190, 255), forca=0.55)
         return fr
@@ -103,9 +118,9 @@ def desenha_chama(fr, spr, px, py, esc, t, seed):
     h, w = spr.shape[:2]
     n1 = ruido1(t * 3.1, seed); n2 = ruido1(t * 7.3, seed + 3); sw = ruido1(t * 1.9, seed + 9)
     sy = esc * (1 + 0.09 * n1 + 0.04 * n2); sx = esc * (1 - 0.05 * n1)
-    # base do pavio no sprite ~ (80, 232)
+    # a base do pavio do sprite (80, 248) fica plantada em (px, py); o balanço inclina a partir dela
     M = np.float32([[sx, -0.10 * sw * sy, 0], [0, sy, 0]])
-    M[0, 2] = px - (80 * sx - 0.10 * sw * sy * 232); M[1, 2] = py - 232 * sy
+    M[0, 2] = px - (80 * sx - 0.10 * sw * sy * 248); M[1, 2] = py - 248 * sy
     out = cv2.warpAffine(spr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     al = out[:, :, 3:4].astype(np.float32) / 255
     cor = out[:, :, :3].astype(np.float32) * (1.05 + 0.05 * n2)
@@ -177,7 +192,7 @@ def render(saida, t0=0.0, t1=None, quadros=None):
     #    (semelhança por 2 pontos: pavio e livro), as duas imagens deformando-se ao mesmo tempo, sem fantasma.
     # 2) sala -> chão: a câmera entra na chama; o brilho dela cobre a tela, e o chão nasce de dentro da luz.
     pA = [(947, 666), (947, 719)]           # E01 (1920): pavio, tampo da mesinha
-    pB = [inte.pavio, (956, 770)]           # E02
+    pB = [(953, 603), (956, 770)]           # E02
 
     def proj(cena, p, t, dd):
         c, Z, a = cena.cam(t); x, y, _ = cena.tela(p, dd, c, Z, a); return np.array([x, y])
@@ -211,7 +226,7 @@ def render(saida, t0=0.0, t1=None, quadros=None):
     def casamento():
         if "M" not in _m:
             a1, a2 = proj(pai, pA[0], T_I, 0.45), proj(pai, pA[1], T_I, 0.45)
-            b1, b2 = proj(inte, pB[0], 0.6, 0.35), proj(inte, pB[1], 0.6, 0.35)
+            b1, b2 = proj(inte, pB[0], 0.6, 0.59), proj(inte, pB[1], 0.6, 0.59)
             _m["M"] = cv2.invertAffineTransform(semelhanca(a1, a2, b1, b2)); _m["c"] = a1
         return _m["M"], _m["c"]
 
@@ -253,7 +268,7 @@ def render(saida, t0=0.0, t1=None, quadros=None):
             tl = t - T_I + 0.6
             fr = inte.quadro(tl)
             g = ease(seg(t, T_C - 1.1, T_C))
-            c, Z, a = inte.cam(tl); fx, fy, _ = inte.tela(inte.chama, 0.35, c, Z, a)
+            c, Z, a = inte.cam(tl); fx, fy, _ = inte.tela(inte.chama, 0.59, c, Z, a)
             fr = luz_da_chama(fr, fx, fy, g); quente = 0.35
         else:
             fr, q = chao.quadro(t - T_C); quente = 0.35 * q
