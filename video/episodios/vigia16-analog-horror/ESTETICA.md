@@ -70,3 +70,16 @@ Prehistoric Emergence, Magnitoshakhtinskaia, Tales of Two Earths, E.L.B.E.R.R, J
 - **Como aparece:** só em objeto — desenho a caneta da testemunha (anexo da ficha), desenho infantil ("Minha família e o moço"), e de relance em 1 quadro da fita (o quadro anterior é igual, sem ele).
 - Peças de teste geradas por `mock_inquilino.py` (desenho 100% em código, sem IA): I1 caderno, I2 ficha, I3a/I3b quadro antes/relance, I4 guia de contagem, I5 lição infantil.
 - Fontes usadas (Google Fonts, OFL/Apache): Reenie Beanie, Caveat, Special Elite — baixar para a pasta indicada no 1º argumento.
+
+## Parte 4: o Inquilino em colagem de fotos reais (06/12, pedido: "mais sinistro e errado, cortes de fotos")
+
+- **Fonte:** fotos da Farm Security Administration / OWI (1935–45), Library of Congress — domínio público (governo dos EUA).
+  Baixar em 1024 px trocando `_150px.jpg` por `v.jpg` nos links de `tile.loc.gov`. Rostos de família sempre riscados.
+- **O corpo é montado com pedaços dos moradores:** tronco de camisa (com uma mão a mais segurando o cabo), pernas de macacão,
+  braços de pele esticada com junta a mais, mãos reais esticadas 2,5x, **boca de sorriso colada na barriga**, pescoço de pele em tira,
+  rosto deitado de lado com os dois olhos cobertos por papel riscado e **um olho só na testa com pupila vermelha**.
+- **Regra nova do bestiário:** "A entidade não possui rosto próprio. Usa o de quem mora na casa." (retrato composto do SNA).
+- Peças (`mock_inquilino_colagem.py`, uso: `python3 mock_inquilino_colagem.py <dir v_*.jpg> <dir fontes> <saida> <dir a01.png>`):
+  J1 foto do quarto · J2 foto de família de 1937 ("a vó riscou todo mundo, menos ele") · J3 retrato composto (NÃO RECONHECER) ·
+  J4 relance na fita · J5 close do canto do teto.
+- O desenho a caneta (Parte 3) continua valendo como **anexo da testemunha**; a colagem é a **prova**.
