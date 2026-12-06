@@ -88,7 +88,7 @@ BLOCOS = {
     ],
     "caso4": [
         ("d1", "Julho de 2022. Morehead, uma cidade pequena no estado de Kentucky. Um homem da região posta no "
-               "Facebook a imagem de uma câmera, gravada de noite, perto de casa."),
+               "Facebook a imagem de uma câmera de segurança, gravada de noite, na frente de uma cabana."),
         ("d2", "Olha para o meio da rua."),
         ("d3", "Tem alguma coisa ali. Branca, pálida, sem roupa nenhuma. Agachada, com as pernas dobradas de um jeito "
                "errado."),
@@ -138,7 +138,8 @@ BLOCOS = {
         ("f4", "E então…"),
         ("f5", "Os papéis explodem no ar. Voam de cima do balcão, rodopiam, se espalham pela sala inteira. Sem vento, "
                "sem janela aberta, sem ninguém."),
-        ("f6", "O vídeo foi parar na internet com o nome de poltergeist de Manchester e correu o mundo. Ele é montado com várias câmeras, uma depois da outra, como uma ronda pelo escritório "
+        ("f6", "O vídeo foi parar na internet com o nome de poltergeist de Manchester e passou de milhões de "
+               "visualizações. Ele é montado com várias câmeras, uma depois da outra, como uma ronda pelo escritório "
                "vazio."),
         ("f7", "Os céticos desconfiaram na hora. O escritório era de uma empresa, e as paredes estavam cheias de "
                "cartazes com a marca dela. Para muita gente, aquilo tinha cara de propaganda. Mas ninguém nunca "

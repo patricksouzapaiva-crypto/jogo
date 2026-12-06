@@ -22,7 +22,7 @@ NOVAS = {
                               (1160, ["FONTE: Câmera de segurança,", "postada pela própria escola."])]),
     "D": dict(lamp=4, blocos=[(638, ["LOCAL: Morehead, Kentucky,", "Estados Unidos."]),
                               (898, ["DATA: Julho de 2022."]),
-                              (1160, ["FONTE: Câmera de segurança,", "postada no Facebook por um morador."])]),
+                              (1160, ["FONTE: Câmera de segurança,", "postada no Facebook por um homem da região."])]),
     "F": dict(lamp=4, blocos=[(638, ["LOCAL: Castlefield House,", "Liverpool Road, Manchester."]),
                               (898, ["DATA: 1º de novembro de 2012."]),
                               (1160, ["FONTE: Câmeras de segurança", "do escritório (vídeo de 2012)."])]),
@@ -42,7 +42,8 @@ def camada_texto(letra, blocos):
         for k, s in enumerate(linhas):
             y = topo + k * PASSO - ft.getbbox("D")[1]           # o topo das maiúsculas cai onde caía no original
             d.text((X0, y), s, font=ft, fill=255)
-            assert X0 + ft.getlength(s) < 1740, s                # não pode invadir a área do carimbo
+            lim = 1740 if y < 1100 else 2900                     # na altura do carimbo não pode invadir a área dele
+            assert X0 + ft.getlength(s) < lim, s
     a = np.maximum(a, np.asarray(m))
     out = np.zeros_like(orig); out[..., :3] = TINTA[::-1]; out[..., 3] = a
     return out
