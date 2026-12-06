@@ -33,7 +33,7 @@ def sopro():
 
 
 # 06/12 (2ª revisão, usuário: "não lembra em nada o tema japonês, tem que adaptar aos instrumentos japoneses e
-# estilo japonês"): agora é música japonesa de verdade.
+# estilo japonês"): agora é música japonesa de verdade. APROVADA (06/12: "Agora sim excelente") — manter este estilo.
 #   SHŌ (órgão de boca do gagaku): a cama harmônica, em cachos (aitake) que respiram em ondas de 8–12 s — o som mais
 #        "japonês antigo" que existe; em miyako (ré–mi♭–sol–lá) na parte tensa, em yo (ré–mi–lá–si) no descanso;
 #   KOTO gravado (VCSL, dan tranh, família do koto) com oshide (a mão aperta a corda e a nota sobe), trêmulo e o
