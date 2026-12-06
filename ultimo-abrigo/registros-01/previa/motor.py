@@ -120,7 +120,7 @@ def _cenario():
 CEN, TELA_M, TELA_V, TELA_R = _cenario()
 
 
-def monitor(tela_img, ruido=0.035, seed=0):
+def monitor(tela_img, ruido=0.02, seed=0):
     """tela_img: SHxSW BGR → quadro 1920x1080 com o monitor"""
     t = tela_img.astype(np.float32) / 255 * TELA_V[..., None]
     if ruido:

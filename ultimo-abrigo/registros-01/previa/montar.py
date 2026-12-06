@@ -498,7 +498,7 @@ def render_parte(args):
     k, i0, i1, saida = args
     montar_tl()
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "4500k", "-maxrate", "6M", "-bufsize", "12M",
                           "-pix_fmt", "yuv420p", saida], stdin=subprocess.PIPE)
     for i in range(i0, i1):
         p.stdin.write(np.ascontiguousarray(quadro(i)).tobytes())
