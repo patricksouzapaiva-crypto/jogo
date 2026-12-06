@@ -67,14 +67,19 @@ def a(b, frase, n=1, ant=0.25):
 PLANOS = []      # (inicio, fn(tl, f, t, dur), corte_seco)
 
 
-def plano(t0, fn, corte=False): PLANOS.append((t0, fn, corte))
+FITA = set()        # t0 dos planos com cara de gravação (caseiro, armadilha, cctv, susto): só neles entra chiado
 
 
-def foto(t0, nome, ling="caseiro", z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, data="JUN 18 1996", escuro=1.0, corte=False, treme=1.2):
+def plano(t0, fn, corte=False, fita=False):
+    PLANOS.append((t0, fn, corte))
+    if fita: FITA.add(t0)
+
+
+def foto(t0, nome, ling="filme", z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, data="JUN 18 1996", escuro=1.0, corte=False, treme=1.2):
     def fn(tl, f, t, d):
         im = T.camera(img(nome), tl / max(d, 4), z[0], z[1], c0, c1, treme=treme, t=t) * escuro
         return acabar(im, ling, f, t, tl, data)
-    plano(t0, fn, corte)
+    plano(t0, fn, corte, ling in ('caseiro', 'tc', 'cctv'))
 
 
 def acabar(im, ling, f, t, tl, data="JUN 18 1996"):
@@ -82,9 +87,9 @@ def acabar(im, ling, f, t, tl, data="JUN 18 1996"):
     if ling == "tc": return T.trailcam(im, f, t, "verde", 0.4, f"10/14/1996 03:{12 + int(tl) // 60:02d}:{int(tl) % 60:02d}")
     if ling == "cctv": return T.cctv(im, f, t, "NIDS  CAM 4   03/11/1997")
     if ling == "mudo": return T.mudo(im, f, t, 0.8)
-    if ling == "noite": return T.grao(T.vhs(T.vinheta(im * np.float32([1.1, 0.95, 0.8]) * 0.7, 0.7), f, t, 0.5), f, 0.05)
-    if ling == "filme": return T.grao(T.vinheta(im * np.float32([0.92, 0.98, 1.05]), 0.45), f, 0.035)
-    return T.grao(T.vhs(im, f, t, 0.6), f, 0.04)
+    if ling == "noite": return T.vinheta(im * np.float32([1.05, 0.97, 0.88]) * 0.75, 0.6)      # noite limpa, sem fita
+    if ling == "filme": return T.vinheta(im * np.float32([0.95, 0.99, 1.03]), 0.4)
+    return T.vinheta(im, 0.3)                                       # trechos reais: a imagem deles, sem fita por cima
 
 
 class Clipe:
@@ -112,7 +117,7 @@ def clipe(t0, arq, ini=0.0, vel=0.8, ling="vhs", credito=None, z=(1.0, 1.06), es
         im = acabar(im, ling, f, t, tl)
         if credito: T.texto(im, credito, 40, H - 90 if ling != "caseiro" else 130, 0.75, (0.85, 0.85, 0.85), 1)
         return im
-    plano(t0, fn)
+    plano(t0, fn, fita=ling in ('caseiro', 'tc', 'cctv'))
 
 
 def maquina(t0, linhas, cor=(215, 215, 215), corte=True):
@@ -122,11 +127,11 @@ def maquina(t0, linhas, cor=(215, 215, 215), corte=True):
         for k, s in enumerate(linhas):
             p = (tl - acum) / max(0.6, len(s) * 0.045); acum += len(s) * 0.045 + 0.35
             if p > 0: im = im + P3.maquina(s, p, y0 + 90 * k)
-        return T.grao(im, f, 0.03)
+        return im
     plano(t0, fn, corte)
 
 
-def preto(t0, corte=True): plano(t0, lambda tl, f, t, d: T.grao(np.zeros((H, W, 3), np.float32), f, 0.025), corte)
+def preto(t0, corte=True): plano(t0, lambda tl, f, t, d: np.zeros((H, W, 3), np.float32), corte)
 
 
 SUSTOS = []      # tempos absolutos de flash (o som usa)
@@ -135,12 +140,12 @@ SUSTOS = []      # tempos absolutos de flash (o som usa)
 def susto(t0, t_flash, nome, c=(0.5, 0.5), z=1.0, hora="03:12:06", ang=0.0, dur=0.42, anda=(0, 0), nivel=0.42):
     """escuro longo empurrando → flash ~dur s → escuro com pós-imagem (o artefato da prévia aprovada)"""
     SUSTOS.append(t_flash)
-    plano(t0, lambda tl, f, t, d: P3.susto(nome, c, z, tl, t_flash - t0, f, t, hora, ang, nivel, dur, anda), True)
+    plano(t0, lambda tl, f, t, d: P3.susto(nome, c, z, tl, t_flash - t0, f, t, hora, ang, nivel, dur, anda), True, True)
 
 
 def titulo(t0, palavras, cores):
     cart = P3.cartela(palavras, [150] * len(palavras), cores)
-    plano(t0, lambda tl, f, t, d: T.grao(cart * min(1, tl / 0.08), f, 0.03), True)
+    plano(t0, lambda tl, f, t, d: cart * min(1, tl / 0.08), True)
 
 
 def abertura():
@@ -151,7 +156,7 @@ def montar():
     abertura()
     B = "b1_gancho"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     preto(DUR_P3)
-    clipe(T0[B] - 0.4, "F4_nps_dinosaur_uintah.mp4", 20, ling="caseiro")
+    clipe(T0[B] - 0.4, "F4_nps_dinosaur_uintah.mp4", 20, ling="filme")
     foto(A("Um rancho isolado"), "S17_rancho_uintah.png", z=(1.0, 1.15))
     foto(A("À noite, a única luz"), "S10_Janela_acesa_no_deserto.jpg", "noite", (1.0, 1.15))
     foto(A("O dono, Terry Sherman"), "S21_pasto_vazio.png", z=(1.0, 1.12))
@@ -167,7 +172,7 @@ def montar():
     foto(A("receber cientistas, câmeras ligadas"), "S22_vigilancia_1997.png", "cctv", (1.0, 1.12))
     clipe(A("E ia ganhar um nome"), "F3_nps_ceu_noturno_glen_canyon.mp4", 10, 1.0, "noite")
     titulo(A("Skinwalker", ant=0.05), ["SKINWALKER."], [(200, 20, 20)])
-    foto(A("Hoje eu vou te contar"), "X_coiote_ereto.png", "tc", (1.0, 1.2), (0.6, 0.45), escuro=0.6)
+    foto(A("Hoje eu vou te contar"), "X_coiote_ereto.png", "noite", (1.0, 1.2), (0.6, 0.45), escuro=0.6)
     foto(A("Pra entender o peso"), "canyon_chelly_3.jpg", "filme", (1.0, 1.15), (0.4, 0.5), (0.6, 0.5))
     foto(A("Entre o Arizona"), "monument_valley_0.jpg", "filme", (1.0, 1.12))
     foto(A("Casas a quilômetros"), "S06_Hogan_navajo_ao_crepusculo.jpg", "filme", (1.0, 1.12))
@@ -185,7 +190,7 @@ def montar():
     B = "b2_preco"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 1.0, "S06_Hogan_navajo_ao_crepusculo.jpg", "filme", (1.1, 1.25), escuro=0.8)
     maquina(A("Porque o caminho oposto"), ["O CAMINHO OPOSTO."])
-    foto(A("O skinwalker, na tradição"), "X_coiote_ereto.png", "tc", (1.0, 1.15), (0.6, 0.5))
+    foto(A("O skinwalker, na tradição"), "X_coiote_ereto.png", "noite", (1.0, 1.15), (0.6, 0.5))
     foto(A("Segundo vários relatos, pra entrar"), "S09_Gancho_vazio_na_cabana.jpg", "noite", (1.0, 1.15))
     maquina(A("Matar alguém próximo"), ["DA PRÓPRIA FAMÍLIA."], (235, 60, 60))
     maquina(A("Muitas vezes, dizem"), ["UM IRMÃO."], (235, 60, 60))
@@ -198,7 +203,7 @@ def montar():
     foto(A("Há versões que dizem"), "S08_Coiote_raposa_e_coruja.jpg", "noite", (1.0, 1.15))
     maquina(A("nome inglês vem daí"), ["ELE VESTE A PELE."], (235, 60, 60))
     foto(A("E isso mexe com a vida real"), "coiote_3.jpg", "filme", (1.0, 1.12))
-    foto(A("Porque ninguém quer estar"), "X_lobo_junto_cerca.png", "tc", (1.2, 1.4), (0.5, 0.4), escuro=0.7)
+    foto(A("Porque ninguém quer estar"), "X_lobo_junto_cerca.png", "noite", (1.2, 1.4), (0.5, 0.4), escuro=0.7)
     foto(A("E se ele pode ser qualquer"), "S10_Janela_acesa_no_deserto.jpg", "noite", (1.0, 1.25))
     maquina(A("Segundo os relatos, você sabe"), ["VOCÊ SABE PORQUE ELE BATE."])
 
@@ -227,13 +232,13 @@ def montar():
     clipe(A("Pra quem é de fora"), "T02_skinwalker_ranch_2013_trailer.mp4", 20, 1.0, "vhs", "Trecho: Skinwalker Ranch (2013), trailer · TrailersPlaygroundHD")
     foto(A("Pra quem é de dentro"), "S06_Hogan_navajo_ao_crepusculo.jpg", "noite", (1.1, 1.3))
     foto(A("Quando você diz em voz alta"), "X_cozinha_passagem.png", "noite", (1.0, 1.2), (0.6, 0.5))
-    foto(A("Imagina viver assim"), "X_coiote_ereto.png", "tc", (1.2, 1.5), (0.6, 0.35), escuro=0.5)
+    foto(A("Imagina viver assim"), "X_coiote_ereto.png", "noite", (1.2, 1.5), (0.6, 0.35), escuro=0.5)
     maquina(A("A Adrienne Keene resumiu"), ['"NÃO É SÓ UMA HISTÓRIA DE TERROR."', "— ADRIENNE KEENE"])
     maquina(A("E foi justamente por isso"), ["2016"])
     foto(A("A reação de escritores"), "monument_valley_0.jpg", "filme", (1.1, 1.3))
     maquina(A("Quando uma palavra dessas"), ["ELA VIRA PERSONAGEM. VIRA MEME."])
-    foto(A("E se você quer ver até onde"), "S21_pasto_vazio.png", "caseiro", (1.0, 1.15))
-    foto(A("Fica na terra de outro povo"), "S17_rancho_uintah.png", "caseiro", (1.15, 1.3), escuro=0.8)
+    foto(A("E se você quer ver até onde"), "S21_pasto_vazio.png", "filme", (1.0, 1.15))
+    foto(A("Fica na terra de outro povo"), "S17_rancho_uintah.png", "filme", (1.15, 1.3), escuro=0.8)
 
     B = "b4_rancho"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     clipe(T0[B] - 0.8, "F4_nps_dinosaur_uintah.mp4", 78, 0.6, "filme")
@@ -246,13 +251,13 @@ def montar():
     foto(A("Ele olhou pra cima"), "S19_vozes_acima.png", "noite", (1.2, 1.45), (0.48, 0.25), escuro=0.7, corte=True)
     clipe(A("Em outra noite, uma luz"), "F3_nps_ceu_noturno_glen_canyon.mp4", 70, 1.0, "noite")
     maquina(A("Como se tivesse respondido"), ["COMO SE TIVESSE RESPONDIDO."])
-    foto(A("E tinha algado, a família"), "gado_1.jpg", "caseiro", (1.0, 1.15))
-    foto(A("Três foram encontradas"), "gado_2.jpg", "caseiro", (1.05, 1.3), escuro=0.7)
+    foto(A("E tinha algado, a família"), "gado_1.jpg", "filme", (1.0, 1.15))
+    foto(A("Três foram encontradas"), "gado_2.jpg", "filme", (1.05, 1.3), escuro=0.7)
     maquina(A("Nenhuma gota de sangue"), ["NENHUMA GOTA DE SANGUE.", "NENHUMA PEGADA."])
     preto(A("E aí vieram os cachorros"))
-    foto(A("Segundo o relato que ficou"), "S21_pasto_vazio.png", "caseiro", (1.2, 1.4), (0.5, 0.7), escuro=0.6)
+    foto(A("Segundo o relato que ficou"), "S21_pasto_vazio.png", "filme", (1.2, 1.4), (0.5, 0.7), escuro=0.6)
     maquina(A("Nunca mais foram encontrados"), ["NUNCA MAIS FORAM ENCONTRADOS."])
-    foto(A("Pouco depois, os Sherman"), "S17_rancho_uintah.png", "caseiro", (1.0, 1.05), escuro=0.75, data="OCT 30 1996")
+    foto(A("Pouco depois, os Sherman"), "S17_rancho_uintah.png", "filme", (1.0, 1.05), escuro=0.75, data="OCT 30 1996")
     foto(A("Na época, um cético"), "X_mesa_monitor_azul.png", "noite", (1.0, 1.12))
     foto(A("Mas o homem que comprou"), "S22_vigilancia_1997.png", "cctv", (1.0, 1.1))
     maquina(A("Ele queria câmeras"), ["ELE QUERIA CÂMERAS."])
@@ -261,23 +266,23 @@ def montar():
     foto(T0[B] - 0.8, "S22_vigilancia_1997.png", "cctv", (1.0, 1.2))
     maquina(A("Março de 1997"), ["MARÇO DE 1997  ·  03:12"])
     foto(A("O bioquímico Colm Kelleher"), "S25_busca_sem_prova.png", "noite", (1.0, 1.15))
-    plano(A("Lá em cima, nos galhos"), lambda tl, f, t, d: P3.p_termica(min(tl, 2.2), f, t))
+    plano(A("Lá em cima, nos galhos"), lambda tl, f, t, d: P3.p_termica(min(tl, 2.2), f, t), fita=True)
     susto(A("Ele atirou"), A("A coisa sumiu", ant=0.0), "S23_criatura_arvore.png", (0.45, 0.4), 1.0, "03:12:44", 0, 0.45, (0, -40))
     foto(A("Numa reportagem de 2006"), "S24_outro_no_tronco.png", "tc", (1.0, 1.15), escuro=0.55)
     foto(A("A equipe vasculhou"), "S25_busca_sem_prova.png", "noite", (1.1, 1.25))
-    foto(A("O gado continuou morrendo"), "gado_2.jpg", "caseiro", (1.1, 1.3), escuro=0.6, data="NOV 11 1997")
-    foto(A("Repara no padrão"), "X_lobo_gigante_curral.png", "tc", (1.1, 1.3), (0.3, 0.6))
+    foto(A("O gado continuou morrendo"), "gado_2.jpg", "filme", (1.1, 1.3), escuro=0.6, data="NOV 11 1997")
+    foto(A("Repara no padrão"), "X_lobo_gigante_curral.png", "noite", (1.1, 1.3), (0.3, 0.6))
     maquina(A("Como se as balas"), ["COMO SE AS BALAS NUNCA TIVESSEM", "SIDO O PROBLEMA DELA."], (235, 60, 60))
     foto(A("O instituto encerrou"), "X_mesa_monitor_azul.png", "noite", (1.0, 1.15))
     clipe(A("Em 2005, Kelleher"), "T01_hunt_for_the_skinwalker_trailer.mp4", 15, 1.0, "vhs", "Trecho: Hunt for the Skinwalker (2018), trailer · Jeremy Corbell")
     maquina(A("E pouco depois, um programa"), ["22 MILHÕES DE DÓLARES."])
-    foto(A("Uma reportagem da Scientific"), "S22_vigilancia_1997.png", "cctv", (1.15, 1.3))
+    foto(A("Uma reportagem da Scientific"), "S22_vigilancia_1997.png", "filme", (1.15, 1.3))
     clipe(A("Em 2020, o empresário"), "T04_history_secret_skinwalker_ranch.mp4", 30, 1.0, "vhs", "Trecho: The Secret of Skinwalker Ranch · HISTORY")
     clipe(A("Os céticos têm"), "T03_ksl_2020_rancho.mp4", 40, 0.8, "vhs", "Trecho: KSL News Utah (2020)")
-    foto(A("Décadas de vigilância"), "S21_pasto_vazio.png", "caseiro", (1.0, 1.2), escuro=0.8)
-    foto(A("Volta comigo pro primeiro"), "S26_lobo_vai_embora.png", "tc", (1.0, 1.15), escuro=0.7)
-    foto(A("Talvez fosse um lobo"), "X_lobo_gigante_curral.png", "tc", (1.0, 1.1), escuro=0.6)
-    foto(A("Mas repara no que veio"), "S22_vigilancia_1997.png", "cctv", (1.0, 1.1))
+    foto(A("Décadas de vigilância"), "S21_pasto_vazio.png", "filme", (1.0, 1.2), escuro=0.8)
+    foto(A("Volta comigo pro primeiro"), "S26_lobo_vai_embora.png", "noite", (1.0, 1.15), escuro=0.7)
+    foto(A("Talvez fosse um lobo"), "X_lobo_gigante_curral.png", "noite", (1.0, 1.1), escuro=0.6)
+    foto(A("Mas repara no que veio"), "S22_vigilancia_1997.png", "filme", (1.0, 1.1))
     foto(A("E seiscentos quilômetros ao sul"), "canyon_chelly_3.jpg", "filme", (1.15, 1.3), (0.6, 0.5), (0.45, 0.5))
     maquina(A("De um lado, gente"), ["DE UM LADO: GENTE GASTANDO MILHÕES PRA CHAMAR.", "DO OUTRO: GENTE TENTANDO NÃO CHAMAR."])
     foto(A("Eu sei de que lado"), "S06_Hogan_navajo_ao_crepusculo.jpg", "filme", (1.1, 1.25))
@@ -319,8 +324,17 @@ def som():
     voz = voz / (np.abs(voz).max() or 1) * 0.85
     env = np.sqrt(np.convolve(voz ** 2, np.ones(SR // 5) / (SR // 5), "same")); env = np.clip(env / (env.max() or 1) * 4, 0, 1)
     resto = TOTAL - DUR_P3
-    leito = [(0, T.vento(resto, 0.6), 0.5), (0, T.chiado_fita(resto, 0.6), 0.6), (0, T.drone(resto, 38, 0.7, 0.1), 0.7)]
+    leito = [(0, T.vento(resto, 0.6), 0.5), (0, T.drone(resto, 38, 0.7, 0.1), 0.7)]
     cama = T.misturar(resto, leito) * 0.22
+    mascara = np.zeros(int(resto * SR), np.float32)                 # chiado só nos planos de gravação
+    ini = [p[0] for p in PLANOS]
+    for k, t0 in enumerate(ini):
+        if t0 in FITA and t0 >= DUR_P3:
+            t1 = ini[k + 1] if k + 1 < len(ini) else TOTAL
+            mascara[int((t0 - DUR_P3) * SR):int((t1 - DUR_P3) * SR)] = 1
+    r = SR // 4; mascara = np.convolve(mascara, np.ones(r) / r, "same")
+    ch = T.chiado_fita(resto, 0.6)[:len(mascara)]
+    cama[:len(ch)] += ch * mascara[:len(ch)] * 0.6 * 0.22
     F = []
     for s in SUSTOS:
         F += [(s - 1.9 - DUR_P3, T.carga_flash(0.75, 0.8), 0.9), (s - DUR_P3, T.clique_camera(1.2), 1.0), (s + 0.02 - DUR_P3, T.stinger(0.6), 1.0),
