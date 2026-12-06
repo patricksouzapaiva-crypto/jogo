@@ -13,7 +13,7 @@ def hp(x, f, o=2): return sosfilt(butter(o, f, "high", fs=SR, output="sos"), x)
 def bp(x, a, b, o=2): return sosfilt(butter(o, [a, b], "band", fs=SR, output="sos"), x)
 def ruido(d): return RNG.normal(0, 1, int(d * SR))
 def env(n, a, r):
-    e = np.ones(n); na, nr = int(a * SR), int(r * SR)
+    e = np.ones(n); na, nr = min(int(a * SR), n // 2), min(int(r * SR), n // 2)
     if na: e[:na] = np.linspace(0, 1, na)
     if nr: e[-nr:] *= np.linspace(1, 0, nr)
     return e
