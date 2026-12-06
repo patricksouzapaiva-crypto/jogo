@@ -38,3 +38,26 @@ Três formatos, cada um com sua paleta e sua letra, que se alternam como "fitas"
 - **B · Fita educativa infantil** (verde-petróleo + amarelo, serifa itálica): "Lição 4: Quem mora na sua casa?" e foto no centro.
 - **C · Arquivo de ocorrências do Último Abrigo** (papel, datilografia, carimbo vermelho): as cenas viram "PROVA A-01", com depoimentos que contradizem a narração.
 O Vigia continua narrando; o SNA fala só por texto. Quando as duas vozes discordam, é o susto.
+
+## Parte 2: as séries que o Eu Hipe analisa (06/12)
+Análise das 6 análises dele pelo vidIQ (Um Minuto com Renato, The Parallel, Santa Rosa Aquarium, Angel Engine T2,
+Vita Carnis, The Boiled One) e das capas de mais 14 séries (Heliogenes, Basswood County, Polished Mercury, Blue Channel,
+Prehistoric Emergence, Magnitoshakhtinskaia, Tales of Two Earths, E.L.B.E.R.R, Julian & Friends, Seven Little Goats…).
+
+| Série | Instituição falsa | O que a faz forte |
+|---|---|---|
+| Um Minuto com Renato (BR) | programa infantil de TV educativa anos 90 + Mac OS 7 + câmera de segurança | boneco/fantoche real; a pista está em contradições (o placar do jogo muda); o país e a língua são o charme |
+| The Parallel | PSYTHERA (fundação de pesquisa psicológica) | autoajuda calma × imagem horrível; criaturas com silhueta única (Stalker na cerca); preto e branco + vermelho |
+| Santa Rosa Aquarium | fitas de treinamento de funcionário de um aquário | fundo azul royal + texto branco monoespaçado; "tranquilize os pais… DESCARTE IMEDIATAMENTE"; cifras, mapas, interrogatório |
+| Vita Carnis | N.L.M.R. / C.A.R.C.A.S., documentário científico | bestiário com nome em latim; uma cor só para as criaturas (vermelho-carne); caderno desenhado à mão, polaroides com barbante |
+| The Boiled One | programa de plantas da TV local + transmissão invadida | código da entidade (PHEN-228); guia de segurança absurdo (lápis, papel, Salmo 91); áudio invertido com mensagem |
+| Angel Engine | noticiário, talk show, revista, TikTok | levou ódio do público por usar imagem de IA; só se salvou pela história |
+
+### O que muda em relação à Parte 1
+1. **Os mais famosos MOSTRAM a criatura,** mas com desenho próprio e uma cor só: ela vira o logotipo e a capa. O "não mostrar" vale para o começo; a revelação é planejada.
+2. **Bestiário:** classificar o horror com burocracia (código, nome científico, ficha, diagrama). É isso que gera teoria nos comentários.
+3. **Detalhes escondidos:** cifra, Morse, áudio invertido, número que muda entre episódios. O público pausa para caçar.
+4. **Mídia física:** caderno, polaroide, desenho a caneta azul, tela de computador antigo. Tudo parece objeto real.
+5. **Alerta de IA:** Angel Engine foi atacado por usar IA. As nossas imagens são de IA, então elas precisam entrar como OBJETO
+   (impressas, escaneadas, recortadas, na tela da TV, em preto e branco, em fichas), nunca como "foto bonita" crua.
+6. **Brasil funciona:** Renato é um dos vídeos mais vistos do canal dele. A nossa via brasileira (órgão público, teleducação, PAL-M) é diferente da dele (programa infantil).
