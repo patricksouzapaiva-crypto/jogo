@@ -61,3 +61,12 @@ Prehistoric Emergence, Magnitoshakhtinskaia, Tales of Two Earths, E.L.B.E.R.R, J
 5. **Alerta de IA:** Angel Engine foi atacado por usar IA. As nossas imagens são de IA, então elas precisam entrar como OBJETO
    (impressas, escaneadas, recortadas, na tela da TV, em preto e branco, em fichas), nunca como "foto bonita" crua.
 6. **Brasil funciona:** Renato é um dos vídeos mais vistos do canal dele. A nossa via brasileira (órgão público, teleducação, PAL-M) é diferente da dele (programa infantil).
+
+## Parte 3: a criatura-símbolo — SNA-E/03, "O Inquilino" (*Inquilinus tacitus*)
+
+- **O que é:** o morador a mais na contagem. Muito alto, curvado no vão de portas internas, cabeça deitada contra o canto superior do batente, braços abaixo dos joelhos, 6–7 dedos, rosto liso com **um olho só de pupila vermelha** (a mesma do selo do SNA). Veste roupa de alguém da casa (pijama listrado "do pai").
+- **Regras:** não atravessa portas; responde à chamada; é incluído na contagem. Procedimento SNA: não recontar, não perguntar quem é, manter portas abertas, não usar a roupa que ele estiver usando.
+- **Silhueta-assinatura (logo/capa):** vão de porta + cabeça dobrada no canto + ponto vermelho.
+- **Como aparece:** só em objeto — desenho a caneta da testemunha (anexo da ficha), desenho infantil ("Minha família e o moço"), e de relance em 1 quadro da fita (o quadro anterior é igual, sem ele).
+- Peças de teste geradas por `mock_inquilino.py` (desenho 100% em código, sem IA): I1 caderno, I2 ficha, I3a/I3b quadro antes/relance, I4 guia de contagem, I5 lição infantil.
+- Fontes usadas (Google Fonts, OFL/Apache): Reenie Beanie, Caveat, Special Elite — baixar para a pasta indicada no 1º argumento.
