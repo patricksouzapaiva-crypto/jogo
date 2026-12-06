@@ -1,0 +1,82 @@
+"""Prepara as peças da abertura do Contos do Abrigo #2.
+Entrada: pecas/E01..E07 (vidIQ) e k/Kxx.png (Drive). Saída: prep/ (texturas, sprites, profundidade)."""
+import cv2, numpy as np, os, sys
+from PIL import Image, ImageDraw, ImageFont
+B = "/tmp/claude-0/contos2"; P = f"{B}/pecas"; O = f"{B}/prep"; os.makedirs(O, exist_ok=True)
+MIN = f"{B}/fontes/ShipporiMincho-Bold.ttf"
+KANJI = "〇一二三四五六七八九十"
+
+def capa(ep=2):
+    # espelhada: a costura fica do lado da dobra (a capa gira em torno da costura)
+    c = cv2.flip(cv2.imread(f"{P}/E04_capa.jpg")[21:1129, 614:1435], 1).copy()
+    # etiqueta (medida antes de espelhar: x 62..203, y 52..647)
+    w, h, y0 = 141, 595, 52; x0 = c.shape[1] - 62 - w
+    im = Image.fromarray(cv2.cvtColor(c, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(im)
+    tinta = (28, 26, 34)
+    f1 = ImageFont.truetype(MIN, 92); f2 = ImageFont.truetype(MIN, 40)
+    y = y0 + 48
+    for ch in "百物語":
+        bb = d.textbbox((0, 0), ch, font=f1); cw = bb[2] - bb[0]
+        d.text((x0 + (w - cw) / 2 - bb[0], y - bb[1]), ch, font=f1, fill=tinta); y += 112
+    y += 30
+    for ch in "第" + KANJI[ep] + "夜":
+        bb = d.textbbox((0, 0), ch, font=f2); cw = bb[2] - bb[0]
+        d.text((x0 + (w - cw) / 2 - bb[0], y - bb[1]), ch, font=f2, fill=tinta); y += 50
+    c = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    # leve absorção da tinta no papel
+    cv2.imwrite(f"{O}/capa.png", c)
+
+def aberto():
+    s = cv2.imread(f"{P}/E05_aberto.jpg")
+    g = cv2.cvtColor(s, cv2.COLOR_BGR2GRAY)
+    m = (g > 38).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    i = 1 + np.argmax(st[1:, 4]); m = np.where(lab == i, 255, 0).astype(np.uint8)
+    m = cv2.GaussianBlur(m, (5, 5), 0)
+    cv2.imwrite(f"{O}/aberto.png", np.dstack([s, m]))
+
+def velas():
+    e = cv2.imread(f"{P}/E07_velas.jpg"); H, W = e.shape[:2]
+    def corta(x0, x1, y0, y1):
+        r = e[y0:y1, x0:x1]
+        mask = np.zeros(r.shape[:2], np.uint8)
+        bgd = np.zeros((1, 65), np.float64); fgd = np.zeros((1, 65), np.float64)
+        cv2.grabCut(r, mask, (8, 8, r.shape[1] - 16, r.shape[0] - 16), bgd, fgd, 6, cv2.GC_INIT_WITH_RECT)
+        a = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
+        a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(a)
+        i = 1 + np.argmax(st[1:, 4]); a = np.where(lab == i, 255, 0).astype(np.uint8)
+        a = cv2.GaussianBlur(a, (3, 3), 0)
+        return np.dstack([r, a])
+    # vela apagada (direita) sem a fumaça: do pavio para baixo
+    corpo = corta(1150, 1700, 455, 1090)
+    cv2.imwrite(f"{O}/vela_corpo.png", corpo)
+    # chama da vela acesa: alfa pela luminância acima do fundo
+    ch = e[220:470, 560:720].astype(np.float32)
+    bg = np.array([70, 52, 34], np.float32)
+    d = np.clip((ch - bg).max(2) / 150.0, 0, 1)
+    warm = np.clip((ch[:, :, 2] - ch[:, :, 0]) / 120.0, 0, 1)
+    a = np.clip(d * (0.35 + 0.65 * warm) * 1.4, 0, 1)
+    a[a < 0.12] = 0
+    cv2.imwrite(f"{O}/chama.png", np.dstack([ch.astype(np.uint8), (a * 255).astype(np.uint8)]))
+    print("vela", corpo.shape, "chama", ch.shape)
+
+def profundidade(nomes):
+    import torch
+    from transformers import pipeline
+    pipe = pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=-1)
+    for n, cam in nomes:
+        im = Image.open(cam).convert("RGB")
+        dep = np.array(pipe(im)["predicted_depth"].squeeze().cpu().numpy() if hasattr(pipe(im)["predicted_depth"], "cpu") else pipe(im)["depth"], np.float32)
+        dep = cv2.resize(dep, im.size, interpolation=cv2.INTER_CUBIC)
+        dep = (dep - np.percentile(dep, 1)) / (np.percentile(dep, 99) - np.percentile(dep, 1) + 1e-6)
+        np.save(f"{O}/prof_{n}.npy", np.clip(dep, 0, 1).astype(np.float16))
+        cv2.imwrite(f"{O}/prof_{n}.png", (np.clip(dep, 0, 1) * 255).astype(np.uint8))
+        print("prof", n)
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "capa": capa(int(sys.argv[1])); sys.exit()
+    capa(int(sys.argv[1]) if len(sys.argv) > 1 else 2); aberto(); velas()
+    profundidade([("E01", f"{P}/E01_paisagem.jpg"), ("E02", f"{P}/E02_interior.jpg"),
+                  ("K00a", f"{B}/k/K00a.png"), ("E06", f"{P}/E06_salao.jpg")])
