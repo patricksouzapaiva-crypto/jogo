@@ -137,3 +137,6 @@ engajamento."
 - Origem não confirmada: PODE. A narração diz isso com honestidade ("ninguém sabe quem filmou primeiro").
 - Suspeita de montagem: PODE, se não for tosca. Vira gancho: "montagem ou não? comenta aí".
 - Continua de fora: montagem óbvia/tosca, IA evidente e morte real.
+
+### #2 fechado (07/12): caso 6 = "O rosto na janela do porão" (Snapchat, origem não confirmada; YouTube qTm4rcicTwE,
+arquivo porao_snapchat.mp4; passada crua 0:00–0:18, depois disso tem setas de quem repostou). Roteiro: ROTEIRO_02.md.
