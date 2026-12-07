@@ -284,7 +284,7 @@ L.img("A05", "cftv_escuro", cam="CAM 07 · ESCADA", data="15-03-85", hora="05:31
 L.fala("l_7", "mic", .6); L.ev("papel"); L.p(.4); L.fala("l_8", "mic", .4); L.ev("respira"); L.pul(2.8, dt=1); L.p(3.0)
 L.fala("l_9", "mic", 2.4)
 L.img("A04", "arq", zoom=.1); L.fala("l_10", "mic", .9); L.fala("l_11", "mic", 0); L.fala("l_loop", "mic", .4)
-L.cama("presenca", False); L.cama("canal", False); L.cama("hiss_rolo", False); L.ev("rabo"); L.p(5.5)
+L.cama("presenca", False); L.cama("canal", False); L.ev("rabo"); L.p(5.5); L.cama("hiss_rolo", False)  # o chiado fica sob o rabo da fita: nunca silêncio
 # 4. O RETORNO — 1986 ---------------------------------------------------------------------------------
 L.cama("hiss_k7"); L.img("C_k7", "card"); L.ev("k7"); L.p(3.0)
 L.img("A11", "hi8"); L.cama("agua"); L.p(1.0); L.fala("t1", "k7", .6); L.fala("t2", "k7", .9)
@@ -396,7 +396,12 @@ for t, nome, kw in L.evs:
 # queda de energia: tudo que é elétrico some de uma vez (a sala do arquivo nunca está ligada aqui)
 mix = sum(P.values()); mix = lp(mix, 15000); mix *= db(-3) / (np.abs(mix).max() + 1e-9)
 wav = TMP / "som.wav"; sf.write(wav, mix.astype(np.float32), SR)
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-15.5:TP=-1.5:LRA=11", "-ar", "48000", str(TMP / "som_ln.wav")], check=True)
+# loudnorm em 2 passadas (a de 1 passada ficava ~2 dB abaixo do alvo)
+_m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "loudnorm=I=-15.5:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+_m = json.loads(_m[_m.rindex("{"):_m.rindex("}") + 1])
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-af",
+                f"loudnorm=I=-15.5:TP=-1.5:LRA=11:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}:linear=true",
+                "-ar", "48000", str(TMP / "som_ln.wav")], check=True)
 
 # ── legendas (ASS): falas embaixo + carimbo de hora das câmeras ─────────────────────────────────────
 def ts(s): return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
