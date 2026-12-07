@@ -43,3 +43,44 @@ assustador ainda". O episódio vira dois atos: ATO 1 câmeras (1–8 acima), ATO
 Fora (já explicados, ficam como menção dos céticos): rosto na janela da mansão (era cabeça de manequim),
 "fantasma" da Goodwill (cliente comum), praia do Sossego (era uma cabra).
 Próximo passo: achar o ORIGINAL de cada um (post/conta de quem filmou), baixar só o trecho, roteiro, narração.
+
+## 07/12 — dividido em dois episódios + estilo de narração
+Usuário: "divida em 2 esse vídeo, metade daqueles 8 e metade desses gravados reais, estude o estilo de narração dos
+canais pra que fique bem dinâmico, não precisa de zoom toda hora, círculo toda hora, às vezes o vídeo inteiro já é o
+suficiente pra assustar e depois a gente só comenta em cima".
+
+### Registros #2 (7 casos, ~13 min) — escalada: rua → festa → casa → quarto → berço
+1. Presidente Olegário (MG) — câmera            [abre brasileiro]
+2. Fim da festa (2011) — gravado por gente       [brasileiro]
+3. Fresno, a criatura da garagem — câmera
+4. A escada atrás da dança (TikTok) — gravado
+5. Kathy Gallinger, a boneca e o gato — câmera
+6. A beira da cama (Snapchat) — gravado
+7. Nevada, o vulto de chifres no berço — câmera   [fecho]
+
+### Registros #3 (7 casos, ~13 min)
+1. Gettysburg — câmera
+2. Festa de aparelhagem (PA) — gravado            [brasileiro]
+3. Pub inglês — câmera
+4. A selfie com a avó (Filipinas) — gravado
+5. Zoológico de Amarillo — câmera
+6. O bebê empurrado (Tennessee) — gravado
+7. Enfield (1977) — fotos e gravações reais       [fecho]
+
+### Estilo (estudado em Nuke's Top 5 "Ghosts Caught On Camera? 5 Scary Videos" 38 mi, Você Sabia? "4 vídeos
+### assustadores pra assistir de luz acesa" 2,5 mi, Doc Tops "Top 5 videos perturbadores" 5 mi)
+- SEM introdução longa: em 10 s já está no 1º vídeo. Abre com UMA imagem do caso mais forte ("imagina você em casa
+  quando aparece isso aqui na janela") e corta pro caso 1.
+- Cada caso = 3 tempos:
+  1. CONTEXTO em 2–3 frases curtas (quem, onde, por que a câmera estava ligada). Nada de data e cidade num bloco só.
+  2. O VÍDEO RODA INTEIRO, com o som original e SEM narração por cima. Sem zoom, sem círculo. A trilha baixa ou some.
+  3. COMENTÁRIO EM CIMA: depois que o vídeo passa, a narração volta e aponta o detalhe ("repara no canto, perto da
+     porta"); aí SIM o trecho repete, uma vez só, mais devagar. Zoom/círculo no máximo em 2 ou 3 casos do episódio,
+     onde a coisa é pequena demais pra ver de primeira.
+  4. Fecho do caso: o que a pessoa contou depois + o que os céticos dizem, numa frase cada; termina numa pergunta
+     curta ("e você, abriria essa porta?") e corta seco pro próximo.
+- Ritmo: frases de 5 a 12 palavras; nada de "segundo relatos"; fala com quem assiste ("repara", "olha a mão dela");
+  o tom é de quem está vendo junto, não de documentário. Sem gírias forçadas ("mano", "véi") — o Vigia continua sério.
+- Duração do caso: 1:30 a 2:00. Nenhum caso passa de 2:30.
+- Pedido de like/inscrição: só UMA vez, no meio (depois do 3º caso), em uma frase. Nada no começo.
+- Fim: o caso mais pesado por último e o "arquivado" do #1 (escala de lamparinas fica, curta: uma linha por caso).
