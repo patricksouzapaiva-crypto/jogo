@@ -128,6 +128,24 @@ FX = {"sna": fx_sna, "alarme": fx_alarme, "alarme_longe": lambda x: fx_alarme(x,
 
 # ── eventos sonoros ───────────────────────────────────────────────────────────────────────────────
 def tt_(d): n = int(d * SR); return n, np.arange(n) / SR
+# ── peso (07/12, usuário: "mais sinistro, mais pesado"): sem susto, só grave que aperta ─────────────────────────
+def grave(n, tt, nivel=-26):
+    """sub-grave de concreto: ré1 contra mi♭1 (segunda menor) batendo devagar + ronco abaixo de 80 Hz que respira"""
+    bat = .6 + .4 * np.sin(2 * np.pi * .07 * tt + 1) ** 2
+    d = (np.sin(2 * np.pi * 36.7 * tt) + .8 * np.sin(2 * np.pi * 38.9 * tt + .5) + .35 * np.sin(2 * np.pi * 73.4 * tt)) * bat
+    ronco = lp(ruido(n), 80) * 4 * (.7 + .3 * np.sin(2 * np.pi * .043 * tt) ** 2)
+    return fade((np.tanh(d * .9) + ronco * .5) * db(nivel), 2.0, 2.0)
+def canos(n, tt, nivel=-31, cada=(11, 22)):
+    """canos e vigas gemendo dentro do concreto: ataque lento (nunca estala), longe, de vez em quando"""
+    x = np.zeros(n); t0 = rng.uniform(2, 6)
+    while t0 < n / SR - 4:
+        d = rng.uniform(2.5, 4.5); m = int(d * SR); i = int(t0 * SR); t2 = np.arange(m) / SR
+        f = rng.uniform(70, 140) * (1 + .25 * np.sin(np.pi * t2 / d) * rng.choice([-1, 1]))
+        ph = 2 * np.pi * np.cumsum(f * (1 + .01 * np.sin(2 * np.pi * 9 * t2))) / SR
+        g = sum(np.sin(k * ph) * (.7 ** k) for k in range(1, 9)) + bp(ruido(m), 200, 1200) * .3
+        e = np.sin(np.pi * t2 / d) ** 2; seg = reverb(lp(g * e, 1400), 3.0, .65, 900)
+        x[i:i + len(seg)] += seg[: n - i]; t0 += d + rng.uniform(*cada)
+    return x * db(nivel)
 def ev_clac():
     n, tt = tt_(.25); a = bp(ruido(n), 900, 4000) * np.exp(-tt * 60) + np.sin(2 * np.pi * 85 * tt) * np.exp(-tt * 25) * .7
     return (a + np.roll(a * .6, int(.09 * SR))) * db(-24)
@@ -139,7 +157,8 @@ def ev_trava(abre=False, longe=.7):
     golpe += bp(ruido(n), 700, 3500) * np.exp(-tt * 40) * (.9 if abre else .5)
     if abre:  # rangido curto antes do estalo
         r = bp(ruido(n), 300, 900) * np.exp(-((tt - .05) / .05) ** 2) * .5; golpe = np.roll(golpe, int(.12 * SR)) + r
-    return reverb(lp(golpe, 3000 - 1500 * longe), 2.5, .5 + .3 * longe, 1800) * db(-19 - 4 * longe)
+    golpe += np.sin(2 * np.pi * np.cumsum(np.interp(tt, [0, .9], [48, 38])) / SR) * np.exp(-tt * 4) * 1.1   # o aço inteiro vibra
+    return reverb(lp(golpe, 3000 - 1500 * longe), 4.5, .6 + .3 * longe, 900) * db(-19 - 4 * longe)
 def ev_rele():
     n, tt = tt_(.35); return (np.sin(2 * np.pi * 55 * tt) + bp(ruido(n), 200, 1500) * .5) * np.exp(-tt * 22) * db(-16)
 def ev_queda():
@@ -159,13 +178,13 @@ def ev_respira(d=6.0):
     n, tt = tt_(d); e = (np.sin(2 * np.pi * tt / 2.6) * .5 + .5) ** 3
     return np.tanh(bp(bp(ruido(n), 200, 1800) * e, 320, 2900) * 2) * db(-17)
 def ev_gemido(sobe=True, d=7.0):
-    n, tt = tt_(d); f = np.interp(tt, [0, d * .5, d], [70, 120, 150] if sobe else [120, 95, 60])
+    n, tt = tt_(d); f = np.interp(tt, [0, d * .5, d], [38, 62, 78] if sobe else [62, 48, 32])
     ph = 2 * np.pi * np.cumsum(f * (1 + .02 * np.sin(2 * np.pi * 3 * tt))) / SR
-    s = sum(np.sin(k * ph) / k for k in range(1, 7)); s = bp(s, 60, 900) + bp(s, 400, 700) * 1.5
+    s = sum(np.sin(k * ph) / k for k in range(1, 7)); s = bp(s, 30, 900) + bp(s, 250, 600) * 1.5
     e = env(n, [(0, 0), (1.2, .7), (d * .6, 1 if sobe else .7), (d, 0)])
     return reverb(s * e, 3.5, .6, 1200) * db(-20)
 def ev_urro(d=4.0):
-    n, tt = tt_(d); r = lp(ruido(n), 260) * (1 + .5 * np.sin(2 * np.pi * 7 * tt)) + np.sin(2 * np.pi * np.cumsum(np.interp(tt, [0, d], [55, 40])) / SR) * .5
+    n, tt = tt_(d); r = lp(ruido(n), 260) * (1 + .5 * np.sin(2 * np.pi * 7 * tt)) + np.sin(2 * np.pi * np.cumsum(np.interp(tt, [0, d], [34, 26])) / SR) * .9
     return reverb(r * env(n, [(0, 0), (.8, 1), (d * .7, .8), (d, 0)]), 4, .7, 600) * db(-24)
 def ev_papel():
     n, tt = tt_(.6); return bp(ruido(n), 1500, 7000) * env(n, [(0, 0), (.05, 1), (.25, .3), (.4, .8), (.6, 0)]) * db(-30)
@@ -335,7 +354,8 @@ def cama_sinal(nome, a, b, kw):
         if nome == "fitas_longe":  # atrás das paredes; quando a energia cai, param uma por uma, no meio da palavra
             x = lp(x, 1200) * db(-36); return "ambiente", fade(x, 1.5, .01)
         g = env(n, [(0, 0), (2, 1), (n / SR, 1)]) * db(kw.get("nivel", -30))
-        return "ambiente", fade(x * g, .5, 1.5)
+        x = x[:n] * g + reverb(lp(x[:n] * g, 700), 4.0, .9, 500)[:n] * .5   # as vozes voltam graves, do fundo do corredor
+        return "ambiente", fade(x + grave(n, tt, -32) + canos(n, tt, -34, (16, 30)), .5, 1.5)
     if nome == "fitas_sobe": return None
     if nome == "radio_musica":
         sem = 60 / 96; x = np.zeros(n); acs = [[220, 277, 330], [196, 247, 294], [175, 220, 262], [196, 247, 294]]
@@ -349,10 +369,10 @@ def cama_sinal(nome, a, b, kw):
         ritmo = np.cumsum(np.interp(tt, [p[0] for p in pts], [p[1] for p in pts])) / SR
         pulso = .55 + .45 * np.sin(2 * np.pi * ritmo) ** 2
         hum = sum(np.sin(2 * np.pi * 60 * k * tt + k) / k ** .9 for k in range(1, 11))
-        return "ambiente", fade(hum * pulso * env(n, [(0, .5), (8, .8), (n / SR, 1)]) * db(-24), .2, 1.0)
+        return "ambiente", fade(hum * pulso * env(n, [(0, .5), (8, .8), (n / SR, 1)]) * db(-24) + grave(n, tt, -24) * pulso + canos(n, tt, -30), .2, 1.0)
     if nome == "presenca_fraca":
         pulso = .55 + .45 * np.sin(2 * np.pi * 1.2 * tt) ** 2; hum = sum(np.sin(2 * np.pi * 60 * k * tt) / k for k in range(1, 8))
-        return "ambiente", fade(hum * pulso * db(-34), 1.5, .5)
+        return "ambiente", fade(hum * pulso * db(-34) + grave(n, tt, -30), 1.5, .5)
     if nome == "canal":
         x = bp(ruido(n), 400, 3000) * db(-33) + np.sin(2 * np.pi * 60 * tt) * db(-46); return "ambiente", fade(x, .01, .3)
     if nome == "agua":
@@ -363,7 +383,7 @@ def cama_sinal(nome, a, b, kw):
         for t0 in rng.uniform(0, b - a, int((b - a) / 1.5)):                 # gotas
             i = int(t0 * SR); m = int(.06 * SR)
             if i + m < n: x[i:i + m] += np.sin(2 * np.pi * rng.uniform(900, 1600) * np.arange(m) / SR) * np.exp(-np.arange(m) / SR * 70) * db(-34)
-        return "ambiente", fade(reverb(x, 1.5, .3, 2500)[:n], .5, .5)
+        return "ambiente", fade(reverb(x, 1.5, .3, 2500)[:n] + grave(n, tt, -28) + canos(n, tt, -29, (8, 16)), .5, .5)
     raise ValueError(nome)
 
 for nome, lst in L.camas.items():
@@ -394,7 +414,8 @@ for t, nome, kw in L.evs:
         put("evento", ev_tracking(1.9), t); i0, i1 = int(t * SR), int((t + 1.9) * SR); P["ambiente"][i0:i1] = wow(P["ambiente"][i0:i1], .004, .001, 2.2, 9); continue
     put("evento", EV[nome](), t)
 # queda de energia: tudo que é elétrico some de uma vez (a sala do arquivo nunca está ligada aqui)
-mix = sum(P.values()); mix = lp(mix, 15000); mix *= db(-3) / (np.abs(mix).max() + 1e-9)
+for k in ("ambiente", "evento"): P[k] = P[k] + lp(P[k], 110) * .6        # +4 dB abaixo de 110 Hz: peso
+mix = sum(P.values()); mix = lp(mix, 15000); mix = hp(mix, 22); mix *= db(-3) / (np.abs(mix).max() + 1e-9)
 wav = TMP / "som.wav"; sf.write(wav, mix.astype(np.float32), SR)
 # loudnorm em 2 passadas (a de 1 passada ficava ~2 dB abaixo do alvo)
 _m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "loudnorm=I=-15.5:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -402,6 +423,7 @@ _m = json.loads(_m[_m.rindex("{"):_m.rindex("}") + 1])
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-af",
                 f"loudnorm=I=-15.5:TP=-1.5:LRA=11:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}:linear=true",
                 "-ar", "48000", str(TMP / "som_ln.wav")], check=True)
+if MODO == "som": print("ok som", TMP / "som_ln.wav"); sys.exit()   # só o som (para ouvir/medir antes de renderizar)
 
 # ── legendas (ASS): falas embaixo + carimbo de hora das câmeras ─────────────────────────────────────
 def ts(s): return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
