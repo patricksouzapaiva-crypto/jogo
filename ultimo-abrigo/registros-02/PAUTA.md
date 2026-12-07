@@ -60,11 +60,11 @@ suficiente pra assustar e depois a gente só comenta em cima".
 
 ### Registros #3 (7 casos, ~13 min)
 1. Gettysburg — câmera
-2. Festa de aparelhagem (PA) — gravado            [brasileiro]
+2. A mulher de branco do cemitério de Icoaraci (PA) — gravado de moto   [brasileiro]
 3. Pub inglês — câmera
-4. A selfie com a avó (Filipinas) — gravado
-5. Zoológico de Amarillo — câmera
-6. O bebê empurrado (Tennessee) — gravado
+4. O bebê empurrado (Tennessee) — câmera da casa
+5. Zoológico de Amarillo — foto da câmera
+6. O bebê puxado pra baixo da cama (Nashville) — babá eletrônica
 7. Enfield (1977) — fotos e gravações reais       [fecho]
 
 ### Estilo (estudado em Nuke's Top 5 "Ghosts Caught On Camera? 5 Scary Videos" 38 mi, Você Sabia? "4 vídeos
@@ -113,3 +113,7 @@ Gravados por gente:
   engatinhando é jogado pra frente e OLHA PRA TRÁS. Fox News 27/10/2022. (Obs.: a família que pensou em se mudar
   é outro caso, da Pensilvânia.) Alternativa ainda mais pesada: Nashville, bebê "puxado" pra baixo da cama na babá
   eletrônica (família abriu vaquinha pra se mudar).
+
+### 07/12 — aprovado pelo usuário: "pode trocar por Icoaraci e coloca o de Nashville"
+Aparelhagem → Icoaraci; selfie com a avó → Nashville. #3 fica: Gettysburg, Icoaraci, Pub, Tennessee, Amarillo,
+Nashville, Enfield (os dois bebês separados, e o de Nashville, mais pesado, logo antes do fecho).
