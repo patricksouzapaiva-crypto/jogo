@@ -14,8 +14,8 @@ TINTA = (26, 23, 18); X0, TAM, PASSO = 226, 75, 70
 LAMP = (slice(1480, 1830), slice(1540, 3040)); CARIMBO = (slice(660, 1080), slice(1760, 3010))
 
 FICHAS = {
-    "A": [(638, ["LOCAL: Presidente Olegário,", "Minas Gerais, Brasil."]), (898, ["DATA: 2025."]),
-          (1160, ["FONTE: Câmera de segurança,", "mostrada pela TV Paranaíba."])],
+    "A": [(638, ["LOCAL: Em frente ao Cemitério Público", "de Icoaraci, Belém (PA)."]), (898, ["DATA: 17 de outubro de 2022."]),
+          (1160, ["FONTE: Celular, de cima de uma moto.", "Publicado por O Liberal."])],
     "B": [(638, ["LOCAL: Uma casa de família,", "Brasil."]), (898, ["DATA: 2011."]),
           (1160, ["FONTE: Câmera na mão,", "canal betouchoa (YouTube)."])],
     "C": [(638, ["LOCAL: Fresno, Califórnia,", "Estados Unidos."]), (898, ["DATA: 2019."]),

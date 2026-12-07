@@ -12,6 +12,8 @@ os.environ.setdefault("ABRIGO_VID", str(AQUI.parents[2] / "previas" / "registros
 sys.path.insert(0, str(AQUI.parents[1] / "registros-01" / "previa")); sys.path.insert(0, str(AQUI))
 import cv2, numpy as np
 import motor as M
+import sons as S
+import sons02 as S2
 import importlib.util
 _sp = importlib.util.spec_from_file_location("montar01", AQUI.parents[1] / "registros-01" / "previa" / "montar.py")
 R = importlib.util.module_from_spec(_sp); sys.modules["montar01"] = R; _sp.loader.exec_module(R)
@@ -38,9 +40,10 @@ M.ficha_dados = ficha_dados
 PASSADA = "1ª PASSADA · SEM CORTES"
 
 # ---------------------------------------------------------------- fontes (marcações em % do quadro original)
-A = dict(arq="olegario_tv.mp4", reg="02-A", cred="Imagens: câmera de segurança, via TV Paranaíba", recorte=(0, 0, 100, 76))
-OK_ = [(509.0, 36.5, 17, 4, 15), (512.0, 42, 17, 4, 14), (514.0, 46, 17, 4, 14), (516.0, 51, 17, 4, 13),
-       (518.0, 56, 15, 4, 13), (520.0, 60.5, 14.5, 4, 13), (522.0, 66, 14, 4, 13), (523.0, 68, 14, 4, 13)]
+A = dict(arq="icoaraci.mp4", reg="02-A", cred="Imagens: via O Liberal (Twitter)")
+IC = [(5.0, 37, 47, 6, 8), (5.5, 54, 46, 7, 11), (6.0, 51, 45, 10, 15), (6.5, 65, 41, 18, 25), (7.0, 19, 51, 28, 32),
+      (7.5, 29, 51, 16, 23), (8.0, 45, 47, 10, 15)]
+A_FIG, A_LONGE = (19, 51, 28, 32), (37, 47, 6, 8)
 B = dict(arq="fim_da_festa.mp4", reg="02-B", cred="Imagens: canal betouchoa (YouTube)")
 B_ROSTO, B_TIO = (38.5, 34, 7, 15), (40, 38, 18, 40)
 C = dict(arq="fresno.mp4", reg="02-C", cred="Imagens: família Gomez, via Inside Edition")
@@ -59,10 +62,14 @@ def tarja(b, s, t0=0.4):
     base = b.fn; b.fn = lambda tl, i: etiqueta(base(tl, i), s, suave((tl - t0) / 0.3)); return b
 
 
-def passada(c, trechos, audio=0.8, trilha=None):
-    """o vídeo inteiro, som original, sem narração; cortes secos entre trechos de câmera"""
+def passada(c, trechos, audio=0.8, amb="casa", pico=3.0, g_amb=0.8):
+    """o vídeo inteiro, com o som original, sem narração; cortes secos entre trechos de câmera. Por baixo, o ambiente
+    da cena e o leito que sobe até o momento em que a coisa aparece (pico, em s desde o início da passada)."""
+    chave = f"passada_{c['reg']}"
+    S.TRILHAS[chave] = lambda d, amb=amb, pico=pico, g=g_amb: S2.passada_som(d, amb, pico, g)
     for k, (a, z) in enumerate(trechos):
-        toca(c, a, z, audio=audio, silencio=True, trilha=trilha, extra=PASSADA, sfx=[(0, "corte")] if k else [])
+        toca(c, a, z, audio=audio, trilha=chave if k == 0 else "mesma", extra=PASSADA,
+             sfx=[(0, "corte")] if k else [])
 
 
 def chega(reg, fid, trilha):
@@ -93,7 +100,7 @@ def abertura():
     congela(F, 17.9, falas=[(0.5, "ab1")], minimo=4.0, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.3), z0=1.6, z1=3.2,
             zt0=0.4, zd=3.0, alvo0=F_ROSTO, alvo1=F_ROSTO, clarear=0.6, cl_t0=1.0, alvo_cl=F_ROSTO, trilha="drone")
     preto(0.5)
-    cortes = [(A, 516.0, OK_[3][1:]), (B, 16.0, B_ROSTO), (C, 39.0, C_FIG), (D, 12.25, D_VIDRO), (E, 10.0, E_BONECAS),
+    cortes = [(A, 7.0, A_FIG), (B, 16.0, B_ROSTO), (C, 39.0, C_FIG), (D, 12.25, D_VIDRO), (E, 10.0, E_BONECAS),
               (G, 16.0, G_FIG_A)]
     for k, (c, t, cx) in enumerate(cortes):
         add(Beat(0.55, (lambda c, t, cx, k: lambda tl, i: tela_de(c, t, "pausa", tl, marca=dict(caixa=cx, fator=1.4,
@@ -103,36 +110,35 @@ def abertura():
     selo2(2.4, [(0.5, "ab2")])
     mesa([(0.3, "ab3")], trilha="coracao", empurra=0.07)
     b = ficha("02-?", falas=[(0.2, "ab4")], lamp=(5, 2.4, 0.8)); b.sfx.insert(0, (0.0, "clique"))
-    mesa([(0.3, "ab5")], tela_fn=lambda tl, i: tela_de(A, 501.5, "pausa", tl, seed=i, sem_osd=True) // 2,
+    mesa([(0.3, "ab5")], tela_fn=lambda tl, i: tela_de(A, 2.0, "pausa", tl, seed=i, sem_osd=True) // 2,
          trilha="cordas", empurra=0.05, sfx=[(0.0, "liga")])
 
 
 # ---------------------------------------------------------------- os sete registros
 def caso1():
-    c = A; chega("02-A", "a1", "cordas")
-    entra(c, 501.5, [(0.3, "a2")], minimo=2.6)
-    passada(c, [(501.5, 531.0)], audio=0.0)
-    mesa([(0.3, "a3")], tela_fn=lambda tl, i: tela_de(c, 531.0, "pausa", tl, seed=i), empurra=0.06, trilha="vento")
-    fita(c, 531.0, 508.0, 0.8)
-    congela(c, 509.0, falas=[(0.6, "a4")], minimo=4, marca=dict(caixa=OK_[0][1:], fator=1.7, t0=0.35), z1=1.8, zt0=0.8,
-            alvo0=OK_[0][1:], alvo1=OK_[0][1:], clarear=0.7, cl_t0=1.2, alvo_cl=OK_[0][1:], trilha="vento")
-    toca(c, 509.0, 521.0, vel=0.5, falas=[(0.5, "a5")], segue=dict(chaves=OK_, fator=1.8), z=1.3, alvo=(52, 16, 4, 14),
-         trilha="vidro")
-    toca(c, 521.0, 524.0, vel=0.25, falas=[(1.0, "a6")], segue=dict(chaves=OK_, fator=1.8), z=1.3, alvo=(52, 16, 4, 14),
-         silencio=True, trilha=None, sfx=[(8.0, "impacto")])
-    congela(c, 524.0, minimo=2.2, z0=1.3, z1=1.3, alvo0=(52, 16, 4, 14), alvo1=(52, 16, 4, 14), pancada=False,
-            silencio=True, trilha=None)
-    toca(c, 504.0, 504.0 + dur_fala("a7") + 1.0, falas=[(0.3, "a7")], trilha="vento")
-    congela(c, 524.0, falas=[(0.3, "a8")], minimo=2.5, pancada=False, trilha="vento")
-    tarja(congela(c, 516.0, falas=[(0.6, "a9")], minimo=4, marca=dict(caixa=OK_[3][1:], fator=1.7, t0=-1, pulsa=True),
-                  z1=1.6, alvo0=OK_[3][1:], alvo1=OK_[3][1:], pancada=False, trilha="vento"), "REFLEXO OU ALGUÉM?")
+    c = A; chega("02-A", "a1", "vento")
+    entra(c, 0.4, [(0.3, "a2")], minimo=2.4)
+    passada(c, [(0.4, 9.1)], audio=0.0, amb="moto", pico=4.6, g_amb=1.0)
+    mesa([(0.3, "a3")], tela_fn=lambda tl, i: tela_de(c, 9.0, "pausa", tl, seed=i), empurra=0.06, trilha="vento")
+    fita(c, 9.0, 4.6, 0.7)
+    congela(c, 5.0, falas=[(0.5, "a4")], minimo=4, marca=dict(caixa=A_LONGE, fator=2.2, t0=0.35), z1=2.0, zt0=0.8,
+            alvo0=A_LONGE, alvo1=A_LONGE, clarear=0.7, cl_t0=1.2, alvo_cl=A_LONGE, trilha="vento")
+    toca(c, 5.0, 7.0, vel=0.25, falas=[(0.4, "a5")], segue=dict(chaves=IC, fator=1.5), trilha="vidro")
+    congela(c, 7.0, falas=[(1.0, "a6")], minimo=6, marca=dict(caixa=A_FIG, fator=1.3, t0=0.35), z1=1.5, zt0=0.6,
+            alvo0=A_FIG, alvo1=A_FIG, clarear=0.8, cl_t0=1.4, alvo_cl=A_FIG, silencio=True, trilha=None)
+    toca(c, 4.5, 8.6, vel=0.5, segue=dict(chaves=IC, fator=1.5), trilha="vidro")             # de novo, sem fala
+    mesa([(0.3, "a7")], tela_fn=lambda tl, i: tela_de(c, 7.0, "pausa", tl, seed=i), empurra=0.07, trilha="vento")
+    congela(c, 7.0, falas=[(0.3, "a8")], minimo=3, z1=1.3, alvo0=A_FIG, alvo1=A_FIG, pancada=False, trilha="vento")
+    tarja(congela(c, 7.0, falas=[(0.6, "a9")], minimo=4, marca=dict(caixa=A_FIG, fator=1.3, t0=-1, pulsa=True),
+                  z0=1.5, z1=1.5, alvo0=A_FIG, alvo1=A_FIG, clarear=0.8, alvo_cl=A_FIG, pancada=False, trilha="vento"),
+          "VISAGEM OU PEGADINHA?")
     veredito("02-A", 3, "a10", trilha="cordas"); respiro()
 
 
 def caso2():
     c = B; chega("02-B", "b1", "caixinha")
     entra(c, 0.0, [(0.3, "b2")], minimo=2.4)
-    passada(c, [(0.0, 34.4)])
+    passada(c, [(0.0, 34.4)], amb="casa", pico=15.4, g_amb=0.4)
     mesa([(0.3, "b3")], tela_fn=lambda tl, i: tela_de(c, 34.0, "pausa", tl, seed=i), empurra=0.06, trilha="drone")
     fita(c, 34.0, 12.5, 0.8)
     toca(c, 12.5, 15.4, vel=0.5, falas=[(0.4, "b4")], marca=dict(caixa=B_TIO, fator=1.2, t0=0.6, seed=7), trilha="drone")
@@ -152,7 +158,7 @@ def caso2():
 def caso3():
     c = C; chega("02-C", "c1", "piano")
     entra(c, 22.0, [(0.3, "c2")], minimo=2.2)
-    passada(c, [(22.0, 30.3), (36.5, 41.3)], audio=0.0)
+    passada(c, [(22.0, 30.3), (36.5, 41.3)], audio=0.0, amb="rua", pico=3.0, g_amb=1.0)
     fita(c, 41.3, 37.5, 0.6)
     toca(c, 37.5, 41.3, vel=0.4, falas=[(0.4, "c3")], trilha="vidro")
     congela(c, 39.0, falas=[(0.4, "c4")], minimo=4, marca=dict(caixa=C_FIG, fator=1.25, t0=0.35), z1=1.5, zt0=0.6,
@@ -167,7 +173,7 @@ def caso3():
 def caso4():
     c = D; chega("02-D", "d1", "celesta")
     entra(c, 0.0, [(0.3, "d2")], minimo=2.4)
-    passada(c, [(0.0, 15.0)], audio=0.6)
+    passada(c, [(0.0, 15.0)], audio=0.6, amb="casa", pico=12.0, g_amb=0.3)
     fita(c, 15.0, 11.0, 0.6)
     congela(c, 11.0, falas=[(0.3, "d3")], minimo=3.5, z1=2.2, zt0=0.3, alvo0=D_VIDRO, alvo1=D_VIDRO, trilha="vidro")
     toca(c, 11.0, 12.7, vel=0.4, falas=[(0.4, "d4")], z=2.2, alvo=D_VIDRO, marca=dict(caixa=D_VIDRO, fator=1.3, t0=1.5),
@@ -185,7 +191,7 @@ def caso4():
 def caso5():
     c = E; chega("02-E", "e1", "caixinha")
     entra(c, 0.5, [(0.3, "e2")], minimo=2.6)
-    passada(c, [(0.5, 5.2), (6.9, 15.1)])
+    passada(c, [(0.5, 5.2), (6.9, 15.1)], amb="porao", pico=9.3, g_amb=0.6)
     fita(c, 15.0, 7.0, 0.6)
     toca(c, 7.0, 10.0, vel=0.5, falas=[(0.3, "e3")], marca=dict(caixa=E_GATO, fator=1.25, t0=0.5, seed=5), trilha="vento")
     congela(c, 10.0, falas=[(0.3, "e4")], minimo=3.5, marca=dict(caixa=E_BONECAS, fator=1.2, t0=0.4), z1=1.4, zt0=0.6,
@@ -202,7 +208,7 @@ def caso5():
 def caso6():
     c = F; chega("02-F", "f1", "drone")
     entra(c, 0.0, [(0.3, "f2")], minimo=2.4)
-    passada(c, [(0.0, 17.98)])
+    passada(c, [(0.0, 17.98)], amb="porao", pico=17.6, g_amb=0.8)
     fita(c, 17.98, 16.6, 0.6)
     toca(c, 16.6, 17.9, vel=0.35, falas=[(0.3, "f3")], trilha="drone")
     congela(c, 17.9, falas=[(1.0, "f4")], minimo=5, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.35), z1=2.4, zt0=0.6,
@@ -218,7 +224,7 @@ def caso6():
 def caso7():
     c = G; chega("02-G", "g1", "bip")
     entra(c, 14.5, [(0.3, "g2")], minimo=3.0)
-    passada(c, [(14.5, 17.5), (25.0, 28.0), (56.5, 59.5)], audio=0.0)
+    passada(c, [(14.5, 17.5), (25.0, 28.0), (56.5, 59.5)], audio=0.0, amb="quarto", pico=1.5, g_amb=1.0)
     congela(c, 16.0, falas=[(0.6, "g3")], minimo=4.5, marca=dict(caixa=G_FIG_A, fator=1.02, t0=0.35), z1=1.6, zt0=0.6,
             alvo0=G_FIG_A, alvo1=G_FIG_A, clarear=0.6, cl_t0=1.2, alvo_cl=G_FIG_A, silencio=True, trilha=None)
     congela(c, 16.0, falas=[(0.3, "g4")], minimo=3, z0=1.6, z1=2.3, zt0=0.0, zd=5.0, alvo0=G_FIG_A,

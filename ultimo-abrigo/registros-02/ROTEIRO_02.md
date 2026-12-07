@@ -7,13 +7,21 @@ volta, as partes sinistras repetem devagar com UMA marcação por vez → **perg
 
 | Registro | Caso | Lamparinas | Pergunta na tela |
 |---|---|---|---|
-| 02-A | Presidente Olegário (MG), 2025 — vulto no portão | 3 | REFLEXO OU ALGUÉM? |
+| 02-A | Icoaraci, Belém (PA), 17/10/2022 — moça de branco em frente ao cemitério, filmada de moto (5–8,5 s) | 3 | VISAGEM OU PEGADINHA? |
 | 02-B | Fim da festa, 2011 — pessoa na janelinha da cozinha (15,4–16,7 s) | 4 | QUANTAS PESSOAS TINHA NA CASA? |
 | 02-C | Fresno, 2019 — "Dobby" na garagem | 3 | BONECO NO FIO? |
 | 02-D | Escada do TikTok, 2021 — vidro do corrimão escurece | 2 | CACHORRO, LUZ OU NÃO ESTAVA SOZINHA? |
 | 02-E | Kathy Gallinger, 2022 — o gato e as bonecas | 3 | VOCÊ FICARIA COM ELAS? |
 | 02-F | Porão do Snapchat — rosto no canto da janela (17,6–18 s) | 4 | REFLEXO, MONTAGEM OU ALGUÉM? |
 | 02-G | Nevada, 2021 — vulto sobre o berço | 5 | VOCÊ IA QUERER SABER QUEM ERA? |
+
+**Som das passadas (07/12, pedido do usuário: "o silêncio total incomodou"):** cada passada tem agora o ambiente
+da cena (moto, rua à noite, casa, porão, quarto com babá eletrônica; `previa/sons02.py`) e o leito da série subindo
+até o momento em que a coisa aparece, sem pancada. O som original continua por cima onde existe.
+
+**Olegário saiu (07/12):** a própria matéria da TV Paranaíba (KAm_OnfAt7c, 5:43–10:40) resolve o caso: era o seu
+Gaspar, 76 anos, na caminhada noturna; outra câmera mostra ele passando. Entrou no lugar Icoaraci (do #3), com o vídeo
+original do tweet de O Liberal (twitter.com/i/status/1582266882228629505, 9 s, sem som).
 
 **Correções da conferência quadro a quadro (07/12):**
 - Olegário: `olegario_cam.mp4` é só a repórter; a câmera está dentro da matéria (`olegario_tv.mp4`, 501,5–531 s, tarja

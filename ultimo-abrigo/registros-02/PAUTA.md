@@ -140,3 +140,9 @@ engajamento."
 
 ### #2 fechado (07/12): caso 6 = "O rosto na janela do porão" (Snapchat, origem não confirmada; YouTube qTm4rcicTwE,
 arquivo porao_snapchat.mp4; passada crua 0:00–0:18, depois disso tem setas de quem repostou). Roteiro: ROTEIRO_02.md.
+
+## 07/12 — Olegário sai, Icoaraci entra no #2
+A transcrição da reportagem da TV Paranaíba mostrou que o "vulto" era o seu Gaspar (76 anos) na caminhada noturna,
+confirmado por outra câmera. Usuário: "trocar por um caso do #3" → Icoaraci (vídeo original: tweet de O Liberal,
+17/10/2022, baixado pelo endereço público de incorporação do Twitter, sem conta). O #3 fica com 6 casos: Gettysburg,
+Pub, Tennessee, Amarillo, Nashville, Enfield (falta um para fechar 7).

@@ -1,6 +1,7 @@
 """Registros do Abrigo 02 — falas da prévia. Formato pedido em 07/12: cada registro chega ao Abrigo (ficha 02-X),
 o Vigia apresenta e dá o contexto, o vídeo RODA INTEIRO sem narração, depois volta, repete as partes sinistras
 devagar e comenta em cima; no fim, a pergunta para o público e o veredito de 1 a 5 lamparinas, e ARQUIVADO.
+Olegário saiu (a própria TV mostrou que era o seu Gaspar, 76 anos, na caminhada) e entrou Icoaraci.
 Fatos conferidos nas próprias fontes (quadros e legendas); o que não deu para confirmar ficou de fora."""
 
 BLOCOS = {
@@ -14,17 +15,20 @@ BLOCOS = {
         ("ab5", "Eu sou o Vigia. Estes são os Registros do Abrigo, número dois."),
     ],
     "caso1": [
-        ("a1", "O primeiro chegou de Minas Gerais. Presidente Olegário, 2025. Uma câmera de segurança vigia o portão "
-               "de uma casa, numa rua vazia. Passa das nove e meia da noite."),
-        ("a2", "Trinta segundos. Olha a rua inteira."),
+        ("a1", "O primeiro chegou do Pará. Icoaraci, em Belém, outubro de 2022. É noite. Alguém está de moto, "
+               "filmando a pista vazia, e passa em frente ao Cemitério Público do bairro."),
+        ("a2", "São só nove segundos. Olha a beira da pista."),
         ("a3", "Viu? Volta comigo."),
-        ("a4", "Aqui. Atrás das grades do portão. Alguém claro, pálido, parado."),
-        ("a5", "Agora ele anda. Rente ao muro. Sem pressa. Sem abrir nada."),
-        ("a6", "E aqui… ele some. Não vira a esquina. Não entra em lugar nenhum. Some."),
-        ("a7", "A TV da região foi até lá e chamou de vulto atravessando portão e paredes. Os céticos falam em "
-               "reflexo do infravermelho, ou em alguém de roupa clara passando rente ao muro."),
-        ("a8", "Só que ninguém de roupa clara aparece saindo dali."),
-        ("a9", "E você? Reflexo, alguém passando, ou alguém voltando pra casa? Escreve aí nos comentários."),
+        ("a4", "Lá no fundo, do lado direito da pista. Uma mancha branca. Parada."),
+        ("a5", "A moto chega mais perto. E ela não se mexe."),
+        ("a6", "Vestido branco, comprido. Cabelo preto, volumoso, caído pra frente. Parada na beira da pista, em "
+               "frente ao cemitério, no meio da noite."),
+        ("a7", "O vídeo viralizou na mesma semana, e o jornal O Liberal publicou. Em Belém, muita gente lembrou da "
+               "mesma lenda: a Mulher do Táxi, a moça que pega uma corrida e desce no cemitério. Um internauta já "
+               "deu outro apelido: a moça do uber moto."),
+        ("a8", "Os céticos dizem que é alguém fantasiado, parado ali pra assustar quem passa. Até onde eu achei, "
+               "ninguém apareceu dizendo que era ela."),
+        ("a9", "Visagem ou pegadinha? E você, parava a moto?"),
         ("a10", "Na Escala do Abrigo, esse registro fica com três lamparinas. Arquivado."),
     ],
     "caso2": [
@@ -105,7 +109,7 @@ BLOCOS = {
         ("g8", "Cinco lamparinas. Arquivado."),
     ],
     "fecho": [
-        ("z1", "Um vulto num portão de Minas. Um rosto numa festa. Uma coisa magra numa garagem. Uma escada. Um gato. "
+        ("z1", "Uma moça de branco na frente de um cemitério. Uma pessoa numa festa. Uma coisa magra numa garagem. Uma escada. Um gato. "
                "Um porão. Um quarto de bebê. Tudo isso fica aqui agora, na estante do Abrigo."),
         ("z2", "Quase todos foram vistos só depois. Então hoje, antes de dormir, abre a galeria do seu celular e olha "
                "os vídeos que você gravou no escuro. Com calma. No fundo."),

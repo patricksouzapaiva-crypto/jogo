@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from falas import BLOCOS
 
 TODAS = {i: t for v in BLOCOS.values() for i, t in v}
-BLOCOS = dict(BLOCOS, ajustes=[(i, TODAS[i]) for i in ("b6", "f4", "f6", "f7")])
+BLOCOS = dict(BLOCOS, ajustes=[(i, TODAS[i]) for i in ("b6", "f4", "f6", "f7")],
+              ajustes2=[(i, TODAS[i]) for i in ("z1",)])
 
 # Falas reescritas em blocos já gravados (as transições que citavam os casos trocados) saem num pedido só.
 
