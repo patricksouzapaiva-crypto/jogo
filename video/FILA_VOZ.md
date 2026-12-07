@@ -20,7 +20,7 @@ Ordem (marcar [x] ao terminar; o roteiro ↔ blocos fica no narrar.py de cada pa
    (06/12: 5 blocos gravados. Tom b1 +1,53 · b2 +1,15 · b3 +1,10 (regravado; era +1,95) · b4 +1,27 · b5 +1,01. Transcrição 93–96%.)
 5. [x] vigia18 Skinwalker — episodios/vigia18-skinwalker/narrar.py (5 blocos) → /tmp/claude-0/sk/narracao (04/12, a pedido do usuário, antes do 16 e do 17: 5 blocos gravados, transcrição 93–96% igual ao roteiro; tom de casa +0,9 st; b5 regravado e ficou em +0,5)
    - [x] (05/12: regravado, +0,67 st, transcrição ok) PRIMEIRA COISA na próxima cota: regravar o b2_preco (ficou −0,6 st, 1,4 abaixo): `python3 painel/ferramentas/melhor_tomada.py b2_preco.txt b2_preco.wav --alvo 0.8 --n 2 --tol 0.5` em /tmp/claude-0/sk/narracao, depois apagar b2_preco.json e rodar narrar.py b2_preco
-6. [ ] Shorts 2–5 do Kaidan (vozes Sulafat, Iapetus, Puck, Orus)
+6. [x] Shorts 2–5 do Kaidan (07/12: s2 regravado com o corte → 39,9 s, transcrição conferida; montagem do Kaidan_short_2.mp4 em andamento) (vozes Sulafat, Iapetus, Puck, Orus)
    (06/12: 3, 4 e 5 gravados (33,4 / 32,8 / 30,7 s, transcrição 95–97%) e montados → Kaidan_short_3/4/5.mp4 (36,2 / 35,6 / 33,5 s), entregues. O 2 deu 41,3 s: cortei "Era tão jovem." do roteiro;
    a regravação deu 429. PRIMEIRA COISA na próxima cota: `VOZ=Sulafat python3 painel/ferramentas/narrar_fluxo.py s2.txt s2.wav` em
    /tmp/claude-0/kaidan/shorts, conferir 30–40 s, gerar s2.json (Whisper) e `python3 contos01-kaidan/shorts.py 2`. A versão de 41 s ficou em s2_v1_41s.wav.)
