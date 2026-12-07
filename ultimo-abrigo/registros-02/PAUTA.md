@@ -117,3 +117,15 @@ Gravados por gente:
 ### 07/12 — aprovado pelo usuário: "pode trocar por Icoaraci e coloca o de Nashville"
 Aparelhagem → Icoaraci; selfie com a avó → Nashville. #3 fica: Gettysburg, Icoaraci, Pub, Tennessee, Amarillo,
 Nashville, Enfield (os dois bebês separados, e o de Nashville, mais pesado, logo antes do fecho).
+
+## 07/12 — fontes baixadas do #2 (pelo vidIQ, sem conta do usuário; mídia em previas/registros02/fontes, fora do git)
+| Caso | Arquivo | Fonte | Duração |
+|---|---|---|---|
+| 1 Presidente Olegário | olegario_cam.mp4 / olegario_tv.mp4 | YouTube aXUuyKdjLgY / TV Paranaíba KAm_OnfAt7c | 73 s / 10:54 |
+| 2 Fim da festa | fim_da_festa.mp4 | YouTube Aeq96RJvxU0 (betouchoa) | 34 s, 320×240 |
+| 3 Fresno | fresno.mp4 | YouTube mGgPGR1Pjyk (Inside Edition) | 2:04 |
+| 4 Escada (TikTok) | escada_tiktok.mp4 | ORIGINAL: tiktok.com/@chlohartx/video/6914730539979148546 (06/01/**2021**) | 15 s |
+| 5 Kathy Gallinger | gallinger.mp4 | YouTube AS39U14n4go (cópia; câmera de 24/03/2022 01:07; tem círculo amarelo de quem repostou em ~2 s) | 15 s |
+| 7 Nevada | nevada.mp4 | YouTube T8yZ2U7naAQ (Sky News, fotos da Kennedy News) — usar só os quadros da câmera | 63 s |
+- 6 Beira da cama (Snapchat): SEM vídeo rastreável (só o texto do Reddit) → sai do #2. Falta 1 caso gravado por gente.
+- Correção: a escada é de janeiro de 2021, não 2020.
