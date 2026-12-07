@@ -85,6 +85,9 @@ estar mentindo.
 - **Nenhuma criatura é boazinha.** Elas matam, e matam muito. O horror é saber que **a gente deu o motivo**.
 - **Formato:** fitas institucionais, rolos de rádio, fichas, fotos, câmeras de segurança. Abertura fixa:
   *"Este material é de distribuição pública. Assista até o fim. E aprenda a regra."*
+- **Selo do SNA** (`selo_sna.py`): anel verde com "Serviço Nacional de Abrigos" e "República Federativa do Brasil",
+  losango amarelo, esfera azul com a faixa branca do lema **"LEMBRAR É PROTEGER"** e o Cruzeiro do Sul, e o olho de
+  pupila vermelha no meio. Versão de uma cor só para carimbo.
 - **Todo episódio termina com a regra oficial** (o público decora) — e a T1 mostra, no fim, que nem todas são verdade.
 
 ---
