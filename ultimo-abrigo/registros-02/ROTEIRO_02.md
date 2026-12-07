@@ -1,4 +1,38 @@
-# Registros do Abrigo #2 — roteiro (rascunho 07/12)
+# Registros do Abrigo #2 — roteiro (v2, 07/12)
+
+**Formato aprovado:** cada registro CHEGA ao Abrigo (ficha 02-X datilografada na mesa) → o Vigia apresenta e dá o
+contexto → o vídeo **RODA INTEIRO**, com o som original e sem narração (tarja "1ª PASSADA · SEM CORTES") → a fita
+volta, as partes sinistras repetem devagar com UMA marcação por vez → **pergunta pro público** (tarja na tela) →
+**veredito de 1 a 5 lamparinas** na ficha → carimbo **ARQUIVADO**. As falas exatas estão em `previa/falas.py`.
+
+| Registro | Caso | Lamparinas | Pergunta na tela |
+|---|---|---|---|
+| 02-A | Presidente Olegário (MG), 2025 — vulto no portão | 3 | REFLEXO OU ALGUÉM? |
+| 02-B | Fim da festa, 2011 — pessoa na janelinha da cozinha (15,4–16,7 s) | 4 | QUANTAS PESSOAS TINHA NA CASA? |
+| 02-C | Fresno, 2019 — "Dobby" na garagem | 3 | BONECO NO FIO? |
+| 02-D | Escada do TikTok, 2021 — vidro do corrimão escurece | 2 | CACHORRO, LUZ OU NÃO ESTAVA SOZINHA? |
+| 02-E | Kathy Gallinger, 2022 — o gato e as bonecas | 3 | VOCÊ FICARIA COM ELAS? |
+| 02-F | Porão do Snapchat — rosto no canto da janela (17,6–18 s) | 4 | REFLEXO, MONTAGEM OU ALGUÉM? |
+| 02-G | Nevada, 2021 — vulto sobre o berço | 5 | VOCÊ IA QUERER SABER QUEM ERA? |
+
+**Correções da conferência quadro a quadro (07/12):**
+- Olegário: `olegario_cam.mp4` é só a repórter; a câmera está dentro da matéria (`olegario_tv.mp4`, 501,5–531 s, tarja
+  da TV recortada). O vulto aparece atrás do portão em 509 s, anda rente ao muro e some em 523 s. Cemitério saiu (não
+  confirmado nas imagens).
+- Festa: não é alguém "agachado no vão"; é uma pessoa de perfil na janelinha da cozinha, atrás do tio.
+- Fresno: passadas da câmera em 22–30,3 s (de longe) e 36,5–41,3 s (de perto).
+- Escada: o que muda é o vidro do corrimão, no alto da escada, quando ela levanta os braços (≈12–13 s).
+- Gallinger: sem a "sombra" (não dá para ver); fica o gato encarando as bonecas e fugindo (≈11,5 s). Círculo amarelo
+  de quem repostou (5,3–6,8 s) cortado.
+- Porão: a passada crua vai até 17,98 s (as setas entram em 18,2 s). O próprio repost mostra, ampliado, um homem com
+  celular na janela; por isso a pergunta inclui a hipótese de reflexo de quem filmava.
+- Nevada: sem "vai embora" e sem "irmão de sete meses" (não aparecem nas fontes); fica o que a Sky News legendou
+  (neta de dois anos falando com algo invisível, câmera de movimento, chifre e garras, pouco antes das 3h, óleos,
+  armários e cortinas, música).
+
+---
+
+# Rascunho anterior (v1, mantido para referência)
 
 Formato pedido pelo usuário (07/12): "a gente apresenta o vídeo, explica o contexto, ele roda inteiro e depois a gente
 destaca as coisas e comenta em cima, repetindo as partes sinistras se necessário pra funcionar bem".
