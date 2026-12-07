@@ -1,28 +1,37 @@
-"""Troca o "Arquivado." mal pronunciado em e8 e g8 pelo do d7 (mesma voz, mesma gravação), mantendo a pausa real."""
-import wave, numpy as np
+"""Troca o "Arquivado." mal pronunciado em e8 ("Araquivado") e g8 ("Parquevado") pelo do d7 (mesma voz, mesma sessão).
+O ponto de emenda é o vale de energia entre a penúltima e a última palavra (tempos do Whisper na própria fala).
+Rodar depois de recortar.py (que regrava e8/g8 a partir dos blocos)."""
+import wave
+import numpy as np
+from faster_whisper import WhisperModel
 from narrar import N
-from recortar import silencios, PASSO, SR
+
+SR = 24000
+m = WhisperModel("small", compute_type="int8")
 
 
 def ler(f):
-    w = wave.open(str(N / f)); a = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.0; return a
+    w = wave.open(str(N / f)); return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.0
 
 
-def partes(a):
-    s = silencios(a); j = len(s) - 1
-    while j > 0 and s[j]: j -= 1            # fim da última palavra
-    while j > 0 and not s[j]: j -= 1        # começo dela
-    fim_sil = j; k = j
-    while k > 0 and s[k]: k -= 1            # o silêncio entre "lamparinas." e "Arquivado."
-    return int((k + 1) * PASSO * SR), int((fim_sil + 1) * PASSO * SR)
+def palavras(a):
+    a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+    seg, _ = m.transcribe(a16, language="pt", word_timestamps=True)
+    return [(w.word, w.start, w.end) for s in seg for w in s.words]
 
 
-d7 = ler("d7_v1.wav") if (N / "d7_v1.wav").exists() else ler("d7.wav")
-_, arq0 = partes(d7); arq = d7[arq0 - int(0.03 * SR):]
+def vale(a, t0, t1):
+    f = int(0.01 * SR); i0, i1 = int(t0 * SR), int(t1 * SR)
+    e = [np.sqrt(np.mean(a[i:i + f] ** 2)) for i in range(i0, i1, f)]
+    return i0 + int(np.argmin(e)) * f
+
+
+d7 = ler("d7.wav"); pw = palavras(d7)
+arq = d7[vale(d7, pw[-2][2] - 0.05, pw[-1][1] + 0.05):]
 for fid in ("e8", "g8"):
-    a = ler(f"{fid}.wav"); p0, p1 = partes(a)
-    gap = a[p0:p1]; seg = np.concatenate([a[:p1], arq])
+    a = ler(f"{fid}.wav"); pw = palavras(a)
+    seg = np.concatenate([a[:vale(a, pw[-2][2] - 0.05, pw[-1][1] + 0.05)], arq])
     with wave.open(str(N / f"{fid}.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(seg, -1, 1) * 32767).astype(np.int16).tobytes())
-    print(fid, f"{len(a) / SR:.2f}s -> {len(seg) / SR:.2f}s (pausa {len(gap) / SR:.2f}s)")
+    print(fid, palavras(seg))
