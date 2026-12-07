@@ -18,7 +18,7 @@ import importlib.util
 _sp = importlib.util.spec_from_file_location("montar01", AQUI.parents[1] / "registros-01" / "previa" / "montar.py")
 R = importlib.util.module_from_spec(_sp); sys.modules["montar01"] = R; _sp.loader.exec_module(R)
 from montar01 import (Beat, add, toca, congela, fita, preto, ficha, entra, mesa, etiqueta, dur_fala, falas_dur,
-                    fecha_ficha, tela_de)
+                    fecha_ficha)
 from motor import W, H, suave
 from falas import BLOCOS
 
@@ -41,9 +41,10 @@ PASSADA = "1ª PASSADA · SEM CORTES"
 
 # ---------------------------------------------------------------- fontes (marcações em % do quadro original)
 A = dict(arq="icoaraci.mp4", reg="02-A", cred="Imagens: via O Liberal (Twitter)")
-IC = [(5.0, 37, 47, 6, 8), (5.5, 54, 46, 7, 11), (6.0, 51, 45, 10, 15), (6.5, 65, 41, 18, 25), (7.0, 19, 51, 28, 32),
-      (7.5, 29, 51, 16, 23), (8.0, 45, 47, 10, 15)]
-A_FIG, A_LONGE = (19, 51, 28, 32), (37, 47, 6, 8)
+# remedidas quadro a quadro (a caixa antiga de 7,0 s começava no pescoço e o círculo cortava a cabeça dela)
+IC = [(4.6, 46, 46, 5, 8), (5.0, 35.5, 46, 6, 10), (5.5, 55, 46.5, 6, 11), (6.0, 49, 44, 13, 17),
+      (6.5, 64, 41, 19, 26), (7.0, 17, 45, 31, 39), (7.5, 28, 49, 17, 24), (8.0, 44, 45, 10, 17), (8.5, 64, 45, 8, 11)]
+A_FIG, A_LONGE = (17, 45, 31, 39), (35.5, 46, 6, 10)
 B = dict(arq="fim_da_festa.mp4", reg="02-B", cred="Imagens: canal betouchoa (YouTube)")
 B_ROSTO, B_TIO = (38.5, 34, 7, 15), (40, 38, 18, 40)
 C = dict(arq="fresno.mp4", reg="02-C", cred="Imagens: família Gomez, via Inside Edition")
@@ -53,9 +54,120 @@ D_VIDRO = (27, 24, 13, 15)
 E = dict(arq="gallinger.mp4", reg="02-E", cred="Imagens: Kathy Gallinger", recorte=(0, 21.2, 100, 78.8))
 E_BONECAS, E_GATO = (3, 49, 33, 26), (60, 54, 36, 14)
 F = dict(arq="porao_snapchat.mp4", reg="02-F", cred="Imagens: Snapchat, autor desconhecido", recorte=(33.6, 0, 66.4, 100))
-F_ROSTO = (48.3, 30, 4, 10)
+F_ROSTO = (56.4, 21.3, 3.0, 6.8)   # o rosto no vidro de baixo à esquerda da janela quadriculada, em 16,7 s
+F_T = 16.7
 G = dict(arq="nevada.mp4", reg="02-G", cred="Imagens: Tori McKenzie, via Kennedy News / Sky News", recorte=(0, 10, 100, 78))
 G_FIG_A, G_FIG_B = (43, 4, 20, 48), (6, 8, 18, 58)
+
+# ---------------------------------------------------------------- imagem tratada + lupa (análise)
+# Nas repetições e pausas (não na 1ª passada), o quadro passa por redução de ruído, contraste local e nitidez; e quando
+# o círculo marca uma coisa pequena, abre ao lado uma LUPA: a região marcada ampliada e tratada, para o espectador
+# realmente ver o que está sendo mostrado. Nos vídeos verticais ela ocupa a faixa escura do lado da marcação.
+from collections import OrderedDict
+_TRAT = OrderedDict()
+
+
+def tratado(f, t):
+    i = max(0, min(f.n - 1, int(round(t * f.fps)))); k = (f.path, i)
+    if k in _TRAT: _TRAT.move_to_end(k); return _TRAT[k]
+    fr = f.quadro(t)
+    d = cv2.fastNlMeansDenoisingColored(fr, None, 5, 5, 5, 15) if fr.shape[0] * fr.shape[1] <= 700_000 else \
+        cv2.bilateralFilter(fr, 5, 28, 5)
+    lab = cv2.cvtColor(d, cv2.COLOR_BGR2LAB)
+    lab[..., 0] = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(6, 6)).apply(lab[..., 0])
+    out = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    _TRAT[k] = out
+    while len(_TRAT) > 48: _TRAT.popitem(last=False)
+    return out
+
+
+def nitidez(img, sigma, forca=0.55):
+    return cv2.addWeighted(img, 1 + forca, cv2.GaussianBlur(img, (0, 0), max(0.6, sigma)), -forca, 0)
+
+
+def clipe2(f, t, z, alvo, clarear, alvo_cl, trata):
+    fr = tratado(f, t) if trata else f.quadro(t)
+    if alvo is None: cx, cy = f.base[0] + f.base[2] / 2, f.base[1] + f.base[3] / 2
+    else:
+        x, y, w, h = M.caixa_px(f, alvo); cx, cy = x + w / 2, y + h / 2
+    jan = M.janela(f, z, cx, cy)
+    if clarear > 0:
+        en = M.realce(fr, not trata)
+        if alvo_cl is not None:
+            x, y, w, h = M.caixa_px(f, alvo_cl); m = np.zeros(fr.shape[:2], np.float32)
+            cv2.ellipse(m, (int(x + w / 2), int(y + h / 2)), (int(w * 1.3 + f.w * 0.04), int(h * 1.3 + f.h * 0.04)),
+                        0, 0, 360, 1, -1)
+            m = cv2.GaussianBlur(m, (0, 0), max(3, f.w * 0.03))[..., None] * clarear
+        else: m = clarear
+        fr = (fr * (1 - m) + en * m).astype(np.uint8)
+    ax, ay, aw, ah = M.area_clipe(f); x, y, vw, vh = jan
+    T = np.float32([[aw / vw, 0, -x * aw / vw], [0, ah / vh, -y * ah / vh]])
+    img = cv2.warpAffine(fr, T, (aw, ah), flags=cv2.INTER_LANCZOS4 if trata else
+                         (cv2.INTER_CUBIC if z < 2.2 else cv2.INTER_LINEAR), borderMode=cv2.BORDER_REPLICATE)
+    if trata: img = nitidez(img, 0.45 * aw / vw)
+    tela = np.zeros((M.SH, M.SW, 3), np.uint8)
+    if aw < M.SW * 0.97:
+        tela[:] = cv2.resize(cv2.GaussianBlur(cv2.resize(fr, (64, 36)), (0, 0), 3), (M.SW, M.SH)) // 3
+    tela[ay:ay + ah, ax:ax + aw] = img
+    return tela, jan, fr
+
+
+def lupa(tela, f, fr, jan, mk, tl):
+    k = suave((tl - mk.get("t0", 0) - 0.45) / 0.45) if mk.get("t0", 0) >= 0 else 1.0
+    if k <= 0: return
+    ax, ay, aw, ah = M.area_clipe(f); jx, jy, vw, vh = jan
+    x, y, w, h = M.caixa_px(f, mk["caixa"]); cx, cy = x + w / 2, y + h / 2
+    esc = aw / vw
+    if h * esc > M.SH * 0.4 or w * esc > M.SW * 0.3: return           # já está grande na tela: sem lupa
+    fl = mk.get("lupa", 2.4 if h < 70 else 1.45)                     # coisa minúscula no arquivo: lupa com contexto
+    rw, rh = w * fl, h * fl
+    asp = float(np.clip(rw / rh, 0.62, 1.25))
+    if rw / rh < asp: rw = rh * asp
+    else: rh = rw / asp
+    sx, sy = M.para_tela(f, jan, cx, cy)
+    margem = (M.SW - aw) // 2
+    PH = int(M.SH * 0.6); PW = int(PH * asp)
+    if margem >= PW + 70:                                               # vertical: na faixa do lado da marcação
+        PW = min(PW, margem - 70); PH = int(PW / asp)
+        px = ax + aw + (margem - PW) // 2 if sx > M.SW / 2 else (margem - PW) // 2
+    else:                                                               # horizontal: no canto oposto
+        PH = int(M.SH * 0.5); PW = int(PH * asp)
+        px = 70 if sx > M.SW / 2 else M.SW - 70 - PW
+    py = (M.SH - PH) // 2 + 10
+    T = np.float32([[PW / rw, 0, -(cx - rw / 2) * PW / rw], [0, PH / rh, -(cy - rh / 2) * PH / rh]])
+    pan = cv2.warpAffine(fr, T, (PW, PH), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    pan = nitidez(pan, 0.5 * PW / rw, 0.7)
+    lab = cv2.cvtColor(pan, cv2.COLOR_BGR2LAB)
+    lab[..., 0] = cv2.createCLAHE(clipLimit=mk.get("contraste", 1.6), tileGridSize=(3, 3)).apply(lab[..., 0])
+    pan = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    base = tela.copy()
+    cv2.rectangle(base, (px - 10, py - 10), (px + PW + 10, py + PH + 10), (0, 0, 0), -1)
+    base[py:py + PH, px:px + PW] = pan
+    cv2.rectangle(base, (px - 4, py - 4), (px + PW + 3, py + PH + 3), (230, 230, 230), 3, cv2.LINE_AA)
+    # fio da marcação até a lupa
+    bx = px if px > sx else px + PW
+    rx = w / 2 * esc * mk.get("fator", 1.3)
+    ex = sx + (rx if bx > sx else -rx)
+    if (bx - ex) * (bx - sx) > 0:
+        cv2.line(base, (int(ex), int(sy)), (int(bx), int(py + PH / 2)), M.VERM, 3, cv2.LINE_AA)
+    M.texto(base, f"AMPLIADO {max(2, round(PW / rw / esc * 2) / 2):g}x", (px, py + PH + 48), 40, ancora="ls")
+    tela[:] = base if k >= 0.99 else cv2.addWeighted(base, k, tela, 1 - k, 0)
+
+
+def tela_de(c, t, modo, tl, z=1.0, alvo=None, marca=None, clarear=0.0, alvo_cl=None, extra=None, seed=0,
+            volta=False, sem_osd=False):
+    f = R.fonte(c); trata = modo in ("pausa", "lento") or z > 1.05
+    tela, jan, fr = clipe2(f, t, z, alvo, clarear, alvo_cl, trata)
+    R._marca(tela, f, jan, marca, tl)
+    if marca and trata and not sem_osd and not volta: lupa(tela, f, fr, jan, marca, tl)
+    if volta: M.faixas_rebobina(tela, seed)
+    if not sem_osd:
+        M.osd(tela, c["reg"], c["cred"], modo, t, tl, clarear > 0.3, extra)
+        if trata and not volta: M.texto(tela, "IMAGEM TRATADA", (M.SW - 80, 162), 36, ancora="ra", cor=(120, 210, 255))
+    return tela
+
+
+R.tela_de = tela_de
 
 
 def tarja(b, s, t0=0.4):
@@ -96,8 +208,8 @@ def selo2(dur, falas):
 
 def abertura():
     preto(0.6, trilha=None)
-    toca(F, 16.9, 17.98, vel=0.5, z=1.6, alvo=F_ROSTO, silencio=True, trilha=None, sfx=[(0, "sobe")])
-    congela(F, 17.9, falas=[(0.5, "ab1")], minimo=4.0, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.3), z0=1.6, z1=3.2,
+    toca(F, 16.2, F_T, vel=0.35, z=1.6, alvo=F_ROSTO, silencio=True, trilha=None, sfx=[(0, "sobe")])
+    congela(F, F_T, falas=[(0.5, "ab1")], minimo=4.0, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.3), z0=1.6, z1=3.2,
             zt0=0.4, zd=3.0, alvo0=F_ROSTO, alvo1=F_ROSTO, clarear=0.6, cl_t0=1.0, alvo_cl=F_ROSTO, trilha="drone")
     preto(0.5)
     cortes = [(A, 7.0, A_FIG), (B, 16.0, B_ROSTO), (C, 39.0, C_FIG), (D, 12.25, D_VIDRO), (E, 10.0, E_BONECAS),
@@ -208,14 +320,16 @@ def caso5():
 def caso6():
     c = F; chega("02-F", "f1", "drone")
     entra(c, 0.0, [(0.3, "f2")], minimo=2.4)
-    passada(c, [(0.0, 17.98)], amb="porao", pico=17.6, g_amb=0.8)
-    fita(c, 17.98, 16.6, 0.6)
-    toca(c, 16.6, 17.9, vel=0.35, falas=[(0.3, "f3")], trilha="drone")
-    congela(c, 17.9, falas=[(1.0, "f4")], minimo=5, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.35), z1=2.4, zt0=0.6,
+    passada(c, [(0.0, 17.98)], amb="porao", pico=16.7, g_amb=0.8)
+    fita(c, 17.98, 15.9, 0.6)
+    toca(c, 15.9, F_T, vel=0.3, falas=[(0.3, "f3")], trilha="drone")
+    congela(c, F_T, falas=[(1.0, "f4")], minimo=5, marca=dict(caixa=F_ROSTO, fator=1.9, t0=0.35, lupa=2.4, contraste=2.5), z1=2.4, zt0=0.6,
             alvo0=F_ROSTO, alvo1=F_ROSTO, clarear=0.7, cl_t0=1.4, alvo_cl=F_ROSTO, silencio=True, trilha=None)
-    toca(c, 17.0, 17.98, vel=0.3, z=1.3, alvo=F_ROSTO, falas=[(0.3, "f5")], trilha="drone")
-    mesa([(0.3, "f6")], tela_fn=lambda tl, i: tela_de(c, 17.9, "pausa", tl, seed=i), empurra=0.07, trilha="drone")
-    tarja(congela(c, 17.9, falas=[(0.5, "f7")], minimo=4, marca=dict(caixa=F_ROSTO, fator=1.9, t0=-1, pulsa=True),
+    toca(c, 16.45, 16.95, vel=0.15, z=1.6, alvo=F_ROSTO, falas=[(0.3, "f5")], trilha="drone",
+         segue=dict(chaves=[(16.6, 57.2, 22.5, 3, 6), (16.7, 56.4, 21.3, 3, 6.8), (16.77, 55.7, 21.5, 3, 6.5),
+                            (16.83, 55.8, 21.5, 2.6, 6)], fator=1.9))
+    mesa([(0.3, "f6")], tela_fn=lambda tl, i: tela_de(c, F_T, "pausa", tl, seed=i), empurra=0.07, trilha="drone")
+    tarja(congela(c, F_T, falas=[(0.5, "f7")], minimo=4, marca=dict(caixa=F_ROSTO, fator=1.9, t0=-1, pulsa=True, lupa=2.4, contraste=2.5),
                   z0=3.2, z1=3.2, alvo0=F_ROSTO, alvo1=F_ROSTO, clarear=0.7, alvo_cl=F_ROSTO, pancada=False,
                   trilha="drone"), "REFLEXO, MONTAGEM OU ALGUÉM?")
     veredito("02-F", 4, "f8", trilha="drone"); respiro()
@@ -229,7 +343,7 @@ def caso7():
             alvo0=G_FIG_A, alvo1=G_FIG_A, clarear=0.6, cl_t0=1.2, alvo_cl=G_FIG_A, silencio=True, trilha=None)
     congela(c, 16.0, falas=[(0.3, "g4")], minimo=3, z0=1.6, z1=2.3, zt0=0.0, zd=5.0, alvo0=G_FIG_A,
             alvo1=(48, 6, 10, 18), pancada=False, trilha="bip")
-    congela(c, 26.0, falas=[(0.3, "g5")], minimo=3, marca=dict(caixa=G_FIG_B, fator=1.2, t0=0.5, seed=9), z1=1.2,
+    congela(c, 26.0, falas=[(0.3, "g5")], minimo=3, marca=dict(caixa=G_FIG_B, fator=1.0, t0=0.5, seed=9), z1=1.2,
             zt0=0.3, alvo0=G_FIG_B, alvo1=G_FIG_B, pancada=False, trilha="bip")
     congela(c, 16.0, falas=[(0.3, "g6")], minimo=3, z0=1.6, z1=1.9, zt0=0.0, zd=6, alvo0=G_FIG_A, alvo1=G_FIG_A,
             clarear=0.6, alvo_cl=G_FIG_A, pancada=True, silencio=True, trilha=None)
@@ -241,7 +355,7 @@ def caso7():
 
 # ---------------------------------------------------------------- fecho (P9 + ARQUIVADO, P10, carimbo vazio, aviso)
 def fecho():
-    tf = lambda tl, i: tela_de(F, 17.9, "pausa", tl, seed=i, sem_osd=True)
+    tf = lambda tl, i: tela_de(F, F_T, "pausa", tl, seed=i, sem_osd=True)
     mesa([(0.5, "z1"), (1.3 + dur_fala("z1"), "z2"), (2.0 + dur_fala("z1") + dur_fala("z2"), "z3")], tela_fn=tf,
          fichas=6, trilha="drone_cordas", empurra=0.05)
     d4 = falas_dur([(0.3, "z4")], 4.0)

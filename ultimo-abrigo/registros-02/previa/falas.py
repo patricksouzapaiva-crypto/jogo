@@ -86,7 +86,7 @@ BLOCOS = {
         ("f1", "O sexto ninguém sabe quem filmou primeiro. Chegou de repost em repost. Alguém desce no porão com a "
                "lanterna do celular e grava pro Snapchat. Bagunça, caixas, ferramenta."),
         ("f2", "Assiste com atenção. Quase ninguém vê de primeira."),
-        ("f3", "Volta. Bem no fim. Do lado do fogão velho, na janela do fundo."),
+        ("f3", "Volta. Bem no fim. Na janela do fundo."),
         ("f4", "Um rosto. Careca. Pálido. Colado no vidro."),
         ("f5", "A lanterna passa por ele e segue. A pessoa nunca voltou a câmera pra lá."),
         ("f6", "Não tem nome, não tem data, não tem endereço. Tem quem diga que é o reflexo de quem estava filmando, "

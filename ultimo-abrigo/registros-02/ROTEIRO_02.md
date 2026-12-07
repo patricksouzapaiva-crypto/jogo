@@ -23,6 +23,18 @@ até o momento em que a coisa aparece, sem pancada. O som original continua por 
 Gaspar, 76 anos, na caminhada noturna; outra câmera mostra ele passando. Entrou no lugar Icoaraci (do #3), com o vídeo
 original do tweet de O Liberal (twitter.com/i/status/1582266882228629505, 9 s, sem som).
 
+**v3 (07/12) — depois da 2ª prévia:**
+- Imagem: nas repetições e pausas o quadro passa a ser TRATADO (menos ruído, contraste local, nitidez; selo "IMAGEM
+  TRATADA"). Quando o círculo marca algo pequeno, abre uma LUPA com a região ampliada e tratada, ligada ao círculo por um
+  fio vermelho (nos verticais ela fica na faixa escura ao lado; nos horizontais, no canto oposto). A 1ª passada segue crua.
+- Porão: o rosto está em 16,7 s, no vidro de baixo à esquerda da janela quadriculada (x 56,4 %, y 21,3 %), não em
+  17,9 s. Teaser, repetições, pergunta e fecho apontam agora para 16,7 s. A fala f3 perdeu "do lado do fogão velho".
+- Icoaraci: caixas remedidas quadro a quadro (em 7,0 s ela vai de 45 % a 84 % da altura; a caixa antiga cortava a
+  cabeça) e o rastreio vai até 8,5 s.
+- Narração: falas recortadas nas pausas reais do áudio (`recortar.py`), porque o corte pelo Whisper engolia sílabas
+  ("Reflexo" → "flexo", "Tori pôs" → "pôs"). "Araquivado" (02-E) e "Parquevado" (02-G) trocados pelo "Arquivado" do 02-D
+  (`emendar_arquivado.py`). ab1 regravada sozinha (`refalar.py`).
+
 **Correções da conferência quadro a quadro (07/12):**
 - Olegário: `olegario_cam.mp4` é só a repórter; a câmera está dentro da matéria (`olegario_tv.mp4`, 501,5–531 s, tarja
   da TV recortada). O vulto aparece atrás do portão em 509 s, anda rente ao muro e some em 523 s. Cemitério saiu (não
