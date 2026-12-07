@@ -466,16 +466,18 @@ def vf(pl, d):
     return src, pre + zp + "," + pos + ",format=yuv420p"
 def render(k):
     pl = L.planos[k]; d = pl["fim"] - pl["t"]; out = TMP / f"p{k:03d}.mp4"; src, cad = vf(pl, d)
+    if os.environ.get("REUSAR") and out.exists() and out.stat().st_size > 0: return out   # reaproveita planos já renderizados
     entrada = ["-f", "lavfi", "-i", cad] if src is None else ["-loop", "1", "-framerate", "25", "-i", str(src), "-vf", cad]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *entrada, "-t", f"{d:.3f}", "-r", "25", "-c:v", "libx264", "-preset", PRE, "-crf", str(CRF),
                     "-pix_fmt", "yuv420p", str(out)], check=True)
     return out
 with ThreadPoolExecutor(4) as ex: outs = list(ex.map(render, range(len(L.planos))))
 (TMP / "lista.txt").write_text("".join(f"file '{o}'\n" for o in outs))
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(TMP / "lista.txt"), "-c", "copy", str(TMP / "video.mp4")], check=True)
 saida = EP / ("fita01_previa.mp4" if MODO != "final" else "fita01_abrigo7.mp4")
 pad = (FW - IW) // 2
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(TMP / "video.mp4"), "-i", str(TMP / "som_ln.wav"),
-                "-vf", f"pad={FW}:{FH}:{pad}:0:black,ass={TMP / 'leg.ass'}", "-c:v", "libx264", "-preset", PRE, "-crf", str(CRF),
+# 07/12: lê os planos direto pela lista (sem o video.mp4 intermediário, que dobrava o espaço em disco);
+# no final, crf+2 na passada de saída: o grão dos planos a crf 20 deixava o arquivo com ~4 GB
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(TMP / "lista.txt"), "-i", str(TMP / "som_ln.wav"),
+                "-vf", f"pad={FW}:{FH}:{pad}:0:black,ass={TMP / 'leg.ass'}", "-c:v", "libx264", "-preset", PRE, "-crf", str(CRF + (2 if MODO == "final" else 0)),
                 "-c:a", "aac", "-b:a", "160k" if MODO == "final" else "96k", "-shortest", "-movflags", "+faststart", str(saida)], check=True)
 print("ok", saida, f"{saida.stat().st_size / 1e6:.0f} MB")

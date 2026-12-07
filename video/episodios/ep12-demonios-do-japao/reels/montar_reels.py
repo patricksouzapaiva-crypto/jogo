@@ -219,7 +219,8 @@ def montar(fonte, nome, cfg, saida):
     n = len(partes)
     filt.append("".join(f"[{k}:v][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v0][a0]")
     fx = cfg.get("foco", 0.5)
-    filt.append(f"[v0]tpad=stop_mode=clone:stop_duration={FECHO + CARD:.2f},scale=-2:{H},"
+    # 07/12: a fonte tem a legenda do episódio queimada embaixo; o crop tira os 18% de baixo antes de verticalizar
+    filt.append(f"[v0]tpad=stop_mode=clone:stop_duration={FECHO + CARD:.2f},crop=iw:ih*0.80:0:ih*0.02,scale=-2:{H},"
                 f"crop={W}:{H}:'max(0,min(iw-{W},iw*{fx}-{W}/2))':0,setsar=1,eq=contrast=1.04:saturation=0.95[vc]")
     ass = tmp / "leg.ass"; ass_legendas(legs, ass)
     cartaz(nome, cfg, tmp)
