@@ -84,3 +84,32 @@ suficiente pra assustar e depois a gente só comenta em cima".
 - Duração do caso: 1:30 a 2:00. Nenhum caso passa de 2:30.
 - Pedido de like/inscrição: só UMA vez, no meio (depois do 3º caso), em uma frase. Nada no começo.
 - Fim: o caso mais pesado por último e o "arquivado" do #1 (escala de lamparinas fica, curta: uma linha por caso).
+
+## 07/12 — origens levantadas (busca de fontes)
+Câmeras:
+- 1 Presidente Olegário: reportagem TV Paranaíba (KAm_OnfAt7c, 09/06/2025, 10:54) confirmada no ar.
+- 2 Gettysburg, 3 Pub, 4 Fresno: links do YouTube mantidos (não deu pra conferir daqui: o YouTube pede login pra
+  baixar neste servidor, e não usamos cookies da conta). Baixar por outro caminho.
+- 5 Amarillo: é UMA FOTO da câmera de movimento, não vídeo. 21/05/2022, 1h25, dentro da cerca do zoológico; a
+  prefeitura postou em 08/06/2022 no Twitter/Facebook como "UAO — Unidentified Amarillo Object". Nunca explicado;
+  a prefeitura falou em "guaxinim em pé ou pessoa". Ganhou 80 câmeras doadas. (WAFB/ABC13/PetaPixel)
+- 6 Kathy Gallinger: Quinte West (Ontário), abril/2022 (não 2018). Câmera do porão: o gato Salem encara bonecas dos
+  anos 50 e uma massa escura "sai" delas e vai atrás dele. Postado no TikTok dela (~600 mil); @ ainda não achado.
+- 7 Nevada: Tory McKenzie, Las Vegas, março/2021 (Daily Mail 15/03). A neta falava com "alguém" à noite; câmera de
+  movimento na casa do filho Ryan; ela achou o vulto com "chifres" dias depois, revendo. São QUADROS, não vídeo
+  corrido. Cético: borrão de movimento + reflexo do infravermelho em óculos = pessoa.
+Gravados por gente:
+- 9 Fim da festa: link mantido (mesma trava do YouTube).
+- 10 Aparelhagem (PA): FRACO — é uma mão "a mais" numa foto, comentários apontam montagem. TROCAR por:
+  10b Visagem do cemitério de Icoaraci (Belém, out/2022): quem vai de moto filma uma mulher de vestido branco e
+  cabelo preto na beira da estrada, em frente ao cemitério; liga com a lenda da "Mulher do Táxi". (O Liberal)
+- 11 Escada atrás da dança: Chloe Hartley, @chlohartx, 06/01/2020, "Love Shack" × "Toxic", 24,5 mi de views.
+  Depois mostrou os cães e o portão que os impede de subir. (Há um 2º caso igual: @reubix_cube, abril/2020.)
+- 12 Selfie com a avó (Filipinas): SEM origem rastreável (só Travel Channel/TikTok de compilação). Fica de fora
+  até achar o post original.
+- 13 Beira da cama: post no Reddit (In The Know/Yahoo): a irmã filmou no Snapchat o gato chorando; 3 s de figura
+  escura no fim. Gato e cachorro da casa são BRANCOS; ela não tem filhos.
+- 14 Bebê empurrado: Ashley Scott, Elizabethton (Tennessee), 01/10/2022: câmera da casa, o filho Gavin (1 ano)
+  engatinhando é jogado pra frente e OLHA PRA TRÁS. Fox News 27/10/2022. (Obs.: a família que pensou em se mudar
+  é outro caso, da Pensilvânia.) Alternativa ainda mais pesada: Nashville, bebê "puxado" pra baixo da cama na babá
+  eletrônica (família abriu vaquinha pra se mudar).
