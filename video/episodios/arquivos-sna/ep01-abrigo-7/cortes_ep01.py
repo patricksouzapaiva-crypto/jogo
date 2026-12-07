@@ -43,9 +43,9 @@ FALAS = {
               ("l_8", "se a contagem"), ("l_9", "não recomece"), ("l_10", "eu vou contar"), ("l_11", "eu tenho uma filha"),
               ("l_loop", "de um homem que")],
  "tecnico": [("t1", "abrigo sete nível"), ("t2", "contagem cela um"), ("t3", "dezenove"), ("t4", "total do nível"),
-             ("t5", "faltam"), ("t6", "guarita a mesa"), ("t7", "o vigia não"), ("t8", "tem um alto"), ("t9", "quem ligou")],
+             ("t5", "faltam"), ("t6", "guarita a mesa"), ("t7", "o vigiano está"), ("t8", "tem um alto"), ("t9", "quem negoiza")],
  "velhos_1": [("vel1", "com licença dona"), ("vel2", "deixo o fumo"), ("vel3", "se a senhora"), ("vel4", "não chamo")],
- "velhos_2": [("vel5", "desculpa mar"), ("vel6", "com licença seu"), ("vel7", "na lua cheia"), ("vel8", "não se bota")],
+ "velhos_2": [("vel5", "desculpa amá desculpa"), ("vel6", "com licença seu"), ("vel7", "na lua cheia"), ("vel8", "não se bota")],
 }
 
 UN = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove".split()

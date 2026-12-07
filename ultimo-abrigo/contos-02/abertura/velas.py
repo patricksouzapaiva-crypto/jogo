@@ -1,5 +1,5 @@
 """Sala das 100 velas (fim do episódio). Começam apagadas 5*(ep-1); as 5 do episódio se apagam uma a uma.
-Uso: python3 velas.py EP SAIDA.mp4 | --quadros EP t1,t2 arquivo.jpg"""
+Uso: python3 velas.py EP SAIDA.mp4 [DUR T_90] | --quadros EP t1,t2 arquivo.jpg"""
 import sys, cv2, numpy as np, math
 from motor import *
 from livro import P, PR, HD
@@ -30,8 +30,10 @@ def desenha_chama_local(fr, spr, px, py, esc, t, seed, apaga=1.0):
 
 
 class Sala:
-    def __init__(s, ep=2):
-        s.ep = ep
+    def __init__(s, ep=2, dur=27.0, t90=None):
+        s.ep = ep; s.dur = dur
+        # texto: (entra, cheio, começa a sair, some); no fecho entra na palavra "noventa" e fica até o fim
+        s.txt = (20.0, 21.8, 25.0, 26.4) if t90 is None else (t90, t90 + 1.8, dur - 7.0, dur - 5.0)
         s.tex = ler(f"{HD}/E06.png", f"{P}/E06_salao.jpg")
         base = cv2.resize(s.tex, (W, H), interpolation=cv2.INTER_AREA)
         s.noite = s.tex  # o escurecimento é feito por quadro
@@ -67,7 +69,7 @@ class Sala:
         return 1.0, None
 
     def cam(s, t):
-        u = ease2(seg(t, 0, 27))
+        u = ease2(seg(t, 0, s.dur))
         return (lerp(963, 963, u), lerp(560, 600, u)), lerp(1.0, 1.13, u)
 
     def quadro(s, t):
@@ -120,7 +122,7 @@ class Sala:
             if dt is not None and dt > 0.2:
                 fr = s.fumaca(fr, px, py, e, dt - 0.2, v["seed"])
         # texto final
-        a = ease(seg(t, 20.0, 21.8)) * (1 - ease(seg(t, 25.0, 26.4)))
+        a = ease(seg(t, s.txt[0], s.txt[1])) * (1 - ease(seg(t, s.txt[2], s.txt[3])))
         if a > 0:
             tx = texto_img([(f"百物語  ·  第{'〇一二三四五六七八九十'[s.ep]}夜", MIN_R, 32, (200, 214, 226, 255), 4),
                             (f"Restam {s.restam} velas.", MIN_B, 60, (214, 226, 236, 255), 54)], 900, 140)
@@ -128,7 +130,7 @@ class Sala:
             y0 = 120; x0 = (W - 900) // 2
             reg = fr[y0:y0 + 140, x0:x0 + 900]
             reg[:] = reg * (1 - al * 0.85) + tx[:, :, :3].astype(np.float32) * al
-        fr *= ease(seg(t, 0, 2.5)) * (1 - ease(seg(t, 25.4, 27.0)))
+        fr *= ease(seg(t, 0, 2.5)) * (1 - ease(seg(t, s.dur - 1.6, s.dur)))
         return fr
 
     def fumaca(s, fr, px, py, e, dt, seed):
@@ -160,13 +162,15 @@ class Sala:
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--quadros":
-        sl = Sala(int(a[1])); ts = [float(x) for x in a[2].split(",")]
+        sl = Sala(int(a[1]), float(a[4]) if len(a) > 4 else 27.0, float(a[5]) if len(a) > 5 else None); ts = [float(x) for x in a[2].split(",")]
         fs = [cv2.resize(pos(sl.quadro(t), t, quente=0.3), (640, 360)) for t in ts]
         while len(fs) % 3: fs.append(np.zeros_like(fs[0]))
         cv2.imwrite(a[3], np.vstack([np.hstack(fs[i:i + 3]) for i in range(0, len(fs), 3)]))
     else:
-        sl = Sala(int(a[0])); out = Saida(a[1])
-        for i in range(27 * FPS):
+        # opcional: DUR e T_90 (fecho: a sala fica durante a fala do Vigia)
+        dur = float(a[2]) if len(a) > 2 else 27.0; t90 = float(a[3]) if len(a) > 3 else None
+        sl = Sala(int(a[0]), dur, t90); out = Saida(a[1])
+        for i in range(int(round(dur * FPS))):
             out.put(pos(sl.quadro(i / FPS), i / FPS, quente=0.3))
             if i % 60 == 0: print(f"{i / FPS:.0f}s", flush=True)
         out.fim()
