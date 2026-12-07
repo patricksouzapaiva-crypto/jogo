@@ -169,7 +169,7 @@ if __name__ == "__main__":
     else:
         # opcional: DUR e T_90 (fecho: a sala fica durante a fala do Vigia)
         dur = float(a[2]) if len(a) > 2 else 27.0; t90 = float(a[3]) if len(a) > 3 else None
-        sl = Sala(int(a[0]), dur, t90); out = Saida(a[1])
+        sl = Sala(int(a[0]), dur, t90); out = Saida(a[1], crf=int(__import__("os").environ.get("CRF", 15)))
         for i in range(int(round(dur * FPS))):
             out.put(pos(sl.quadro(i / FPS), i / FPS, quente=0.3))
             if i % 60 == 0: print(f"{i / FPS:.0f}s", flush=True)
