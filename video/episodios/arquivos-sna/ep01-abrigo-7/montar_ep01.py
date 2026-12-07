@@ -273,7 +273,7 @@ L.img("A09", "cftv_escuro", cam="CAM 16 · NÍVEL 3 · CELA 20", data="15-03-85"
 L.fala("p_ipu0", "mic", .5); L.ev("papel"); L.p(.3); L.fala("p_ipu1", "mic", .2); L.ev("gemido_sobe"); L.pul(2.1, dt=2); L.p(3.0)
 L.fala("p_ipu2", "mic", .5); L.ev("papel"); L.p(.8); L.fala("p_desc1", "mic", .6); L.fala("p_desc2", "mic", .5); L.fala("p_desc3", "mic", .6)
 L.ev("gemido_desce"); L.pul(1.4, dt=3); L.p(4.5); L.fala("p_velha", "sala", 0); L.fala("p_perdao", "bipe", .3); L.fala("p_segurou", "sala", 1.6)
-L.img("A16b", "cftv_escuro", cam="CAM 15 · NÍVEL 3", data="15-03-85", hora="00:40:18")
+L.img("A16b", "cftv", cam="CAM 15 · NÍVEL 3", data="15-03-85", hora="00:40:18")
 L.fala("l_0", "mic", 1.4); L.fala("l_1", "mic", 1.6); L.fala("l_2", "mic", .6); L.fala("l_3", "mic", .6); L.pul(2.0)
 L.fala("l_4", "mic", .4); L.ev("urro"); L.pul(2.6, dt=1); L.p(2.4); L.fala("l_5", "mic", 1.0)
 L.fala("s_nota", "sna", 2.0); L.fala("l_6", "sala", 1.6)
