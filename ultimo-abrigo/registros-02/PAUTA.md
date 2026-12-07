@@ -129,3 +129,11 @@ Nashville, Enfield (os dois bebês separados, e o de Nashville, mais pesado, log
 | 7 Nevada | nevada.mp4 | YouTube T8yZ2U7naAQ (Sky News, fotos da Kennedy News) — usar só os quadros da câmera | 63 s |
 - 6 Beira da cama (Snapchat): SEM vídeo rastreável (só o texto do Reddit) → sai do #2. Falta 1 caso gravado por gente.
 - Correção: a escada é de janeiro de 2021, não 2020.
+
+## 07/12 — CRITÉRIO NOVO (vale pro #2, #3 e próximos)
+Usuário: "pode usar mesmo sem achar a origem original, não tem problema; e pros próximos também não tem problema se
+acharem que é montagem, desde que não seja óbvio e tosco — podemos fazer a pergunta do que o público acha e gerar
+engajamento."
+- Origem não confirmada: PODE. A narração diz isso com honestidade ("ninguém sabe quem filmou primeiro").
+- Suspeita de montagem: PODE, se não for tosca. Vira gancho: "montagem ou não? comenta aí".
+- Continua de fora: montagem óbvia/tosca, IA evidente e morte real.
