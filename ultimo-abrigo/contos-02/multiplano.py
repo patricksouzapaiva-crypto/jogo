@@ -113,6 +113,138 @@ def camadas(png, n=4, anel=0.09):
     return dict(rgb=rgb, alpha=alpha, D=D, prof=prof)
 
 
+# ---------------------------------------------------------------- camadas com objetos RÍGIDOS (v3, 08/12)
+# usuário: "o personagem da cena e o edifício principal não pode deformar". Então:
+#   pessoa -> cartão plano (profundidade constante): só desliza e cresce, nunca ondula
+#   plano  -> prédio/muro/portão/parapeito/assoalho: profundidade de um PLANO ajustado (1/D linear em x,y).
+#            Com o modelo da câmera isso é uma homografia: linha reta continua reta, só muda a perspectiva.
+#   o resto (céu, montanha, mato, chão) fica orgânico, em 2 faixas com relevo bem suavizado.
+_sam = None
+def sam_mascara(img, caixa):
+    """caixa (x0,y0,x1,y1) em % -> máscara 0/1 do objeto (SlimSAM)"""
+    global _sam
+    import torch
+    from transformers import SamModel, SamProcessor
+    from PIL import Image
+    if _sam is None:
+        R = "Zigeng/SlimSAM-uniform-50"
+        _sam = (SamModel.from_pretrained(R).eval(), SamProcessor.from_pretrained(R))
+    m, pr = _sam; h, w = img.shape[:2]
+    bx = [[caixa[0] / 100 * w, caixa[1] / 100 * h, caixa[2] / 100 * w, caixa[3] / 100 * h]]
+    ent = pr(Image.fromarray(img[:, :, ::-1]), input_boxes=[bx], return_tensors="pt")
+    with torch.no_grad(): o = m(**ent, multimask_output=True)
+    ms = pr.image_processor.post_process_masks(o.pred_masks, ent["original_sizes"], ent["reshaped_input_sizes"])[0][0]
+    sc = o.iou_scores[0, 0].numpy(); k = int(np.argmax(sc))
+    mk = ms[k].numpy().astype(np.uint8)
+    # fica só dentro da caixa (com folga) e sem ilhas
+    x0, y0, x1, y1 = [int(v) for v in bx[0]]; f = 6
+    lim = np.zeros_like(mk); lim[max(0, y0 - f):y1 + f, max(0, x0 - f):x1 + f] = 1; mk &= lim
+    q, lab, st, _ = cv2.connectedComponentsWithStats(mk)
+    if q > 1:
+        maior = st[1:, 4].max()
+        for j in range(1, q):
+            if st[j, 4] < 0.08 * maior: mk[lab == j] = 0
+    mk = cv2.morphologyEx(mk, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    return mk, float(sc[k])
+
+
+def _estende(val, guarda, escalas=(8, 24, 70, 200)):
+    ext = np.zeros_like(val); peso = np.zeros_like(val)
+    for sg in escalas:
+        ext += cv2.GaussianBlur(val * guarda, (0, 0), sg); peso += cv2.GaussianBlur(guarda, (0, 0), sg)
+    return ext / np.maximum(peso, 1e-6)
+
+
+def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
+    nome = Path(png).stem; cache = BASE / f"{nome}_rig_{chave}.npz"
+    if cache.exists():
+        z = np.load(cache, allow_pickle=True)
+        return dict(rgb=list(z["rgb"]), alpha=list(z["alpha"]), D=list(z["D"]), prof=list(z["prof"]), tipo=list(z["tipo"]))
+    img = cv2.imread(str(png)); h, w = img.shape[:2]
+    d = profundidade(png)
+    d = guiado(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), d.astype(np.float32), r=6, eps=1e-3).clip(0, 1)
+    q = (0.25 + 0.75 * d).astype(np.float32)                                    # q = 1/D
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    # 1) objetos
+    objs = []
+    for r in rigidos:
+        mk, sc = sam_mascara(img, r["caixa"])
+        objs.append(dict(m=mk, tipo=r["tipo"], nome=r.get("nome", r["tipo"]), sc=sc))
+        print(f"  {nome} {r.get('nome', r['tipo'])}: área {mk.mean() * 100:.1f}% iou {sc:.2f}", flush=True)
+    # pessoas têm prioridade sobre planos; entre iguais, o mais perto fica com o pixel
+    for o in objs: o["qm"] = float(np.median(q[o["m"] > 0])) if o["m"].any() else 0.5
+    dono = np.full((h, w), -1, np.int32); pri = np.full((h, w), -1e9, np.float32)
+    for k, o in enumerate(objs):
+        p = o["qm"] + (10 if o["tipo"] == "pessoa" else 0)
+        sel = (o["m"] > 0) & (p > pri); dono[sel] = k; pri[sel] = p
+    for k, o in enumerate(objs):
+        o["m"] = (dono == k).astype(np.uint8)
+        sel = o["m"] > 0
+        if not sel.any(): continue
+        if o["tipo"] == "pessoa":
+            o["qmap"] = np.full((h, w), float(np.median(q[sel])), np.float32)
+        else:                                                                    # plano robusto (2 passadas)
+            X = np.c_[xx[sel] / w, yy[sel] / h, np.ones(sel.sum(), np.float32)]; y = q[sel]; wt = np.ones_like(y)
+            for _ in range(3):
+                coef = np.linalg.lstsq(X * wt[:, None], y * wt, rcond=None)[0]
+                res = np.abs(X @ coef - y); wt = 1.0 / (1.0 + (res / (np.median(res) + 1e-4)) ** 2)
+            lo, hi = np.percentile(y, 3), np.percentile(y, 97)
+            o["qmap"] = np.clip(coef[0] * xx / w + coef[1] * yy / h + coef[2], lo, hi).astype(np.float32)
+        o["qm"] = float(np.median(o["qmap"][sel]))
+    objs = [o for o in objs if o["m"].any()]
+    todos = np.zeros((h, w), np.uint8)
+    for o in objs: todos |= o["m"]
+    # 2) fundo orgânico: 2 faixas, profundidade sem os objetos (estendida por baixo deles) e bem suave
+    livre = (1 - todos).astype(np.float32)
+    qb = np.where(todos > 0, _estende(q, livre), q).astype(np.float32)
+    from skimage.filters import threshold_otsu
+    t = threshold_otsu(qb[todos == 0]) if (todos == 0).sum() > 100 else 0.6
+    banda = (qb > t).astype(np.int32)
+    m1 = cv2.morphologyEx(((banda == 1) & (todos == 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    nq, lab, st, _ = cv2.connectedComponentsWithStats(m1)
+    for j in range(1, nq):
+        if st[j, 4] < 0.004 * h * w: m1[lab == j] = 0
+    # 3) lista de camadas (pintor: do longe para o perto)
+    cams = []
+    far = ((todos == 0) & (m1 == 0)).astype(np.uint8)
+    if far.any(): cams.append(dict(tipo="fundo", m=far, qmap=None, qm=float(np.median(qb[far > 0]))))
+    if m1.sum() > 0.01 * h * w: cams.append(dict(tipo="fundo", m=m1, qmap=None, qm=float(np.median(qb[m1 > 0]))))
+    for o in objs: cams.append(dict(tipo=o["tipo"], m=o["m"], qmap=o["qmap"], qm=o["qm"], nome=o["nome"]))
+    cams.sort(key=lambda c: c["qm"])
+    if cams[0]["tipo"] != "fundo":                                               # o primeiro tem de ser o fundo inteiro
+        k = next(i for i, c in enumerate(cams) if c["tipo"] == "fundo"); cams.insert(0, cams.pop(k))
+    M = int(anel * w); rgb, alpha, D, prof, tipo = [], [], [], [], []
+    for i, c in enumerate(cams):
+        mi = c["m"]; perto = np.zeros((h, w), np.uint8)
+        for c2 in cams[i + 1:]: perto |= c2["m"]
+        if i == 0: perto = (1 - mi).astype(np.uint8)                              # o fundo reconstrói tudo
+        perto &= (1 - mi)
+        cheio = lama(img, cv2.dilate(perto, np.ones((9, 9), np.uint8))) if perto.any() else img
+        if c["qmap"] is None:                                                    # orgânico: relevo suave e contido
+            guarda = mi.astype(np.float32)
+            for c2 in cams[:i]: guarda = np.maximum(guarda, c2["m"].astype(np.float32))
+            if i == 0: guarda = mi.astype(np.float32)
+            qm = np.where(guarda > 0, qb, _estende(qb, guarda)).astype(np.float32)
+            qm = cv2.GaussianBlur(qm, (0, 0), 10)
+            qm = c["qm"] + np.clip(qm - c["qm"], -0.12, 0.12)                    # relevo limitado: nada estica demais
+        else:
+            qm = c["qmap"]
+        if i == 0:
+            a = np.ones((h, w), np.float32)
+        elif c["tipo"] == "fundo":
+            dist = cv2.distanceTransform((1 - mi).astype(np.uint8), cv2.DIST_L2, 5)
+            a = np.maximum(cv2.GaussianBlur(mi.astype(np.float32), (0, 0), 1.0), np.clip((M - dist) / (0.35 * M), 0, 1) * perto)
+        else:                                                                    # objeto: recorte + buracos tapados
+            fecha = cv2.morphologyEx(mi, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+            a = np.maximum(mi, fecha & perto).astype(np.float32)
+            a = cv2.GaussianBlur(a, (0, 0), 0.9)
+        rgb.append(cheio); alpha.append(a.astype(np.float16)); prof.append(((qm - 0.25) / 0.75).astype(np.float16))
+        D.append(1.0 / c["qm"]); tipo.append(c["tipo"])
+        print(f"  camada {i}: {c['tipo']} {c.get('nome', '')} D={1 / c['qm']:.2f}", flush=True)
+    np.savez_compressed(cache, rgb=np.array(rgb), alpha=np.array(alpha), D=np.array(D), prof=np.array(prof), tipo=np.array(tipo))
+    return dict(rgb=rgb, alpha=alpha, D=D, prof=prof, tipo=tipo)
+
+
 # ---------------------------------------------------------------- a cena
 MOVS = {
     # tx/ty em px de tela para um plano a D=1; tz = quanto a câmera anda para dentro (em unidades de D)
@@ -142,8 +274,13 @@ class Cena:
     """png, mov (MOVS), foco (x%,y%), efeitos: lista de 'neve','folhas','chuva','vagalumes','poeira','nevoa',
     luzes: [(x%,y%)] lanternas/velas que tremulam, cor_nevoa BGR"""
     def __init__(s, png, mov="orbita", foco=(50, 50), efeitos=("poeira", "nevoa"), luzes=(), cor_nevoa=(215, 205, 195),
-                 forca=1.0, dur=10.0, seed=7):
-        c = camadas(png)
+                 forca=1.0, dur=10.0, seed=7, rigidos=None):
+        if rigidos:
+            import hashlib
+            c = camadas_rigidas(png, rigidos, chave=hashlib.md5(json.dumps(rigidos, sort_keys=True).encode()).hexdigest()[:8])
+        else:
+            c = camadas(png)
+        s.tipo = c.get("tipo", ["fundo"] * len(c["D"])); s._alpha = c["alpha"]
         s.D = c["D"]; s.n = len(s.D); s.dur = dur
         h, w = c["rgb"][0].shape[:2]; s.k0 = W / w                              # escala imagem -> tela (cobre 1920)
         s.esc = 1.6                                                            # textura em 1.6x para não amolecer
@@ -160,8 +297,12 @@ class Cena:
         dep = profundidade(png); fx, fy = int(foco[0] / 100 * w), int(foco[1] / 100 * h)
         dfoco = float(np.median(dep[max(0, fy - 15):fy + 15, max(0, fx - 15):fx + 15]))
         s.Dt = 1.0 / (0.25 + 0.75 * dfoco)                                     # o plano que fica parado (pivô)
-        s.efeitos, s.luzes = set(efeitos), [(x / 100 * W, y / 100 * s.hh, 1.0 / (0.25 + 0.75 * float(dep[int(y / 100 * h), int(x / 100 * w)])))
-                                            for x, y in luzes]
+        def prof_topo(x, y):
+            px, py = int(x / 100 * w), int(y / 100 * h)
+            for a, p in zip(c["alpha"][::-1], c["prof"][::-1]):
+                if float(a[py, px]) > 0.5: return 1.0 / (0.25 + 0.75 * float(p[py, px]))
+            return 1.0 / (0.25 + 0.75 * float(dep[py, px]))
+        s.efeitos, s.luzes = set(efeitos), [(x / 100 * W, y / 100 * s.hh, prof_topo(x, y)) for x, y in luzes]
         r = np.random.default_rng(seed); s.r = r
         s.nev = [textura_nevoa(1200, 400, seed + 1), textura_nevoa(1200, 400, seed + 2)]
         s.cor_nevoa = np.array(cor_nevoa, np.float32)
@@ -350,13 +491,25 @@ def render(saida, cenas, xf=2.0):
 
 
 K = "/tmp/claude-0/contos2/k/"
+P = lambda *c, n="pessoa": dict(tipo="pessoa", caixa=c, nome=n)
+Q = lambda *c, n="plano": dict(tipo="plano", caixa=c, nome=n)
 CENAS_TESTE = [
-    dict(png=K + "K07.png", mov="orbita", foco=(70, 55), efeitos=("poeira", "nevoa"), luzes=[(19.3, 45), (44.8, 46)], cor_nevoa=(200, 185, 165)),
-    dict(png=K + "K01.png", mov="atravessa", foco=(62, 45), efeitos=("neve", "nevoa")),
-    dict(png=K + "K22.png", mov="orbita_inv", foco=(72, 52), efeitos=("folhas", "nevoa"), cor_nevoa=(215, 210, 205)),
-    dict(png=K + "K29.png", mov="revela", foco=(30, 60), efeitos=("poeira", "nevoa")),
-    dict(png=K + "K30.png", mov="atravessa", foco=(48, 62), efeitos=("vagalumes", "poeira")),
-    dict(png=K + "K23.png", mov="grua", foco=(55, 50), efeitos=("chuva", "nevoa"), cor_nevoa=(200, 195, 190)),
+    dict(png=K + "K07.png", mov="orbita", foco=(70, 55), efeitos=("poeira", "nevoa"), luzes=[(19.3, 45), (44.8, 46)], cor_nevoa=(200, 185, 165),
+         rigidos=[Q(8, 11, 54, 92, n="portão"), Q(47, 42, 100, 84, n="muro"), Q(0, 37, 17, 90, n="muro esq"),
+                  P(49, 50, 63, 97), P(61, 52, 75, 94), P(74, 51, 87, 90)]),
+    dict(png=K + "K01.png", mov="atravessa", foco=(62, 45), efeitos=("neve", "nevoa"),
+         rigidos=[Q(0, 8, 68, 78, n="casas"), Q(2, 28, 15, 73, n="kadomatsu"), Q(50, 40, 58, 66, n="kadomatsu2"),
+                  P(11, 40, 43, 100), P(37, 44, 59, 100), P(54, 50, 71, 100), P(65, 48, 78, 100), P(76, 40, 92, 99)]),
+    dict(png=K + "K22.png", mov="orbita_inv", foco=(72, 52), efeitos=("folhas", "nevoa"), cor_nevoa=(215, 210, 205),
+         rigidos=[Q(8, 25, 49, 86, n="portão"), Q(47, 40, 100, 63, n="muro"), P(68, 31, 80, 96)]),
+    dict(png=K + "K29.png", mov="revela", foco=(30, 60), efeitos=("poeira", "nevoa"),
+         rigidos=[Q(0, 0, 20, 82, n="pilares"), Q(18, 0, 75, 20, n="beiral"), Q(0, 78, 100, 100, n="assoalho"),
+                  Q(33, 58, 100, 92, n="parapeito"), Q(44, 79, 54, 92, n="incensário"), P(9, 37, 40, 93, n="monge")]),
+    dict(png=K + "K30.png", mov="atravessa", foco=(48, 62), efeitos=("vagalumes", "poeira"),
+         rigidos=[Q(0, 0, 47, 86, n="tronco"), P(18, 52, 38, 97), P(43, 47, 67, 96), P(64, 53, 87, 98), P(50, 84, 54.5, 96, n="garrafa")]),
+    dict(png=K + "K23.png", mov="grua", foco=(55, 50), efeitos=("chuva", "nevoa"), cor_nevoa=(200, 195, 190),
+         rigidos=[Q(15, 25, 41, 62, n="templo"), Q(40, 35, 63, 76, n="campanário"), Q(35, 69, 64, 86, n="base"),
+                  Q(15, 60, 37, 100, n="escada"), Q(0, 0, 8, 69, n="tronco1"), Q(9, 0, 15, 66, n="tronco2")]),
 ]
 
 if __name__ == "__main__":
