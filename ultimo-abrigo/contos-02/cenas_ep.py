@@ -30,7 +30,7 @@ CENAS = {
     "K01": _T["K01"],
     "K02": C("K02", "orbita", (55, 45), ("poeira", "nevoa"), [], [P(35, 15, 72, 100), Q(8, 55, 23, 78, n="chaleira")],
              cor_nevoa=NEV_QUENTE, forca=0.8),
-    "K03": C("K03", "revela", (50, 45), ("nevoa",), [], [Q(12, 3, 86, 93, n="tigela")], forca=0.6),
+    "K03": C("K03", "revela", (50, 45), ("nevoa",), [], [QV((12, 3, 86, 93), (14, 60, 86, 99), n="tigela")], forca=0.6),
     "K04": C("K04", "atravessa", (62, 55), ("poeira", "nevoa"), [(47, 65)], [P(8, 30, 43, 97), Q(43, 52, 52, 81, n="lanterna")],
              cor_nevoa=NEV_NOITE),
     "K05": C("K05", "orbita", (60, 45), ("poeira",), [(49, 60)],
