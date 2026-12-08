@@ -452,6 +452,7 @@ class Cena:
         o = s.offset(Dn, m) * s.Zb; dx = (t * 26 / Dn + o[0] * 0.5) % ww
         faixa = np.roll(tx, -int(dx), axis=1)
         faixa = cv2.resize(faixa, (W, int(H * 0.55)), interpolation=cv2.INTER_CUBIC)
+        faixa = faixa * np.sin(np.linspace(0, math.pi, faixa.shape[0]))[:, None].astype(np.float32) ** 0.8   # sem borda reta
         y0 = int(H * 0.40 + o[1]); camada = np.zeros((H, W), np.float32)
         a0, a1 = max(0, y0), min(H, y0 + faixa.shape[0])
         if a1 > a0: camada[a0:a1] = faixa[a0 - y0:a1 - y0]
