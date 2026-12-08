@@ -53,6 +53,20 @@ def circulo(d, cx, cy, rx, ry, cor=VERM, larg=10):
     d.line(pts, fill=cor, width=larg, joint="curve")
 
 
+# contornos medidos nos quadros originais (px): x0, y0, x1, y1
+IC_BOX = (54, 254, 154, 474)          # moça de branco, icoaraci.mp4 @ 7,0 s
+NEV_BOX = (335, 45, 505, 340)         # vulto do berço, nevada.mp4 @ 16,0 s (cabeça em y≈45)
+FRE_BOX = (600, 140, 795, 700)        # "Dobby", fresno.mp4 @ 39,0 s (cabeça em y≈140, pés em y≈700)
+
+
+def circula(d, caixa, mapa, k, dx=0, cor=VERM, larg=10, fx=1.32, fy=1.16):
+    """elipse que contém a figura inteira: folga de 32 % nos lados e 16 % em cima/embaixo"""
+    x0, y0, x1, y1 = caixa; cx, cy = mapa((x0 + x1) / 2, (y0 + y1) / 2)
+    rx, ry = (x1 - x0) / 2 * k * fx, (y1 - y0) / 2 * k * fy
+    circulo(d, dx + cx, cy, rx, ry, cor, larg)
+    return dx + cx, cy, rx, ry
+
+
 def seta(d, x0, y0, x1, y1, cor=VERM, larg=26):
     d.line((x0, y0, x1, y1), fill=cor, width=larg)
     a = math.atan2(y1 - y0, x1 - x0); L = 62
@@ -81,28 +95,27 @@ a.save(OUT / "Registros02_capa_A_aviso.jpg", quality=93)
 # ------------------------------------------------ B: tríptico (fórmula FabriML)
 ic = trata(quadro("icoaraci.mp4", 7.0), 2.2, 0.85)               # 320x564
 fre = trata(quadro("fresno.mp4", 39.0), 1.8, 0.95)              # 1920x1080, logo Inside Edition embaixo à esquerda
-pw = [420, 420, 424]; gap = 8
-p1, m1, k1 = recorte(ic, 104, 380, 360, pw[0], H)                 # moça: x 54–154, y 254–474 (px do quadro)
-p2, m2, k2 = recorte(nev, 440, 200, 340, pw[1], H)                # vulto: x ≈ 360–510, y ≈ 50–360
-p3, m3, k3 = recorte(fre, 690, 420, 760, pw[2], H)                # o "Dobby": x ≈ 620–760, y ≈ 90–760
+pw = [400, 472, 392]; gap = 8
+p1, m1, k1 = recorte(ic, 104, 380, 360, pw[0], H)
+p2, m2, k2 = recorte(nev, 420, 195, 360, pw[1], H)                 # y 15–375: fora da legenda da Sky (y≥385)
+p3, m3, k3 = recorte(fre, 697, 420, 760, pw[2], H)
 b = Image.new("RGB", (W, H), VERM); xs = [0, pw[0] + gap, pw[0] + pw[1] + 2 * gap]
 for p, x in zip((p1, p2, p3), xs): b.paste(p, (x, 0))
 d = ImageDraw.Draw(b)
-for (m, k, x), (cx, cy, rx, ry) in zip(((m1, k1, xs[0]), (m2, k2, xs[1]), (m3, k3, xs[2])),
-                                      ((104, 364, 58, 118), (440, 185, 70, 125), (690, 420, 80, 290))):
-    px, py = m(cx, cy); circulo(d, x + px, py, rx * k, ry * k, VERM, 9)
+circula(d, IC_BOX, m1, k1, xs[0], larg=9)
+circula(d, NEV_BOX, m2, k2, xs[1], larg=9, fx=1.25)
+circula(d, FRE_BOX, m3, k3, xs[2], larg=9)
 f = ImageFont.truetype(ANTON, 112)
 s = "NINGUÉM VIU"; tw = d.textlength(s, font=f)
 contorno(d, ((W - tw) / 2, H - 175), s, f, AMAR, 8)
 b.save(OUT / "Registros02_capa_B_triptico.jpg", quality=93)
 
 # ------------------------------------------------ C: Fresno cheio + círculo + seta (fórmula Nuke's)
-c = encaixa(fre, (300, 0, 300 + 1500, 1500 * 9 / 16), W, H)
+c, mc, kc = recorte(fre, 1050, 422, 844, W, H)                     # x 300–1800, sem o logo (y>860)
 c = ImageEnhance.Brightness(c).enhance(1.08)
 d = ImageDraw.Draw(c)
-fx = (690 - 300) * W / 1500; fy = 380 * H / (1500 * 9 / 16)
-circulo(d, fx, fy, 120, 300, VERM, 12)
-seta(d, fx + 470, fy + 150, fx + 150, fy + 20)
+cx, cy, rx, ry = circula(d, FRE_BOX, mc, kc, larg=12)
+seta(d, cx + rx + 330, cy + 170, cx + rx + 30, cy + 30)
 f = ImageFont.truetype(ANTON, 128)
 contorno(d, (760, 70), "O QUE", f, (255, 255, 255), 8)
 contorno(d, (760, 215), "É ISSO?", f, AMAR, 8)
