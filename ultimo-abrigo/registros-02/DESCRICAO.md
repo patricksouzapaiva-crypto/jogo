@@ -1,6 +1,6 @@
 # Registros do Abrigo 02 — descrição do vídeo
 
-> O texto abaixo é colado no fim da descrição do YouTube. Capítulos conferidos na prévia de 07/12 (v2, 11:54).
+> O texto abaixo é colado no fim da descrição do YouTube. Capítulos conferidos na prévia de 07/12 (v3 aprovada, 11:52).
 
 ---
 
@@ -23,13 +23,13 @@ No fim de cada um, a pergunta e a nota de uma a cinco lamparinas na Escala do Ab
 
 CAPÍTULOS
 00:00 Sete gravações
-00:46 02-A A moça de branco do cemitério de Icoaraci, Belém (2022)
+00:45 02-A A moça de branco do cemitério de Icoaraci, Belém (2022)
 02:25 02-B Fim da festa (2011)
-04:19 02-C Fresno, Califórnia (2019)
+04:18 02-C Fresno, Califórnia (2019)
 05:39 02-D A escada atrás da dança (2021)
-06:57 02-E Kathy Gallinger, Ontário (2022)
+06:56 02-E Kathy Gallinger, Ontário (2022)
 08:09 02-F O rosto na janela do porão
-09:33 02-G O quarto das crianças, Nevada (2021)
+09:32 02-G O quarto das crianças, Nevada (2021)
 10:45 Arquivado
 
 🤖 Transparência: a narração deste vídeo é feita com inteligência artificial. As gravações são as originais, com os créditos abaixo.
