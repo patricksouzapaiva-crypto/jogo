@@ -120,7 +120,7 @@ MOVS = {
     "orbita_inv": lambda u: dict(tx=lerp(1, -1, u) * 150, ty=0.0, tz=0.10 * u),
     "atravessa": lambda u: dict(tx=lerp(-30, 30, u), ty=lerp(10, -10, u), tz=0.36 * u),
     "grua":      lambda u: dict(tx=lerp(-25, 25, u), ty=lerp(110, -110, u), tz=0.08 * u),
-    "revela":    lambda u: dict(tx=lerp(90, -90, u), ty=lerp(-20, 10, u), tz=0.30 * (1 - u)),
+    "revela":    lambda u: dict(tx=lerp(90, -90, u), ty=lerp(-20, 10, u), tz=0.22 * (1 - u)),
 }
 
 
@@ -303,6 +303,31 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIN = (1 - 0.30 * (((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)).clip(0.55, 1).astype(np.float32)
 
 
+def render_cena(saida, cena):
+    """uma cena sozinha, sem fades (o cruzamento é feito na junção)"""
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                           "-pix_fmt", "yuv420p", str(saida)], stdin=subprocess.PIPE)
+    gr = np.random.default_rng(3)
+    for i in range(int(cena.dur * FPS)):
+        fr = cena.quadro(i / FPS)
+        fr += gr.normal(0, 2.2, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32)
+        ff.stdin.write(fr.clip(0, 255).astype(np.uint8).tobytes())
+    ff.stdin.close(); ff.wait(); print("ok", saida, flush=True)
+
+
+def juntar(saida, partes, dur, xf=2.0):
+    """cruzamento longo entre as cenas (xfade) + fade de entrada/saída"""
+    ent = sum([["-i", p] for p in partes], []); f = []; ant = "0:v"; off = 0.0
+    for j in range(1, len(partes)):
+        off += dur - xf; f.append(f"[{ant}][{j}:v]xfade=transition=fade:duration={xf}:offset={off:.3f}[v{j}]"); ant = f"v{j}"
+    tot = off + dur
+    f.append(f"[{ant}]fade=t=in:d=1,fade=t=out:st={tot - 1.2:.2f}:d=1.2[vo]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-filter_complex", ";".join(f), "-map", "[vo]",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", saida], check=True)
+    return tot
+
+
 def render(saida, cenas, xf=2.0):
     passo = [c.dur - xf for c in cenas]; ini = np.cumsum([0] + passo[:-1]); total = ini[-1] + cenas[-1].dur
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
@@ -335,6 +360,8 @@ CENAS_TESTE = [
 ]
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--cena":                       # python3 multiplano.py --cena I SAIDA.mp4
+        render_cena(sys.argv[3], Cena(**CENAS_TESTE[int(sys.argv[2])])); sys.exit()
     so = [a for a in sys.argv[2:]]
     cs = [Cena(**c) for c in CENAS_TESTE if not so or Path(c["png"]).stem in so]
     render(sys.argv[1], cs)
