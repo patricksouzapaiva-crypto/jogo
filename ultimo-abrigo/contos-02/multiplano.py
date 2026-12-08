@@ -188,7 +188,8 @@ def _estende(val, guarda, escalas=(8, 24, 70, 200)):
     return ext / np.maximum(peso, 1e-6)
 
 
-def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
+def camadas_rigidas(png, rigidos, anel=0.09, chave="", fundo="organico"):
+    """fundo="plano": cada faixa do fundo vira um plano (homografia) — linhas retas de janelas/paredes não entortam"""
     nome = Path(png).stem; cache = BASE / f"{nome}_rig8_{chave}.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=True)
@@ -284,6 +285,13 @@ def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
             qm = np.where(guarda > 0, qb, _estende(qb, guarda)).astype(np.float32)
             qm = cv2.GaussianBlur(qm, (0, 0), 10)
             qm = c["qm"] + np.clip(qm - c["qm"], -0.12, 0.12)                    # relevo limitado: nada estica demais
+            if fundo == "plano":                                                 # interiores: plano robusto, sem ondas
+                sel = mi > 0
+                X = np.c_[xx[sel] / w, yy[sel] / h, np.ones(sel.sum(), np.float32)]; y = qm[sel]; wt = np.ones_like(y)
+                for _ in range(3):
+                    coef = np.linalg.lstsq(X * wt[:, None], y * wt, rcond=None)[0]
+                    res = np.abs(X @ coef - y); wt = 1.0 / (1.0 + (res / (np.median(res) + 1e-4)) ** 2)
+                qm = np.clip(coef[0] * xx / w + coef[1] * yy / h + coef[2], c["qm"] - 0.12, c["qm"] + 0.12).astype(np.float32)
         else:
             qm = c["qmap"]
         if i == 0:
@@ -337,10 +345,11 @@ class Cena:
     """png, mov (MOVS), foco (x%,y%), efeitos: lista de 'neve','folhas','chuva','vagalumes','poeira','nevoa',
     luzes: [(x%,y%)] lanternas/velas que tremulam, cor_nevoa BGR"""
     def __init__(s, png, mov="orbita", foco=(50, 50), efeitos=("poeira", "nevoa"), luzes=(), cor_nevoa=(215, 205, 195),
-                 forca=1.0, dur=10.0, seed=7, rigidos=None):
+                 forca=1.0, dur=10.0, seed=7, rigidos=None, fundo="organico"):
         if rigidos:
             import hashlib
-            c = camadas_rigidas(png, rigidos, chave=hashlib.md5(json.dumps(rigidos, sort_keys=True).encode()).hexdigest()[:8])
+            k = json.dumps(rigidos, sort_keys=True) + ("" if fundo == "organico" else fundo)
+            c = camadas_rigidas(png, rigidos, chave=hashlib.md5(k.encode()).hexdigest()[:8], fundo=fundo)
         else:
             c = camadas(png)
         s.tipo = c.get("tipo", ["fundo"] * len(c["D"])); s._alpha = c["alpha"]

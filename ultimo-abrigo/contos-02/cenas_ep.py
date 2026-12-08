@@ -9,7 +9,13 @@ _T = {c["png"].split("/")[-1][:-4]: c for c in CENAS_TESTE}
 NEV_FRIA, NEV_QUENTE, NEV_NOITE = (215, 210, 205), (200, 185, 165), (205, 195, 185)
 
 
+INTERIOR = {"K00b", "K02", "K04", "K05", "K06", "K09", "K11", "K13", "K14", "K16", "K19", "K20", "K21", "K24", "K25", "K26", "K27", "K28"}
+
+
 def C(k, mov, foco, efeitos, luzes=(), rig=(), **kw):
+    rig = [dict(r, caixa=(max(0, r["caixa"][0] - 1), max(0, r["caixa"][1] - 5), min(100, r["caixa"][2] + 1), r["caixa"][3]))
+           if r["tipo"] == "pessoa" and "caixa" in r else r for r in rig]       # pessoa: folga em cima (coque, cabelo)
+    if k in INTERIOR: kw.setdefault("fundo", "plano")                            # janelas/paredes retas não ondulam
     return dict(png=K + k + ".png", mov=mov, foco=foco, efeitos=tuple(efeitos), luzes=list(luzes), rigidos=list(rig), **kw)
 
 
@@ -28,7 +34,8 @@ CENAS = {
     "K04": C("K04", "atravessa", (62, 55), ("poeira", "nevoa"), [(47, 65)], [P(8, 30, 43, 97), Q(43, 52, 52, 81, n="lanterna")],
              cor_nevoa=NEV_NOITE),
     "K05": C("K05", "orbita", (60, 45), ("poeira",), [(49, 60)],
-             [P(18, 33, 42, 95), P(60, 3, 82, 95), Q(44, 42, 55, 80, n="lanterna"), Q(85, 17, 100, 75, n="armadura")], forca=0.8),
+             [P(17, 26, 43, 96), P(59, 0, 83, 96), Q(44, 42, 55, 80, n="lanterna"), Q(85, 17, 100, 75, n="armadura"),
+              Q(0, 0, 38, 47, n="janela")], forca=0.8),
     "K06": C("K06", "atravessa", (60, 50), ("poeira", "nevoa"), [(59, 76)], [P(70, 19, 88, 95), Q(55, 65, 63, 87, n="lanterna")],
              cor_nevoa=NEV_NOITE),
     "K07": _T["K07"],
