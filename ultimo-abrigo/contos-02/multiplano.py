@@ -520,7 +520,7 @@ VIN = (1 - 0.30 * (((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)
 def render_cena(saida, cena):
     """uma cena sozinha, sem fades (o cruzamento é feito na junção)"""
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("MP_CRF", "16"),
                            "-pix_fmt", "yuv420p", str(saida)], stdin=subprocess.PIPE)
     gr = np.random.default_rng(3)
     for i in range(int(cena.dur * FPS)):
