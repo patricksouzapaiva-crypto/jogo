@@ -152,7 +152,7 @@ def camadas(png, n=4, anel=0.09):
 #            Com o modelo da câmera isso é uma homografia: linha reta continua reta, só muda a perspectiva.
 #   o resto (céu, montanha, mato, chão) fica orgânico, em 2 faixas com relevo bem suavizado.
 _sam = None
-def sam_mascara(img, caixa):
+def sam_mascara(img, caixa, todas=False):
     """caixa (x0,y0,x1,y1) em % -> máscara 0/1 do objeto (SlimSAM)"""
     global _sam
     import torch
@@ -167,6 +167,7 @@ def sam_mascara(img, caixa):
     with torch.no_grad(): o = m(**ent, multimask_output=True)
     ms = pr.image_processor.post_process_masks(o.pred_masks, ent["original_sizes"], ent["reshaped_input_sizes"])[0][0]
     sc = o.iou_scores[0, 0].numpy(); k = int(np.argmax(sc))
+    if todas: return [(ms[i].numpy().astype(np.uint8), float(sc[i])) for i in range(ms.shape[0])]
     mk = ms[k].numpy().astype(np.uint8)
     # fica só dentro da caixa (com folga) e sem ilhas
     x0, y0, x1, y1 = [int(v) for v in bx[0]]; f = 6
@@ -188,7 +189,7 @@ def _estende(val, guarda, escalas=(8, 24, 70, 200)):
 
 
 def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
-    nome = Path(png).stem; cache = BASE / f"{nome}_rig4_{chave}.npz"
+    nome = Path(png).stem; cache = BASE / f"{nome}_rig8_{chave}.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=True)
         return dict(rgb=list(z["rgb"]), alpha=list(z["alpha"]), D=list(z["D"]), prof=list(z["prof"]), tipo=list(z["tipo"]))
@@ -204,6 +205,22 @@ def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
         mk, sc = sam_mascara(img, cxs[0])
         for cx in cxs[1:]:
             m2, _ = sam_mascara(img, cx); mk |= m2
+        if r["tipo"] == "pessoa":                                                # cabeça/cabelo: o SAM costuma deixar de fora
+            x0, y0, x1, y1 = cxs[0]; cab = (x0, y0 - 1.5, x1, y0 + (y1 - y0) * 0.32)
+            jun = cv2.dilate(mk, np.ones((15, 15), np.uint8))
+            hx0, hy0 = int(cab[0] / 100 * w), int(max(0, cab[1]) / 100 * h); hx1, hy1 = int(cab[2] / 100 * w), int(cab[3] / 100 * h)
+            area_cx = max(1, (hx1 - hx0) * (hy1 - hy0)); melhor = None
+            for m2, sc2 in sam_mascara(img, cab, todas=True):
+                lim = np.zeros_like(m2); lim[hy0:hy1, hx0:hx1] = 1; m2 = m2 & lim
+                ar = int(m2.sum())
+                if sc2 < 0.5 or ar == 0 or ar > 0.45 * area_cx or not (m2 & (jun > 0)).any(): continue
+                if melhor is None or ar < melhor[0]: melhor = (ar, m2)
+            if melhor is not None:
+                ab = cv2.morphologyEx(melhor[1], cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+                nq2, lb2 = cv2.connectedComponents(ab)
+                for j in range(1, nq2):
+                    cj = (lb2 == j)
+                    if (cj & (jun > 0)).any(): mk |= cj.astype(np.uint8)
         objs.append(dict(m=mk, tipo=r["tipo"], nome=r.get("nome", r["tipo"]), sc=sc))
         print(f"  {nome} {r.get('nome', r['tipo'])}: área {mk.mean() * 100:.1f}% iou {sc:.2f}", flush=True)
     # pessoas têm prioridade sobre planos; entre iguais, o mais perto fica com o pixel
@@ -548,11 +565,11 @@ CENAS_TESTE = [
          rigidos=[Q(0, 8, 68, 78, n="casas"), Q(2, 28, 15, 73, n="kadomatsu"), Q(50, 40, 58, 66, n="kadomatsu2"),
                   P(11, 40, 43, 100), P(37, 44, 59, 100), P(54, 50, 71, 100), P(65, 48, 78, 100), P(76, 40, 92, 99)]),
     dict(png=K + "K22.png", mov="orbita_inv", foco=(72, 52), efeitos=("folhas", "nevoa"), cor_nevoa=(215, 210, 205),
-         rigidos=[Q(8, 25, 49, 86, n="portão"), Q(47, 40, 100, 63, n="muro"), P(68, 31, 80, 96)]),
+         rigidos=[QV((4, 10, 49, 34), (10, 27, 20, 86), (35, 30, 39.5, 81), (36, 33, 48.5, 82), n="portão"), Q(47, 40, 100, 63, n="muro"), P(68, 31, 80, 96)]),
     dict(png=K + "K29.png", mov="revela", foco=(30, 60), efeitos=("poeira", "nevoa"),
          rigidos=[Q(0, 0, 20, 82, n="pilares"), Q(18, 0, 75, 20, n="beiral"), Q(0, 78, 100, 100, n="assoalho"),
                   Q(33, 58, 100, 92, n="parapeito"), Q(44, 79, 54, 92, n="incensário"), P(9, 37, 40, 93, n="monge")]),
-    dict(png=K + "K30.png", mov="atravessa", foco=(48, 62), efeitos=("vagalumes", "poeira"),
+    dict(png=K + "K30.png", mov="orbita", foco=(55, 62), efeitos=("vagalumes", "poeira"), forca=0.75,
          rigidos=[Q(0, 0, 47, 86, n="tronco"), P(18, 52, 38, 97), P(43, 47, 67, 96), P(64, 53, 87, 98), P(50, 84, 54.5, 96, n="garrafa")]),
     dict(png=K + "K23.png", mov="grua", foco=(55, 50), efeitos=("chuva", "nevoa"), cor_nevoa=(200, 195, 190),
          rigidos=[Q(15, 25, 41, 62, n="templo"), Q(40, 35, 63, 76, n="campanário"), Q(35, 69, 64, 86, n="base"),
