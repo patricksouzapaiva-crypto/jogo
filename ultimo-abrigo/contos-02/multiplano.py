@@ -56,6 +56,38 @@ def lama(img, mask):
     return (img * (1 - m3) + (up + grao) * m3).clip(0, 255).astype(np.uint8)
 
 
+def lama_hd(img, mask):
+    """LaMa em recortes perto da resolução nativa, um por região, + correção do tom pela borda em volta"""
+    h, w = img.shape[:2]; out = img.copy()
+    junta = cv2.dilate(mask.astype(np.uint8), np.ones((41, 41), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(junta)
+    for j in range(1, n):
+        x, y, bw, bh = st[j, :4]
+        if bw * bh > 0.45 * w * h:                                              # região enorme: imagem inteira
+            out = lama(out, mask * (lab == j)); continue
+        lado = int(max(bw, bh) * 1.6 + 96); cx, cy = x + bw / 2, y + bh / 2
+        x0 = int(max(0, min(w - lado, cx - lado / 2))) if lado < w else 0; y0 = int(max(0, min(h - lado, cy - lado / 2))) if lado < h else 0
+        x1, y1 = min(w, x0 + lado), min(h, y0 + lado)
+        cr = out[y0:y1, x0:x1]; mk = (mask[y0:y1, x0:x1] * (lab[y0:y1, x0:x1] == j)).astype(np.uint8)
+        ch, cw = cr.shape[:2]
+        a = cv2.resize(cr, (512, 512), interpolation=cv2.INTER_AREA if max(ch, cw) > 512 else cv2.INTER_CUBIC)
+        m = (cv2.resize(mk.astype(np.float32), (512, 512)) > 0.01).astype(np.float32)
+        global _lama
+        if _lama is None: lama(img[:8, :8], np.zeros((8, 8), np.uint8))
+        r = _lama.run(None, {"image": (a[:, :, ::-1].astype(np.float32) / 255).transpose(2, 0, 1)[None], "mask": m[None, None]})[0][0].transpose(1, 2, 0)
+        if r.max() <= 1.5: r = r * 255
+        r = cv2.resize(r[:, :, ::-1].astype(np.float32), (cw, ch), interpolation=cv2.INTER_CUBIC)
+        # tom: a diferença média original-preenchimento num anel em volta, espalhada para dentro (baixa frequência)
+        anel = (cv2.dilate(mk, np.ones((15, 15), np.uint8)) - mk).astype(np.float32)
+        dif = (cr.astype(np.float32) - r) * anel[..., None]
+        sg = max(12, max(bw, bh) / 6)
+        corr = cv2.GaussianBlur(dif, (0, 0), sg) / np.maximum(cv2.GaussianBlur(anel, (0, 0), sg)[..., None], 1e-3)
+        r = r + corr
+        m3 = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.5)[..., None]
+        out[y0:y1, x0:x1] = (cr * (1 - m3) + r * m3).clip(0, 255).astype(np.uint8)
+    return out
+
+
 def guiado(guia, p, r=10, eps=2e-3):
     """filtro guiado (He et al.): borda do mapa de profundidade gruda na borda real do desenho"""
     I = guia.astype(np.float32) / 255
@@ -156,7 +188,7 @@ def _estende(val, guarda, escalas=(8, 24, 70, 200)):
 
 
 def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
-    nome = Path(png).stem; cache = BASE / f"{nome}_rig_{chave}.npz"
+    nome = Path(png).stem; cache = BASE / f"{nome}_rig4_{chave}.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=True)
         return dict(rgb=list(z["rgb"]), alpha=list(z["alpha"]), D=list(z["D"]), prof=list(z["prof"]), tipo=list(z["tipo"]))
@@ -168,7 +200,10 @@ def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
     # 1) objetos
     objs = []
     for r in rigidos:
-        mk, sc = sam_mascara(img, r["caixa"])
+        cxs = r["caixas"] if "caixas" in r else [r["caixa"]]
+        mk, sc = sam_mascara(img, cxs[0])
+        for cx in cxs[1:]:
+            m2, _ = sam_mascara(img, cx); mk |= m2
         objs.append(dict(m=mk, tipo=r["tipo"], nome=r.get("nome", r["tipo"]), sc=sc))
         print(f"  {nome} {r.get('nome', r['tipo'])}: área {mk.mean() * 100:.1f}% iou {sc:.2f}", flush=True)
     # pessoas têm prioridade sobre planos; entre iguais, o mais perto fica com o pixel
@@ -215,11 +250,16 @@ def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
         k = next(i for i, c in enumerate(cams) if c["tipo"] == "fundo"); cams.insert(0, cams.pop(k))
     M = int(anel * w); rgb, alpha, D, prof, tipo = [], [], [], [], []
     for i, c in enumerate(cams):
-        mi = c["m"]; perto = np.zeros((h, w), np.uint8)
-        for c2 in cams[i + 1:]: perto |= c2["m"]
-        if i == 0: perto = (1 - mi).astype(np.uint8)                              # o fundo reconstrói tudo
-        perto &= (1 - mi)
-        cheio = lama(img, cv2.dilate(perto, np.ones((9, 9), np.uint8))) if perto.any() else img
+        mi = c["m"]; perto = np.zeros((h, w), np.uint8); apaga = np.zeros((h, w), np.uint8)
+        for c2 in cams[i + 1:]:
+            perto |= c2["m"]
+            # o contorno de tinta fica fora do recorte do SAM: apaga com folga, senão vira sombra fantasma
+            apaga |= cv2.dilate(c2["m"], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27)) if c2["tipo"] != "fundo" else np.ones((9, 9), np.uint8))
+        if i == 0:
+            perto = (1 - mi).astype(np.uint8)                                    # o fundo reconstrói tudo
+            apaga = cv2.dilate(perto, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27)))
+        perto &= (1 - mi); apaga &= (1 - cv2.erode(mi, np.ones((3, 3), np.uint8))) if c["tipo"] == "fundo" else (1 - mi)
+        cheio = lama_hd(img, apaga) if apaga.any() else img
         if c["qmap"] is None:                                                    # orgânico: relevo suave e contido
             guarda = mi.astype(np.float32)
             for c2 in cams[:i]: guarda = np.maximum(guarda, c2["m"].astype(np.float32))
@@ -235,8 +275,14 @@ def camadas_rigidas(png, rigidos, anel=0.09, chave=""):
             dist = cv2.distanceTransform((1 - mi).astype(np.uint8), cv2.DIST_L2, 5)
             a = np.maximum(cv2.GaussianBlur(mi.astype(np.float32), (0, 0), 1.0), np.clip((M - dist) / (0.35 * M), 0, 1) * perto)
         else:                                                                    # objeto: recorte + buracos tapados
-            fecha = cv2.morphologyEx(mi, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
-            a = np.maximum(mi, fecha & perto).astype(np.float32)
+            # buracos deixados por quem está na frente: tapa dentro do contorno convexo do objeto
+            casco = np.zeros_like(mi)
+            nn, lb, stt, _ = cv2.connectedComponentsWithStats(mi)
+            for j in range(1, nn):
+                if stt[j, 4] < 0.02 * stt[1:, 4].max(): continue
+                pts = cv2.findNonZero((lb == j).astype(np.uint8))
+                cv2.fillConvexPoly(casco, cv2.convexHull(pts), 1)
+            a = np.maximum(mi, casco & apaga).astype(np.float32)
             a = cv2.GaussianBlur(a, (0, 0), 0.9)
         rgb.append(cheio); alpha.append(a.astype(np.float16)); prof.append(((qm - 0.25) / 0.75).astype(np.float16))
         D.append(1.0 / c["qm"]); tipo.append(c["tipo"])
@@ -493,9 +539,10 @@ def render(saida, cenas, xf=2.0):
 K = "/tmp/claude-0/contos2/k/"
 P = lambda *c, n="pessoa": dict(tipo="pessoa", caixa=c, nome=n)
 Q = lambda *c, n="plano": dict(tipo="plano", caixa=c, nome=n)
+QV = lambda *cs, n="plano": dict(tipo="plano", caixas=list(cs), nome=n)          # um objeto, várias caixas
 CENAS_TESTE = [
     dict(png=K + "K07.png", mov="orbita", foco=(70, 55), efeitos=("poeira", "nevoa"), luzes=[(19.3, 45), (44.8, 46)], cor_nevoa=(200, 185, 165),
-         rigidos=[Q(8, 11, 54, 92, n="portão"), Q(47, 42, 100, 84, n="muro"), Q(0, 37, 17, 90, n="muro esq"),
+         rigidos=[QV((8, 11, 54, 92), (17, 31, 24, 53), (43, 34, 48, 54), n="portão"), Q(47, 42, 100, 84, n="muro"), Q(0, 37, 17, 90, n="muro esq"),
                   P(49, 50, 63, 97), P(61, 52, 75, 94), P(74, 51, 87, 90)]),
     dict(png=K + "K01.png", mov="atravessa", foco=(62, 45), efeitos=("neve", "nevoa"),
          rigidos=[Q(0, 8, 68, 78, n="casas"), Q(2, 28, 15, 73, n="kadomatsu"), Q(50, 40, 58, 66, n="kadomatsu2"),
