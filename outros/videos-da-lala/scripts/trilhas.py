@@ -1,6 +1,7 @@
 """Duas trilhas próprias do canal (instrumentos reais, ver kawaii.py), inspiradas só no CLIMA das músicas que a Lala usa:
-- chiclete: K-pop fofo e animado (Ré maior, 140 bpm) — melodia de ocarina + glockenspiel, piano em contratempo,
-  contrabaixo pizzicato saltitante, bateria com palmas e pandeiro, viradas de xilofone;
+- chiclete (v2, 09/12: "nesse estilo do lo-fi, menos seco"): K-pop fofo e animado (Ré maior, 128 bpm) — melodia de
+  piano Steinway + vibrafone, glockenspiel no refrão, piano com pedal em contratempo, cama de vibrafone, contrabaixo
+  pizzicato saltitante, bateria mais macia, sala maior;
 - lofi: tranquilo (Sol maior, 88 bpm, swing leve) — piano Steinway macio, vibrafone, contrabaixo, bateria suave
   e uma melodia pequena de glockenspiel. Fica por baixo das falas sem brigar com a legenda.
 Melodias e harmonias compostas aqui; nada copiado das músicas de referência.
@@ -20,7 +21,7 @@ def oit(n, k):  # muda a oitava de uma nota "F#4" -> "F#5"
 
 # ============================================================ CHICLETE
 def chiclete():
-    BPM = 140; b = 60 / BPM; c = b / 2; bar = 4 * b
+    BPM = 128; b = 60 / BPM; c = b / 2; bar = 4 * b
     A = {"D": ["D4", "F#4", "A4"], "Bm": ["D4", "F#4", "B4"], "G": ["D4", "G4", "B4"], "A": ["C#4", "E4", "A4"],
          "Em": ["E4", "G4", "B4"], "F#m": ["C#4", "F#4", "A4"]}
     RAIZ = {"D": "D2", "Bm": "B1", "G": "G1", "A": "A1", "Em": "E2", "F#m": "F#1"}
@@ -64,11 +65,11 @@ def chiclete():
         if sec in ("verso", "pre", "refrao"):
             chutes = [0, 1, 2, 3] if cheio else [0, 3, 4]       # em colcheias de tempo: 0, 1.5, 2 (verso)
             for s in chutes:
-                k.bater("bumbo_k", t0 + s * (b if cheio else c), 0.85)
+                k.bater("bumbo_k", t0 + s * (b if cheio else c), 0.7)
             for s in (1, 3):
-                k.bater("palma", t0 + s * b, 0.55, pan=0.1); k.bater("caixa_k", t0 + s * b, 0.35)
+                k.bater("palma", t0 + s * b, 0.4, pan=0.1); k.bater("caixa_k", t0 + s * b, 0.25)
             for s in range(8):
-                k.bater("chimbal", t0 + s * c, 0.32 if s % 2 else 0.2, pan=0.35)
+                k.bater("chimbal", t0 + s * c, 0.2 if s % 2 else 0.13, pan=0.35)
             if cheio:
                 for s in range(8):
                     if s % 2: k.bater("pandeiro", t0 + s * c, 0.25, pan=-0.35)
@@ -95,33 +96,35 @@ def chiclete():
         # ---- piano em contratempo
         if sec in ("verso", "pre", "refrao", "pausa", "fim"):
             for s in (1, 3, 5, 7):
-                k.acorde("piano_seco", A[ch], t0 + s * c, 0.32 if sec != "pausa" else 0.22, din="m", dur=c * 0.8, arpejo=0.004)
+                k.acorde("piano_k", A[ch], t0 + s * c, 0.24 if sec != "pausa" else 0.17, din="m", dur=c * 1.7, arpejo=0.008)
         if sec in ("pre", "refrao"):
             k.acorde("piano_k", [oit(n, -1) for n in A[ch][:2]] + A[ch], t0, 0.18, din="p", dur=bar * 0.95)
-        # ---- arpejo de pizzicato + glockenspiel (intro e pausa)
+        if sec in ("verso", "pre", "refrao", "pausa"):   # cama de vibrafone (menos seco)
+            k.acorde("vibra", A[ch], t0, 0.16, pan=-0.25, arpejo=0.02)
+        # ---- arpejo de piano + glockenspiel (intro e pausa)
         if sec in ("intro", "pausa", "fim"):
             arp = A[ch] + [oit(A[ch][0], 1)]
             for s in range(8):
-                k.tocar("vlns_pizz", arp[[0, 1, 2, 3, 2, 1, 2, 3][s]], t0 + s * c, 0.4, pan=-0.2)
+                k.tocar("piano_k", oit(arp[[0, 1, 2, 3, 2, 1, 2, 3][s]], 1), t0 + s * c, 0.22, din="p", pan=-0.2)
             k.tocar("glock_k", oit(A[ch][2], 1), t0, 0.35, din="m")
-        # ---- melodia: ocarina; refrão dobrado pelo glockenspiel uma oitava acima
+        # ---- melodia: piano + vibrafone; refrão dobrado pelo glockenspiel uma oitava acima
         if mel:
             for s, n, d in mel:
                 tt = t0 + s * c
                 if sec == "pausa":
                     k.tocar("glock_k", oit(n, 1), tt, 0.45, din="m")
                     continue
-                k.nota("ocarina_vib" if d >= 4 else "ocarina", n, tt, d * c * 0.92, 0.55 if cheio else 0.45,
-                       ataque=0.02, solta=0.12, pan=0.05)
+                k.tocar("piano_k", oit(n, 1), tt, 0.36 if cheio else 0.3, din="m", pan=0.05)
+                k.tocar("vibra", n, tt, 0.3 if cheio else 0.26, pan=0.1)
                 if cheio:
                     k.tocar("glock_k", oit(n, 1), tt, 0.33, din="m", pan=-0.15)
                 elif sec == "pre":
                     k.tocar("vibra", n, tt, 0.3, pan=-0.2)
-        # ---- virada de xilofone no fim de cada frase de 4 compassos
+        # ---- virada de glockenspiel no fim de cada frase de 4 compassos
         if n_bar % 4 == 3 and sec in ("verso", "refrao", "pre"):
             for i, n in enumerate(["D5", "E5", "F#5", "A5", "B5", "D6"]):
-                k.tocar("xilo", n, t0 + 5 * c + i * c / 2, 0.3, pan=0.3)
-    return k.salvar(f"{SAIDA}/trilha_chiclete.wav", rev=0.16, sala=0.8, brilho=12000)
+                k.tocar("glock_k", n if n != "D5" else "G5", t0 + 5 * c + i * c / 2, 0.22, din="p", pan=0.3)
+    return k.salvar(f"{SAIDA}/trilha_chiclete.wav", rev=0.27, sala=1.3, brilho=9500)
 
 
 # ============================================================ LO-FI
