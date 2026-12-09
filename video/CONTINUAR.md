@@ -1,5 +1,7 @@
 # Para continuar numa sessão nova
 
+> **Conversa nova? Leia primeiro `COMECE_AQUI.md` na raiz do repositório (estado de 09/12 e mapa dos motores).**
+
 > **REGRA DOS SHORTS (usuário, 04/12): todo Short segue `video/REGRAS_SHORTS.md`** — 30–40 s (nunca > 45),
 > 1ª frase = o perigo falado com quem assiste, escrito do zero (nunca corte do longo), final no ar,
 > título = regra/perigo concreto + #shorts #terror. Avaliar com o checklist antes de narrar e antes de entregar.
