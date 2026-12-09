@@ -1,5 +1,13 @@
 # Registros do Abrigo #3 — roteiro (v1, 09/12)
 
+> **v2 (09/12, depois da prévia):** cortados **Gettysburg** e **Tennessee**: nem com marcação e lupa dá pra ver nada
+> (borrão quase invisível; bebê já borrado pela imprensa). Ficam **cinco** registros, renumerados: 03-5 Tyler's Kiln,
+> 03-4 Amarillo, 03-3 Vila Maú, 03-2 Nashville, 03-1 Enfield. Falas novas: ab3 ("cinco registros"), p1 ("Número
+> cinco"), z1 ("Número quatro"), f1 ("Cinco gravações. Um bar, um portão, uma igreja, uma cama, e uma casa.").
+> **Regra nova das marcações:** cada caixa é medida no quadro exato em que aparece, com lupa; círculo em vídeo andando
+> só em objeto parado (cadeira, guarda-sol, porta); em coisa que se mexe, só no congelado. Se não dá pra ver, não entra.
+> As seções de Gettysburg e Tennessee abaixo ficam só como histórico.
+
 **Formato:** igual ao #2 (registros-02/ROTEIRO_02.md, v3). Cada registro CHEGA ao Abrigo com uma ficha datilografada
 (03-7 … 03-1, contagem regressiva). O Vigia apresenta e dá o contexto. O vídeo **RODA INTEIRO**, cru, com a tarja
 "1ª PASSADA · SEM CORTES". Depois a fita volta, as partes sinistras repetem devagar com UMA marcação por vez (imagem
