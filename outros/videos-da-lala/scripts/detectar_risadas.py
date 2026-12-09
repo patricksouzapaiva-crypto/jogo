@@ -1,4 +1,4 @@
-"""Varre o áudio dos episódios com um classificador de sons (AST AudioSet) e grava, a cada 2 s, a pontuação de
+"""Varre o áudio dos episódios com um classificador de sons (AST AudioSet) e grava, a cada 5 s (janelas de 10 s), a pontuação de
 risada, grito, efeitos sonoros de desenho e música — os sinais de "momento engraçado" num programa de variedades."""
 import glob, json, os, subprocess, sys
 import numpy as np, torch
@@ -16,7 +16,7 @@ ALVO = {"risada": ["Laughter", "Giggle", "Chuckle, chortle", "Belly laugh", "Bab
         "efeito": ["Boing", "Cartoon", "Sound effect", "Zing", "Whoosh, swoosh, swish", "Squeak", "Pop", "Ding"],
         "musica": ["Music"], "fala": ["Speech"]}
 idx = {k: [i for i, l in rot.items() if l in v] for k, v in ALVO.items()}
-JAN, PASSO, SR = 4.0, 2.0, 16000
+JAN, PASSO, SR = 10.0, 5.0, 16000   # o AST sempre olha 10 s (janelas menores custam o mesmo)
 for f in sorted(glob.glob(f"{SRC}/*.mp4")):
     nome = os.path.basename(f)[:-4]; dst = f"{OUT}/{nome}.json"
     if os.path.exists(dst):
@@ -33,5 +33,7 @@ for f in sorted(glob.glob(f"{SRC}/*.mp4")):
         for t, pp in zip(inis[k:k + 16], p):
             res.append({"t": float(t), **{kk: round(float(pp[v].max()), 3) for kk, v in idx.items()},
                         "rms": round(float(np.sqrt(np.mean(a[int(t * SR): int((t + JAN) * SR)] ** 2))), 4)})
+        if k % 160 == 0:
+            print(nome, f"{inis[min(k, len(inis) - 1)] / 60:.0f}/{len(a) / SR / 60:.0f} min", flush=True)
     json.dump(res, open(dst, "w"))
     print(nome, len(res), flush=True)
