@@ -41,7 +41,7 @@ D_LETRA = 0.22
 T_FOTO = T_LETRAS + D_LETRA * 5 + 0.1   # 6.55
 T_TUNEL, T_CORTES, D_CORTE = 7.25, 7.65, 0.45
 T_LOGO = T_CORTES + 4 * D_CORTE         # 9.45
-DUR = T_LOGO + 1.15                     # 10.6
+DUR = T_LOGO + 1.6                      # 11.05
 
 
 def escurece(c, k):
@@ -306,18 +306,50 @@ def cena_cortes(t):
     return im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
 
 
-L1, L2 = A.letras("Vixi é a", 105), A.letras("Meganzinha", 175)
-ICONE = A.cara_coracao
+import marca_meganzinha as MM
+ESC_M = 0.82
+VERDE = (52, 114, 82)
+MEGA = MM.letras_soltas("Meganzinha", MM.TAM2)
+VIXI = MM.palavra("vixi é a", MM.TAM1)
+COELHO = MM.coelho()
+CEREJAS = [MM.cereja(fase=k / 8) for k in range(8)]
+ENF = MM.enfeites()
+_yy, _xx = np.mgrid[0:H, 0:W]
+_v = (1 - 0.35 * (((_xx - W / 2) / (W / 2)) ** 2 + ((_yy - H / 2) / (H / 2)) ** 2)).clip(0.5, 1)
+FUNDO_VERDE = Image.fromarray((np.array(VERDE)[None, None] * _v[..., None]).astype(np.uint8)).convert("RGBA")
+PONTINHOS = [(random.uniform(0, W), random.uniform(0, H), random.uniform(0, math.tau), random.choice([3, 4, 5])) for _ in range(40)]
+
 
 def cena_logo(t):
     tl = t - T_LOGO
-    tela = estampa("Meganzinha", (255, 220, 236, 255), (250, 198, 222, 255), tam=80, desloc=tl * 2)
-    p = A.ease_out_back(A.prog(tl, 0.0, 0.3), 2.2)
-    A.colar(tela, ICONE, W / 2, 330, escala=p, rot=-8 + 8 * p)
-    for linha, y, t0 in ((L1, 640, 0.12), (L2, 820, 0.22)):
-        for k, (x, im) in enumerate(linha):
-            pk = A.ease_out_back(A.prog(tl, t0 + k * 0.03, t0 + k * 0.03 + 0.18), 2.4)
-            A.colar(tela, im, W / 2 + x, y, escala=pk)
+    tela = FUNDO_VERDE.copy()
+    d = ImageDraw.Draw(tela)
+    for x, y, f, r in PONTINHOS:   # pontinhos brilhando no fundo
+        a = int(90 + 90 * math.sin(tl * 6 + f))
+        d.ellipse((x - r, y - r - tl * 30, x + r, y + r - tl * 30), fill=(255, 255, 255, a) if False else (min(255, VERDE[0] + a), min(255, VERDE[1] + a), min(255, VERDE[2] + a), 255))
+    cx, cy, e = W / 2 + 20, H / 2 - 10, ESC_M
+    L = MM.LAYOUT
+    # enfeites: aparecem e o brilho pulsa
+    pe = A.prog(tl, 0.45, 0.7)
+    puls = 0.85 + 0.15 * math.sin(tl * 10)
+    for nome, chave in (("linha", "enfeite_linha"), ("grau", "grau"), ("mais", "mais")):
+        A.colar(tela, ENF[nome], cx + L[chave][0] * e, cy + L[chave][1] * e, escala=e * (0.8 + 0.2 * pe), alfa=pe * puls)
+    # Meganzinha letra a letra
+    for k, (dx, dy, im) in enumerate(MEGA):
+        pk = A.ease_out_back(A.prog(tl, 0.03 * k, 0.03 * k + 0.2), 2.6)
+        A.colar(tela, im, cx + (L["linha2"][0] + dx) * e, cy + (L["linha2"][1] + dy) * e, escala=e * pk, rot=(1 - pk) * 20)
+    # "vixi é a" cai de cima com quique
+    pv = A.ease_out_bounce(A.prog(tl, 0.15, 0.5))
+    A.colar(tela, VIXI, cx + L["linha1"][0] * e, cy + L["linha1"][1] * e - 500 * (1 - pv), escala=e)
+    # coelhinho entra pela esquerda e balança
+    pc = A.ease_out_back(A.prog(tl, 0.3, 0.6), 1.6)
+    A.colar(tela, COELHO, cx + L["coelho"][0] * e - 700 * (1 - pc), cy + L["coelho"][1] * e,
+            escala=e, rot=math.sin(tl * 7) * 5 * pc)
+    # cereja entra girando pela direita, com o holográfico correndo
+    pr = A.ease_out_back(A.prog(tl, 0.35, 0.65), 1.4)
+    cer = CEREJAS[int(tl * 16) % len(CEREJAS)]
+    A.colar(tela, cer, cx + L["cereja"][0] * e + 700 * (1 - pr), cy + L["cereja"][1] * e,
+            escala=e * (0.9 + 0.1 * pr), rot=(1 - pr) * -200 + math.sin(tl * 5) * 4)
     if tl > DUR - T_LOGO - 0.12:  # saída: flash branco
         tela.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(255 * A.prog(tl, DUR - T_LOGO - 0.12, DUR - T_LOGO)))))
     return tela
@@ -352,7 +384,7 @@ BATIDAS = ([T_BORA, T_DESFILE] + [T_MEMB + i * D_MEMB for i in range(5)] +
 if __name__ == "__main__":
     os.makedirs(GRUPO, exist_ok=True)
     if PREVIA:
-        ts = [0.25, 0.6, 1.6, 2.3, 3.0, 5.5, 6.2, 6.9, 7.4, 8.0, 9.9, 10.3]
+        ts = [0.25, 0.6, 1.6, 2.3, 3.0, 5.5, 6.9, 8.0, 9.6, 9.8, 10.1, 10.8]
         ims = [quadro(t).convert("RGB").resize((480, 270)) for t in ts]
         g = Image.new("RGB", (480 * 4, 270 * 3))
         for k, im in enumerate(ims):

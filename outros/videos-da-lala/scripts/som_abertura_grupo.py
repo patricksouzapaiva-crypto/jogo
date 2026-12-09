@@ -20,7 +20,7 @@ D_LETRA = 0.22
 T_FOTO = T_LETRAS + D_LETRA * 5 + 0.1
 T_TUNEL, T_CORTES, D_CORTE = 7.25, 7.65, 0.45
 T_LOGO = T_CORTES + 4 * D_CORTE
-DUR = T_LOGO + 1.15
+DUR = T_LOGO + 1.6
 
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/outros/videos-da-lala/grupo/som_abertura_grupo.wav"
 b = D_MEMB / 1.5; c = b / 2
