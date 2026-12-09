@@ -93,7 +93,8 @@ def trecho_fala(nome, d):
         f.append(f"[{ant}][{j}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[v{j}]"); ant = f"v{j}"
     f.append(f"[{ant}]trim=0:{d['v1'] - d['v0']:.3f},setpts=PTS-STARTPTS[vo]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-filter_complex", ";".join(f), "-map", "[vo]", "-r", "30",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(saida)], check=True)
+                    "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF_FALA", "18"), "-pix_fmt", "yuv420p", str(saida)],
+                   check=True)
     return saida
 
 
@@ -148,6 +149,8 @@ def juntar():
     for l in lin:
         if l["tipo"] == "fala": segs.append((trecho_fala(l["nome"], pl[l["nome"]]), pl[l["nome"]]["v0"]))
         else: segs.append((Path(l["arquivo"]), l["ini"]))
+    if os.environ.get("APAGA_CENAS"):                           # disco: com as falas prontas, as cenas soltas não servem mais
+        for c in CEN.glob("K*.mp4"): c.unlink()
     ent = sum([["-i", str(a)] for a, _ in segs], []); f = []; ant = "0:v"
     for j in range(len(segs)):
         f.append(f"[{j}:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[s{j}]")
