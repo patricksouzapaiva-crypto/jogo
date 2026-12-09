@@ -1,8 +1,8 @@
 """Duas trilhas próprias do canal (instrumentos reais, ver kawaii.py), inspiradas só no CLIMA das músicas que a Lala usa:
 - chiclete: K-pop fofo e animado (Ré maior, 140 bpm) — melodia de ocarina + glockenspiel, piano em contratempo,
   contrabaixo pizzicato saltitante, bateria com palmas e pandeiro, viradas de xilofone;
-- lofi: indie acústico tranquilo (Sol maior, 108 bpm, com swing) — kalimba, strumstick, piano macio, cajón, chocalho,
-  contrabaixo e uma melodia pequena de glockenspiel. Fica por baixo das falas sem brigar com a legenda.
+- lofi: tranquilo (Sol maior, 88 bpm, swing leve) — piano Steinway macio, vibrafone, contrabaixo, bateria suave
+  e uma melodia pequena de glockenspiel. Fica por baixo das falas sem brigar com a legenda.
 Melodias e harmonias compostas aqui; nada copiado das músicas de referência.
 
 Uso: python3 trilhas.py [chiclete|lofi|todas] [pasta_saida]
@@ -126,74 +126,62 @@ def chiclete():
 
 # ============================================================ LO-FI
 def lofi():
-    BPM = 108; b = 60 / BPM; bar = 4 * b
-    sw = lambda s: (s // 2) * b + (s % 2) * b * 0.6          # colcheia com swing (60/40)
-    A = {"G": ["G3", "B3", "D4", "F#4"], "Em": ["E3", "G3", "B3", "D4"], "C": ["C4", "E4", "G4", "B4"],
-         "D": ["D4", "F#4", "A4", "C5"], "Bm": ["D4", "F#4", "A4", "B4"], "Am": ["C4", "E4", "G4", "A4"],
-         "Dsus": ["D4", "G4", "A4", "C5"]}
-    RAIZ = {"G": "G2", "Em": "E2", "C": "C2", "D": "D2", "Bm": "B1", "Am": "A1", "Dsus": "D2"}
-    pa = ["G", "Em", "C", "Dsus"] * 2
-    pb = ["C", "D", "Bm", "Em", "Am", "D", "G", "G"]
-    # melodia de glockenspiel (colcheia, nota, duração em colcheias)
+    """v2 (09/12): a v1 ficou ruim (kalimba africana fora da afinação do piano, strumstick esticado, saturação suja).
+    Agora: piano Steinway macio conduzindo, vibrafone de baqueta macia, glockenspiel, contrabaixo e bateria suave."""
+    BPM = 88; b = 60 / BPM; bar = 4 * b
+    sw = lambda s: (s // 2) * b + (s % 2) * b * 0.56          # colcheia com swing leve
+    A = {"Gmaj7": ["B3", "D4", "F#4"], "Em7": ["G3", "B3", "D4"], "Cmaj7": ["E4", "G4", "B4"], "D": ["D4", "F#4", "A4"],
+         "Bm7": ["D4", "F#4", "A4"], "Am7": ["C4", "E4", "G4"], "Dsus": ["D4", "G4", "A4"], "C/D": ["C4", "E4", "G4"]}
+    RAIZ = {"Gmaj7": "G2", "Em7": "E2", "Cmaj7": "C2", "D": "D2", "Bm7": "B1", "Am7": "A1", "Dsus": "D2", "C/D": "D2"}
+    pa = ["Gmaj7", "Em7", "Cmaj7", "Dsus"] * 2
+    pb = ["Cmaj7", "D", "Bm7", "Em7", "Am7", "C/D", "Gmaj7", "Gmaj7"]
     MB = [[(0, "E5", 2), (2, "G5", 2), (4, "B5", 3)], [(0, "A5", 2), (2, "F#5", 2), (4, "D5", 4)],
           [(0, "D5", 1), (1, "F#5", 1), (2, "A5", 2), (4, "B5", 4)], [(0, "G5", 2), (2, "E5", 2), (4, "B4", 4)],
-          [(0, "C5", 2), (2, "E5", 2), (4, "A5", 3)], [(0, "F#5", 2), (2, "A5", 2), (4, "D6", 4)],
-          [(0, "B5", 2), (2, "A5", 1), (3, "G5", 1), (4, "D5", 4)], [(0, "G5", 6)]]
-    secoes = ([("intro", ch) for ch in ["G", "Em", "C", "Dsus"]] + [("a", ch) for ch in pa] +
-              [("b", ch) for ch in pb] + [("a2", ch) for ch in pa] +
-              [("pausa", ch) for ch in ["C", "D", "Bm", "Em"]] + [("b", ch) for ch in pb] +
-              [("fim", ch) for ch in ["G", "Em", "C", "G"]])
-    k = Kawaii(len(secoes) * bar + 4, seed=108)
+          [(0, "C5", 2), (2, "E5", 2), (4, "A5", 3)], [(0, "G5", 2), (2, "E5", 2), (4, "D5", 4)],
+          [(0, "B4", 2), (2, "D5", 1), (3, "G5", 1), (4, "F#5", 4)], [(0, "G5", 6)]]
+    secoes = ([("intro", ch) for ch in ["Gmaj7", "Em7", "Cmaj7", "Dsus"]] + [("a", ch) for ch in pa] +
+              [("b", ch) for ch in pb] + [("a", ch) for ch in pa] +
+              [("pausa", ch) for ch in ["Cmaj7", "D", "Bm7", "Em7"]] + [("b", ch) for ch in pb] +
+              [("fim", ch) for ch in ["Gmaj7", "Em7", "Cmaj7", "Gmaj7"]])
+    k = Kawaii(len(secoes) * bar + 5, seed=88)
     ib = 0
     for n_bar, (sec, ch) in enumerate(secoes):
         t0 = 0.3 + n_bar * bar
-        notas = A[ch]
-        # kalimba: arpejo em colcheias com swing
-        if sec != "fim" or n_bar < len(secoes) - 1:
-            ordem = [0, 2, 1, 3, 2, 1, 3, 2] if sec in ("a2", "b") else [0, 1, 2, 3, 2, 1, 2, 3]
-            for s in range(8):
-                n = notas[ordem[s]]
-                k.tocar("kalimba", oit(n, 1) if midi_ok(oit(n, 1)) else n, t0 + sw(s), 0.42 if s % 2 == 0 else 0.3,
-                        pan=0.25 * (1 if s % 2 else -1))
-        # piano macio: acorde no tempo 1 (e no 3 da parte b)
-        if sec not in ("intro",):
-            k.acorde("piano_k", [oit(notas[0], -1)] + notas, t0, 0.2, din="p", dur=bar * 1.05, arpejo=0.03)
-            if sec == "b":
-                k.acorde("piano_k", notas[1:], t0 + 2.5 * b, 0.12, din="p", dur=bar * 0.4, arpejo=0.02)
-        # strumstick: notas dedilhadas no contratempo
-        if sec in ("a", "a2", "b", "fim"):
-            for s in (1, 3, 5, 7):
-                k.tocar("strum", notas[(s // 2) % 4] if midi_ok_strum(notas[(s // 2) % 4]) else oit(notas[(s // 2) % 4], -1),
-                        t0 + sw(s), 0.3, pan=-0.3)
-        # cajón + chocalho
-        if sec in ("a", "a2", "b"):
-            for s in (0, 5):
-                k.bater("cajon_grave", t0 + sw(s), 0.6)
-            for s in (2, 6):
-                k.bater("cajon_agudo", t0 + sw(s), 0.45)
-            for s in range(8):
-                k.bater("chocalho", t0 + sw(s), 0.18 if s % 2 else 0.12, pan=0.4)
-        if sec == "pausa":
-            for s in range(8):
-                k.bater("chocalho", t0 + sw(s), 0.1, pan=0.4)
+        notas = A[ch]; r = RAIZ[ch]
+        ultimo = n_bar == len(secoes) - 1
+        # piano: baixo + acorde no 1, depois acorde quebrado em colcheias (a mão direita do lo-fi)
+        k.tocar("piano_k", oit(r, 1), t0, 0.32, din="p")
+        k.acorde("piano_k", notas, t0 + 0.02, 0.22, din="p", arpejo=0.035)
+        if not ultimo:
+            quebrado = [None, notas[0], notas[1], notas[2], None, notas[1], oit(notas[0], 1), notas[2]]
+            for s, n in enumerate(quebrado):
+                if n and sec != "intro" or (n and s in (2, 3, 6, 7)):
+                    k.tocar("piano_k", n, t0 + sw(s), 0.13 if s % 2 else 0.17, din="p", pan=0.15)
+        # vibrafone macio segurando o acorde (cama)
+        if sec in ("a", "b", "pausa"):
+            k.acorde("vibra", [oit(n, 0) for n in notas], t0, 0.16, pan=-0.25, arpejo=0.02)
         # contrabaixo
-        if sec not in ("intro",):
-            r = RAIZ[ch]
-            k.tocar("cb_pizz", r, t0, 0.7)
-            k.tocar("cb_pizz", r if sec != "b" else oit(r, 1), t0 + sw(5), 0.45)
-            k.sub(r, t0, b * 1.5, 0.6)
-        # melodia de glockenspiel na parte b
+        if sec not in ("intro", "pausa") and not ultimo:
+            k.tocar("cb_pizz", r, t0, 0.6)
+            k.tocar("cb_pizz", r, t0 + sw(5), 0.4)
+            k.sub(r, t0, b * 1.2, 0.45)
+        # bateria bem suave: bumbo, caixa baixinha, chimbal com swing
+        if sec in ("a", "b"):
+            for s in (0, 5):
+                k.bater("bumbo_k", t0 + sw(s), 0.45)
+            for s in (2, 6):
+                k.bater("caixa_k", t0 + sw(s), 0.16); k.bater("palma", t0 + sw(s) + 0.01, 0.08)
+            for s in range(8):
+                k.bater("chimbal", t0 + sw(s), 0.11 if s % 2 else 0.08, pan=0.3)
+        # melodia de glockenspiel
         if sec == "b":
             for s, n, d in MB[ib % 8]:
-                k.tocar("glock_k", n, t0 + sw(s), 0.32, din="soft" if False else "p", pan=0.1)
+                k.tocar("glock_k", n, t0 + sw(s), 0.26, din="p", pan=0.1)
             ib += 1
-        if sec in ("pausa",) and n_bar % 2 == 0:
-            k.bater("sinos_vento", t0, 0.08, pan=0.3)
-        if sec == "fim" and n_bar == len(secoes) - 1:
-            k.acorde("piano_k", ["G2", "D3", "G3", "B3", "D4", "F#4"], t0, 0.3, din="p", dur=bar * 2, arpejo=0.06)
-            k.tocar("glock_k", "B5", t0 + 0.3, 0.3, din="p")
-            k.bater("sinos_vento", t0 + 0.2, 0.08)
-    return k.salvar(f"{SAIDA}/trilha_lofi.wav", rev=0.22, sala=1.0, brilho=10000, quente=True, fade_in=0.3)
+        if ultimo:
+            k.acorde("piano_k", ["G2", "D3", "B3", "D4", "F#4"], t0, 0.28, din="p", arpejo=0.07)
+            k.tocar("glock_k", "B5", t0 + 0.35, 0.22, din="p")
+    return k.salvar(f"{SAIDA}/trilha_lofi.wav", rev=0.26, sala=1.1, brilho=7000, fade_in=0.2)
 
 
 def midi_ok(n):   # kalimba vai de 31 a 85
