@@ -5,7 +5,7 @@ BLOCOS = {
     "abertura": [
         ("ab1", "Uma menina de dois anos desce da cama pra pegar um brinquedo. Ela não volta."),
         ("ab2", "Uma igreja trancada, no interior do Pará. Três e vinte e nove da manhã. Alguma coisa passa na frente da porta."),
-        ("ab3", "Hoje chegaram sete registros ao Último Abrigo, do mais fácil de explicar até o que ninguém "
+        ("ab3", "Hoje chegaram cinco registros ao Último Abrigo, do mais fácil de explicar até o que ninguém "
                 "conseguiu explicar até hoje. O último foi gravado em 1977. E a voz que aparece nele diz que "
                 "morreu naquela casa."),
         ("ab4", "O combinado é o de sempre. Você vê cada gravação inteira primeiro. Depois a gente volta a fita, olha "
@@ -33,7 +33,7 @@ BLOCOS = {
         ("g9", "Duas lamparinas. Arquivado."),
     ],
     "caso6": [
-        ("p1", "Número seis. Canterbury, Inglaterra. Na Hackington Road tem um pub chamado Tyler's Kiln. Em agosto de "
+        ("p1", "Número cinco. Canterbury, Inglaterra. Na Hackington Road tem um pub chamado Tyler's Kiln. Em agosto de "
                "2017, o dono, Allister Collins, começou a olhar o que as câmeras pegavam de madrugada, com o pub "
                "fechado. Em dois meses, ele juntou isto."),
         ("p2", "Volta."),
@@ -52,7 +52,7 @@ BLOCOS = {
         ("p10", "Duas lamparinas. Arquivado."),
     ],
     "caso5": [
-        ("z1", "Número cinco. Esse não é vídeo. É uma foto só. E é a própria prefeitura que não sabe o que é. "
+        ("z1", "Número quatro. Esse não é vídeo. É uma foto só. E é a própria prefeitura que não sabe o que é. "
                "Amarillo, Texas. Madrugada de vinte e um de maio de 2022, uma e vinte e cinco da manhã. Uma câmera de "
                "segurança do zoológico da cidade dispara, e tira isto."),
         ("z2", "Volta."),
@@ -160,7 +160,7 @@ BLOCOS = {
         ("e14", "Cinco lamparinas. Arquivado."),
     ],
     "fecho": [
-        ("f1", "Sete gravações. Uma estrada, um bar, um portão, um quarto, uma igreja, uma cama, e uma casa."),
+        ("f1", "Cinco gravações. Um bar, um portão, uma igreja, uma cama, e uma casa."),
         ("f2", "Em quase todas, quem gravou não viu nada na hora. Só depois."),
         ("f3", "Então hoje, antes de dormir, faz uma coisa: abre a galeria do seu celular, e olha os vídeos que você "
                "gravou no escuro. Com calma. No fundo."),
@@ -169,4 +169,6 @@ BLOCOS = {
     "ajustes": [],
 }
 TODAS = {i: x for v in BLOCOS.values() for i, x in v}
-BLOCOS["ajustes"] = [(i, TODAS[i]) for i in ("ab2", "i4", "i8")]
+BLOCOS["ajustes"] = [(i, TODAS[i]) for i in ("ab3", "p1", "z1", "f1")]
+for _i in ("ab3", "p1", "z1", "f1"):
+    BLOCOS["so_" + _i] = [(_i, TODAS[_i])]

@@ -14,14 +14,10 @@ TINTA = (26, 23, 18); X0, TAM, PASSO = 226, 75, 70
 LAMP = (slice(1480, 1830), slice(1540, 3040)); CARIMBO = (slice(660, 1080), slice(1760, 3010))
 
 FICHAS = {
-    "7": [(638, ["LOCAL: Campo de batalha de Gettysburg,", "Pensilvânia, Estados Unidos."]), (898, ["DATA: Setembro de 2020."]),
-          (1160, ["FONTE: Celular de Greg Yuelling,", "de dentro do carro."])],
-    "6": [(638, ["LOCAL: Pub Tyler's Kiln, Canterbury,", "Inglaterra."]), (898, ["DATA: Agosto a outubro de 2017."]),
+    "5": [(638, ["LOCAL: Pub Tyler's Kiln, Canterbury,", "Inglaterra."]), (898, ["DATA: Agosto a outubro de 2017."]),
           (1160, ["FONTE: Câmeras do pub (dono Allister", "Collins), via Inside Edition."])],
-    "5": [(638, ["LOCAL: Zoológico de Amarillo, Texas,", "Estados Unidos."]), (898, ["DATA: 21 de maio de 2022, 1h25."]),
+    "4": [(638, ["LOCAL: Zoológico de Amarillo, Texas,", "Estados Unidos."]), (898, ["DATA: 21 de maio de 2022, 1h25."]),
           (1160, ["FONTE: Câmera de segurança do zoológico,", "divulgada pela prefeitura."])],
-    "4": [(638, ["LOCAL: Elizabethton, Tennessee,", "Estados Unidos."]), (898, ["DATA: 1º de outubro de 2022."]),
-          (1160, ["FONTE: Câmera da casa de Ashley Scott,", "via Kennedy News e Fox News."])],
     "3": [(638, ["LOCAL: Vila Maú, Marapanim (PA).", "Paróquia do Menino Deus."]), (898, ["DATA: 20 de fevereiro de 2022, 3h29."]),
           (1160, ["FONTE: Câmeras de rua da vila,", "cedidas por Marco Barroso ao DOL."])],
     "2": [(638, ["LOCAL: Nashville, Tennessee,", "Estados Unidos."]), (898, ["DATA: 21 de fevereiro de 2021, 23h37."]),

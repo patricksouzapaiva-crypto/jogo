@@ -50,19 +50,19 @@ def passada(c, trechos, audio=0.8, amb="casa", pico=3.0, g_amb=0.8):
 # ---------------------------------------------------------------- fontes e marcações (% do quadro original)
 G = dict(arq="gettysburg.mp4", reg="03-7", cred="Imagens: Greg Yuelling (2020)")
 G_NEBL, G_FORMA = (40, 38, 38, 24), (68, 15, 16, 60)
-P = dict(arq="pub.mp4", reg="03-6", cred="Imagens: Tyler's Kiln (SWNS), via Inside Edition", recorte=(0, 0, 100, 80))
-P_CAD, P_SOL, P_PORTA = (14, 30, 26, 42), (70, 26, 24, 74), (57, 34, 21, 42)
-A = dict(arq="amarillo.mp4", reg="03-5", cred="Imagem: Prefeitura de Amarillo")
+P = dict(arq="pub.mp4", reg="03-5", cred="Imagens: Tyler's Kiln (SWNS), via Inside Edition", recorte=(0, 0, 100, 80))
+P_CAD, P_SOL, P_PORTA = (32, 36, 19, 44), (60, 28, 38, 52), (74, 30, 16, 24)      # remedidas 09/12, lupa quadro a quadro
+A = dict(arq="amarillo.mp4", reg="03-4", cred="Imagem: Prefeitura de Amarillo")
 A_FIG = (73, 37, 9, 21)
 T = dict(arq="tennessee.mp4", reg="03-4", cred="Imagens: Ashley Scott, via Kennedy News / Fox News", recorte=(0, 4, 100, 100))
 T_BEBE = (57, 55, 15, 33)
 IP = dict(arq="igreja_porta.mp4", reg="03-3", cred="Imagens: câmeras de Vila Maú, via DOL")
 I1, I2 = (2, 22, 30, 55), (21, 45, 22, 50)
 IJ = dict(arq="igreja.mp4", reg="03-3", cred="Imagens: câmeras de Vila Maú, via DOL")
-I_JAN = (30, 35, 18, 35)
+I_JAN = (33, 37, 9, 24)                     # a mancha clara no vidro da esquerda (15 s)
 N = dict(arq="nashville.mp4", reg="03-2", cred="Imagens: @joshdean0222 (TikTok)", recorte=(0, 34, 100, 65.5))
 N2 = dict(arq="nashville2.mp4", reg="03-2", cred="Imagens: @joshdean0222 (TikTok)", recorte=(0, 34, 100, 65.5))
-N_CAMA = (55, 40, 25, 22)
+N_CAMA = (55, 40, 25, 22); N_MENINA = (60, 42, 11, 14)   # a menina indo pra baixo da cama (25,5 s)
 E = dict(arq="enfield_fotos.mp4", reg="03-1", cred="Fotos: Graham Morris / Daily Mirror (1977)")
 EJ = dict(arq="enfield_fotos.mp4", reg="03-1", cred="Janet Hodgson, adulta (entrevista)")
 EG = dict(arq="enfield_fotos.mp4", reg="03-1", cred="Cemitério de Enfield")
@@ -136,26 +136,26 @@ def caso7():
 
 # ---------------------------------------------------------------- 6 · Tyler's Kiln
 def caso6():
-    c = P; chega("03-6", "p1", "caixinha")
+    c = P; chega("03-5", "p1", "caixinha")
     passada(c, [(3.0, 25.5)], audio=0.0, amb="casa", pico=13.0, g_amb=0.9)
     mesa([(0.3, "p2")], minimo=1.4, tela_fn=lambda tl, i: tela_de(c, 25.0, "pausa", tl, seed=i), empurra=0.06, trilha="drone")
     fita(c, 25.0, 3.0, 0.7)
     toca(c, 3.0, 5.4, vel=0.4, falas=[(0.4, "p3")], marca=dict(caixa=P_CAD, fator=1.1, t0=0.5, seed=5), trilha="drone")
     toca(c, 5.4, 8.6, vel=0.4, falas=[(0.3, "p4")], marca=dict(caixa=P_SOL, fator=1.05, t0=0.4, seed=6), trilha="drone")
-    toca(c, 12.0, 15.6, vel=0.4, falas=[(0.4, "p5")], z=1.4, alvo=P_PORTA, marca=dict(caixa=P_PORTA, fator=1.1, t0=0.8),
+    toca(c, 12.4, 15.6, vel=0.4, falas=[(0.4, "p5")], z=1.6, alvo=P_PORTA, marca=dict(caixa=P_PORTA, fator=1.1, t0=0.8),
          trilha="vidro")
-    toca(c, 12.0, 15.6, vel=1.0, z=1.4, alvo=P_PORTA, silencio=True, trilha=None)               # na velocidade real
+    toca(c, 12.4, 15.6, vel=1.0, z=1.6, alvo=P_PORTA, silencio=True, trilha=None)               # na velocidade real
     mesa([(0.3, "p6")], tela_fn=lambda tl, i: tela_de(c, 13.5, "pausa", tl, seed=i), empurra=0.07, trilha="caixinha")
     congela(c, 19.5, falas=[(0.3, "p7")], minimo=4, z1=1.15, zd=6, pancada=False, trilha="caixinha")
     mesa([(0.3, "p8")], tela_fn=lambda tl, i: tela_de(c, 7.5, "pausa", tl, seed=i), empurra=0.06, trilha="caixinha")
     tarja(congela(c, 7.5, falas=[(0.5, "p9")], minimo=3.5, pancada=False, trilha="caixinha"),
           "VENTO OU O ANTIGO DONO?")
-    veredito("03-6", 2, "p10", trilha="caixinha"); respiro()
+    veredito("03-5", 2, "p10", trilha="caixinha"); respiro()
 
 
 # ---------------------------------------------------------------- 5 · Amarillo
 def caso5():
-    c = A; chega("03-5", "z1", "piano")
+    c = A; chega("03-4", "z1", "piano")
     passada(c, [(0.0, 6.0)], audio=0.0, amb="rua", pico=2.0, g_amb=1.0)
     fita(c, 6.0, 1.0, 0.5)
     congela(c, 1.0, falas=[(0.3, "z2"), (1.4, "z3")], minimo=7, marca=dict(caixa=A_FIG, fator=1.3, t0=0.6),
@@ -166,7 +166,7 @@ def caso5():
     tarja(congela(c, 1.0, falas=[(0.5, "z6")], minimo=4, marca=dict(caixa=A_FIG, fator=1.3, t0=-1, pulsa=True),
                   z0=2.6, z1=2.6, alvo0=A_FIG, alvo1=A_FIG, clarear=0.6, alvo_cl=A_FIG, pancada=False, trilha="piano"),
           "O QUE É ISSO?")
-    veredito("03-5", 3, "z7", trilha="piano"); respiro()
+    veredito("03-4", 3, "z7", trilha="piano"); respiro()
 
 
 # ---------------------------------------------------------------- 4 · Elizabethton
@@ -204,7 +204,7 @@ def caso3():
     c2 = IJ
     entra(c2, 0.5, [(0.3, "i5")], minimo=2.4)
     passada(c2, [(0.0, 5.0), (5.5, 22.0)], audio=0.0, amb="rua", pico=10.0, g_amb=0.9)
-    congela(c2, 10.0, falas=[(0.4, "i6")], minimo=5, marca=dict(caixa=I_JAN, fator=1.15, t0=0.5), z1=1.6, zt0=0.8,
+    congela(c2, 15.0, falas=[(0.4, "i6")], minimo=5, marca=dict(caixa=I_JAN, fator=1.3, t0=1.6), z1=2.6, zt0=0.4, zd=1.2,
             alvo0=I_JAN, alvo1=I_JAN, clarear=0.5, cl_t0=1.4, alvo_cl=I_JAN, trilha="vidro")
     mesa([(0.3, "i7")], tela_fn=lambda tl, i: tela_de(c, 1.9, "pausa", tl, seed=i), empurra=0.07, trilha="drone")
     congela(c, 1.9, falas=[(0.3, "i8")], minimo=4, z1=1.3, alvo0=I1, alvo1=I1, pancada=False, trilha="drone")
@@ -221,16 +221,16 @@ def caso2():
     passada(c, [(0.0, 43.0)], audio=0.0, amb="quarto", pico=24.0, g_amb=1.0)
     mesa([(0.3, "n3")], minimo=1.6, tela_fn=lambda tl, i: tela_de(c, 42.5, "pausa", tl, seed=i), empurra=0.06, trilha="bip")
     fita(c, 42.5, 4.0, 0.8)
-    toca(c, 4.0, 16.0, vel=1.0, falas=[(0.4, "n4")], marca=dict(caixa=N_CAMA, fator=1.1, t0=2.0, seed=2), trilha="bip")
+    toca(c, 4.0, 16.0, vel=1.0, falas=[(0.4, "n4")], z=1.3, alvo=N_CAMA, trilha="bip")
     toca(c, 18.0, 31.0, vel=0.5, falas=[(0.5, "n5")], z=1.5, alvo=N_CAMA, silencio=True, trilha=None)
-    congela(c, 30.0, falas=[(0.4, "n6")], minimo=4, marca=dict(caixa=N_CAMA, fator=1.1, t0=0.4), z0=1.5, z1=1.9,
-            alvo0=N_CAMA, alvo1=N_CAMA, clarear=0.5, cl_t0=1.0, alvo_cl=N_CAMA, trilha="bip")
+    congela(c, 25.5, falas=[(0.4, "n6")], minimo=4, marca=dict(caixa=N_MENINA, fator=1.2, t0=0.4), z0=1.5, z1=1.9,
+            alvo0=N_MENINA, alvo1=N_MENINA, clarear=0.5, cl_t0=1.0, alvo_cl=N_MENINA, trilha="bip")
     mesa([(0.3, "n7")], tela_fn=lambda tl, i: tela_de(c, 26.0, "pausa", tl, seed=i), empurra=0.07, trilha="bip")
     entra(N2, 0.0, [(0.3, "n8")], minimo=6.0)
     toca(N2, 0.0, 6.0, silencio=True, trilha=None, extra=PASSADA)
     mesa([(0.3, "n9")], tela_fn=lambda tl, i: tela_de(c, 24.0, "pausa", tl, seed=i), empurra=0.06, trilha="bip")
-    tarja(congela(c, 26.0, falas=[(0.5, "n10")], minimo=4, marca=dict(caixa=N_CAMA, fator=1.1, t0=-1, pulsa=True),
-                  z0=1.5, z1=1.5, alvo0=N_CAMA, alvo1=N_CAMA, pancada=False, trilha="bip"),
+    tarja(congela(c, 25.5, falas=[(0.5, "n10")], minimo=4, marca=dict(caixa=N_MENINA, fator=1.2, t0=-1, pulsa=True),
+                  z0=1.7, z1=1.7, alvo0=N_MENINA, alvo1=N_MENINA, pancada=False, trilha="bip"),
           "ENGATINHOU OU FOI PUXADA?")
     veredito("03-2", 5, "n11", trilha="bip"); respiro()
 
@@ -282,7 +282,7 @@ def caso1():
 # ---------------------------------------------------------------- fecho
 def fecho():
     tf = lambda tl, i: tela_de(IP, 1.9, "pausa", tl, seed=i, sem_osd=True)
-    mesa([(0.5, "f1"), (1.2 + dur_fala("f1"), "f2")], tela_fn=tf, fichas=6, trilha="drone_cordas", empurra=0.05)
+    mesa([(0.5, "f1"), (1.2 + dur_fala("f1"), "f2")], tela_fn=tf, fichas=5, trilha="drone_cordas", empurra=0.05)
     add(Beat(1.5, lambda tl, i: M.cena("P10", tf(tl, i)), (), [(0.0, "clique")], (), None, True))
     preto(0.8)
     d3, d4 = dur_fala("f3"), dur_fala("f4"); t1 = 0.6 + d3 + 0.5
@@ -294,7 +294,7 @@ def fecho():
 
 
 def montar_tl():
-    R.TL.clear(); abertura(); caso7(); caso6(); caso5(); caso4(); caso3(); caso2(); caso1(); fecho()
+    R.TL.clear(); abertura(); caso6(); caso5(); caso3(); caso2(); caso1(); fecho()   # 03-7 e 03-4 cortados: não dá pra ver nada
     t = 0.0
     for b in R.TL: b.ini = t; t += b.dur
     return t
