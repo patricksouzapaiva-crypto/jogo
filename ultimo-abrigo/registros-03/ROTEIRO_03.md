@@ -34,7 +34,7 @@ e o carimbo **ARQUIVADO**.
 igreja às 03:29, corte seco.]
 
 Uma menina de dois anos desce da cama pra pegar um brinquedo. Ela não volta.
-Uma igreja, trancada, no interior do Pará. Três e vinte e nove da manhã. Tem alguém na porta.
+Uma igreja trancada, no interior do Pará. Três e vinte e nove da manhã. Alguma coisa passa na frente da porta.
 
 Hoje são sete gravações, do mais fácil de explicar até o que ninguém conseguiu explicar até hoje.
 A última foi gravada em 1977, e a voz que aparece nela diz que morreu naquela casa.
@@ -200,9 +200,9 @@ Até a madrugada de domingo, 20 de fevereiro de 2022.
 
 Olha o relógio no canto: três e vinte e nove.
 
-**[REPETE o trecho em que a sombra aparece na porta ×0.5]** **[DESTAQUE: a porta da igreja antiga]**
-Na porta da igreja. Uma sombra aparece. E some, tão rápido quanto veio.
-A igreja estava trancada. A rua, vazia.
+**[REPETE o quadro do risco claro (03:29:24) ×0.25, nas duas câmeras]** **[DESTAQUE: o vulto diante da igreja antiga]**
+Na frente da igreja. Um vulto claro, comprido, passa num quadro só. E some. A outra câmera pegou o
+mesmo segundo: três e vinte e nove e vinte e quatro. A igreja estava trancada. A rua, vazia.
 
 E aí veio o segundo vídeo. A mesma rede de câmeras, quatorze minutos depois.
 
@@ -216,8 +216,8 @@ Os mais velhos lembram que três da manhã é a hora em que, dizem, os mortos an
 O homem que entregou as imagens contou que agora ninguém mais fica em frente à igreja de noite.
 "Todo mundo passa correndo."
 
-O cético: câmera que só grava quando detecta movimento faz as coisas parecerem surgir do nada.
-E vidro de janela de noite reflete tudo, até poste e farol de carro.
+O cético lembra que um risco claro que aparece num quadro só costuma ser inseto, ou gota, passando colado na lente,
+aceso pelo infravermelho. E vidro de janela, de noite, reflete tudo. Até poste e farol de carro.
 
 **[PERGUNTA]** Você passaria na frente dessa igreja de madrugada?
 **[LAMPARINAS: 4]** **[ARQUIVADO]**
