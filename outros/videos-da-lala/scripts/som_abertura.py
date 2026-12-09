@@ -72,46 +72,47 @@ def whoosh(dur=0.7):
     return out * np.sin(np.pi * t / dur) ** 2
 
 
-# 0–1.3 s: caixinha de música calma + pad
-por(0.0, pad([hz("C4"), hz("E4"), hz("G4")], 1.4), 0.10)
-for k, n in enumerate(["C6", "E6", "G6", "E6", "C7", "G6"]):
-    por(0.05 + k * 0.2, sino(hz(n)), 0.16, pan=0.3 * math.sin(k))
-# 1.25 flash da TV, 1.32 pulo, 1.45 explosão de corações
-por(1.22, brilho(0.5, 8, 3000, 6000), 0.18)
-por(1.30, boing(), 0.28)
-for k in range(8):
-    por(1.45 + k * 0.035, pop(700 + 130 * k), 0.16, pan=rng.uniform(-0.6, 0.6))
+if __name__ == "__main__":
+    # 0–1.3 s: caixinha de música calma + pad
+    por(0.0, pad([hz("C4"), hz("E4"), hz("G4")], 1.4), 0.10)
+    for k, n in enumerate(["C6", "E6", "G6", "E6", "C7", "G6"]):
+        por(0.05 + k * 0.2, sino(hz(n)), 0.16, pan=0.3 * math.sin(k))
+    # 1.25 flash da TV, 1.32 pulo, 1.45 explosão de corações
+    por(1.22, brilho(0.5, 8, 3000, 6000), 0.18)
+    por(1.30, boing(), 0.28)
+    for k in range(8):
+        por(1.45 + k * 0.035, pop(700 + 130 * k), 0.16, pan=rng.uniform(-0.6, 0.6))
 
-# 2.45–5.6 s: musiquinha animada (I–V–vi–IV em C, 150 bpm)
-b = 60 / 150
-acordes = [("C3", ["C5", "E5", "G5"]), ("G2", ["B4", "D5", "G5"]), ("A2", ["C5", "E5", "A5"]), ("F2", ["C5", "F5", "A5"])]
-melodia = ["E6", "G6", "C7", "G6", "D6", "G6", "B6", "G6", "E6", "A6", "C7", "A6", "F6", "A6", "C7", "E7"]
-t0 = 2.45
-for c in range(4):
-    raiz, notas = acordes[c]
-    for k in range(2):
-        por(t0 + (c * 2 + k) * b, baixo(hz(raiz)), 0.22)
-    por(t0 + c * 2 * b, pad([hz(n) for n in notas], 2 * b + 0.1), 0.07)
-for k, n in enumerate(melodia):
-    por(t0 + k * b / 2, sino(hz(n), 0.6), 0.14, pan=0.25 * math.sin(k * 1.3))
-# "꺄아" do balão: um brilhinho
-por(2.6, brilho(0.45, 6, 2500, 4500), 0.14)
-por(2.95, pop(1200), 0.2)
+    # 2.45–5.6 s: musiquinha animada (I–V–vi–IV em C, 150 bpm)
+    b = 60 / 150
+    acordes = [("C3", ["C5", "E5", "G5"]), ("G2", ["B4", "D5", "G5"]), ("A2", ["C5", "E5", "A5"]), ("F2", ["C5", "F5", "A5"])]
+    melodia = ["E6", "G6", "C7", "G6", "D6", "G6", "B6", "G6", "E6", "A6", "C7", "A6", "F6", "A6", "C7", "E7"]
+    t0 = 2.45
+    for c in range(4):
+        raiz, notas = acordes[c]
+        for k in range(2):
+            por(t0 + (c * 2 + k) * b, baixo(hz(raiz)), 0.22)
+        por(t0 + c * 2 * b, pad([hz(n) for n in notas], 2 * b + 0.1), 0.07)
+    for k, n in enumerate(melodia):
+        por(t0 + k * b / 2, sino(hz(n), 0.6), 0.14, pan=0.25 * math.sin(k * 1.3))
+    # "꺄아" do balão: um brilhinho
+    por(2.6, brilho(0.45, 6, 2500, 4500), 0.14)
+    por(2.95, pop(1200), 0.2)
 
-# 3.9–4.6 s: letras caindo (um pop por letra, subindo o tom)
-for k in range(6):
-    por(3.9 + k * 0.045 + 0.35, pop(600 + 60 * k, 0.07), 0.13, pan=-0.4 + k * 0.08)
-for k in range(10):
-    por(4.05 + k * 0.045 + 0.35, pop(800 + 70 * k, 0.07), 0.13, pan=-0.4 + k * 0.08)
-por(4.6, brilho(0.9, 16, 2200, 6000), 0.17)
+    # 3.9–4.6 s: letras caindo (um pop por letra, subindo o tom)
+    for k in range(6):
+        por(3.9 + k * 0.045 + 0.35, pop(600 + 60 * k, 0.07), 0.13, pan=-0.4 + k * 0.08)
+    for k in range(10):
+        por(4.05 + k * 0.045 + 0.35, pop(800 + 70 * k, 0.07), 0.13, pan=-0.4 + k * 0.08)
+    por(4.6, brilho(0.9, 16, 2200, 6000), 0.17)
 
-# 5.55–6.5 s: coração cobre a tela + acorde final
-por(5.55, whoosh(0.75), 0.22)
-for n in ["C5", "E5", "G5", "C6", "E6"]:
-    por(6.22, sino(hz(n), 0.3), 0.12)
+    # 5.55–6.5 s: coração cobre a tela + acorde final
+    por(5.55, whoosh(0.75), 0.22)
+    for n in ["C5", "E5", "G5", "C6", "E6"]:
+        por(6.22, sino(hz(n), 0.3), 0.12)
 
-st = np.stack([L, R], 1)
-fim = np.linspace(1, 0, int(0.25 * SR)); st[-len(fim):] *= fim[:, None]
-st = np.tanh(st * 1.4) / np.tanh(1.4) * 0.9  # cola e evita estouro
-sf.write(saida, st, SR)
-print("ok", saida, round(np.abs(st).max(), 2))
+    st = np.stack([L, R], 1)
+    fim = np.linspace(1, 0, int(0.25 * SR)); st[-len(fim):] *= fim[:, None]
+    st = np.tanh(st * 1.4) / np.tanh(1.4) * 0.9  # cola e evita estouro
+    sf.write(saida, st, SR)
+    print("ok", saida, round(np.abs(st).max(), 2))
