@@ -2,11 +2,14 @@
 import glob, json, os, subprocess, sys
 import numpy as np
 from faster_whisper import WhisperModel
-SRC = "/tmp/claude-0/outros/videos-da-lala/drive"
-OUT = "/tmp/claude-0/outros/videos-da-lala/trans"
+# uso: transcrever.py [modelo] [pasta_videos] [pasta_saida] [padrão]
 modelo = sys.argv[1] if len(sys.argv) > 1 else "large-v3-turbo"
+SRC = sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-0/outros/videos-da-lala/drive"
+OUT = sys.argv[3] if len(sys.argv) > 3 else "/tmp/claude-0/outros/videos-da-lala/trans"
+PADRAO = sys.argv[4] if len(sys.argv) > 4 else "screen-*.mp4"
+os.makedirs(OUT, exist_ok=True)
 m = WhisperModel(modelo, device="cpu", compute_type="int8", cpu_threads=4)
-for f in sorted(glob.glob(f"{SRC}/screen-*.mp4")):
+for f in sorted(glob.glob(f"{SRC}/{PADRAO}")):
     nome = os.path.basename(f)[:-4]
     destino = f"{OUT}/{nome}.json"
     if os.path.exists(destino):
