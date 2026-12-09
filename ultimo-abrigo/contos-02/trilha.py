@@ -14,6 +14,7 @@ começa em 0).
 v2 (09/12, pedido do usuário: o som contínuo "muito seco, nada bonito" e os instrumentos "acontecem pouco demais"):
 chuva gravada (chuva_real) no lugar da sintetizada, acordes lentos de cordas por baixo da voz, shō mais presente,
 koto/shakuhachi em quase toda pausa de 1 s ou mais, trilha em −22 LUFS (antes −24).
+v2.1 (09/12): a chuva mais baixa (~10 dB sob a música) para não abafar a narração.
 Uso: python3 trilha.py [seção ...]"""
 import json, subprocess, sys
 from pathlib import Path
@@ -123,7 +124,7 @@ def compor(nome, dur, respiros, saida, seed):
     musica = amaciar(amaciar((M.y * 0.8 + mol * 0.5) + orq, 7.0), 6.0)
     cama = chuva_real(dur, rng)[:L] * (0.6 + cor["chuva"]) + leito(["ep10_arrozal_noite", "ep09_mata_noite"], dur)[:L] * 0.05
     musica = amaciar(musica, 12.0); rm = np.sqrt(np.mean(musica ** 2)) + 1e-9; rc = np.sqrt(np.mean(cama ** 2)) + 1e-9
-    y = cama * (0.75 * rm / rc) + musica                        # v2: a chuva fica ~2,5 dB abaixo da música (antes por cima)
+    y = cama * (0.3 * rm / rc) + musica                         # v2.1: a chuva ~10 dB abaixo da música (usuário: "muito alto")
     y = sosfilt(butter(2, 10000, fs=SR, output="sos"), y, axis=0); y = sosfilt(butter(2, 35, "hp", fs=SR, output="sos"), y, axis=0)
     y = amaciar(y, 8.0)
     a = np.abs(y).mean(1); rms = np.sqrt(sosfilt(butter(1, 0.25, fs=SR, output="sos"), a ** 2).clip(1e-10))

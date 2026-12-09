@@ -125,7 +125,9 @@ def audio(L, pl):
         y[i:i + len(x)] += x
     for l in L["linha"]:
         if l["tipo"] == "fala":
-            tr, _ = sf.read(str(EP / f"trilha_{l['nome']}.wav"), dtype="float32", always_2d=True)
+            tmp = EP / "trilha48.wav"                           # a trilha sai em 44,1 kHz: reamostrar (antes tocava 9% rápida)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(EP / f"trilha_{l['nome']}.wav"), "-ar", str(SR), str(tmp)], check=True)
+            tr, _ = sf.read(str(tmp), dtype="float32", always_2d=True); tmp.unlink()
             por(tr, 0.0 if l["nome"] == "abertura" else l["ini"] - 4.0, rampa=2.5)
         else:
             tmp = EP / "peca.wav"
@@ -136,8 +138,10 @@ def audio(L, pl):
                     "-ac", "1", str(vz)], check=True)
     v, _ = sf.read(str(vz), dtype="float32"); por(np.repeat(v[:, None], 2, 1), 0.0)
     # nunca silêncio digital: um piso de chuva baixíssimo por baixo de tudo
-    from trilha_fecho import chuva
-    piso = chuva(60.0).astype(np.float32) * 0.004; reps = int(np.ceil(n / len(piso)))
+    import trilha as TR                                         # a mesma chuva gravada da trilha (v2), bem baixinha
+    from scipy.signal import resample_poly
+    piso = resample_poly(TR.chuva_real(90.0, np.random.default_rng(5)), 160, 147, axis=0).astype(np.float32) * 0.03
+    reps = int(np.ceil(n / len(piso)))
     y += np.tile(piso, (reps, 1))[:n]
     sf.write(str(EP / "mix.wav"), y, SR, subtype="PCM_16")
     return EP / "mix.wav"
@@ -180,5 +184,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "plano":
         for s, d in planos().items():
             print(s, f"{d['v0']:.1f}–{d['v1']:.1f}"); [print("   ", k, f"{i:.1f}", f"{du:.1f}s") for k, i, du in d["cenas"]]
+    elif sys.argv[1] == "audio":                                # só refaz o mix.wav (trilha nova, mesma imagem)
+        sys.path.insert(0, str(AQUI / "fecho")); print("ok", audio(json.load(open(EP / "linha.json")), planos()))
     elif sys.argv[1] == "cenas": cenas(int(sys.argv[3]) if len(sys.argv) > 3 else 3)
     elif sys.argv[1] == "juntar": juntar()
