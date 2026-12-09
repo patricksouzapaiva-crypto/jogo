@@ -18,12 +18,16 @@ Usuário (09/12), depois da análise de tendências (Mr. Assombrado, Zona do Med
 | 6 | O pub inglês, copos e cadeiras se mexendo | pub_ie.mp4 (30 s, 1080p) | Inside Edition (pub britânico) |
 | 5 | Zoológico de Amarillo (2022), o "UAO" | amarillo_og.jpg (foto da câmera) | divulgação da prefeitura via WOWT |
 | 4 | Tennessee (2022), o bebê empurrado que olha pra trás | tennessee_fox.mp4 (39 s, 720p) | Fox News 27/10/2022 (Ashley Scott, Elizabethton) |
-| 3 | ? 7º caso (ver abaixo) | | |
+| 3 | Vila Maú (Marapanim, PA, 2022), a igreja fechada às 3h29 | igreja_porta_dm.mp4 (43 s, 720p) + igreja_dm.mp4 (74 s, 720p) | DOL 21 e 23/02/2022 (Dailymotion x9gcir0 e x9gcno0); imagens cedidas por Marco Barroso |
 | 2 | Nashville (2021), a menina puxada pra baixo da cama | nashville_6931971374365805829.mp4 (43 s) + resposta 6932355496443792645 | TikTok original @joshdean0222 (21/02/2021) |
 | 1 | Enfield (1977), fotos e gravações reais | enfield_featurette.mp4 (13 min; usar SÓ fotos, recortes e áudio reais, nada do filme) | archive.org youtube-bJoLGu6qDsI |
 
-## 7º caso (pendente)
-Candidatos brasileiros, só no Instagram (daqui não dá para baixar):
-- O vigilante de Outeiro (Belém, ago/2025): revista com detector de metais um homem que as câmeras não mostram.
-  DOL 01/10/2025; entrevista no @belemdearrepiar.
-- A Matinta-Pereira de Soure (Marajó, set/2025): câmera de casa, vulto branco atravessa a rua; DOL 17/09/2025.
+## Caso 3: a igreja de Vila Maú
+- Local: Vila Maú, Marapanim, nordeste do Pará. Antiga Paróquia do Menino Deus (mais de um século) e a igreja nova ao lado.
+- Madrugada de domingo, 20/02/2022. Às 03:29 uma sombra aparece e some na porta da igreja antiga (câmera de rua, carimbo 2022/02/20 03:29:23–38).
+- Às 03:43, a mesma rede de câmeras mostra vultos dentro da igreja nova, vistos pela janela, com o templo trancado.
+- Os mais velhos que se sentam na calçada já falavam de bancos arrastados e passos lá dentro à noite. Foi o primeiro registro em imagem.
+- Depois disso, "todos passam correndo na frente da igreja" (Marco Barroso ao DOL).
+- O cético: câmera acionada por movimento, reflexo no vidro da janela, compressão noturna.
+- Gancho: 3h da madrugada, a "hora dos espíritos".
+- Quadros: /tmp/claude-0/reg3/ver/igreja_porta_dm e igreja_dm. No 2º vídeo, a parte de dentro é filmada pela janela, com a imagem inclinada.
