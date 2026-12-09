@@ -548,7 +548,7 @@ def montar_audio(total):
     env_v = np.convolve(np.abs(voz), np.ones(4800) / 4800, "same"); duck = 1 - 0.45 * np.clip(env_v / 0.03, 0, 1)
     sil_s = np.convolve(sil, np.ones(9600) / 9600, "same")
     mus *= duck * (1 - sil_s) * 0.42
-    chi = S.chiado(n / SR, 0.008) * (1 + 2.5 * sil_s)
+    chi = S.chiado(n / SR + 0.01, 0.008)[:n] * (1 + 2.5 * sil_s)
     voz = S.norm(voz, 0.85) if np.abs(voz).max() > 0 else voz
     mix = voz + clip * 0.6 + fx * 0.75 + mus + chi[:n]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
