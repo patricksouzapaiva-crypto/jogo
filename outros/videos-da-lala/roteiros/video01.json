@@ -798,6 +798,200 @@
      "Isso aí? Moleza"
     ]
    ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "ILLIT arranja",
+    "um bico"
+   ],
+   "cor": "creme",
+   "dur": 2.0,
+   "mascote": "poses_01"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep22_bico",
+   "ini": 80.0,
+   "fim": 92.0,
+   "leg": [
+    [
+     80.0,
+     82.0,
+     "Aí a Roha vai lá e...",
+     "YUNAH"
+    ],
+    [
+     82.0,
+     84.0,
+     "♡ piscadinha ♡"
+    ],
+    [
+     84.0,
+     86.0,
+     "Desculpaaa ㅠㅠ tá sem gostinho ㅠㅠ ♡"
+    ],
+    [
+     86.0,
+     88.0,
+     "Ah, isso acontece ^^"
+    ],
+    [
+     88.0,
+     92.0,
+     "É a primeira vez, releva..."
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep22_bico",
+   "ini": 1692.0,
+   "fim": 1716.0,
+   "leg": [
+    [
+     1692.0,
+     1696.0,
+     "[recusando pedidos sozinha]"
+    ],
+    [
+     1696.0,
+     1698.0,
+     "Então um suco de toranja",
+     "WONHEE"
+    ],
+    [
+     1698.0,
+     1700.0,
+     "Então o que pode?"
+    ],
+    [
+     1700.0,
+     1702.0,
+     "1. Proibido bebida de nome comprido"
+    ],
+    [
+     1702.0,
+     1704.0,
+     "2. Proibido pedir adicional"
+    ],
+    [
+     1704.0,
+     1708.0,
+     "Só pode americano gelado ^^"
+    ],
+    [
+     1708.0,
+     1710.0,
+     "Desculpa, mas...",
+     "YUNAH"
+    ],
+    [
+     1710.0,
+     1712.0,
+     "Não peçam arroz frito depois da comida ^^"
+    ],
+    [
+     1712.0,
+     1714.0,
+     "Terminem no prato principal!"
+    ],
+    [
+     1714.0,
+     1716.0,
+     "[desistiu do arroz frito]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep22_bico",
+   "ini": 1212.0,
+   "fim": 1234.0,
+   "leg": [
+    [
+     1212.0,
+     1215.0,
+     "Mesmo se tiver queimado, tem que dizer que tá bom"
+    ],
+    [
+     1215.0,
+     1218.0,
+     "Você comeria até se tivesse veneno"
+    ],
+    [
+     1222.0,
+     1224.0,
+     "[primeira prova do arroz frito da Wonhee]"
+    ],
+    [
+     1224.0,
+     1226.0,
+     "O gosto tá ok... tá gostoso"
+    ],
+    [
+     1226.0,
+     1230.0,
+     "[Wonhee ainda encucada com o erro]"
+    ],
+    [
+     1231.0,
+     1234.0,
+     "Fiquei com tanta vergonha...",
+     "WONHEE"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep22_bico",
+   "ini": 1772.0,
+   "fim": 1796.0,
+   "leg": [
+    [
+     1772.0,
+     1776.0,
+     "Trinta e seis mil... cento e vinte wons"
+    ],
+    [
+     1776.0,
+     1780.0,
+     "Meu primeiro salário, pequenininho e precioso... não dá pra gastar ㅠㅠ"
+    ],
+    [
+     1780.0,
+     1784.0,
+     "E-eu... vou ter que gastar..."
+    ],
+    [
+     1784.0,
+     1786.0,
+     "Tenho que pagar a fatura do cartão do meu pai...",
+     "WONHEE"
+    ],
+    [
+     1786.0,
+     1788.0,
+     "Cartão do pai KKKKK",
+     "IROHA"
+    ],
+    [
+     1788.0,
+     1790.0,
+     "E se eu der pra minha mãe?"
+    ],
+    [
+     1790.0,
+     1794.0,
+     "\"Esse é o primeiro dinheiro do meu bico\", e entrego",
+     "MINJU"
+    ],
+    [
+     1794.0,
+     1796.0,
+     "Que emoção... ♡"
+    ]
+   ]
   }
  ]
 }
