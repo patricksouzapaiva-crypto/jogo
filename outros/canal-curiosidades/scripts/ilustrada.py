@@ -20,29 +20,53 @@ FPS = 30
 
 # ------------------------------------------------------------------ câmera 2.5D
 class Plano:
-    """Um plano: imagem + profundidade, câmera animada de 'cam0' a 'cam1'.
+    """Um plano: imagem cortada em camadas RÍGIDAS pela profundidade (fundo, meio, frente).
+    Cada camada se move inteira (escala + deslocamento), sem deformar pixels.
     cam = (cx, cy, zoom, px, py, dolly)
-      cx, cy: centro na imagem (0..1); zoom: 1 = enquadra a imagem inteira;
-      px, py: deslocamento de paralaxe (fração da largura; objetos perto andam mais);
-      dolly: aproxima mais o que está perto (efeito de câmera entrando na cena)."""
+      cx, cy: centro na imagem (0..1); zoom: 1 = imagem inteira na largura;
+      px, py: paralaxe (fração da largura; a frente anda mais que o fundo);
+      dolly: a frente cresce mais que o fundo quando a câmera entra."""
 
     def __init__(self, d, ini, fim, W, H, pasta):
         self.d, self.ini, self.fim = d, ini, fim
         self.W, self.H = W, H
         im = cv2.imread(f"{pasta}/{d['img']}")
         pr = cv2.imread(f"{pasta}/prof/{d['img']}", cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535
-        Ws = int(W * 1.25)
+        Ws = int(W * 1.3)
         Hs = int(Ws * im.shape[0] / im.shape[1])
-        self.src = cv2.resize(im, (Ws, Hs), interpolation=cv2.INTER_AREA)
-        pr = cv2.resize(pr, (Ws, Hs), interpolation=cv2.INTER_AREA)
-        # alarga um pouco o que está perto para a borda dos objetos não rasgar
-        pr = cv2.dilate(pr, np.ones((5, 5), np.uint8))
-        self.prof = cv2.GaussianBlur(pr, (0, 0), Ws / 900)
-        self.dm = float(np.median(self.prof))
-        self.Ws, self.Hs = Ws, Hs
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        self.u = (xx - W / 2) / W
-        self.v = (yy - H / 2) / W
+        src = cv2.resize(im, (Ws, Hs), interpolation=cv2.INTER_AREA)
+        pr = cv2.GaussianBlur(cv2.resize(pr, (Ws, Hs), interpolation=cv2.INTER_AREA), (0, 0), 2)
+        self.prof, self.Ws, self.Hs = pr, Ws, Hs
+        # limiares entre camadas: k-means na profundidade (ou fixos no plano)
+        cortes = d.get("camadas")
+        if cortes is None:
+            amostra = pr[::8, ::8].reshape(-1, 1)
+            _, _, cen = cv2.kmeans(amostra, 3, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 1e-3),
+                                   3, cv2.KMEANS_PP_CENTERS)
+            c = sorted(cen.ravel())
+            cortes = [(c[0] + c[1]) / 2, (c[1] + c[2]) / 2]
+        self.cortes = list(cortes)
+        # profundidade representativa de cada camada
+        lim = [-1.0] + self.cortes + [2.0]
+        self.dcam = []
+        for i in range(len(lim) - 1):
+            m = (pr > lim[i]) & (pr <= lim[i + 1])
+            self.dcam.append(float(np.median(pr[m])) if m.any() else (lim[i] + lim[i + 1]) / 2)
+        self.dm = self.dcam[0]                     # o fundo é a referência (não anda além da câmera)
+        # monta as camadas: cada uma tem o conteúdo das mais próximas "apagado" (preenchido)
+        pena = max(1.5, Ws / 1200)
+        self.camadas = []
+        for i in range(len(self.dcam)):
+            if i == 0:
+                alfa = np.ones((Hs, Ws), np.float32)
+            else:
+                alfa = cv2.GaussianBlur((pr > self.cortes[i - 1]).astype(np.float32), (0, 0), pena)
+            rgb = src
+            if i + 1 < len(self.dcam):
+                buraco = (pr > self.cortes[i]).astype(np.uint8)
+                buraco = cv2.dilate(buraco, np.ones((9, 9), np.uint8), iterations=2)
+                rgb = preencher(src, buraco)
+            self.camadas.append((rgb.astype(np.float32), alfa[:, :, None]))
         self.efeitos = [Efeito(e, self) for e in d.get("efeitos", [])]
 
     def cam(self, lt):
@@ -51,34 +75,57 @@ class Plano:
         p = ease(lt / max(dur, 0.01), self.d.get("curva", "lin_suave"))
         return [a + (b - a) * p for a, b in zip(c0, c1)]
 
-    def mapa(self, lt):
-        cx, cy, z, px, py, k = self.cam(lt)
-        # z=1 enquadra a imagem inteira na largura da saída
-        Ws, Hs = self.Ws, self.Hs
-        d = np.full_like(self.u, self.dm)
-        for _ in range(2):                       # ponto fixo: profundidade no lugar certo
-            ze = z * (1 + k * (d - self.dm))
-            sx = cx * Ws + self.u * Ws / ze - px * Ws * (d - self.dm)
-            sy = cy * Hs + self.v * Ws / ze - py * Ws * (d - self.dm)
-            d = cv2.remap(self.prof, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        return sx, sy, d
+    def transf(self, cam, dl):
+        """zoom efetivo e centro (px da imagem) de uma camada de profundidade dl, sempre dentro da imagem."""
+        cx, cy, z, px, py, k = cam
+        k *= self.d.get("k_dolly", 0.45); px *= 0.75; py *= 0.75     # camadas rígidas: movimento contido
+        ze = max(1.0, z * (1 + k * (dl - self.dm)))
+        scx = cx * self.Ws - px * self.Ws * (dl - self.dm)
+        scy = cy * self.Hs - py * self.Ws * (dl - self.dm)
+        mx = self.Ws / 2 / ze; my = self.Hs / 2 / ze           # meia janela visível
+        scx = min(max(scx, mx), self.Ws - mx)
+        scy = min(max(scy, my), self.Hs - my)
+        return ze, scx, scy
 
     def quadro(self, lt):
-        sx, sy, _ = self.mapa(lt)
-        fr = cv2.remap(self.src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         cam = self.cam(lt)
+        W, H = self.W, self.H
+        out = None
+        for (rgb, alfa), dl in zip(self.camadas, self.dcam):
+            ze, scx, scy = self.transf(cam, dl)
+            s = W * ze / self.Ws                                 # escala imagem -> tela
+            M = np.float32([[s, 0, W / 2 - scx * s], [0, s, H / 2 - scy * s]])
+            c = cv2.warpAffine(rgb, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            if out is None:
+                out = c
+            else:
+                a = cv2.warpAffine(alfa, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                a = a[:, :, None] if a.ndim == 2 else a
+                out = out * (1 - a) + c * a
+        fr = np.clip(out, 0, 255).astype(np.uint8)
         for e in self.efeitos:
             e.desenhar(fr, lt, cam)
         return fr
 
     def tela(self, xn, yn, cam):
-        """posição na tela de um ponto da imagem (xn, yn em 0..1)."""
-        cx, cy, z, px, py, k = cam
-        d = float(self.prof[int(min(.999, max(0, yn)) * (self.Hs - 1)), int(min(.999, max(0, xn)) * (self.Ws - 1))])
-        ze = z * (1 + k * (d - self.dm))
-        u = (xn * self.Ws - cx * self.Ws + px * self.Ws * (d - self.dm)) * ze / self.Ws
-        v = (yn * self.Hs - cy * self.Hs + py * self.Ws * (d - self.dm)) * ze / self.Ws
-        return self.W / 2 + u * self.W, self.H / 2 + v * self.W, ze
+        """posição na tela de um ponto da imagem (xn, yn em 0..1), seguindo a camada dele."""
+        xi = min(.999, max(0, xn)) * (self.Ws - 1); yi = min(.999, max(0, yn)) * (self.Hs - 1)
+        d = float(self.prof[int(yi), int(xi)])
+        i = sum(d > c for c in self.cortes)
+        ze, scx, scy = self.transf(cam, self.dcam[i])
+        s = self.W * ze / self.Ws
+        return self.W / 2 + (xn * self.Ws - scx) * s, self.H / 2 + (yn * self.Hs - scy) * s, ze
+
+
+def preencher(img, buraco):
+    """preenche o buraco deixado por um objeto da frente (inpaint em baixa resolução, depois suaviza)."""
+    H, W = buraco.shape
+    f = 4
+    p = cv2.inpaint(cv2.resize(img, (W // f, H // f), interpolation=cv2.INTER_AREA),
+                    cv2.resize(buraco, (W // f, H // f), interpolation=cv2.INTER_NEAREST), 12, cv2.INPAINT_TELEA)
+    p = cv2.GaussianBlur(cv2.resize(p, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 3)
+    m = cv2.GaussianBlur(buraco.astype(np.float32), (0, 0), 3)[:, :, None]
+    return (img * (1 - m) + p * m).astype(np.uint8)
 
 
 # ------------------------------------------------------------------ efeitos
@@ -184,7 +231,7 @@ class Efeito:
             fr[:] = np.clip(fr.astype(np.float32) * (1 - a) + np.float32(e.get("cor", (200, 205, 200))) * a,
                             0, 255).astype(np.uint8)
         elif tipo == "glitch":       # falha de tela em rajadas
-            if (lt % 1.3) < 0.25:
+            if any(q <= lt < q + 0.16 for q in e.get("quando", [0.95])):
                 fr[:] = glitch(fr, lt, e.get("forca", .6))
 
 
@@ -276,6 +323,13 @@ def mixar(mudo, saida, voz_wav, trilha, sfx, amb, de, ate, vol_trilha=0.30):
                    check=True)
 
 
+def chicote(fr, p):
+    H, W = fr.shape[:2]
+    M = np.float32([[1, 0, W * 0.06 * p], [0, 1, 0]])
+    fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    return borrao_dir(fr, W * 0.045 * abs(p), 0)
+
+
 # ------------------------------------------------------------------ principal
 def montar(plano_py, saida, escala=1.0, de=0.0, ate=None):
     ns = {}
@@ -321,17 +375,17 @@ def montar(plano_py, saida, escala=1.0, de=0.0, ate=None):
             fr = cv2.addWeighted(fr, a, ant.quadro(t - ant.ini), 1 - a, 0)
         elif tr == "chicote" and lt < 0.14:
             p = 1 - ease(lt / 0.14, "out")
-            fr = borrao_dir(deslocar(fr, W * 0.3 * p, 0), W * 0.05 * p, 0)
+            fr = chicote(fr, p)
         elif tr == "flash" and lt < 0.15:
             a = 1 - lt / 0.15
             fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
         elif tr == "zoom" and lt < 0.18:
             p = 1 - ease(lt / 0.18, "out")
             M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, 1 + 0.3 * p)
-            fr = borrao_dir(cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT), 0, H * .02 * p)
+            fr = borrao_dir(cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REPLICATE), 0, H * .02 * p)
         if idx + 1 < len(planos) and planos[idx + 1].d.get("trans") == "chicote" and pl.fim - t < 0.1:
             p = ease(1 - (pl.fim - t) / 0.1, "cub")
-            fr = borrao_dir(deslocar(fr, -W * 0.3 * p, 0), W * 0.05 * p, 0)
+            fr = chicote(fr, -p)
         if t < 0.5:
             fr = (fr * (t / 0.5)).astype(np.uint8)
         fr = acabamento(fr, t)
