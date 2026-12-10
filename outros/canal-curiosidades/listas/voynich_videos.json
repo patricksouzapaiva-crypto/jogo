@@ -1,0 +1,13 @@
+{
+ "livros_antigos": ["books", "printing", "manuscript"],
+ "biblioteca": ["library", "librarian"],
+ "escrita": ["handwriting", "writing"],
+ "alquimia_quimica": ["alchemy", "chemistry", "oxygen"],
+ "codigos_guerra": ["code", "signal corps", "communications"],
+ "laboratorio": ["laboratory", "scientist"],
+ "astronomia": {"termos": ["stars", "galaxy", "planetarium"], "fontes": ["nasa", "archive"]},
+ "plantas": ["plants", "flowers", "botany"],
+ "europa": ["Italy", "Prague", "Europe travel"],
+ "jornal": ["newspaper"],
+ "misterio_noite": ["candle", "night", "fog"]
+}

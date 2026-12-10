@@ -61,8 +61,8 @@ def commons(q, n):
     """Wikimedia Commons: só arquivos com licença livre declarada nos metadados."""
     s = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
             "&gsrnamespace=6&gsrlimit=%d&gsrsearch=%s&prop=imageinfo&iiprop=url|extmetadata|size"
-            "&iiurlwidth=2000" % (n * 3, urllib.parse.quote(q)))
-    time.sleep(1)
+            "&iiurlwidth=1920" % (n * 3, urllib.parse.quote(q)))
+    time.sleep(4)
     out = []
     pags = sorted(((s or {}).get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     for p in pags:
