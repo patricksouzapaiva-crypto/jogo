@@ -41,8 +41,16 @@ def ease(x, tipo="cub"):
 
 # ------------------------------------------------------------------ tempo
 class Relogio:
-    def __init__(self, pasta_voz):
-        self.pal = json.load(open(f"{pasta_voz}/palavras.json"))
+    def __init__(self, pasta_voz, corrige=None):
+        pal = json.load(open(f"{pasta_voz}/palavras.json"))
+        # junta números que o whisper partiu ("1" + ".665." -> "1665.") e aplica correções de grafia
+        out = []
+        for w in pal:
+            if out and re.match(r"^\.\d{3}", w["w"]) and re.match(r"^\d$", out[-1]["w"]):
+                out[-1] = dict(out[-1], w=out[-1]["w"] + w["w"][1:], f=w["f"])
+                continue
+            out.append(dict(w, w=(corrige or {}).get(w["w"], w["w"])))
+        self.pal = out
         dur = json.load(open(f"{pasta_voz}/duracoes.json"))
         self.ini, t = {}, 0.0
         for n in range(1, len(dur) + 1):
@@ -486,6 +494,22 @@ class Sobre:
             xe, ye = x + (x2 - x) * e, y + (y2 - y) * e
             lw = max(2, int(8 * W / 1920))
             cv2.arrowedLine(fr, (int(x), int(y)), (int(xe), int(ye)), VERMELHO, lw, cv2.LINE_AA, tipLength=0.25 * e)
+        elif tipo == "barras":
+            cw, ch = d.get("w", .34) * W, d.get("h", .30) * H
+            x0, y0 = int(x - cw / 2), int(y - ch / 2)
+            sub = fr[max(0, y0):y0 + int(ch), max(0, x0):x0 + int(cw)]
+            papel = np.full_like(sub, (200, 222, 236))
+            fr[max(0, y0):y0 + int(ch), max(0, x0):x0 + int(cw)] = cv2.addWeighted(sub, 0.08, papel, 0.92, 0)
+            alt = d.get("valores", [.9, .62, .5, .34, .26, .18, .12])
+            n = len(alt); bw = cw * 0.8 / n
+            for i, v in enumerate(alt):
+                e = ease((dt - i * 0.08) / 0.35, "back")
+                if e <= 0:
+                    continue
+                bx = x0 + cw * 0.1 + i * bw; by = y0 + ch * 0.9
+                cv2.rectangle(fr, (int(bx + bw * .12), int(by - ch * .75 * v * e)), (int(bx + bw * .88), int(by)),
+                              VERMELHO if i == 0 else (60, 45, 40), -1, cv2.LINE_AA)
+            cv2.line(fr, (int(x0 + cw * .06), int(y0 + ch * .9)), (int(x0 + cw * .94), int(y0 + ch * .9)), (40, 30, 30), 2)
         elif tipo == "xis":
             e = ease(dt / 0.25, "out"); r = d.get("r", 0.08) * W; lw = max(3, int(14 * W / 1920))
             e1, e2 = min(1, e * 2), max(0, e * 2 - 1)
@@ -571,7 +595,7 @@ def montar(plano_py, saida, escala=0.5, de=0.0, ate=None):
     ns = {}
     exec(open(plano_py).read(), ns)
     voz = ns.get("VOZ", f"{MIDIA}/narracao/sadaltager")
-    rel = Relogio(voz)
+    rel = Relogio(voz, ns.get("CORRIGE"))
     total = rel.total + ns.get("CAUDA", 2.0)
     ate = min(ate or total, total)
     W, H = int(1920 * escala) // 2 * 2, int(1080 * escala) // 2 * 2
@@ -650,6 +674,8 @@ def montar(plano_py, saida, escala=0.5, de=0.0, ate=None):
         if tremor:
             fr = deslocar(fr, math.sin(t * 90) * W * 0.008 * tremor, math.cos(t * 70) * H * 0.008 * tremor)
         fr = acabamento(fr, t)
+        if t > total - 1.2:
+            fr = (fr * max(0.0, (total - t) / 1.2)).astype(np.uint8)
         if leg:
             leg.desenhar(fr, t)
         ff.stdin.write(fr.tobytes())
