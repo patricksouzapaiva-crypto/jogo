@@ -4,7 +4,7 @@ Fontes (CC0 e royalty-free, baixadas fora do repositório):
 - piano de cauda Steinway B com pedal (VCSL)          -> acordes e melodia
 - contrabaixo acústico em pizzicato (VSCO-2)          -> baixo de jazz
 - vibrafone com baquetas macias (VCSL)                -> respostas da melodia
-- sax tenor com vibrato (VCSL)                        -> frases longas na parte B
+- flauta suave (VSCO-2), no lugar do sax               -> frases longas na parte C
 - bumbo, aro da caixa (cross-stick) e chimbal (VCSL)  -> batida "boom-bap" preguiçosa
 - chuva na janela e chiado de vinil gravados (Sonniss GDC, archive.org) -> ambiente
 
@@ -12,7 +12,7 @@ Como os grandes canais fazem (Lofi Girl, Chillhop): 70 a 85 BPM, acordes de jazz
 bateria com 2 ou 3 peças e swing "atrasado" (estilo J Dilla), baixo discreto, melodia esparsa,
 textura de vinil/fita e um filtro que tira o brilho. Faixas de 2 a 3 min com começo e fim suaves.
 
-uso: python3 lofi_real.py saida.wav [--semente=1] [--bpm=74] [--tom=0]
+uso: python3 lofi_real.py saida.wav [--semente=1] [--bpm=68] [--tom=0]
 """
 import glob, os, random, re, subprocess, sys
 import numpy as np
@@ -187,14 +187,13 @@ def compor(saida, semente=1, bpm=74, tom=0):
     kicks = []
 
     print("carregando gravações…", flush=True)
-    piano = Sampler(f"{VCSL}/Chordophones/Zithers/Grand Piano, Steinway B/Sus/*_rr1.wav",
+    piano = Sampler(f"{VCSL}/Chordophones/Zithers/Grand Piano, Steinway B/Sus/*_vl2_rr1.wav",
                     r"Close_(?P<n>[A-G]#?)(?P<oit>-?\d)_vl(?P<v>\d)", cauda=7)
     baixo = Sampler(f"{VSCO}/Strings/Solo Contrabass/Pizz/*.wav", r"Pizz_(?P<n>[A-G]#?)(?P<oit>-?\d)_v(?P<v>\d)", cauda=3)
     vibra = Sampler(f"{VCSL}/Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/*.wav",
                     r"soft_(?P<n>[A-G]#?)(?P<oit>-?\d)_v(?P<v>\d)", cauda=5)
-    sax = Sampler(f"{VCSL}/Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/*.wav",
-                  r"Main_(?P<n>[A-G]#?)(?P<oit>-?\d)_var(?P<v>\d)", cauda=6)
-    sax.am = {1: {k: v for cam in sax.am.values() for k, v in cam.items()}}; sax.camadas = [1]
+    sax = Sampler(f"{VSCO}/Woodwinds/Flute/expvib/*_v1_*.wav",
+                  r"expvib_(?P<n>[A-G]#?)(?P<oit>-?\d)_v(?P<v>\d)", cauda=6)   # flauta suave (no lugar do sax)
     bumbo = Batida(f"{VCSL}/Membranophones/Struck Membranophones/Bass Drum 1/*v[23]*.wav", corta=0.45)
     aro = Batida(f"{VCSL}/Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_Xstick_*.wav")
     caixa = Batida(f"{VCSL}/Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_taps_*.wav")
@@ -217,51 +216,43 @@ def compor(saida, semente=1, bpm=74, tom=0):
             ultimo = nome == "fim" and c == ncomp - 1
             # --- piano: acorde "rolado" no 1; no compasso par, repique leve antecipando
             if "piano" in partes:
-                v = rng.uniform(.30, .38) if nome in ("intro", "fim", "pausa") else rng.uniform(.36, .44)
+                v = rng.uniform(.20, .25)
                 d = 4 * beat * (2.5 if ultimo else 1) - 0.05
-                for k, m in enumerate(voz):
-                    por(pista["piano"], piano.nota(m, v * rng.uniform(.9, 1.05), d, .8, rng), quando(cc, 0) + k * 0.022)
-                por(pista["piano"], piano.nota(raiz + 12, v * .8, d, .8, rng), quando(cc, 0) - 0.01)
-                if nome not in ("intro", "fim") and c % 2 == 1:
-                    for k, m in enumerate(voz[1:]):
-                        por(pista["piano"], piano.nota(m, v * .55, beat * 1.4, .5, rng), quando(cc, 10) + k * 0.015)
+                for k, m in enumerate(voz[1:]):                   # 3 vozes, sem nota grave dobrada
+                    por(pista["piano"], piano.nota(m, v * rng.uniform(.85, 1.0), d, 1.2, rng), quando(cc, 0) + k * 0.035)
             # --- contrabaixo: fundamental no 1, quinta/oitava, nota de aproximação no 4
             if "baixo" in partes:
                 quinta = raiz + 7 if raiz + 7 <= 52 else raiz - 5
                 aprox = prox_raiz + rng.choice([-1, 1, 2])
-                for p16, m, d, v in ((0, raiz, 6 * passo, .85), (6, raiz, 2 * passo, .5),
-                                     (8, quinta, 4 * passo, .65), (14, aprox, 2 * passo, .55)):
+                for p16, m, d, v in ((0, raiz, 8 * passo, .7), (8, quinta, 6 * passo, .5)):
                     por(pista["baixo"], baixo.nota(m - 12, v, d, .15, rng), quando(cc, p16))
             # --- bateria: bumbo, aro da caixa atrasado e chimbal com swing
             if "bateria" in partes:
-                padrao = [0, 7, 10] if c % 4 == 3 else [0, 10]
-                for p16 in padrao:
+                for p16 in (0, 10):
                     t = quando(cc, p16); kicks.append(t)
-                    por(pista["bat"], bumbo.golpe(rng, .9 if p16 == 0 else .6), t)
+                    por(pista["bat"], bumbo.golpe(rng, .55 if p16 == 0 else .38), t)
                 for p16 in (4, 12):
-                    por(pista["bat"], aro.golpe(rng, rng.uniform(.55, .65)), quando(cc, p16, 0.018))
-                if c % 2 == 1:
-                    por(pista["bat"], caixa.golpe(rng, .18), quando(cc, 15, 0.01))
+                    por(pista["bat"], aro.golpe(rng, rng.uniform(.30, .36)), quando(cc, p16, 0.018))
             if "bateria" in partes or "chimbal" in partes:
                 for p16 in range(0, 16, 2):
-                    v = .26 if p16 % 4 == 0 else .17
+                    v = .13 if p16 % 4 == 0 else .08
                     por(pista["bat"], chimbal.golpe(rng, v * rng.uniform(.8, 1.15)), quando(cc, p16, 0.004))
                 if rng.random() < .5:
-                    por(pista["bat"], chimbal_ped.golpe(rng, .10), quando(cc, 7))
+                    por(pista["bat"], chimbal_ped.golpe(rng, .05), quando(cc, 7))
         # --- melodias, em frases de 2 compassos com respiro de 2
         for bloco in range(0, ncomp, 4):
             alvo = prog[0][2][-1] + 12
             if "mel_piano" in partes:
                 for p, m, d in frase(rng, alvo):
-                    por(pista["mel"], piano.nota(m + tom, rng.uniform(.42, .52), d * passo * 1.3, .6, rng),
+                    por(pista["mel"], piano.nota(m + tom, rng.uniform(.26, .32), d * passo * 1.5, 1.0, rng),
                         quando(c0 + bloco, p))
             if "mel_vibra" in partes:
                 for p, m, d in frase(rng, alvo - 5):
-                    por(pista["vibra"], vibra.nota(m + tom, rng.uniform(.45, .6), d * passo * 2, 1.2, rng),
+                    por(pista["vibra"], vibra.nota(m + tom, rng.uniform(.30, .40), d * passo * 2, 1.5, rng),
                         quando(c0 + bloco, p))
             if "mel_sax" in partes and bloco % 8 == 0:
                 for p, m, d in frase(rng, alvo - 12, 3):
-                    por(pista["sax"], sax.nota(m + tom - 12, .55, max(d, 3) * passo * 1.6, .35, rng),
+                    por(pista["sax"], sax.nota(m + tom, .40, max(d, 3) * passo * 1.6, .5, rng),
                         quando(c0 + bloco, p))
         c0 += ncomp
 
@@ -269,40 +260,39 @@ def compor(saida, semente=1, bpm=74, tom=0):
     print("mixando…", flush=True)
     p = pista
     # piano "de feltro": sem brilho, com corpo; sala pequena
-    pn = sala(filtro(filtro(p["piano"] + p["mel"] * 1.1, "lowpass", 4200), "highpass", 90), 1.6, .22, 1)
-    vb = sala(filtro(p["vibra"], "lowpass", 5000), 2.2, .30, 2)
-    sx = sala(filtro(filtro(p["sax"], "lowpass", 3800), "highpass", 140), 1.8, .28, 3)
-    bx = filtro(filtro(p["baixo"], "lowpass", 900), "highpass", 35)
-    bt = filtro(filtro(p["bat"], "lowpass", 6500), "highpass", 40)
-    bt = np.tanh(bt * 1.8) / 1.8                               # "cola" a bateria (saturação leve)
+    pn = filtro(filtro(p["piano"] + p["mel"] * 1.2, "lowpass", 2400, 2), "highpass", 220, 2)
+    pn = sala(pn, 2.6, .35, 1)                                  # piano de feltro, distante e macio
+    vb = sala(filtro(p["vibra"], "lowpass", 3500), 3.0, .40, 2)
+    sx = sala(filtro(filtro(p["sax"], "lowpass", 3000), "highpass", 250), 2.8, .40, 3)
+    bx = filtro(filtro(p["baixo"], "lowpass", 500), "highpass", 45)
+    bt = filtro(filtro(p["bat"], "lowpass", 4500), "highpass", 70)
     # o bumbo abre espaço: piano e baixo baixam de leve a cada batida
     duck = np.ones(N, np.float32)
     for t in kicks:
         i = int(t * SR); n = int(0.3 * SR)
         if i + n < N:
-            duck[i:i + n] = np.minimum(duck[i:i + n], 1 - 0.22 * np.exp(-np.arange(n) / (0.09 * SR)))
-    mix = pn * .80 * duck + vb * .55 + sx * .42 + bx * .95 * duck + bt * .62
+            duck[i:i + n] = np.minimum(duck[i:i + n], 1 - 0.10 * np.exp(-np.arange(n) / (0.09 * SR)))
+    mix = pn * .85 * duck + vb * .50 + sx * .32 + bx * .45 * duck + bt * .40
     # estéreo: piano levemente aberto, vibrafone à direita, sax à esquerda
     est = np.stack([mix + sx * .10, mix + vb * .10], 1)
     est[:, 0] += np.roll(pn, int(0.0006 * SR)) * .05
     est[:, 1] += np.roll(pn, -int(0.0006 * SR)) * .05
     # ambiente gravado: chuva na janela e vinil
-    est += ambiente("chuva_janela.flac", N) * 0.10
+    est += ambiente("chuva_janela.flac", N) * 0.14
     vin = ambiente("vinil.flac", N) + ambiente("crackle.flac", N) * .5
-    est += filtro(vin, "highpass", 300) * 0.16
+    est += filtro(filtro(vin, "highpass", 300), "lowpass", 5000) * 0.10
     # fita: variação de afinação bem leve + tirar o "digital" do topo
     tt = np.arange(N) / SR
     desvio = 0.0011 * np.sin(2 * np.pi * 0.35 * tt) + 0.0002 * np.sin(2 * np.pi * 4.5 * tt)
     est = np.stack([np.interp(tt + desvio, tt, est[:, c]) for c in range(2)], 1).astype(np.float32)
-    est = filtro(est, "lowpass", 11000)
-    est = np.tanh(est * 1.2) / 1.2
+    est = filtro(est, "lowpass", 7500)
     fi, fo = int(2.5 * SR), int(6 * SR)
     est[:fi] *= np.linspace(0, 1, fi)[:, None]
     est[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
-    est = est / (np.abs(est).max() + 1e-9) * 0.89
+    est = est / (np.abs(est).max() + 1e-9) * 0.70                 # mais baixo e sem compressão: calmo
     sf.write(saida, est, SR, subtype="PCM_16")
     print(f"ok {saida} {dur:.1f}s")
 
 
 if __name__ == "__main__":
-    compor(sys.argv[1], arg("semente", 1), arg("bpm", 74), arg("tom", 0))
+    compor(sys.argv[1], arg("semente", 1), arg("bpm", 68), arg("tom", 0))
