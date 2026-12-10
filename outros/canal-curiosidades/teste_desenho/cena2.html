@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Mont; src: url("../../../video/painel/fontes/Montserrat-900-latin.ttf"); }
+@font-face { font-family: FellSC; src: url("../../../video/painel/fontes/IMFellEnglishSC-400.ttf"); }
+@font-face { font-family: Num; src: url("../../../video/painel/fontes/ShipporiMincho-800.ttf"); }
+@font-face { font-family: FellIt; src: url("../../../video/painel/fontes/IMFellEnglish-400-italic.ttf"); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#palco { position: relative; width: 1920px; height: 1080px; }
+svg { position: absolute; inset: 0; }
+#leg { position: absolute; left: 0; right: 0; top: 862px; text-align: center; font: 62px Mont; letter-spacing: 1px;
+       color: #fff; -webkit-text-stroke: 8px #160f0a; paint-order: stroke fill; text-transform: uppercase;
+       text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+#leg .on { color: #F4C543; }
+</style></head>
+<body><div id="palco">
+<svg id="tela" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+  <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="fundo" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  <filter id="perto" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4"/>
+    <feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .12  0 0 0 -1.7 1.05"/>
+  </filter>
+  <filter id="manchas" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="9"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .30  0 0 0 0 .12  0 0 0 -2.2 1.25"/>
+  </filter>
+  <pattern id="hach" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <line x1="0" y1="0" x2="0" y2="9" stroke="#1d130c" stroke-width="2"/></pattern>
+  <pattern id="hachX" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+    <line x1="0" y1="0" x2="0" y2="9" stroke="#1d130c" stroke-width="2"/></pattern>
+  <linearGradient id="ouroG" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFF0B5"/><stop offset=".33" stop-color="#F1BF4C"/><stop offset=".66" stop-color="#C4861D"/><stop offset="1" stop-color="#6E420A"/></linearGradient>
+  <radialGradient id="moedaG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".35" stop-color="#F0BE4A"/><stop offset=".8" stop-color="#B57616"/><stop offset="1" stop-color="#7A4A0C"/></radialGradient>
+  <linearGradient id="acoG" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#8E8F94"/><stop offset=".3" stop-color="#46454A"/><stop offset=".65" stop-color="#232226"/><stop offset="1" stop-color="#111014"/></linearGradient>
+  <linearGradient id="peleG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6CFAE"/><stop offset=".6" stop-color="#E2A983"/><stop offset="1" stop-color="#B9785A"/></linearGradient>
+  <linearGradient id="veludoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E1F22"/><stop offset="1" stop-color="#3E0B10"/></linearGradient>
+  <linearGradient id="pergG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E6C8"/><stop offset=".7" stop-color="#E6D2A6"/><stop offset="1" stop-color="#C9AE7A"/></linearGradient>
+  <linearGradient id="madeiraG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4E2D"/><stop offset="1" stop-color="#3B2414"/></linearGradient>
+  <linearGradient id="noiteG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3352"/><stop offset="1" stop-color="#3B5578"/></linearGradient>
+  <radialGradient id="velaG"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".25" stop-color="#F2A63C" stop-opacity=".45"/><stop offset="1" stop-color="#F2A63C" stop-opacity="0"/></radialGradient>
+  <radialGradient id="haloG"><stop offset="0" stop-color="#FFE29A" stop-opacity=".85"/><stop offset=".45" stop-color="#E8A63A" stop-opacity=".35"/><stop offset="1" stop-color="#E8A63A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vinheta" cx="50%" cy="50%" r="72%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".62"/></radialGradient>
+  <linearGradient id="feixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6A6" stop-opacity=".55"/><stop offset="1" stop-color="#FFE6A6" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="camadas"></g>
+<g id="hud" filter="url(#tinta)"></g>
+<rect width="1920" height="1080" fill="#3a1d05" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="1920" height="1080" filter="url(#papel)" opacity=".42" style="mix-blend-mode:multiply"/>
+<rect width="1920" height="1080" fill="url(#vinheta)"/>
+</svg>
+<div id="leg"></div>
+</div>
+<script>
+const K = "#22170f";                                     // tinta
+const O = (w = 4.5) => `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const W = window.PALAVRAS || [];
+const CORTES = [0, 1.40, 3.46, 5.62, 6.44, 8.64, 9.56, 10.9];
+const cl = x => Math.min(1, Math.max(0, x));
+const ease = x => 1 - Math.pow(1 - cl(x), 3);
+const io = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rnd = s => { const x = Math.sin(s * 9301.7 + 49297.3) * 233280; return x - Math.floor(x); };
+// forma com sombra hachurada: base, sombra (cor + hachura), luz, contorno por cima
+function forma(d, cor, sd, luz, w = 4.5, cruz = false) {
+  return `<path d="${d}" fill="${cor}"/>` +
+    (sd ? `<path d="${sd}" fill="#1d130c" opacity=".28"/><path d="${sd}" fill="url(#hach)" opacity=".35"/>` +
+          (cruz ? `<path d="${sd}" fill="url(#hachX)" opacity=".25"/>` : "") : "") +
+    (luz ? `<path d="${luz}" fill="#fff6df" opacity=".35"/>` : "") +
+    `<path d="${d}" fill="none" ${O(w)}/>`;
+}
+function poeira(t, n, cor = "#FFE2A0", seed = 0) {
+  let s = "";
+  for (let k = 0; k < n; k++) {
+    const x = (rnd(k + seed) * 1920 + t * (20 + rnd(k + 50) * 40)) % 1920;
+    const y = (rnd(k + 90 + seed) * 1080 - t * (10 + rnd(k + 7) * 25) + 1080) % 1080;
+    const a = .25 + .45 * Math.abs(Math.sin(t * 2 + k));
+    s += `<circle cx="${x}" cy="${y}" r="${2 + rnd(k + 3) * 5}" fill="${cor}" opacity="${a}"/>`;
+  }
+  return s;
+}
+
+// ======================================================== Rodolfo II
+function rodolfo(t, olho = 1, ouro = false) {
+  const respira = Math.sin(t * 2.2) * 3;
+  // armadura e manto de pele
+  let s = forma(`M470 1080 C490 900 610 815 790 795 L1130 795 C1310 815 1430 900 1450 1080Z`, "url(#acoG)",
+                `M1040 795 L1130 795 C1310 815 1430 900 1450 1080 L1100 1080Z`, `M560 960 C600 880 680 835 780 815 C700 860 640 910 610 990Z`);
+  s += `<path d="M720 812 C700 900 700 990 715 1080 M1200 812 C1220 900 1220 990 1205 1080" fill="none" ${O(2.5)}/>`;
+  for (const [rx, ry] of [[640, 900], [600, 990], [1280, 900], [1320, 990]]) s += `<circle cx="${rx}" cy="${ry}" r="7" fill="url(#ouroG)" ${O(1.8)}/>`;
+  s += `<path d="M700 1080 C720 960 820 880 960 870 C1100 880 1200 960 1220 1080" fill="none" stroke="#E9B54A" stroke-width="7" opacity=".9"/>`;
+  s += `<path d="M705 1080 C725 965 822 886 960 876" fill="none" ${O(2)}/>`;
+  // manto de pele nos ombros
+  let pele = "M520 1000 ";
+  for (let i = 0; i <= 24; i++) { const x = 520 + i * 36, y = 860 + Math.abs(i - 12) * 9 + (i % 2 ? 22 : 0); pele += `L${x} ${y} `; }
+  s += forma(pele + "L1400 1000 L1400 1080 L520 1080Z", "#6B4426", "M960 880 L1400 960 L1400 1080 L960 1080Z", null, 3.5);
+  // corrente do Tosão de Ouro
+  for (let i = 0; i < 13; i++) {
+    const a = i / 12, x = 770 + a * 380, y = 905 + Math.sin(a * Math.PI) * 120;
+    s += `<ellipse cx="${x}" cy="${y}" rx="19" ry="12" transform="rotate(${(a - .5) * 50} ${x} ${y})" fill="url(#ouroG)" ${O(2.5)}/>`;
+  }
+  s += `<path d="M945 1030 l15 -20 l15 20 l-8 40 l-14 0Z" fill="url(#ouroG)" ${O(2.5)}/>`;
+  // rufo plissado
+  const cx = 960, cy = 700 + respira * .3, rxO = 270, ryO = 96, rxI = 150, ryI = 46;
+  let ruf = `<ellipse cx="${cx}" cy="${cy}" rx="${rxO}" ry="${ryO}" fill="#F4ECDC"/>`;
+  for (let i = 0; i < 44; i++) {
+    const a0 = i / 44 * Math.PI * 2, a1 = (i + 1) / 44 * Math.PI * 2;
+    if (i % 2) ruf += `<path d="M${cx + Math.cos(a0) * rxI} ${cy + Math.sin(a0) * ryI} L${cx + Math.cos(a0) * rxO} ${cy + Math.sin(a0) * ryO} L${cx + Math.cos(a1) * rxO} ${cy + Math.sin(a1) * ryO} L${cx + Math.cos(a1) * rxI} ${cy + Math.sin(a1) * ryI}Z" fill="#C9BBA0" opacity="${.35 + .4 * (Math.sin(a0) < 0 ? 1 : .4)}"/>`;
+    ruf += `<path d="M${cx + Math.cos(a0) * rxI} ${cy + Math.sin(a0) * ryI} Q${cx + Math.cos(a0 + .05) * (rxI + rxO) / 2} ${cy + Math.sin(a0 + .05) * (ryI + ryO) / 2} ${cx + Math.cos(a0) * rxO} ${cy + Math.sin(a0) * ryO}" fill="none" ${O(1.6)} opacity=".8"/>`;
+  }
+  let borda = "";
+  for (let i = 0; i < 52; i++) { const a = i / 52 * Math.PI * 2; borda += `<circle cx="${cx + Math.cos(a) * rxO}" cy="${cy + Math.sin(a) * ryO}" r="15" fill="#F4ECDC" ${O(2.4)}/>`; }
+  s += ruf + borda + `<ellipse cx="${cx}" cy="${cy}" rx="${rxI}" ry="${ryI}" fill="#D8CBB0"/><ellipse cx="${cx}" cy="${cy - 12}" rx="${rxI * .9}" ry="${ryI * .6}" fill="#1d130c" opacity=".25"/>`;
+  // pescoço/rosto (queixo habsburgo)
+  const rosto = "M872 300 C858 385 850 470 864 545 C878 615 918 668 962 672 C1012 672 1052 625 1068 552 C1084 470 1078 385 1062 300 Z";
+  s += `<path d="M845 420 C820 410 815 470 845 480Z" fill="url(#peleG)" ${O(3)}/><path d="M1080 420 C1105 410 1110 470 1080 480Z" fill="url(#peleG)" ${O(3)}/>`;
+  s += forma(rosto, "url(#peleG)", "M1010 300 C1050 380 1060 470 1050 550 C1040 610 1010 650 975 668 C1030 655 1065 610 1070 540 C1080 460 1075 380 1062 300Z",
+             "M890 330 C880 380 878 420 884 450 C895 410 905 370 925 340Z");
+  s += `<ellipse cx="905" cy="520" rx="36" ry="20" fill="#D9684E" opacity=".22"/><ellipse cx="1030" cy="520" rx="32" ry="18" fill="#D9684E" opacity=".18"/>`;
+  // cabelo nas laterais
+  s += forma("M862 300 C840 340 838 400 850 440 C858 400 866 360 880 330Z", "#5A3A22", null, null, 3);
+  s += forma("M1068 300 C1090 340 1092 400 1080 440 C1072 400 1064 360 1050 330Z", "#5A3A22", null, null, 3);
+  // olhos (pálpebras pesadas)
+  for (const [ex, sgn] of [[912, -1], [1018, 1]]) {
+    const ry = 12 * olho, rx = 25 + 6 * (olho - 1);
+    s += `<path d="M${ex - rx} 452 Q${ex} ${452 - ry * 1.7} ${ex + rx} 452 Q${ex} ${452 + ry * 1.2} ${ex - rx} 452Z" fill="#FBF5EA" ${O(3)}/>`;
+    s += ouro ? `<circle cx="${ex}" cy="453" r="${11 * olho}" fill="url(#moedaG)" ${O(2.2)}/><path d="M${ex - 4} ${453 - 9 * olho} l4 -10 l4 10Z" fill="#fff" opacity=".9"/>`
+              : `<circle cx="${ex + sgn * 2}" cy="455" r="10.5" fill="#5B3B22"/><circle cx="${ex + sgn * 2}" cy="455" r="5" fill="${K}"/><circle cx="${ex + sgn * 2 - 3}" cy="451" r="2.6" fill="#fff"/>`;
+    s += `<path d="M${ex - rx - 3} 450 Q${ex} ${446 - ry * 1.9} ${ex + rx + 3} 450" fill="none" ${O(5)}/>`;
+    s += `<path d="M${ex - 30} ${410 - (olho - 1) * 22} Q${ex} ${396 - (olho - 1) * 26} ${ex + 30} ${408 - (olho - 1) * 22}" fill="none" stroke="#4A2E1A" stroke-width="9" stroke-linecap="round"/>`;
+  }
+  // nariz longo
+  s += `<path d="M966 440 C962 480 952 520 944 545 C955 556 975 558 990 548" fill="none" ${O(3.5)}/>`;
+  s += `<path d="M970 450 C985 490 995 520 990 546 C1000 530 1000 490 980 450Z" fill="#1d130c" opacity=".18"/>`;
+  // lábio inferior saliente, bigode e barba pontuda
+  s += `<path d="M928 600 Q962 622 998 600 Q962 608 928 600Z" fill="#B0564A" ${O(2.5)}/>`;
+  s += forma("M900 580 C930 560 955 566 962 576 C970 566 996 560 1028 580 C1040 590 1050 584 1056 572 C1048 600 1018 600 998 588 C985 584 972 588 962 590 C952 588 940 584 926 588 C906 600 880 600 870 572 C876 584 888 590 900 580Z",
+             "#6E4527", null, null, 3);
+  s += forma("M918 628 C940 640 985 640 1008 628 C1010 660 990 705 962 730 C935 705 915 660 918 628Z", "#6E4527",
+             "M962 640 C990 640 1008 630 1008 628 C1010 660 990 705 962 730Z", null, 3);
+  for (let i = 0; i < 6; i++) s += `<path d="M${935 + i * 11} 645 Q${945 + i * 6} 690 ${958 + i * 2} 722" fill="none" stroke="#3d2614" stroke-width="2"/>`;
+  // coroa imperial (aro com joias, mitra vermelha, arco e cruz)
+  s += forma("M880 305 C900 230 930 190 962 185 C995 190 1025 230 1045 305Z", "#8E1F22", "M962 186 C995 190 1025 230 1045 305 L962 305Z", null, 3.5);
+  s += `<path d="M962 186 L962 305" stroke="url(#ouroG)" stroke-width="16"/><path d="M962 186 L962 305" fill="none" ${O(2.5)}/>`;
+  s += forma("M858 300 L1066 300 L1072 345 L852 345Z", "url(#ouroG)", null, null, 3.5);
+  for (let i = 0; i < 7; i++) { const gx = 878 + i * 31; s += `<ellipse cx="${gx}" cy="322" rx="9" ry="12" fill="${i % 2 ? "#2F6B4A" : "#B3261E"}" ${O(2)}/><circle cx="${gx - 3}" cy="317" r="2.5" fill="#fff" opacity=".85"/>`; }
+  for (const px of [868, 1056]) s += forma(`M${px - 14} 300 L${px} 250 L${px + 14} 300Z`, "url(#ouroG)", null, null, 2.5);
+  s += forma("M952 150 L972 150 L972 128 L986 128 L986 112 L972 112 L972 96 L952 96 L952 112 L938 112 L938 128 L952 128Z", "url(#ouroG)", null, null, 2.5);
+  s += `<circle cx="962" cy="168" r="17" fill="url(#ouroG)" ${O(2.5)}/>`;
+  return `<g transform="translate(0 ${respira})">${s}</g>`;
+}
+function salaTrono(t) {
+  let s = `<rect width="1920" height="1080" fill="#2A0A0E"/>`;
+  s += `<circle cx="960" cy="470" r="${560 + Math.sin(t * 1.5) * 12}" fill="url(#haloG)"/>`;
+  for (const lado of [0, 1]) {
+    let c = "";
+    for (let i = 0; i < 7; i++) {
+      const x0 = lado ? 1920 - (i + 1) * 70 : i * 70;
+      c += `<path d="M${x0} -20 C${x0 + 25} 300 ${x0 - 20} 700 ${x0 + 10} 1100 L${x0 + 70} 1100 C${x0 + 45} 700 ${x0 + 85} 300 ${x0 + 70} -20Z" fill="url(#veludoG)"/>`;
+      c += `<path d="M${x0 + 50} -20 C${x0 + 70} 300 ${x0 + 30} 700 ${x0 + 55} 1100" fill="none" stroke="#1d0507" stroke-width="10" opacity=".55"/>`;
+      c += `<path d="M${x0 + 20} -20 C${x0 + 40} 300 ${x0} 700 ${x0 + 25} 1100" fill="none" stroke="#C2453F" stroke-width="5" opacity=".35"/>`;
+    }
+    s += c;
+  }
+  s += `<path d="M0 0 L1920 0 L1920 90 Q960 170 0 90Z" fill="url(#veludoG)"/><path d="M0 90 Q960 170 1920 90" fill="none" stroke="url(#ouroG)" stroke-width="10"/>`;
+  for (let i = 0; i < 16; i++) { const x = 60 + i * 120, y = 90 + Math.sin(i / 15 * Math.PI) * 80; s += `<path d="M${x} ${y} l-10 40 l20 0Z" fill="url(#ouroG)"/>`; }
+  return s;
+}
+
+// ======================================================== Marci escrevendo
+function estudo(t, tq) {
+  let far = `<rect width="1920" height="1080" fill="#2B1A12"/>`;
+  far += forma("M1380 140 L1760 140 L1760 640 L1380 640Z", "url(#noiteG)", null, null, 8);
+  far += `<circle cx="1640" cy="270" r="58" fill="#F3EBCB"/><circle cx="1640" cy="270" r="140" fill="#F3EBCB" opacity=".12"/>`;
+  far += `<path d="M1570 140 L1570 640 M1380 390 L1760 390" stroke="#2B1A12" stroke-width="16"/>`;
+  far += `<polygon points="1380,640 1760,640 1560,1080 1040,1080" fill="#7FA0C8" opacity=".10"/>`;
+  far += forma("M120 80 L860 80 L860 780 L120 780Z", "#3E2717", null, null, 6);
+  for (let r = 0; r < 4; r++) {
+    let x = 140;
+    while (x < 840) {
+      const w = 22 + rnd(r * 50 + x) * 26, h = 120 + rnd(r * 70 + x) * 40, cor = ["#5A1E26", "#2E4B4A", "#7A5233", "#6B5A2E", "#3B2A4A"][Math.floor(rnd(x + r) * 5)];
+      far += `<rect x="${x}" y="${250 + r * 170 - h}" width="${w}" height="${h}" fill="${cor}" stroke="${K}" stroke-width="2.5"/><rect x="${x + 4}" y="${250 + r * 170 - h + 18}" width="${w - 8}" height="5" fill="#C9A24A" opacity=".7"/>`;
+      x += w + 3;
+    }
+    far += `<rect x="120" y="${250 + r * 170}" width="740" height="16" fill="#2A190F" stroke="${K}" stroke-width="3"/>`;
+  }
+  // Marci
+  const cabeca = Math.sin(tq * 3) * 2;
+  let mid = forma("M560 1080 C580 840 680 700 860 680 C1060 690 1160 830 1190 1080Z", "#2E4B4A",
+                  "M900 690 C1060 700 1160 830 1190 1080 L960 1080Z", "M620 920 C660 820 720 760 780 730 C730 790 690 860 670 940Z");
+  let gola = "M690 760 ";
+  for (let i = 0; i <= 14; i++) gola += `L${690 + i * 30} ${730 + (i % 2 ? 26 : 0) + Math.abs(i - 7) * 4} `;
+  mid += forma(gola + "L1110 830 C1000 800 800 800 690 830Z", "#6B4426", null, null, 3.5);
+  let cab = forma("M780 360 C770 440 790 530 840 590 C880 630 940 640 985 610 C1030 570 1040 480 1030 400 C1020 330 960 290 900 292 C840 295 790 320 780 360Z",
+                  "url(#peleG)", "M985 320 C1025 360 1035 450 1025 520 C1015 580 990 615 960 630 C1010 620 1035 570 1040 490 C1045 420 1030 350 985 320Z", null);
+  cab += forma("M790 350 C800 285 860 255 912 256 C970 258 1020 290 1035 345 C990 325 940 318 900 320 C860 322 820 332 790 350Z", "#1C1612", null, null, 3.5);
+  // barba longa
+  cab += forma("M786 470 C790 540 805 600 840 640 C870 700 880 780 905 850 C915 875 930 878 942 852 C965 790 990 700 1012 640 C1036 590 1040 520 1034 470 C1020 540 990 585 950 600 C925 608 895 608 870 600 C830 585 800 540 786 470Z",
+               "#E4DED2", "M950 600 C990 585 1020 540 1034 470 C1040 520 1036 590 1012 640 C990 700 965 790 942 852Z", null, 3.5);
+  for (let i = 0; i < 11; i++) { const x0 = 815 + i * 18; cab += `<path d="M${x0} ${560 + Math.abs(i - 5) * -8} C${x0 + 10} ${650} ${x0 + (930 - x0) * .5} ${740} ${905 + i * 3} ${800 + rnd(i) * 40}" fill="none" stroke="#A8A194" stroke-width="2"/>`; }
+  cab += `<path d="M845 360 Q905 348 965 362 M852 382 Q905 372 958 384" fill="none" stroke="#8A5A40" stroke-width="2.4" opacity=".7"/>`;
+  cab += `<path d="M830 470 l-18 -6 M830 480 l-16 4 M1012 466 l16 -6 M1012 476 l15 4" stroke="#8A5A40" stroke-width="2.2" opacity=".8"/>`;
+  cab += `<path d="M880 520 C870 540 868 560 875 575 M970 518 C982 540 984 560 978 575" fill="none" stroke="#8A5A40" stroke-width="2.4" opacity=".6"/>`;
+  cab += `<path d="M850 455 Q875 468 900 458 M955 455 Q975 466 995 456" fill="none" ${O(4)}/>`;
+  cab += `<path d="M840 430 Q872 410 905 424 M945 422 Q978 410 1005 428" fill="none" stroke="#F4F0E8" stroke-width="12" stroke-linecap="round"/><path d="M840 430 Q872 410 905 424 M945 422 Q978 410 1005 428" fill="none" ${O(2.5)}/>`;
+  cab += `<path d="M925 460 C920 500 910 530 902 545 C915 556 935 556 948 548" fill="none" ${O(3.5)}/>`;
+  cab += forma("M872 565 C895 548 918 552 926 560 C934 552 958 548 982 565 C968 585 940 580 926 574 C912 580 886 585 872 565Z", "#F1ECE2", null, null, 2.6);
+  mid += `<g transform="rotate(${cabeca} 910 640)">${cab}</g>`;
+  // mesa, papel, tinteiro, mão com pena
+  let mesa = forma("M0 790 L1920 760 L1920 1080 L0 1080Z", "url(#madeiraG)", null, "M0 790 L1920 760 L1920 775 L0 806Z", 6);
+  for (let i = 0; i < 7; i++) mesa += `<path d="M0 ${830 + i * 38} C600 ${820 + i * 38} 1300 ${845 + i * 36} 1920 ${810 + i * 38}" fill="none" stroke="#2A170C" stroke-width="2" opacity=".5"/>`;
+  mesa += forma("M840 840 L1380 812 L1420 990 L870 1020Z", "url(#pergG)", "M1250 819 L1380 812 L1420 990 L1290 997Z", null, 4);
+  for (let i = 0; i < 4; i++) mesa += `<path d="M900 ${870 + i * 32} q30 -10 60 0 t60 0 t60 0 t60 0 ${i < 3 ? "t60 0 t60 0" : ""}" fill="none" stroke="#3a2a1f" stroke-width="2.5"/>`;
+  mesa += forma("M1480 860 C1480 820 1580 820 1580 860 L1570 940 C1560 960 1500 960 1490 940Z", "#1E1A18", "M1540 830 C1570 835 1580 850 1580 860 L1570 940 C1560 960 1540 958 1530 950Z", "M1495 860 C1500 845 1515 838 1525 838 C1510 850 1505 880 1505 920Z", 4);
+  const qx = 1210 + Math.sin(tq * 24) * 16 + (tq % 1.4) * 30, qy = 900 + Math.cos(tq * 17) * 5;
+  mesa += forma(`M1000 1080 C1040 960 1100 900 ${qx - 40} ${qy - 20} C${qx} ${qy - 30} ${qx + 30} ${qy} ${qx + 10} ${qy + 30} C${qx - 40} ${qy + 50} 1130 1000 1100 1080Z`, "#2E4B4A", null, null, 4);
+  mesa += forma(`M${qx - 55} ${qy - 30} C${qx - 20} ${qy - 50} ${qx + 25} ${qy - 30} ${qx + 30} ${qy} C${qx + 25} ${qy + 25} ${qx - 30} ${qy + 30} ${qx - 55} ${qy + 10}Z`, "url(#peleG)", null, null, 3.5);
+  mesa += `<path d="M${qx + 8} ${qy + 22} L${qx + 150} ${qy - 210}" ${O(4)}/>`;
+  mesa += forma(`M${qx + 60} ${qy - 70} C${qx + 120} ${qy - 200} ${qx + 210} ${qy - 280} ${qx + 165} ${qy - 230} C${qx + 175} ${qy - 160} ${qx + 120} ${qy - 100} ${qx + 60} ${qy - 70}Z`, "#F4ECDC", null, null, 2.5);
+  // vela
+  const ch = 1 + .12 * Math.sin(tq * 29) + .06 * Math.sin(tq * 47);
+  let vela = forma("M300 940 C300 920 420 920 420 940 L410 960 L310 960Z", "url(#ouroG)", null, null, 3.5);
+  vela += forma("M330 940 L330 690 C340 680 380 680 390 690 L390 940Z", "#F1E7D2", "M368 690 L390 690 L390 940 L368 940Z", null, 3.5);
+  vela += `<path d="M360 ${688 - 95 * ch} C330 650 340 690 360 690 C380 690 390 650 360 ${688 - 95 * ch}Z" fill="#FFD27A" ${O(2.5)}/><path d="M360 ${688 - 55 * ch} C350 670 352 688 360 688 C368 688 370 670 360 ${688 - 55 * ch}Z" fill="#FFF6D8"/>`;
+  const luz = `<circle cx="360" cy="640" r="${640 * (1 + .04 * Math.sin(t * 13))}" fill="url(#velaG)" style="mix-blend-mode:screen"/>`;
+  return [{ s: far, d: .55, f: "fundo" }, { s: mid, d: 1 }, { s: mesa + vela, d: 1.08 }, { s: luz, d: 1.08, f: "none" }, { s: poeira(t, 26), d: 1.35, f: "perto" }];
+}
+
+// ======================================================== a carta de 1665
+const CARTA = ["Reverende et Eximie Domine in Christo Pater,", "Librum hunc mihi ab intimo amico testamento",
+  "legatum, mox eundem tibi amicissime Athanasi", "... dictum librum fuisse Rudolphi Imperatoris,",
+  "pro quo ipse latori qui librum attulisset", "600 ducatos praesentaverit."];
+function cartaCena(lt, t) {
+  let s = `<rect width="1920" height="1080" fill="#3B2414"/>`;
+  s += `<path d="M330 130 L1590 100 L1640 1000 L360 1030Z" fill="#000" opacity=".45" filter="url(#perto)" transform="translate(25 30)"/>`;
+  s += forma("M330 130 L1590 100 L1640 1000 L360 1030Z", "url(#pergG)", null, null, 4);
+  s += `<path d="M330 130 L1590 100 L1640 1000 L360 1030Z" filter="url(#manchas)" opacity=".7"/>`;
+  s += `<defs>`;
+  CARTA.forEach((l, i) => { const p = cl((lt - i * .25) / .42); s += `<clipPath id="cl${i}"><rect x="380" y="${190 + i * 108}" width="${1250 * p}" height="110"/></clipPath>`; });
+  s += `</defs>`;
+  CARTA.forEach((l, i) => {
+    s += `<text x="430" y="${270 + i * 108}" font-family="FellIt" font-size="66" fill="#2a1a10" clip-path="url(#cl${i})" transform="rotate(-1.2 960 540)">${l}</text>`;
+  });
+  const c = cl((lt - 1.6) / .4);
+  s += `<ellipse cx="640" cy="${270 + 5 * 108 - 20}" rx="270" ry="62" fill="none" stroke="#B3261E" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - c}" transform="rotate(-4 640 790)"/>`;
+  s += `<text x="1180" y="950" font-family="FellIt" font-size="54" fill="#2a1a10" opacity="${cl((lt - 1.4) / .3)}" transform="rotate(-1.5 1180 950)">Pragae, 19 Augusti 1665</text>`;
+  s += `<g transform="translate(1480 820) rotate(12)"><circle r="62" fill="#9A1B1E" ${O(3)}/><circle r="44" fill="none" stroke="#6E0F12" stroke-width="5"/><text y="16" text-anchor="middle" font-family="FellSC" font-size="44" fill="#6E0F12">M</text></g>`;
+  const px = 380 + 1250 * cl((lt - Math.min(5, Math.floor(lt / .25)) * .25) / .42), py = 250 + Math.min(5, Math.floor(lt / .25)) * 108;
+  return [{ s, d: 1 }, { s: `<path d="M${px} ${py} L${px + 420} ${py - 520}" stroke="#000" stroke-width="16" opacity=".22" filter="url(#perto)"/>`, d: 1.1, f: "none" }];
+}
+
+// ======================================================== mão pagando
+function livroFechado(x, y, s, g) {
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${g})">` +
+    forma("M-160 -120 L160 -128 L170 118 L-150 126Z", "#E7D8B2", "M40 -124 L160 -128 L170 118 L50 122Z", null, 5) +
+    `<path d="M-160 -120 L160 -128 L170 118 L-150 126Z" filter="url(#manchas)" opacity=".6"/>` +
+    `<path d="M-130 -95 L135 -102 M-122 100 L143 94" stroke="#8A6A3A" stroke-width="3" opacity=".7"/>` +
+    `<path d="M175 -100 L185 -100 L192 110 L182 112Z" fill="#CDB989" ${O(3)}/></g>`;
+}
+function moeda(x, y, r, fase, brilho = 0) {
+  const rx = Math.max(3, r * Math.abs(Math.cos(fase)));
+  let s = `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r}" fill="url(#moedaG)" ${O(2.6)}/>`;
+  if (rx > r * .45) s += `<ellipse cx="${x}" cy="${y}" rx="${rx * .74}" ry="${r * .74}" fill="none" stroke="#8A5410" stroke-width="2.4"/>` +
+    `<path d="M${x - rx * .25} ${y + r * .4} C${x - rx * .3} ${y - r * .1} ${x - rx * .05} ${y - r * .45} ${x + rx * .2} ${y - r * .3} C${x + rx * .3} ${y - r * .05} ${x + rx * .15} ${y + r * .2} ${x + rx * .25} ${y + r * .4}Z" fill="#B57616" opacity=".7"/>` +
+    `<path d="M${x - rx * .6} ${y - r * .35} A${rx * .7} ${r * .7} 0 0 1 ${x + rx * .1} ${y - r * .72}" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>`;
+  if (brilho) s += `<path d="M${x + rx * .5} ${y - r * .9} l5 -22 l5 22 l22 5 l-22 5 l-5 22 l-5 -22 l-22 -5Z" fill="#FFF8DC" opacity="${brilho}"/>`;
+  return s;
+}
+function pagando(lt) {
+  const k = io(lt / .6), sx = 360 + 520 * k;
+  let s = `<rect width="1920" height="1080" fill="#1F3A30"/><rect width="1920" height="1080" filter="url(#manchas)" opacity=".35"/>`;
+  s += `<circle cx="1100" cy="500" r="700" fill="url(#velaG)" opacity=".5"/>`;
+  s += `<ellipse cx="1470" cy="610" rx="230" ry="60" fill="#000" opacity=".35" filter="url(#perto)"/>` + livroFechado(1450, 540, 1.25, 5);
+  for (let i = 0; i < 6; i++) { const d = cl((lt - .35) / .4); s += moeda(sx + 120 + i * 38 * d + rnd(i) * 30, 650 + rnd(i + 9) * 50 * d, 26, d * 6 + i, 0); }
+  s += `<ellipse cx="${sx}" cy="690" rx="190" ry="40" fill="#000" opacity=".35" filter="url(#perto)"/>`;
+  s += forma(`M${sx - 150} 660 C${sx - 170} 520 ${sx - 60} 450 ${sx} 450 C${sx + 60} 450 ${sx + 170} 520 ${sx + 150} 660 C${sx + 60} 700 ${sx - 60} 700 ${sx - 150} 660Z`, "#7A4E2D",
+             `M${sx} 450 C${sx + 60} 450 ${sx + 170} 520 ${sx + 150} 660 C${sx + 100} 680 ${sx + 50} 690 ${sx + 20} 692Z`, `M${sx - 110} 600 C${sx - 120} 540 ${sx - 80} 500 ${sx - 40} 480 C${sx - 70} 520 ${sx - 85} 560 ${sx - 80} 620Z`);
+  s += `<path d="M${sx - 45} 470 C${sx - 20} 485 ${sx + 20} 485 ${sx + 45} 470" fill="none" stroke="#C9A24A" stroke-width="9"/><path d="M${sx} 478 c-30 -60 -50 -40 -40 -70 M${sx} 478 c30 -60 50 -40 40 -70" fill="none" ${O(3.5)}/>`;
+  s += forma(`M${sx - 700} 520 C${sx - 520} 505 ${sx - 330} 500 ${sx - 205} 515 L${sx - 190} 665 C${sx - 330} 690 ${sx - 520} 700 ${sx - 700} 700Z`, "#2A2320",
+             `M${sx - 700} 640 C${sx - 520} 640 ${sx - 330} 630 ${sx - 192} 615 L${sx - 190} 665 C${sx - 330} 690 ${sx - 520} 700 ${sx - 700} 700Z`,
+             `M${sx - 680} 540 C${sx - 520} 530 ${sx - 360} 528 ${sx - 260} 535 L${sx - 260} 548 C${sx - 380} 545 ${sx - 520} 548 ${sx - 680} 560Z`, 4);
+  s += `<path d="M${sx - 600} 530 C${sx - 590} 600 ${sx - 600} 650 ${sx - 590} 695 M${sx - 450} 515 C${sx - 440} 590 ${sx - 450} 650 ${sx - 440} 690" fill="none" stroke="#E0A82E" stroke-width="6" opacity=".85"/>`;
+  let renda = ""; for (let i = 0; i < 9; i++) renda += `<circle cx="${sx - 195}" cy="${515 + i * 19}" r="19" fill="#F4ECDC" ${O(2)}/>`;
+  s += renda;
+  s += forma(`M${sx - 190} 545 C${sx - 140} 520 ${sx - 80} 528 ${sx - 40} 548 C${sx - 5} 560 ${sx + 10} 585 ${sx - 10} 600 C${sx - 30} 612 ${sx - 60} 605 ${sx - 75} 600 C${sx - 70} 625 ${sx - 95} 650 ${sx - 140} 655 C${sx - 170} 657 ${sx - 188} 640 ${sx - 190} 620Z`, "url(#peleG)",
+             `M${sx - 188} 618 C${sx - 150} 645 ${sx - 100} 645 ${sx - 76} 602 C${sx - 72} 632 ${sx - 100} 655 ${sx - 142} 656Z`, null, 3.5);
+  s += `<path d="M${sx - 110} 545 C${sx - 80} 548 ${sx - 50} 556 ${sx - 30} 568 M${sx - 120} 565 C${sx - 95} 570 ${sx - 70} 578 ${sx - 55} 590" fill="none" stroke="#9A6046" stroke-width="2.2"/>`;
+  s += `<ellipse cx="${sx - 120}" cy="545" rx="15" ry="10" fill="#B3261E" ${O(2)}/><path d="M${sx - 136} 552 Q${sx - 120} 562 ${sx - 104} 552" fill="none" stroke="url(#ouroG)" stroke-width="6"/><circle cx="${sx - 124}" cy="541" r="3" fill="#fff" opacity=".8"/>`;
+  return [{ s, d: 1 }];
+}
+
+// ======================================================== 600 ducados
+function ducados(lt, t) {
+  let fundo = `<rect width="1920" height="1080" fill="#1A0D0A"/><polygon points="760,-50 1160,-50 1500,1080 420,1080" fill="url(#feixe)"/>`;
+  fundo += `<circle cx="960" cy="420" r="520" fill="url(#haloG)" opacity=".6"/>`;
+  let pilha = `<ellipse cx="960" cy="1010" rx="700" ry="90" fill="#000" opacity=".4" filter="url(#perto)"/>`;
+  let s = "";
+  for (let k = 0; k < 64; k++) {
+    const t0 = rnd(k) * 1.5, dt = lt - t0; if (dt < 0) continue;
+    const x = 160 + rnd(k + 100) * 1600, yf = 900 + rnd(k + 200) * 120 - Math.abs(x - 960) * .1;
+    const y = Math.min(yf, -100 + 1700 * dt * dt + 250 * dt), r = 30 + rnd(k + 300) * 22;
+    const caiu = y >= yf;
+    s += moeda(x, y, r, caiu ? 0.15 : dt * 10 + k, caiu ? Math.max(0, Math.sin(t * 5 + k)) * .9 : 0);
+  }
+  const n = Math.round(600 * io(lt / .6));
+  const pop = lt > .6 ? 1 + .18 * (1 - ease((lt - .6) / .25)) : 1;
+  let titulo = `<g transform="translate(960 470) scale(${pop})">
+    <text x="8" y="14" text-anchor="middle" font-family="Num" font-size="330" fill="#000" opacity=".45">${n}</text>
+    <text x="0" y="0" text-anchor="middle" font-family="Num" font-size="330" fill="url(#ouroG)" stroke="${K}" stroke-width="7" paint-order="stroke">${n}</text></g>`;
+  const b = back((lt - .65) / .4);
+  titulo += `<g transform="translate(960 600) scale(${b}) rotate(-1.5)">` + forma("M-430 -62 L430 -72 L445 58 L-420 70Z", "url(#pergG)", null, null, 4) +
+    `<text x="0" y="28" text-anchor="middle" font-family="FellSC" font-size="78" fill="#8E1F22" letter-spacing="6">ducados de ouro</text></g>`;
+  return [{ s: fundo, d: .6 }, { s: pilha + s, d: 1 }, { s: titulo, d: 1.05, f: "none" }, { s: poeira(t, 30, "#FFE29A", 7), d: 1.3, f: "perto" }];
+}
+
+// ======================================================== o livro na almofada
+function livroAberto(lt, t) {
+  let fundo = `<rect width="1920" height="1080" fill="#241008"/>`;
+  for (let i = 0; i < 9; i++) { const a = -70 + i * 17 + Math.sin(t * .8 + i) * 3; fundo += `<polygon points="960,-100 ${960 + Math.tan(a * Math.PI / 180) * 1200 - 60},1100 ${960 + Math.tan(a * Math.PI / 180) * 1200 + 60},1100" fill="url(#feixe)" opacity=".6"/>`; }
+  fundo += `<circle cx="960" cy="560" r="520" fill="url(#haloG)"/>`;
+  const bob = Math.sin(t * 3) * 8;
+  let s = `<ellipse cx="960" cy="840" rx="470" ry="70" fill="#000" opacity=".45" filter="url(#perto)"/>`;
+  s += forma("M520 760 C520 690 700 660 960 660 C1220 660 1400 690 1400 760 C1400 830 1220 860 960 860 C700 860 520 830 520 760Z", "url(#veludoG)",
+             "M960 860 C1220 860 1400 830 1400 760 C1400 800 1250 820 960 820Z", "M600 720 C700 690 820 680 900 680 C780 700 680 715 620 740Z", 4);
+  for (const tx of [540, 1380]) s += `<path d="M${tx} 760 l-14 70 l28 0Z" fill="url(#ouroG)" ${O(2.5)}/>`;
+  let l = "";
+  l += forma("M600 690 C720 640 860 640 960 670 C1060 640 1200 640 1320 690 L1320 470 C1200 420 1060 420 960 450 C860 420 720 420 600 470Z", "#5E4630", null, null, 5);
+  l += forma("M615 670 C730 625 860 625 955 655 L955 455 C860 425 730 425 615 455Z", "#F3E7C8", "M880 440 C920 445 945 450 955 455 L955 655 C935 648 910 642 880 638Z", null, 3.5);
+  l += forma("M965 655 C1060 625 1190 625 1305 670 L1305 455 C1190 425 1060 425 965 455Z", "#F3E7C8", "M965 455 C990 448 1010 444 1040 440 L1040 638 C1010 642 985 648 965 655Z", null, 3.5);
+  l += `<path d="M960 455 L960 665" ${O(3)}/>`;
+  // planta estilo Voynich na página esquerda
+  l += `<path d="M780 640 C770 600 790 560 785 520" fill="none" stroke="#3E6B3A" stroke-width="6"/>`;
+  for (const [x, y, g] of [[750, 545, -35], [815, 560, 30], [745, 595, -25], [820, 605, 35]]) l += `<ellipse cx="${x}" cy="${y}" rx="34" ry="14" transform="rotate(${g} ${x} ${y})" fill="#5E8F4E" ${O(2.2)}/>`;
+  l += `<circle cx="785" cy="505" r="20" fill="#3F6FA0" ${O(2.2)}/><path d="M765 645 q20 12 40 0 M775 650 q10 18 22 0" fill="none" stroke="#A0522D" stroke-width="4"/>`;
+  for (let i = 0; i < 9; i++) l += `<path d="M1000 ${480 + i * 18} ${[...Array(7)].map((_, k) => `q12 -8 24 0`).join(" ")}" fill="none" stroke="#4a3626" stroke-width="2.2" transform="translate(0 0)"/>`;
+  s += `<g transform="translate(0 ${bob})">${l}</g>`;
+  let brilhos = "";
+  for (let k = 0; k < 14; k++) { const a = Math.max(0, Math.sin(t * 4 + k * 1.7)); const x = 620 + rnd(k) * 680, y = 380 + rnd(k + 5) * 260;
+    brilhos += `<path d="M${x} ${y - 18 * a} l4 ${14 * a} l${14 * a} 4 l-${14 * a} 4 l-4 ${14 * a} l-4 -${14 * a} l-${14 * a} -4 l${14 * a} -4Z" fill="#FFF6D0" opacity="${a}"/>`; }
+  return [{ s: fundo, d: .6 }, { s, d: 1 }, { s: brilhos + poeira(t, 22, "#FFE29A", 3), d: 1.2, f: "none" }];
+}
+
+// ======================================================== roteiro das cenas: [camadas, zoom, cx, cy, giro, hud]
+function cena(i, lt, t, tq) {
+  if (i === 0) return [estudo(t, tq), 1.32 - .12 * io(lt / 1.4), 930, 470, 0];
+  if (i === 1) { const linha = Math.min(5, lt / .3); return [cartaCena(lt, t), 1.22, 760 + 160 * io(lt / 2), 330 + linha * 75, -.5]; }
+  if (i === 2) {
+    const b = back((lt - .62) / .4);
+    const hud = `<g transform="translate(1490 300) scale(${b}) rotate(-4)">` + forma("M-360 -62 L360 -72 L372 56 L-350 66Z", "url(#pergG)", null, null, 4) +
+      `<text x="0" y="24" text-anchor="middle" font-family="FellSC" font-size="76" fill="#2a1a10" letter-spacing="5">Rodolfo II</text></g>`;
+    return [[{ s: salaTrono(t), d: .55, f: "fundo" }, { s: rodolfo(t), d: 1 }, { s: poeira(t, 18, "#FFE29A", 11), d: 1.3, f: "perto" }],
+            2.25 - .95 * io(lt / .9), 962, 455 + 110 * io(lt / .9), 0, lt > .55 ? hud : ""];
+  }
+  if (i === 3) return [pagando(lt), 1.4 + .05 * lt, 660 + 520 * io(lt / .6), 600, 0];
+  if (i === 4) return [ducados(lt, t), 1.0 + .035 * lt, 960, 540, 0];
+  if (i === 5) return [livroAberto(lt, t), 1.12 - .08 * io(lt / .9), 960, 560, 0];
+  const sh = lt < .35 ? Math.sin(lt * 80) * 10 * (1 - lt / .35) : 0;
+  const ol = 1 + .75 * ease(lt / .25);
+  const hud = `<g transform="translate(1500 210) rotate(-6) scale(${back((lt - .22) / .35)})">` + forma("M-330 -80 L330 -92 L345 70 L-318 82Z", "url(#pergG)", null, null, 4) +
+    `<text x="0" y="26" text-anchor="middle" font-family="FellSC" font-size="92" fill="#8E1F22" letter-spacing="4">Uma fortuna!</text></g>`;
+  return [[{ s: salaTrono(t), d: .55, f: "fundo" }, { s: rodolfo(t, ol, lt > .12), d: 1 }, { s: poeira(t, 26, "#FFE29A", 21), d: 1.3, f: "perto" }],
+          2.75 - .45 * io(lt / 1.3), 962 + sh, 455, 0, hud];
+}
+
+// ======================================================== legenda (2 a 3 palavras)
+const GR = []; { let g = []; W.forEach((w, i) => { g.push(w); if (g.length >= 3 || /[,.!?]$/.test(w.w) || !W[i + 1]) { GR.push(g); g = []; } }); }
+function legenda(t) {
+  const gi = GR.findIndex((g, i) => t >= g[0].t && t < (GR[i + 1] ? GR[i + 1][0].t : g[g.length - 1].f + .4));
+  if (gi < 0) return "";
+  const g = GR[gi], at = g.filter(w => w.t <= t).slice(-1)[0];
+  return g.map(w => `<span class="${w === at ? "on" : ""}">${w.w.replace(/[,.]$/, "")}</span>`).join(" ");
+}
+
+window.render = function (t) {
+  const tq = Math.floor(t * 12) / 12;                       // poses/traço a 12 fps
+  document.getElementById("turb").setAttribute("seed", 1 + (Math.floor(t * 12) % 4));
+  let i = CORTES.findIndex((c, k) => t >= c && t < CORTES[k + 1]); if (i < 0) i = CORTES.length - 2;
+  const lt = t - CORTES[i];
+  const [cams, z, cx, cy, g, hud] = cena(i, lt, t, tq);
+  let html = "";
+  for (const c of cams) {
+    const d = c.d, zd = 1 + (z - 1) * d, ox = (cx - 960) * d, oy = (cy - 540) * d;
+    const filt = c.f === "none" ? "" : c.f ? `filter="url(#${c.f})"` : `filter="url(#tinta)"`;
+    html += `<g transform="translate(960 540) scale(${zd}) rotate(${g}) translate(${-960 - ox} ${-540 - oy})" ${filt}>${c.s}</g>`;
+  }
+  document.getElementById("camadas").innerHTML = html;
+  document.getElementById("hud").innerHTML = hud || "";
+  document.getElementById("leg").innerHTML = legenda(t);
+};
+</script></body></html>
