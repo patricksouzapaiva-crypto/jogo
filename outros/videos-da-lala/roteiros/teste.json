@@ -1,0 +1,12 @@
+{"titulo": "teste", "trilha": "/home/user/jogo/previas/outros/videos-da-lala/trilha_chiclete_v2.mp3",
+ "itens": [
+  {"tipo": "abertura"},
+  {"tipo": "cartao", "linhas": ["a máquina de garra", "venceu de novo..."], "cor": "rosa", "dur": 2.4, "mascote": "poses_03"},
+  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 766.5, "fim": 790.5, "leg": [
+    [766.5, 769.5, "Sim, mas não pega... a Roha tá se esforçando?"],
+    [772.5, 775.0, "[tchau tchau]"],
+    [776.0, 780.5, "Claro que não ia sair fácil assim"],
+    [781.0, 784.5, "Quase deu! Mas a garra é fraquinha demais"],
+    [785.0, 788.0, "[as unnies torcendo pela caçula]"],
+    [788.0, 790.5, "Acho que vou ter que desistir..."]]}
+ ]}
