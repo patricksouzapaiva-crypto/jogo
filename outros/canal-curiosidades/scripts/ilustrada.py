@@ -209,7 +209,7 @@ def sprite_rotulo(titulo, sub, W):
         d.text((20, 20 + 74 * k), sub, font=f2, fill=(230, 210, 170, 255))
     sombra = im.split()[3].filter(ImageFilter.GaussianBlur(6 * k))
     base = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    base.putalpha(sombra.point(lambda a: int(a * .85)))
+    base.putalpha(sombra.point(lambda a: min(255, int(a * 1.6))))
     base.alpha_composite(im)
     return pil_bgra(base)
 
@@ -308,7 +308,7 @@ def montar(plano_py, saida, escala=1.0, de=0.0, ate=None):
     mudo = saida.replace(".mp4", "_mudo.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
-                           "-crf", "18" if escala >= 1 else "22", "-pix_fmt", "yuv420p", mudo], stdin=subprocess.PIPE)
+                           "-crf", "21", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", mudo], stdin=subprocess.PIPE)
     for n in range(int(de * FPS), int(ate * FPS)):
         t = n / FPS
         idx = next((i for i, x in enumerate(planos) if x.ini <= t < x.fim), len(planos) - 1)
@@ -334,10 +334,10 @@ def montar(plano_py, saida, escala=1.0, de=0.0, ate=None):
             fr = borrao_dir(deslocar(fr, -W * 0.3 * p, 0), W * 0.05 * p, 0)
         if t < 0.5:
             fr = (fr * (t / 0.5)).astype(np.uint8)
+        fr = acabamento(fr, t)
         for tx in textos:
             if tx.ini <= t < tx.fim:
                 tx.desenhar(fr, t)
-        fr = acabamento(fr, t)
         if t > total - 1.0:
             fr = (fr * max(0.0, (total - t) / 1.0)).astype(np.uint8)
         leg.desenhar(fr, t)
