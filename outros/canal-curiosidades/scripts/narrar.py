@@ -27,8 +27,11 @@ def falar(texto, voz, saida, tentativas=4):
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}}}}
     for k in range(tentativas):
         r = requests.post(url, headers={"x-goog-api-key": "proxy"}, json=corpo, timeout=300)
-        if r.status_code == 200:
-            p = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+        cand = r.json().get("candidates", [{}])[0] if r.status_code == 200 else {}
+        if r.status_code == 200 and "content" not in cand:
+            print("  sem áudio:", cand.get("finishReason"), flush=True)
+        elif r.status_code == 200:
+            p = cand["content"]["parts"][0]["inlineData"]
             pcm = base64.b64decode(p["data"]); taxa = 24000
             m = re.search(r"rate=(\d+)", p.get("mimeType", ""))
             if m:
@@ -36,7 +39,8 @@ def falar(texto, voz, saida, tentativas=4):
             with wave.open(saida, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(taxa); w.writeframes(pcm)
             return len(pcm) / 2 / taxa
-        print("  status", r.status_code, r.text[:200], flush=True)
+        else:
+            print("  status", r.status_code, r.text[:200], flush=True)
         time.sleep(10 * (k + 1))
     raise SystemExit("falhou: " + texto[:60])
 
