@@ -638,6 +638,166 @@
      "[será que a produção vai à falência...]"
     ]
    ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "ILLIT na",
+    "aula de balé"
+   ],
+   "cor": "lilas",
+   "dur": 2.0,
+   "mascote": "poses_05"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep21_patinhos",
+   "ini": 151.5,
+   "fim": 174.0,
+   "leg": [
+    [
+     151.5,
+     154.0,
+     "Vocês dão aula experimental de um dia?",
+     "IROHA"
+    ],
+    [
+     154.0,
+     156.0,
+     "Eu fiz aula de dança na época de trainee",
+     "YUNAH"
+    ],
+    [
+     156.0,
+     158.0,
+     "E a professora de dança...",
+     "YUNAH"
+    ],
+    [
+     158.0,
+     160.0,
+     "...disse: \"nossa, a Yunah canta MUITO bem!\""
+    ],
+    [
+     160.0,
+     167.0,
+     "[tradução: balé, só como hobby ^^]"
+    ],
+    [
+     168.0,
+     170.0,
+     "Mas mesmo assim quer aprender, né?",
+     "EQUIPE"
+    ],
+    [
+     170.0,
+     172.0,
+     "...... claro ^^"
+    ],
+    [
+     172.0,
+     174.0,
+     "[sim, sim!]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep21_patinhos",
+   "ini": 657.0,
+   "fim": 679.5,
+   "leg": [
+    [
+     657.0,
+     661.0,
+     "Batatinha frita do balé... pose 1!"
+    ],
+    [
+     661.0,
+     663.0,
+     "Aguentando melhor do que o esperado...?"
+    ],
+    [
+     663.0,
+     665.0,
+     "Rrrrrr"
+    ],
+    [
+     670.5,
+     673.0,
+     "[todo mundo desabando]"
+    ],
+    [
+     673.0,
+     677.0,
+     "Batatinha frita do balé... pose 2!"
+    ],
+    [
+     677.0,
+     679.5,
+     "[perfeição]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep21_patinhos",
+   "ini": 1073.0,
+   "fim": 1097.0,
+   "leg": [
+    [
+     1073.0,
+     1075.0,
+     "P: qual o segredo desse sorriso?"
+    ],
+    [
+     1075.0,
+     1077.0,
+     "R: é só rir"
+    ],
+    [
+     1077.0,
+     1079.0,
+     "HUHUHUHAHAHAHAHA"
+    ],
+    [
+     1079.0,
+     1081.0,
+     "[morrendo com a gargalhada da veterana]"
+    ],
+    [
+     1081.0,
+     1083.0,
+     "[que cidadã mais fofa, veterana]"
+    ],
+    [
+     1083.0,
+     1085.0,
+     "Essa risada é a da Wonhee?!",
+     "YUNAH"
+    ],
+    [
+     1085.0,
+     1087.0,
+     "HUHUHUHAHAHAHAHA"
+    ],
+    [
+     1087.0,
+     1089.0,
+     "Desde quantos anos você faz balé?",
+     "MINJU"
+    ],
+    [
+     1089.0,
+     1091.0,
+     "Veterana Eunsol, 4 anos"
+    ],
+    [
+     1094.5,
+     1097.0,
+     "Isso aí? Moleza"
+    ]
+   ]
   }
  ]
 }
