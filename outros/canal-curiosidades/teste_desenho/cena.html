@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Mont; src: url("../../../video/painel/fontes/Montserrat-900-latin.ttf"); }
+@font-face { font-family: Anton; src: url("../../../video/painel/fontes/Anton-400-latin.ttf"); }
+@font-face { font-family: Mao; src: url("../../../video/painel/fontes/NothingYouCouldDo.ttf"); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#palco { position: relative; width: 1920px; height: 1080px; }
+svg { position: absolute; inset: 0; }
+#leg { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font: 72px Mont; letter-spacing: 1px;
+       color: #fff; -webkit-text-stroke: 9px #1B1612; paint-order: stroke fill; text-transform: uppercase; }
+#leg .on { color: #F4C543; }
+</style></head>
+<body><div id="palco">
+<svg id="tela" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- contorno "fervendo" (muda a cada quadro de 12 fps) -->
+    <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="papel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 -1.6 1.05"/>
+    </filter>
+    <radialGradient id="vinheta" cx="50%" cy="50%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <radialGradient id="brilho"><stop offset="0" stop-color="#F7D36B" stop-opacity=".9"/><stop offset="1" stop-color="#F7D36B" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g id="cam"><g id="mundo" filter="url(#tinta)"></g></g>
+  <g id="hud" filter="url(#tinta)"></g>
+  <rect width="1920" height="1080" filter="url(#papel)" opacity=".55" style="mix-blend-mode:multiply"/>
+  <rect width="1920" height="1080" fill="url(#vinheta)"/>
+</svg>
+<div id="leg"></div>
+</div>
+<script>
+// paleta fixa (8 cores; destaques: vermelho e ouro)
+const C = {papel:"#EADBBE", tinta:"#1B1612", verm:"#B3261E", ouro:"#E0A82E", verde:"#2E4B4A", vinho:"#5A1E26", pele:"#DDAA85", marrom:"#7A5233"};
+const L = `stroke="${C.tinta}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"`;
+const L4 = `stroke="${C.tinta}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"`;
+const W = window.PALAVRAS || [];
+const CORTES = [0, 1.40, 3.46, 5.62, 6.44, 8.64, 9.56, 10.9];
+const ease = x => (x = Math.min(1, Math.max(0, x)), 1 - Math.pow(1 - x, 3));
+const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const sombra = (pts, op=.35) => `<polygon points="${pts}" fill="${C.tinta}" opacity="${op}"/>`;
+
+// ---------- personagens
+function rodolfo(olhos=1, pupila="tinta") {   // Rodolfo II: queixo comprido, rufo, corrente de ouro, coroa
+  const p = pupila === "ouro" ? C.ouro : C.tinta;
+  const r = 9 + 10 * (olhos - 1);
+  let rufo = ""; for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, x = 960 + Math.cos(a) * 215, y = 640 + Math.sin(a) * 70;
+    rufo += `<circle cx="${x}" cy="${y}" r="34" fill="${C.papel}" ${L4}/>`; }
+  let corr = ""; for (let i = 0; i < 9; i++) corr += `<ellipse cx="${800 + i * 40}" cy="${790 + Math.sin(i / 8 * Math.PI) * 70}" rx="17" ry="11" fill="${C.ouro}" ${L4}/>`;
+  return `
+  ${sombra("1180,1080 1500,700 1700,1080", .3)}
+  <polygon points="620,1080 700,700 1220,700 1300,1080" fill="${C.tinta}" ${L}/>
+  <polygon points="760,1080 800,760 1120,760 1160,1080" fill="${C.vinho}" ${L4}/>
+  ${corr}
+  ${rufo}
+  <polygon points="850,300 1070,300 1095,470 1060,600 960,650 860,600 825,470" fill="${C.pele}" ${L}/>
+  <polygon points="870,560 960,700 1050,560 1010,600 960,612 910,600" fill="${C.marrom}" ${L}/>
+  <path d="M880 545 Q920 520 958 548 Q1000 520 1040 545" fill="none" ${L}/>
+  <polygon points="840,470 850,350 1070,350 1080,470 1060,420 860,420" fill="${C.marrom}" opacity=".35"/>
+  <path d="M880 430 L935 420" ${L}/><path d="M985 420 L1040 430" ${L}/>
+  <ellipse cx="910" cy="455" rx="${16 + 6 * (olhos - 1)}" ry="${10 * olhos}" fill="${C.papel}" ${L4}/>
+  <ellipse cx="1010" cy="455" rx="${16 + 6 * (olhos - 1)}" ry="${10 * olhos}" fill="${C.papel}" ${L4}/>
+  <circle cx="912" cy="457" r="${r * .7}" fill="${p}"/><circle cx="1012" cy="457" r="${r * .7}" fill="${p}"/>
+  <path d="M960 450 L945 520 L972 522" fill="none" ${L4}/>
+  <polygon points="840,300 860,190 900,240 960,160 1020,240 1060,190 1080,300" fill="${C.ouro}" ${L}/>
+  <circle cx="960" cy="225" r="16" fill="${C.verm}" ${L4}/><circle cx="880" cy="270" r="11" fill="${C.verm}" ${L4}/><circle cx="1040" cy="270" r="11" fill="${C.verm}" ${L4}/>`;
+}
+
+function cientista(tq) {     // Marci de Praga escrevendo à luz de vela
+  const qx = 1160 + Math.sin(tq * 26) * 14, qy = 700 + Math.cos(tq * 19) * 6;
+  const chama = 1 + .15 * Math.sin(tq * 31);
+  return `
+  <rect width="1920" height="1080" fill="${C.vinho}"/>
+  <circle cx="470" cy="520" r="${320 * chama}" fill="url(#brilho)" opacity=".55"/>
+  ${sombra("1000,760 1700,250 1920,250 1920,760", .28)}
+  <polygon points="700,1080 760,560 1080,520 1200,1080" fill="${C.verde}" ${L}/>
+  <polygon points="830,560 900,300 1060,290 1100,520 960,580" fill="${C.pele}" ${L}/>
+  <path d="M880 330 Q980 200 1080 320 L1060 300 Q980 260 900 320 Z" fill="${C.tinta}" ${L4}/>
+  <polygon points="870,450 1090,440 1060,640 990,700 930,690 880,600" fill="${C.papel}" ${L}/>
+  <path d="M905 440 L950 432 M1010 430 L1060 436" ${L}/>
+  <circle cx="930" cy="455" r="9" fill="${C.tinta}"/><circle cx="1030" cy="452" r="9" fill="${C.tinta}"/>
+  <path d="M975 470 L965 510" ${L4}/>
+  <rect x="0" y="760" width="1920" height="320" fill="${C.marrom}" ${L}/>
+  <polygon points="900,800 1400,780 1440,900 930,930" fill="${C.papel}" ${L}/>
+  <path d="M960 830 q20 -10 40 0 t40 0 t40 0 M960 860 q20 -10 40 0 t40 0 t40 0 t40 0 M960 890 q20 -10 40 0 t40 0" fill="none" ${L4} stroke-width="3"/>
+  <polygon points="1080,700 1180,690 1200,760 1100,790" fill="${C.pele}" ${L}/>
+  <path d="M${qx} ${qy + 90} L${qx + 120} ${qy - 120}" ${L}/>
+  <path d="M${qx + 40} ${qy + 20} Q${qx + 160} ${qy - 120} ${qx + 125} ${qy - 125} Q${qx + 60} ${qy - 40} ${qx + 40} ${qy + 20}Z" fill="${C.papel}" ${L4}/>
+  <rect x="430" y="560" width="80" height="220" fill="${C.papel}" ${L}/>
+  <path d="M470 ${560 - 110 * chama} Q430 520 470 560 Q510 520 470 ${560 - 110 * chama}Z" fill="${C.ouro}" ${L4}/>`;
+}
+
+function carta(lt) {        // a carta de 1665 sendo escrita
+  let linhas = "";
+  for (let i = 0; i < 7; i++) {
+    const prog = Math.min(1, Math.max(0, (lt - i * .22) / .35));
+    let d = `M420 ${300 + i * 70}`; for (let k = 0; k < 14; k++) d += ` q 25 ${-18 - rnd(i * 20 + k) * 14} 50 0`;
+    linhas += `<path d="${d}" fill="none" ${L4} stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - prog}"/>`;
+  }
+  const lv = ease((lt - .9) / .4), circ = Math.min(1, Math.max(0, (lt - 1.3) / .45));
+  return `
+  <rect width="1920" height="1080" fill="${C.marrom}"/>
+  ${sombra("380,180 1580,150 1640,1000 420,1040", .35)}
+  <polygon points="350,150 1550,120 1600,980 380,1010" fill="${C.papel}" ${L}/>
+  ${linhas}
+  <text x="1300" y="230" font-family="Mao" font-size="90" fill="${C.verm}" transform="rotate(-4 1300 230)">1665</text>
+  <g transform="translate(1250 760) scale(${lv}) rotate(-6)">
+    <rect x="-110" y="-80" width="220" height="160" fill="${C.vinho}" ${L}/><path d="M0 -80 L0 80" ${L}/>
+    <path d="M-80 -40 h50 M-80 -10 h50 M30 -40 h50 M30 -10 h50" ${L4}/>
+  </g>
+  <ellipse cx="1250" cy="760" rx="190" ry="140" fill="none" stroke="${C.verm}" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - circ}" transform="rotate(-8 1250 760)"/>`;
+}
+
+function raios(lt, cor1, cor2) {
+  let s = `<rect width="1920" height="1080" fill="${cor1}"/>`;
+  const a0 = lt * 8;
+  for (let i = 0; i < 18; i += 2) {
+    const a = (i / 18 * 360 + a0) * Math.PI / 180, b = ((i + 1) / 18 * 360 + a0) * Math.PI / 180;
+    s += `<polygon points="960,540 ${960 + Math.cos(a) * 1600},${540 + Math.sin(a) * 1600} ${960 + Math.cos(b) * 1600},${540 + Math.sin(b) * 1600}" fill="${cor2}"/>`;
+  }
+  return s;
+}
+
+function moeda(x, y, r, fase) {
+  const rx = Math.max(4, r * Math.abs(Math.cos(fase)));
+  return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r}" fill="${C.ouro}" ${L4}/>` +
+         (rx > r * .4 ? `<ellipse cx="${x}" cy="${y}" rx="${rx * .62}" ry="${r * .62}" fill="none" ${L4} stroke-width="3"/>` : "");
+}
+
+function livro(x, y, s, giro=0) {
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${giro})">
+    <polygon points="-150,-110 150,-120 160,110 -140,120" fill="${C.vinho}" ${L}/>
+    <polygon points="-150,-110 -120,-130 175,-140 150,-120" fill="${C.papel}" ${L4}/>
+    <polygon points="150,-120 175,-140 185,90 160,110" fill="${C.papel}" ${L4}/>
+    <circle cx="0" cy="0" r="45" fill="none" stroke="${C.ouro}" stroke-width="8"/>
+    <path d="M-150 -110 l40 0 l-40 40Z M150 -120 l-40 1 l42 40Z M-140 120 l40 -1 l-42 -40Z M160 110 l-40 1 l38 -42Z" fill="${C.ouro}" ${L4}/>
+  </g>`;
+}
+
+// ---------- cenas: cada uma devolve [svg, zoom, cx, cy, giro]
+function cena(i, lt, tq) {
+  if (i === 0) return [cientista(tq), 1.35 - .1 * ease(lt / 1.4), 990, 470, 0];
+  if (i === 1) return [carta(lt), 1.15 + .05 * lt, 820 + 160 * ease(lt / 2), 520, -1];
+  if (i === 2) {
+    const nome = back((lt - .55) / .35);
+    return [raios(lt, C.verm, C.vinho) + rodolfo() +
+      `<g transform="translate(960 960) scale(${nome}) rotate(-3)"><polygon points="-330,-70 330,-80 345,60 -320,70" fill="${C.papel}" ${L}/>
+       <text x="0" y="30" text-anchor="middle" font-family="Anton" font-size="96" fill="${C.tinta}">RODOLFO II</text></g>`,
+      1.9 - .85 * ease(lt / .5), 960, 470 + 60 * ease(lt / .5), 0];
+  }
+  if (i === 3) {
+    const k = ease(lt / .55);
+    const sx = 300 + 560 * k;
+    return [`<rect width="1920" height="1080" fill="${C.verde}"/>` + livro(1450, 560, 1.4, 4) +
+      sombra(`${sx - 120},700 ${sx + 160},690 ${sx + 190},760 ${sx - 100},780`, .3) +
+      `<path d="M${sx - 140} 640 Q${sx} 380 ${sx + 140} 640 Z" fill="${C.marrom}" ${L}/>
+       <path d="M${sx - 28} 522 L${sx + 28} 522" ${L}/><path d="M${sx} 522 l-20 -40 M${sx} 522 l22 -38" ${L4}/><circle cx="${sx}" cy="580" r="36" fill="${C.ouro}" ${L4}/>
+       <polygon points="${sx - 520},560 ${sx - 150},540 ${sx - 140},640 ${sx - 520},660" fill="${C.tinta}" ${L}/>
+       <circle cx="${sx - 150}" cy="590" r="55" fill="${C.papel}" ${L4}/>
+       <polygon points="${sx - 140},550 ${sx - 60},560 ${sx - 70},640 ${sx - 140},630" fill="${C.pele}" ${L}/>`,
+      1.1, 960, 560, 0];
+  }
+  if (i === 4) {
+    let s = `<rect width="1920" height="1080" fill="${C.vinho}"/>`;
+    for (let k = 0; k < 46; k++) {
+      const t0 = rnd(k) * 1.3, dt = lt - t0; if (dt < 0) continue;
+      const x = 120 + rnd(k + 100) * 1680, yf = 900 + rnd(k + 200) * 140;
+      const y = Math.min(yf, -80 + 1500 * dt * dt + 300 * dt);
+      s += moeda(x, y, 34 + rnd(k + 300) * 18, y < yf ? dt * 9 + k : 0);
+    }
+    const n = Math.round(600 * ease(lt / .55));
+    const pop = 1 + .25 * (1 - ease((lt - .55) / .2)) * (lt > .55 ? 1 : 0);
+    s += `<g transform="translate(960 420) scale(${pop})"><text x="0" y="0" text-anchor="middle" font-family="Anton" font-size="330" fill="${C.ouro}" stroke="${C.tinta}" stroke-width="12" paint-order="stroke">${n}</text></g>`;
+    const t2 = back((lt - .6) / .35);
+    s += `<g transform="translate(960 560) scale(${t2}) rotate(-2)"><polygon points="-420,-60 420,-70 430,60 -410,70" fill="${C.papel}" ${L}/>
+          <text x="0" y="30" text-anchor="middle" font-family="Anton" font-size="84" fill="${C.verm}">DUCADOS DE OURO</text></g>`;
+    return [s, 1.0 + .04 * lt, 960, 540, 0];
+  }
+  if (i === 5) {
+    const bob = Math.sin(lt * 6) * 12;
+    return [raios(lt, C.ouro, "#F0C45A") + `<circle cx="960" cy="560" r="420" fill="url(#brilho)"/>` +
+      `<ellipse cx="960" cy="760" rx="380" ry="90" fill="${C.verm}" ${L}/>` + livro(960, 600 + bob, 1.9, -3),
+      1.15 - .1 * ease(lt / .9), 960, 580, 0];
+  }
+  const sh = lt < .35 ? Math.sin(lt * 90) * 14 * (1 - lt / .35) : 0;
+  const ol = 1 + .9 * ease(lt / .3);
+  return [raios(lt, C.verm, C.vinho) + rodolfo(ol, lt > .15 ? "ouro" : "tinta"),
+    2.6 - .5 * ease(lt / 1.2), 960 + sh, 440, 0,
+    `<g transform="translate(1480 300) rotate(-8) scale(${back((lt - .2) / .3)})"><polygon points="-330,-95 330,-110 345,70 -320,85" fill="${C.papel}" ${L}/><text x="0" y="25" text-anchor="middle" font-family="Anton" font-size="110" fill="${C.verm}">UMA FORTUNA!</text></g>`];
+}
+
+// ---------- legenda (2 a 4 palavras)
+const GR = []; { let g = []; W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+  if (g.length >= 3 || /[,.!?]$/.test(w.w) || !nx) { GR.push(g); g = []; } }); }
+function legenda(t) {
+  const g = GR.find((g, i) => t >= g[0].t && t < (GR[i + 1] ? GR[i + 1][0].t : g[g.length - 1].f + .4));
+  if (!g) return "";
+  return g.map(w => `<span class="${t >= w.t ? (t < w.f + .05 || w === g.filter(x => x.t <= t).slice(-1)[0] ? "on" : "") : ""}">${w.w.replace(/[,.]$/, "")}</span>`).join(" ");
+}
+
+window.render = function (t) {
+  const tq = Math.floor(t * 12) / 12;            // animação a 12 quadros por segundo (cara de desenho à mão)
+  document.getElementById("turb").setAttribute("seed", 1 + (Math.floor(t * 12) % 4));
+  let i = CORTES.findIndex((c, k) => t >= c && t < CORTES[k + 1]); if (i < 0) i = CORTES.length - 2;
+  const lt = tq - CORTES[i];
+  const [svg, z, cx, cy, g, hud] = cena(i, lt, tq);
+  document.getElementById("hud").innerHTML = hud || "";
+  document.getElementById("mundo").innerHTML = svg;
+  document.getElementById("cam").setAttribute("transform", `translate(960 540) scale(${z}) rotate(${g}) translate(${-cx} ${-cy})`);
+  document.getElementById("leg").innerHTML = legenda(t);
+};
+</script></body></html>
