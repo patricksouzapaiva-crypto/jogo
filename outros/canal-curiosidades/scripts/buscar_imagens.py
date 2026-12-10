@@ -8,7 +8,7 @@ e Library of Congress. Cada imagem baixada vai com o registro de licença e auto
 Uso: buscar_imagens.py lista.json pasta_saida [max_por_fonte]
 lista.json = {"slug": ["termo 1", "termo 2"], ...}
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 
 UA = "curiosidades-pilot/0.1 (educational video research)"
 LIC_OK = {"cc0", "pdm", "by", "by-sa", "public domain"}
@@ -57,6 +57,33 @@ def openverse(q, n):
     return out
 
 
+def commons(q, n):
+    """Wikimedia Commons: só arquivos com licença livre declarada nos metadados."""
+    s = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
+            "&gsrnamespace=6&gsrlimit=%d&gsrsearch=%s&prop=imageinfo&iiprop=url|extmetadata|size"
+            "&iiurlwidth=2000" % (n * 3, urllib.parse.quote(q)))
+    time.sleep(1)
+    out = []
+    pags = sorted(((s or {}).get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pags:
+        if len(out) >= n:
+            break
+        ii = (p.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        lic_l = lic.lower()
+        livre = ("public domain" in lic_l or lic_l.startswith("pd") or "cc0" in lic_l
+                 or lic_l.startswith("cc by"))
+        if not livre or "nc" in lic_l.split("-") or ii.get("width", 0) < 500:
+            continue
+        if not p["title"].lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff")):
+            continue
+        autor = re.sub("<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))[:120]
+        out.append({"url": ii.get("thumburl") or ii["url"], "titulo": p["title"], "autor": autor,
+                    "licenca": lic, "pagina": ii.get("descriptionurl")})
+    return out
+
+
 def loc(q, n):
     s = get("https://www.loc.gov/photos/?fo=json&c=%d&q=%s" % (n * 3, urllib.parse.quote(q)))
     out = []
@@ -72,7 +99,13 @@ def loc(q, n):
     return out
 
 
+FONTES = [commons, met, openverse, loc]
+
+
 def main():
+    global FONTES
+    if len(sys.argv) > 4:
+        FONTES = [globals()[f] for f in sys.argv[4].split(",")]
     lista = json.load(open(sys.argv[1]))
     raiz = sys.argv[2]
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 4
@@ -84,7 +117,7 @@ def main():
         vistos = {c["url"] for c in creditos.values()}
         print(slug)
         for termo in termos:
-            for fonte in (met, openverse, loc):
+            for fonte in FONTES:
                 for c in fonte(termo, n):
                     if c["url"] in vistos:
                         continue
