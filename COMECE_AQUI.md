@@ -40,6 +40,11 @@ Arquivo de entrada para uma conversa nova do Claude Code continuar a produção 
 | Capas | `ultimo-abrigo/contos-02/publicacao/gerar_capas.py`, `video/episodios/*/publicacao/gerar_capas*.py` | fontes em `video/painel/fontes/` |
 | Partes + zip de juntar | `video/painel/ferramentas/partes.py` | `python3 partes.py VIDEO.mp4 PASTA` |
 
+## Calendário (usuário, 10/12)
+- Vigia: **terças e sextas, 18h**. Dezembro: 15 Junji Ito · 18 Sorria · 25 Krampus (prontos) · **22 Analog Horror** e **29 Palhaços** (faltam fazer).
+- **Registros do Abrigo: sempre aos domingos.** O #3 está pronto (`previas/registros03_final/`, descrição em `ultimo-abrigo/registros-03/DESCRICAO.md`).
+- Contos do Abrigo também é de domingo (#2 em 13/12): combinar com o usuário como os dois dividem os domingos.
+
 ## 3. Estado em 09/12/2026
 - **Contos do Abrigo #2 "Os Que Voltaram"** (31:57): PRONTO e entregue em 5 partes, com a trilha v2 aprovada (chuva gravada
   bem baixa, cordas por baixo da voz, mais koto/shakuhachi). Pacote de publicação completo em
