@@ -491,6 +491,153 @@
      "MOKA"
     ]
    ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "missão:",
+    "pescar um bichinho"
+   ],
+   "cor": "rosa",
+   "dur": 2.0,
+   "mascote": "poses_03"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep20_donquijote",
+   "ini": 1391.5,
+   "fim": 1411.5,
+   "leg": [
+    [
+     1391.5,
+     1394.0,
+     "Não... isso funciona MESMO?"
+    ],
+    [
+     1395.5,
+     1398.0,
+     "Que loucura... ★"
+    ],
+    [
+     1398.0,
+     1400.0,
+     "[a notícia chegou até na loja vizinha]"
+    ],
+    [
+     1400.0,
+     1402.0,
+     "Uaau, que inveja",
+     "MINJU"
+    ],
+    [
+     1402.0,
+     1404.0,
+     "Agora não é a minha vez?"
+    ],
+    [
+     1404.0,
+     1406.5,
+     "[convencendo a máquina com jeitinho]"
+    ],
+    [
+     1407.5,
+     1410.5,
+     "[a mão indo sozinha pra carteira]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep20_donquijote",
+   "ini": 1446.5,
+   "fim": 1470.5,
+   "leg": [
+    [
+     1446.5,
+     1453.0,
+     "Por favor! Por favor! POR FAVOOOOOR!!!"
+    ],
+    [
+     1454.5,
+     1457.0,
+     "Dizem que mulher só chora três vezes na vida..."
+    ],
+    [
+     1457.0,
+     1459.0,
+     "Acho que já foram uns 10 mil wons",
+     "EQUIPE"
+    ],
+    [
+     1459.0,
+     1461.0,
+     "NÃOOO ㅠㅠ"
+    ],
+    [
+     1461.0,
+     1463.0,
+     "Você aí, que só sorri sem saber da minha dor"
+    ],
+    [
+     1463.0,
+     1465.5,
+     "[o som de moeda entrando com toda a naturalidade]"
+    ],
+    [
+     1468.0,
+     1470.5,
+     "E lá se vai..."
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep20_donquijote",
+   "ini": 1639.5,
+   "fim": 1663.5,
+   "leg": [
+    [
+     1639.5,
+     1642.0,
+     "Ainda sobram duas chances"
+    ],
+    [
+     1642.0,
+     1644.0,
+     "QUE ABSURDO"
+    ],
+    [
+     1644.0,
+     1648.0,
+     "[abraço de emoção]"
+    ],
+    [
+     1648.0,
+     1650.0,
+     "Só falta ganhar de mais uma pessoa"
+    ],
+    [
+     1650.0,
+     1652.0,
+     "Eu vou ganhar da Iroha de qualquer jeito"
+    ],
+    [
+     1656.0,
+     1658.0,
+     "Quantas vezes vocês ganharam?",
+     "EQUIPE"
+    ],
+    [
+     1658.0,
+     1660.0,
+     "Duas vezes!"
+    ],
+    [
+     1660.0,
+     1663.5,
+     "[será que a produção vai à falência...]"
+    ]
+   ]
   }
  ]
 }
