@@ -992,6 +992,135 @@
      "Que emoção... ♡"
     ]
    ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "férias de verão",
+    "(mais ou menos)"
+   ],
+   "cor": "ceu",
+   "dur": 2.0,
+   "mascote": "poses_02"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep28_verao",
+   "ini": 37.0,
+   "fim": 59.0,
+   "leg": [
+    [
+     37.0,
+     39.0,
+     "[a produção correndo atrás de outro lugar pra gravar]"
+    ],
+    [
+     39.0,
+     44.0,
+     "[as meninas, sem saber de nada, animadíssimas pro parque aquático]"
+    ],
+    [
+     44.5,
+     50.5,
+     "Que dia lindo~"
+    ],
+    [
+     53.0,
+     57.0,
+     "[o céu limpinho, como se nunca tivesse chovido... produção chocada]"
+    ],
+    [
+     57.0,
+     59.0,
+     "[indo contar que o parque aquático foi cancelado...]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep28_verao",
+   "ini": 1317.0,
+   "fim": 1341.0,
+   "leg": [
+    [
+     1317.0,
+     1321.0,
+     "P: o que você almoçou?  R: \"Você... já era...\""
+    ],
+    [
+     1321.0,
+     1323.0,
+     "PASSOU"
+    ],
+    [
+     1323.0,
+     1327.0,
+     "P: programa favorito?  R: \"Meu bumbum tá coçando...\""
+    ],
+    [
+     1327.0,
+     1331.0,
+     "KKKKKKKKK"
+    ],
+    [
+     1331.0,
+     1333.0,
+     "[peraí, peraí KKK]"
+    ],
+    [
+     1333.0,
+     1335.0,
+     "Se rir, aí não tem graça, né?"
+    ],
+    [
+     1335.0,
+     1339.0,
+     "[reivindicando o direito de rir]"
+    ],
+    [
+     1339.0,
+     1341.0,
+     "[vive ameaçando alguém e reclamando do bumbum coçando...]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep28_verao",
+   "ini": 173.0,
+   "fim": 196.0,
+   "leg": [
+    [
+     173.0,
+     176.0,
+     "[ILLIT encontrou um secador]"
+    ],
+    [
+     176.0,
+     178.0,
+     "[atenção, vai começar]"
+    ],
+    [
+     184.0,
+     186.0,
+     "PULA!"
+    ],
+    [
+     186.0,
+     188.0,
+     "☆★ SHOW NO QUARTO: ABERTO ☆★"
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "até o próximo",
+    "puro conteúdo! ♡"
+   ],
+   "cor": "rosa",
+   "dur": 2.8,
+   "mascote": "poses_01"
   }
  ]
 }
