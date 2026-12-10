@@ -1,68 +1,496 @@
-{"titulo": "✨ILLIT sendo puro conteúdo por 10 minutos✨",
+{
+ "titulo": "✨ILLIT sendo puro conteúdo por 10 minutos✨",
  "trilha": "/home/user/jogo/previas/outros/videos-da-lala/trilha_chiclete_v2.mp3",
  "volume_trilha": 0.06,
  "itens": [
-  {"tipo": "abertura"},
-  {"tipo": "cartao", "linhas": ["ILLIT em Fukuoka:", "o que pode dar errado?"], "cor": "amarelo", "dur": 2.6, "mascote": "poses_01"},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 126.5, "fim": 150.5, "leg": [
-    [128.5, 132.5, "[com certeza foram enganadas, mas tão estranhamente felizes]"],
-    [134.3, 136.5, "CORRE!"],
-    [136.5, 138.5, "[e levem a câmera junto]"],
-    [140.5, 144.3, "[pegas depois de 5 segundos de fuga]"],
-    [144.5, 148.3, "Eu juro que não sabia de nada"],
-    [148.5, 150.5, "[quem liga? se tá divertido, tá ótimo]"]]},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 226.5, "fim": 248.5, "leg": [
-    [226.5, 228.5, "[envelope suspeitamente gordinho]"],
-    [228.5, 230.5, "Ooh~"],
-    [230.5, 232.5, "Uaaau, que absurdo!"],
-    [232.5, 235.0, "200 MIL IENES???"],
-    [235.0, 238.0, "200 mil ienes = uma bolada!"],
-    [243.5, 247.0, "DINHEIRO!"]]},
-
-  {"tipo": "cartao", "linhas": ["enquanto isso,", "no porto..."], "cor": "ceu", "dur": 2.0},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 517.5, "fim": 535.0, "leg": [
-    [517.5, 520.3, "Que legal ter pato no mar, né?"],
-    [520.3, 523.5, "[não era pato... era um biguá]"],
-    [527.8, 530.0, "Gente, emergência!"],
-    [530.0, 531.8, "Que foi?"],
-    [531.8, 535.0, "A balsa que a gente ia pegar... QUEBROU"]]},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 766.5, "fim": 790.5, "leg": [
-    [766.5, 769.5, "Sim, mas não pega... a Roha tá se esforçando?"],
-    [772.5, 775.0, "[tchau tchau]"],
-    [776.0, 780.5, "Claro que não ia sair fácil assim"],
-    [781.0, 784.5, "Quase deu! Mas a garra é fraquinha demais"],
-    [785.0, 788.0, "[as unnies torcendo pela caçula]"],
-    [788.0, 790.5, "Acho que vou ter que desistir..."]]},
-
-  {"tipo": "cartao", "linhas": ["a caçadora", "de moscas"], "cor": "menta", "dur": 2.0, "mascote": "poses_04"},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 981.5, "fim": 1004.5, "leg": [
-    [981.5, 984.3, "One shot..."],
-    [984.3, 986.3, "ONE KILL"],
-    [986.3, 988.0, "[precisão: 100%]"],
-    [988.0, 990.3, "Que estilo...!"],
-    [991.8, 998.0, "[a Yunah empalhou a mosca no caderno]"],
-    [999.8, 1002.0, "Você foi incrível, hein"],
-    [1002.0, 1004.5, "[minha unnie é demais]"]]},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 1211.5, "fim": 1235.0, "leg": [
-    [1211.5, 1214.5, "[a Roha mandando ver nas poses]"],
-    [1218.0, 1222.0, "Discrição, minha filha! Discrição~"],
-    [1222.0, 1224.0, "Moça, dá licença da foto?"],
-    [1224.0, 1226.0, "[desculpa, já tô saindo]"],
-    [1228.0, 1230.0, "Roha, tira uma foto minha!"],
-    [1230.0, 1232.0, "Ai! Isso aqui é... uma lixeira"],
-    [1232.0, 1235.0, "Era uma LIXEIRA?"]]},
-
-  {"tipo": "clip", "ep": "odigassyu_ep1_fukuoka", "ini": 1496.5, "fim": 1513.0, "leg": [
-    [1496.5, 1499.0, "[tatuzinho encontrado]"],
-    [1499.0, 1501.0, "Ele é muito fofo"],
-    [1501.0, 1503.0, "Ele não é muito fofo?"],
-    [1503.0, 1506.0, "Ele disse que é hora de dormir"],
-    [1506.0, 1509.0, "NÃO CHEGA PERTO DE MIM!"],
-    [1509.0, 1513.0, "Unnie, olha, é muito fofo!"]]}
- ]}
+  {
+   "tipo": "abertura"
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "ILLIT em Fukuoka:",
+    "o que pode dar errado?"
+   ],
+   "cor": "amarelo",
+   "dur": 2.6,
+   "mascote": "poses_01"
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 126.5,
+   "fim": 150.5,
+   "leg": [
+    [
+     128.5,
+     132.5,
+     "[com certeza foram enganadas, mas tão estranhamente felizes]"
+    ],
+    [
+     134.3,
+     136.5,
+     "CORRE!"
+    ],
+    [
+     136.5,
+     138.5,
+     "[e levem a câmera junto]"
+    ],
+    [
+     140.5,
+     144.3,
+     "[pegas depois de 5 segundos de fuga]"
+    ],
+    [
+     144.5,
+     148.3,
+     "Eu juro que não sabia de nada"
+    ],
+    [
+     148.5,
+     150.5,
+     "[quem liga? se tá divertido, tá ótimo]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 226.5,
+   "fim": 248.5,
+   "leg": [
+    [
+     226.5,
+     228.5,
+     "[envelope suspeitamente gordinho]"
+    ],
+    [
+     228.5,
+     230.5,
+     "Ooh~"
+    ],
+    [
+     230.5,
+     232.5,
+     "Uaaau, que absurdo!"
+    ],
+    [
+     232.5,
+     235.0,
+     "200 MIL IENES???"
+    ],
+    [
+     235.0,
+     238.0,
+     "200 mil ienes = uma bolada!"
+    ],
+    [
+     243.5,
+     247.0,
+     "DINHEIRO!"
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "enquanto isso,",
+    "no porto..."
+   ],
+   "cor": "ceu",
+   "dur": 2.0
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 517.5,
+   "fim": 535.0,
+   "leg": [
+    [
+     517.5,
+     520.3,
+     "Que legal ter pato no mar, né?"
+    ],
+    [
+     520.3,
+     523.5,
+     "[não era pato... era um biguá]"
+    ],
+    [
+     527.8,
+     530.0,
+     "Gente, emergência!"
+    ],
+    [
+     530.0,
+     531.8,
+     "Que foi?"
+    ],
+    [
+     531.8,
+     535.0,
+     "A balsa que a gente ia pegar... QUEBROU"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 766.5,
+   "fim": 790.5,
+   "leg": [
+    [
+     766.5,
+     769.5,
+     "Sim, mas não pega... a Roha tá se esforçando?"
+    ],
+    [
+     772.5,
+     775.0,
+     "[tchau tchau]"
+    ],
+    [
+     776.0,
+     780.5,
+     "Claro que não ia sair fácil assim"
+    ],
+    [
+     781.0,
+     784.5,
+     "Quase deu! Mas a garra é fraquinha demais"
+    ],
+    [
+     785.0,
+     788.0,
+     "[as unnies torcendo pela caçula]"
+    ],
+    [
+     788.0,
+     790.5,
+     "Acho que vou ter que desistir..."
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "a caçadora",
+    "de moscas"
+   ],
+   "cor": "menta",
+   "dur": 2.0,
+   "mascote": "poses_04"
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 981.5,
+   "fim": 1004.5,
+   "leg": [
+    [
+     981.5,
+     984.3,
+     "One shot..."
+    ],
+    [
+     984.3,
+     986.3,
+     "ONE KILL"
+    ],
+    [
+     986.3,
+     988.0,
+     "[precisão: 100%]"
+    ],
+    [
+     988.0,
+     990.3,
+     "Que estilo...!"
+    ],
+    [
+     991.8,
+     998.0,
+     "[a Yunah empalhou a mosca no caderno]"
+    ],
+    [
+     999.8,
+     1002.0,
+     "Você foi incrível, hein"
+    ],
+    [
+     1002.0,
+     1004.5,
+     "[minha unnie é demais]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 1211.5,
+   "fim": 1235.0,
+   "leg": [
+    [
+     1211.5,
+     1214.5,
+     "[a Roha mandando ver nas poses]"
+    ],
+    [
+     1218.0,
+     1222.0,
+     "Discrição, minha filha! Discrição~"
+    ],
+    [
+     1222.0,
+     1224.0,
+     "Moça, dá licença da foto?"
+    ],
+    [
+     1224.0,
+     1226.0,
+     "[desculpa, já tô saindo]"
+    ],
+    [
+     1228.0,
+     1230.0,
+     "Roha, tira uma foto minha!"
+    ],
+    [
+     1230.0,
+     1232.0,
+     "Ai! Isso aqui é... uma lixeira"
+    ],
+    [
+     1232.0,
+     1235.0,
+     "Era uma LIXEIRA?"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "odigassyu_ep1_fukuoka",
+   "ini": 1496.5,
+   "fim": 1513.0,
+   "leg": [
+    [
+     1496.5,
+     1499.0,
+     "[tatuzinho encontrado]"
+    ],
+    [
+     1499.0,
+     1501.0,
+     "Ele é muito fofo"
+    ],
+    [
+     1501.0,
+     1503.0,
+     "Ele não é muito fofo?"
+    ],
+    [
+     1503.0,
+     1506.0,
+     "Ele disse que é hora de dormir"
+    ],
+    [
+     1506.0,
+     1509.0,
+     "NÃO CHEGA PERTO DE MIM!"
+    ],
+    [
+     1509.0,
+     1513.0,
+     "Unnie, olha, é muito fofo!"
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "barriga cheia,",
+    "humor lá em cima..."
+   ],
+   "cor": "pessego",
+   "dur": 2.0,
+   "mascote": "poses_02"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep19_fukuoka9h",
+   "ini": 1538.5,
+   "fim": 1562.0,
+   "leg": [
+    [
+     1538.5,
+     1541.0,
+     "Tava muito gostoso!",
+     "MINJU"
+    ],
+    [
+     1541.0,
+     1543.5,
+     "[barriga cheia, humor lá em cima]"
+    ],
+    [
+     1544.5,
+     1547.0,
+     "Bora pra Don Quijote?",
+     "MINJU"
+    ],
+    [
+     1547.0,
+     1550.5,
+     "[separação em três etapas]"
+    ],
+    [
+     1552.5,
+     1555.0,
+     "[coração batendo forte]"
+    ],
+    [
+     1555.0,
+     1557.0,
+     "Uau, nunca vi um inseto desse tamanho",
+     "IROHA"
+    ],
+    [
+     1557.0,
+     1562.0,
+     "[sem conseguir fugir da recepção eletrizante do inseto]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep19_fukuoka9h",
+   "ini": 1193.0,
+   "fim": 1216.0,
+   "leg": [
+    [
+     1195.5,
+     1198.0,
+     "Acho que ficou bom",
+     "WONHEE"
+    ],
+    [
+     1198.0,
+     1202.0,
+     "O que é isso KKKKK"
+    ],
+    [
+     1202.0,
+     1214.0,
+     "Parece alguém com medo do lámen"
+    ],
+    [
+     1214.0,
+     1216.0,
+     "[chega de foto, bora comer]"
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep19_fukuoka9h",
+   "ini": 1822.0,
+   "fim": 1840.0,
+   "leg": [
+    [
+     1822.0,
+     1824.0,
+     "[pedindo o sorvete da casa]"
+    ],
+    [
+     1828.0,
+     1830.0,
+     "Alguém quer dividir comigo?",
+     "MOKA"
+    ],
+    [
+     1830.0,
+     1832.0,
+     "Eu só vou comer uma mordida",
+     "YUNAH"
+    ],
+    [
+     1832.0,
+     1834.0,
+     "Não, peraí... só mais um pouquinho"
+    ],
+    [
+     1834.0,
+     1836.0,
+     "1,5 MORDIDA"
+    ],
+    [
+     1836.0,
+     1840.0,
+     "[a Minju passa: tá de barriga cheia]"
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "linhas": [
+    "o GPS mandou ir",
+    "por aqui..."
+   ],
+   "cor": "lilas",
+   "dur": 2.0,
+   "mascote": "poses_05"
+  },
+  {
+   "tipo": "clip",
+   "ep": "super_ep19_fukuoka9h",
+   "ini": 1777.0,
+   "fim": 1801.0,
+   "leg": [
+    [
+     1777.0,
+     1779.0,
+     "É aqui mesmo?"
+    ],
+    [
+     1779.5,
+     1783.0,
+     "Será que pode entrar...?"
+    ],
+    [
+     1785.0,
+     1787.0,
+     "Não é proibido, mas..."
+    ],
+    [
+     1787.0,
+     1791.0,
+     "[a câmera abaixa sozinha de vergonha]"
+    ],
+    [
+     1791.0,
+     1793.0,
+     "(ILLIT em fuga)"
+    ],
+    [
+     1793.0,
+     1795.0,
+     "O mapa mandou ir por aqui!",
+     "MOKA"
+    ],
+    [
+     1795.0,
+     1797.0,
+     "Por que o mapa manda a gente pra cá?",
+     "IROHA"
+    ],
+    [
+     1797.0,
+     1801.0,
+     "Eu vou ficar doida",
+     "MOKA"
+    ]
+   ]
+  }
+ ]
+}
