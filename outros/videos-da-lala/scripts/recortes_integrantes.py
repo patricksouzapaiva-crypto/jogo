@@ -1,6 +1,6 @@
 """Recortes animados das integrantes para os cartões da abertura do grupo.
 
-1) recortar:  python3 recortes_integrantes.py recortar ep@t [ep@t ...]
+1) recortar:  python3 recortes_integrantes.py recortar ep@t[@x] [...]   (x 0..1 escolhe a pessoa pela posição)
    Tira 0,66 s do episódio a partir de t, a 12 quadros/s (cara de stop-motion, como
    adesivo animado), recorta a pessoa principal de cada quadro (segue a mesma pessoa
    pela caixa) e salva em grupo/candidatos/<ep>@<t>/NN.png. Gera grupo/candidatos.jpg numerado.
@@ -20,6 +20,7 @@ BASE = "/tmp/claude-0/outros/videos-da-lala"
 GRUPO = f"{BASE}/grupo"
 CAND = f"{GRUPO}/candidatos"
 FPS_REC, DUR = 12, 0.66
+CORTE_LEGENDA = 0.79   # abaixo disso ficam as legendas do programa: o recorte para ali
 
 
 def quadros(ep, t, n, fps):
@@ -35,7 +36,8 @@ def sobrepoe(a, b):
     return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter + 1e-9)
 
 
-def recortar(ep, t, todos=False):
+def recortar(ep, t, todos=False, x=None):
+    """x (0..1): no 1º quadro, pega a pessoa cujo centro está mais perto dessa posição."""
     pasta = f"{CAND}/{ep}@{t}"
     os.makedirs(pasta, exist_ok=True)
     caixa = None
@@ -48,7 +50,13 @@ def recortar(ep, t, todos=False):
         else:
             if caixa is not None:
                 ps.sort(key=lambda p: -sobrepoe(p[1], caixa))
+            elif x is not None:
+                ps = [p for p in ps if p[0].mean() > 0.03] or ps
+                ps.sort(key=lambda p: abs((p[1][0] + p[1][2]) / 2 / im.width - x))
             m, caixa = ps[0][0], ps[0][1]
+        m = m.copy(); m[int(im.height * CORTE_LEGENDA):] = 0   # some com a legenda queimada
+        if m.sum() < 500:
+            continue
         R.recorte(im, m).save(f"{pasta}/{i:02d}.png")
     print("ok", pasta, len(glob.glob(f"{pasta}/*.png")), flush=True)
 
@@ -79,8 +87,8 @@ if __name__ == "__main__":
     modo = sys.argv[1]
     if modo == "recortar":
         for a in sys.argv[2:]:
-            ep, t = a.split("@")
-            recortar(ep, float(t))
+            partes = a.split("@")   # ep@t  ou  ep@t@x
+            recortar(partes[0], float(partes[1]), x=float(partes[2]) if len(partes) > 2 else None)
         folha()
     elif modo == "folha":
         folha()
