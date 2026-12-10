@@ -1,0 +1,20 @@
+{
+ "wilfrid_voynich": ["Wilfrid Voynich", "Wilfrid Michael Voynich portrait"],
+ "rodolfo_ii": ["Rudolf II Holy Roman Emperor portrait", "Emperor Rudolf II"],
+ "edward_kelley": ["Edward Kelley alchemist", "Edward Kelly engraving"],
+ "john_dee": ["John Dee portrait"],
+ "william_friedman": ["William F. Friedman cryptologist", "William Friedman"],
+ "alquimia": ["alchemist laboratory engraving", "alchemy illustration", "alchemist painting"],
+ "ducado": ["gold ducat coin", "Venetian ducat"],
+ "praga": ["Prague castle engraving", "Prague 17th century view"],
+ "roma_mapa": ["map of Italy antique", "Rome engraving 18th century"],
+ "cabral": ["Pedro Alvares Cabral", "discovery of Brazil 1500 painting"],
+ "beinecke": ["Beinecke Rare Book Library", "Beinecke Library interior"],
+ "maquina_cifra": ["cipher machine", "Enigma machine", "Hagelin cipher machine"],
+ "herbario": ["medieval herbal manuscript", "herbarium botanical illustration 15th century"],
+ "zodiaco": ["medieval zodiac manuscript", "astrological chart manuscript"],
+ "jornal_antigo": ["newspaper 1912 front page", "old newspaper headline"],
+ "lupa_detetive": ["magnifying glass antique", "old typewriter"],
+ "laboratorio": ["radiocarbon dating laboratory", "laboratory scientist microscope 1950s"],
+ "biblioteca_antiga": ["old library books shelves", "medieval scriptorium"]
+}
