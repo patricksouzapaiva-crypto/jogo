@@ -447,7 +447,7 @@ def render(k, nparts, baixa=False):
     arq = V / f"_v19_parte{k}{'_baixa' if baixa else ''}.mp4"
     esc = ["-vf", "scale=960:540"] if baixa else []
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *esc,
-                          "-c:v", "libx264", "-preset", "veryfast" if baixa else "medium", "-crf", "26" if baixa else "19", "-pix_fmt", "yuv420p", str(arq)],
+                          "-c:v", "libx264", "-preset", "veryfast" if baixa else "medium", "-crf", "26" if baixa else "23", "-pix_fmt", "yuv420p", str(arq)],
                          stdin=subprocess.PIPE)
     for f in range(i0, i1):
         p.stdin.write((quadro(f / FPS, f) * 255).astype(np.uint8).tobytes())
