@@ -287,14 +287,14 @@ def P4(tl, d):
 # ───────────────────────────── P5 o porão ─────────────────────────────
 def P5(tl, d):
     n12, t = tempo12(tl)
-    fundo = noite("P5_fundo", sat=0.4, escuro=0.62)
+    fundo = noite("P5_fundo", sat=0.4, escuro=0.88)
     img0 = camera(fundo, tl, d, 1.0, 1.04, (0.5, 0.5), P.boil(n12, 9, 0.6))
     b = boneco("P5_homem"); cao = boneco("P5_cachorro")
     lam = obj("P5_lampiao")[0]
     # caminho: desce a escada (diagonal) e depois anda no chão
     ax, ay, bx, by = 330, 238, 1290, 790                       # degrau de cima → pé da escada (tela)
     esc = 0.30
-    s = min(1.0, t / max(1.0, d * 0.75))
+    s = min(1.0, 0.32 + 0.68 * t / max(1.0, d * 0.75))
     if s < 1.0: x = ax + (bx - ax) * s; y = ay + (by - ay) * s
     else: x = bx + 80 * (t - d * 0.75); y = by
     fase = (x - ax) / (1050 * esc * 0.8)
@@ -310,9 +310,9 @@ def P5(tl, d):
     xc = ax + (x - ax) * 0.82 - 120; s2 = min(1.0, max(0, (xc - ax) / (bx - ax))); yc = ay + (by - ay) * s2
     if xc > bx: yc = by
     pc, sc = BN.trote((xc - ax) / 260)
-    cao.desenhar(A, pc, xc, yc - 4 * sc, 0.16)
+    cao.desenhar(A, pc, xc, yc - 4 * sc, 0.20)
     L = chama(t, 17)
-    luz = 0.22 + 1.25 * poca(fx, fy, 420, 380) * L
+    luz = 0.42 + 1.7 * poca(fx, fy, 640, 560) * L
     img = img0 * luz[..., None]
     # a sombra grande na parede: a silhueta projetada a partir da chama
     k = 1.9; M = np.float32([[k, 0, fx - k * fx], [0, k, fy - k * fy]])
