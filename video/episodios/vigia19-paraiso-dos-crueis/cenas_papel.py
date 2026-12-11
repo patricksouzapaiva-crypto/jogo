@@ -94,7 +94,7 @@ def camera(fundo, tl, d, z0=1.0, z1=1.05, px=(0.5, 0.5), jit=None):
     return cv2.resize(fundo[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
 
 
-def tingir(img, A, luz_xy, L, cor_luz=(1.0, 0.62, 0.30), base=(0.030, 0.034, 0.045), rim=1.0, sombra=(12, 9, 5, 0.55), longe=False):
+def tingir(img, A, luz_xy, L, cor_luz=(1.0, 0.62, 0.30), base=(0.016, 0.018, 0.024), rim=1.0, sombra=(12, 9, 5, 0.55), longe=False):
     """pinta o alfa A (bonecos) no quadro: sombra projetada, cartão escuro e a linha de luz do lado da chama"""
     if A.max() < 0.01: return img
     ys, xs = np.nonzero(A[::8, ::8] > 0.3)
@@ -113,7 +113,7 @@ def tingir(img, A, luz_xy, L, cor_luz=(1.0, 0.62, 0.30), base=(0.030, 0.034, 0.0
     r = np.clip(Af - sh, 0, 1); r = cv2.GaussianBlur(r, (0, 0), 1.4) * A
     r *= np.clip(cv2.GaussianBlur(A, (0, 0), 5) * 1.5, 0, 1)                                             # peça fina não acende
     cor = np.array(base, np.float32)[None, None, :] + r[..., None] * np.array(cor_luz, np.float32) * 0.75 * rim * min(1.3, L)
-    if longe: cor = cor + np.array([0.05, 0.055, 0.065], np.float32)
+    if longe: cor = cor + np.array([0.022, 0.025, 0.03], np.float32)
     return img * (1 - A[..., None]) + cor * A[..., None]
 
 
@@ -147,7 +147,7 @@ def P1(tl, d):
     L = chama(t)
     lx, ly = 0.461 * W, 0.31 * H
     img = camera(fundo, tl, d, 1.0, 1.04, (0.5, 0.5), P.boil(n12, 9, 0.8))
-    img = img * (0.62 + 0.9 * _poca("e01b", lx, ly, 560, 680) * L)[..., None]
+    img = img * (0.95 + 1.1 * _poca("e01b", lx, ly, 640, 760) * L)[..., None]
     b = boneco("P1_carregador"); cx_al, cx_rgb = obj("P1_caixao", cor=True)
     vel = 120.0; x0 = -120 + vel * t                         # quem vai na frente (de trás para frente: x0, x0-340…)
     perto, longe = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
@@ -155,7 +155,7 @@ def P1(tl, d):
     for k, (dx, esc, camada) in enumerate(((0, 0.40, "perto"), (-340, 0.40, "perto"), (-130, 0.34, "longe"), (-460, 0.34, "longe"))):
         x = x0 + dx; fase = (x / (1050 * esc)) + k * 0.23
         pose, sobe = BN.passo(b, fase, amp=0.30, joelho=0.55, bracos=False)
-        pose["braco_t"] = 0.04 * math.sin(2 * math.pi * fase); pose["braco_f"] = 0.04 * math.sin(2 * math.pi * fase + 1)
+        pose["braco_t"] = 0.04 * math.sin(2 * math.pi * fase); pose["braco_f"] = 0.85 + 0.04 * math.sin(2 * math.pi * fase + 1); pose["antebraco_f"] = -0.45
         pose["cabeca"] = -0.05
         y = CHAO - (6 if camada == "perto" else 22) - 10 * sobe * esc + P.boil(n12, 20 + k, 0.6)[1]
         A = perto if camada == "perto" else longe
@@ -165,7 +165,7 @@ def P1(tl, d):
     if len(maos) == 2:
         (xa, ya), (xb, yb) = maos[0], maos[1]
         ang = math.atan2(ya - yb, xa - xb)
-        esc_c = 0.31; ccx, ccy = (xa + xb) / 2, (ya + yb) / 2 - 4
+        esc_c = 0.31; ccx, ccy = (xa + xb) / 2, (ya + yb) / 2 + 14
         h_c = cx_al.shape[0]
         cam_c = np.zeros((H, W), np.float32)
         M = BN.colar(cam_c, cx_al, ccx, ccy, esc_c, ang, centro=(765, 735))
@@ -214,7 +214,7 @@ def T_suave(t, a, b):
 # ───────────────────────────── P3 a mesa do visitador ─────────────────────────────
 def P3(tl, d, entra=None):
     n12, t = tempo12(tl)
-    fundo = noite("I01", sat=0.4, escuro=0.6)
+    fundo = noite("I01", sat=0.4, escuro=0.85)
     img = camera(fundo, tl, d, 1.02, 1.06, (0.5, 0.5), P.boil(n12, 9, 0.6))
     img = cv2.GaussianBlur(img, (0, 0), 3)                   # o fundo fica longe e mole, o palco é o papel
     mesa_al = obj("P3_mesa")[0]; esc_m = 0.62; mx = 1000
@@ -222,7 +222,7 @@ def P3(tl, d, entra=None):
     vel = [(mx + (460 - 768) * esc_m, CHAO - (1000 - 158) * esc_m), (mx + (1075 - 768) * esc_m, CHAO - (1000 - 158) * esc_m)]
     L = 0.5 * (chama(t, 11) + chama(t + 0.37, 12))
     lx, ly = (vel[0][0] + vel[1][0]) / 2, vel[0][1]
-    img = img * (0.30 + 1.05 * _poca("p3", lx, ly, 640, 520) * L)[..., None]
+    img = img * (0.80 + 1.6 * _poca("p3", lx, ly, 820, 620) * L)[..., None]
     perto = np.zeros((H, W), np.float32)
     # o visitador, sentado à esquerda da mesa, escreve
     v = boneco("P3_visitador")
@@ -268,7 +268,7 @@ def P4(tl, d):
     L = 1.0 + 0.03 * math.sin(t * 2)
     perto = np.zeros((H, W), np.float32)
     bd, sd = boneco("P4_bandeirante"), boneco("P4_soldado")
-    x0 = -150 + 105 * t - (pan - 0.25) * 400
+    x0 = 560 + 70 * t - (pan - 0.25) * 400
     fila = [(bd, 0, 0.40)] + [(sd, -250 * (k + 1), 0.38 - 0.012 * k) for k in range(4)]
     for k, (b, dx, esc) in enumerate(fila):
         x = x0 + dx; fase = x / (1050 * esc) + k * 0.31
