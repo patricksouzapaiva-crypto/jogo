@@ -357,7 +357,7 @@ def P6(tl, d):
         for (cx, cy, r) in ((205, 770, 195), (948, 800, 168)): cv2.circle(a, (cx, cy), r, 0, -1)
         _CACHE[k] = a
     car = _CACHE[k]
-    passa = max(d * 0.55, 5.0); t0 = 0.6
+    passa = max(d * 0.85, 6.0); t0 = 0.3
     u = (t - t0) / passa; x = -900 + u * (W + 2200)            # a ponta da frente (focinho do cavalo da frente)
     esc_c = 0.42; cav_e = 0.34
     branco = np.zeros((H, W), np.float32); preto = np.zeros((H, W), np.float32)
