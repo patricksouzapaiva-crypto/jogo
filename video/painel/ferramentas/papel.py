@@ -123,3 +123,94 @@ def sobre(base, cam, sombra=None):
 def boil(t_anim, seed, amp=0.6):
     """o tremor de mesa de animação: muda só a cada quadro de 12 qps"""
     r = np.random.default_rng(seed * 100003 + int(t_anim)); return r.uniform(-amp, amp, 2)
+
+
+# ───────────── variante TERROR (11/12): "não quero perder o ar de terror… usar só o estilo, adaptar" ─────────────
+# Em vez da colagem alegre (borda branca, letras coloridas): teatro de sombras de papel. Figuras quase pretas recortadas
+# em cartão escuro, só uma linha de luz quente do lado do lampião; borda RASGADA (fibra clara de 1 px onde o papel
+# rasgou, não contorno branco); cenário em papel velho manchado, frio e escuro; luz que treme e projeta a sombra das
+# figuras na parede; poeira e risco de película; ritmo de quadros irregular (às vezes segura um quadro a mais).
+
+def borda_rasgada(alpha, seed, largura=3):
+    """contorno de papel rasgado: alfa recortado com dente irregular fino + a franja de fibra (máscara da franja)"""
+    a = cv2.GaussianBlur((alpha > 127).astype(np.float32), (0, 0), 2.2)
+    faixa = ((a > 0.04) & (a < 0.96)).astype(np.float32)               # o dente só existe na beirada, nunca no meio
+    n = (_ruido(*alpha.shape, 6, seed) * 0.16 + _ruido(*alpha.shape, 3, seed + 1) * 0.08) * faixa
+    corte = ((a + n) > 0.5).astype(np.float32)
+    corte = cv2.morphologyEx(corte, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    k = np.ones((2 * largura + 1, 2 * largura + 1), np.uint8)
+    franja = np.clip(corte - cv2.erode(corte, k), 0, 1) * (_ruido(*alpha.shape, 4, seed + 2) > 0.1)
+    return cv2.GaussianBlur(corte, (0, 0), 0.5), cv2.GaussianBlur(franja.astype(np.float32), (0, 0), 0.6)
+
+
+def tapar_furos(al, area_max=0.004):
+    """um recorte de cartão não tem fiapos por dentro: fecha frestas finas e furos pequenos (sobram os vãos grandes)"""
+    m = cv2.morphologyEx((al > 127).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    cont, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    lim = area_max * m.size
+    for i, c in enumerate(cont):
+        if hier is not None and hier[0][i][3] >= 0 and cv2.contourArea(c) < lim: cv2.drawContours(m, [c], -1, 1, -1)
+    return (m * 255).astype(np.uint8)
+
+
+def peca_sombra(rgba, seed=0, luz_dir=(-1.0, -0.6), cor_luz=(1.0, 0.62, 0.30), escuro=0.035, detalhe=0.07, frio=(0.70, 0.78, 1.0)):
+    """figura → recorte de cartão escuro (quase silhueta): guarda um fio do desenho, uma linha de luz quente no lado
+    virado para a luz (luz_dir = direção de onde a luz vem, em x,y) e a franja do rasgo"""
+    rgb, al = rgba[..., :3], rgba[..., 3]
+    pad = 12; rgb = cv2.copyMakeBorder(rgb, pad, pad, pad, pad, cv2.BORDER_REPLICATE); al = cv2.copyMakeBorder(al, pad, pad, pad, pad, cv2.BORDER_CONSTANT, 0)
+    al = tapar_furos(al)
+    corte, franja = borda_rasgada(al, seed)
+    h, w = al.shape; tx = textura(h, w, seed + 7)
+    lum = cv2.cvtColor(impresso(rgb, 10, 0.7).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+    base = (escuro + detalhe * lum)[..., None] * np.array(frio, np.float32)
+    # linha de luz: o alfa deslocado contra a luz; o que sobra na borda do lado da luz acende
+    dx, dy = luz_dir; dsl = np.float32([[1, 0, -dx * 6], [0, 1, -dy * 6]])
+    sombra_int = cv2.warpAffine(corte, dsl, (w, h))
+    rim = np.clip(corte - sombra_int, 0, 1); rim = cv2.GaussianBlur(rim, (0, 0), 1.6) * corte
+    out = base + rim[..., None] * np.array(cor_luz, np.float32) * (0.35 + 0.65 * lum[..., None])
+    out = out * tx[..., None] + franja[..., None] * 0.025         # fibra clara onde o papel rasgou
+    return np.dstack([np.clip(out, 0, 1), corte]).astype(np.float32)
+
+
+def fundo_velho(rgb, seed=0, frio=(0.62, 0.72, 0.92), sat=0.35, escuro=0.62, vinheta=0.85):
+    """cenário em papel velho: cor quase apagada e fria (o quente do lampião sobrevive), manchas de umidade (foxing),
+    vinheta pesada"""
+    h, w = rgb.shape[:2]; c = impresso(rgb, 14, 0.6) / 255
+    g = c.mean(2, keepdims=True); quente = np.clip((c[..., :1] - c[..., 2:3]) * 3, 0, 1)   # onde o lampião pinta
+    s = sat + 0.55 * quente
+    c = g * (1 - s) + c * s
+    c = c * (np.array(frio, np.float32) * (1 - quente) + quente) * escuro
+    c *= textura(h, w, seed)[..., None]
+    r = np.random.default_rng(seed); mancha = np.zeros((h, w), np.float32)
+    for _ in range(26):                                                # manchas de umidade, mais nas beiradas
+        x, y = r.uniform(0, w), r.uniform(0, h); rr = r.uniform(8, 60)
+        if abs(x - w / 2) < w * 0.25 and r.random() < 0.7: continue
+        cv2.circle(mancha, (int(x), int(y)), int(rr), float(r.uniform(0.3, 1)), -1)
+    mancha = cv2.GaussianBlur(mancha, (0, 0), 14) * (0.6 + 0.4 * _ruido(h, w, 20, seed + 4))
+    c = c * (1 - 0.35 * mancha[..., None]) + np.array([0.20, 0.15, 0.08], np.float32) * 0.25 * mancha[..., None]
+    yy, xx = np.mgrid[0:h, 0:w]; d = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    return np.clip(c * (1 - vinheta * np.clip(d - 0.35, 0, 1) ** 1.3)[..., None], 0, 1).astype(np.float32)
+
+
+def fumaça(w, h, seed, cor=(0.10, 0.11, 0.13), opac=0.55):
+    """neblina escura de papel de seda (cinza-chumbo, não branca): faixa rasgada em cima"""
+    f = folha_neblina(w, h, seed, cor=cor, opac=opac)
+    f[..., 3] = cv2.GaussianBlur(f[..., 3], (0, 0), 30) * np.linspace(0.3, 1, h, dtype=np.float32)[:, None]   # sem "serra"
+    return f
+
+
+def pelicula(h, w, n, seed=0):
+    """poeira e risco de película de um quadro (somar/multiplicar): retorna (claro, escuro) em 0–1"""
+    r = np.random.default_rng(seed * 7919 + n); cl = np.zeros((h, w), np.float32); es = np.zeros((h, w), np.float32)
+    for _ in range(int(r.integers(2, 9))):
+        cv2.circle(es if r.random() < 0.6 else cl, (int(r.uniform(0, w)), int(r.uniform(0, h))), int(r.uniform(1, 4)), float(r.uniform(0.3, 0.9)), -1)
+    if r.random() < 0.18:                                               # risco vertical que dura um quadro
+        x = int(r.uniform(0, w)); cv2.line(cl, (x, 0), (x + int(r.uniform(-20, 20)), h), 0.35, 1, cv2.LINE_AA)
+    return cv2.GaussianBlur(cl, (0, 0), 0.8), cv2.GaussianBlur(es, (0, 0), 0.8)
+
+
+def lampiao(t, seed=0):
+    """brilho do lampião: respiração lenta + engasgos raros (a chama quase apaga e volta)"""
+    r = np.random.default_rng(seed * 31 + int(t * FPS_ANIM))
+    v = 1.0 + 0.06 * np.sin(t * 7.3) + 0.05 * np.sin(t * 13.1 + 1) + 0.05 * r.standard_normal()
+    return float(v)
