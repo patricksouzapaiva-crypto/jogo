@@ -5,7 +5,8 @@ mercado de Pernambuco) entram como DOCUMENTO: emolduradas sobre o próprio papel
 Nomes, datas e frases de processo em máquina de escrever. Lenda e documento: a lenda ganha o tom azul da noite.
 Narração em 6 blocos (/tmp/claude-0/v19/narracao/bN_*.wav + .json com as palavras); cada plano tem âncora na frase.
 Uso: python3 montar.py [--quadros t1,t2,...] [--so-som] [--render K N] [--baixa]"""
-import json, re, subprocess, sys, unicodedata, difflib
+import json, os, re, subprocess, sys, unicodedata, difflib
+import soundfile as sf
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -407,7 +408,7 @@ def som():
     voz = voz / (np.abs(voz).max() or 1) * 0.85
     env = np.sqrt(np.convolve(voz ** 2, np.ones(SR // 5) / (SR // 5), "same")); env = np.clip(env / (env.max() or 1) * 4, 0, 1)
     # cama contínua: drone grave + vento; chuva nas madrugadas de São Luís (gancho, Donana, Baronesa)
-    leito = [(0, T.drone(TOTAL, 41, 0.7, 0.05), 0.7), (0, T.vento(TOTAL, 0.5), 0.4)]
+    leito = [(0, T.vento(TOTAL, 0.5), 0.25)]                     # 11/12: o drone saiu, entrou a trilha (trilha_v19.py)
     for b, k0, k1 in (("b1_gancho", T0["b1_gancho"] - 1, a("b1_gancho", "Pra entender esse paraíso")),
                       ("b4_donana", T0["b4_donana"] - 1, T0["b4_donana"] + DURB["b4_donana"]),
                       ("b5_baronesa", T0["b5_baronesa"] - 1, a("b5_baronesa", "A notícia corre a cidade"))):
@@ -427,7 +428,14 @@ def som():
     for t0, s, g in F:
         i = int(t0 * SR); s = s[: max(0, n - i)]; ef[i:i + len(s)] += s * g
     ef = ef / (np.abs(ef).max() or 1) * 0.4
-    fundo = (cama[:n] + ef) * (1 - 0.45 * env)
+    tri = V / "Vigia19_trilha.wav"
+    if not tri.exists() or os.environ.get("REFAZ_TRILHA"):
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "trilha_v19.py"), str(tri)], check=True)
+    mus, sr_m = sf.read(str(tri), dtype="float32", always_2d=True); mus = mus.mean(1)
+    if sr_m != SR: mus = np.interp(np.arange(n) * sr_m / SR, np.arange(len(mus)), mus).astype(np.float32)
+    mus = np.pad(mus, (0, max(0, n - len(mus))))[:n]
+    envl = np.convolve(env, np.ones(SR) / SR, "same")                        # a música abaixa devagar sob a voz
+    fundo = (cama[:n] + ef) * (1 - 0.45 * env) + mus * 0.30 * (1 - 0.5 * np.clip(envl * 1.5, 0, 1))
     out = voz + fundo
     a_ = int((FIM_VOZ + 4) * SR); out[a_:] *= np.linspace(1, 0.15, n - a_)          # nunca silêncio digital
     out += T.ruido_rosa(n, 5).astype(np.float32) * 0.0015
