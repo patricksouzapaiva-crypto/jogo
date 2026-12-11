@@ -427,7 +427,7 @@ if __name__ == "__main__":
             k = tempo12(tl)[0]
             if ult is None or ult[0] != k: ult = (k, (fn(tl, dur) * 255).astype(np.uint8))
             p.stdin.write(ult[1].tobytes())
-            if f in (24, 96, 168, 240): folha.append(cv2.resize(ult[1], (640, 360)))
+            if f in [int(dur * 24 * q) for q in (0.1, 0.37, 0.63, 0.9)]: folha.append(cv2.resize(ult[1], (640, 360)))
         p.stdin.close(); p.wait()
         cv2.imwrite(str(V / f"papel_ver/folha_{nome}.jpg"), np.vstack([np.hstack(folha[:2]), np.hstack(folha[2:4])]))
         print(nome, "ok", flush=True)
