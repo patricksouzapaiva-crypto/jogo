@@ -1,0 +1,21 @@
+Vigia 20 — Hinterkaifeck: Alguém Morava no Sótão — créditos
+
+Imagens ilustrativas (H01–H24, com variantes A/B de H02, H07, H16 e H24): geradas por IA a pedido do canal.
+Nenhum rosto de vítima real foi inventado; nenhuma imagem mostra corpos ou crianças.
+
+Fotos e documentos reais (Wikimedia Commons):
+- Exposição "Mord in Hinterkaifeck", Arquivo Estatal da Baviera (2026), fotos de Burkhard Mücke, CC BY-SA 4.0:
+  Aussageprotokoll von Lorenz Schlittenbauer; Aussage von Josef Brummer über Karl Gabriels Tod;
+  Plakat mit Belohnung von 100 000 Mark; Reuthaue als mutmaßliche Mordwaffe 2; Sterbebildchen der sechs Ermordeten;
+  Stammbaum der Familie Gruber; Ausstellung zu Mord in Hinterkaifeck 03, 08, 10, 11, 14 e 15.
+- Hinterkaifeck-Marterl (capelinha no local): Andreas Keller, uso livre.
+
+Baixadas mas NÃO usadas no vídeo: Hinterkaifeck-Hof (cropped), Photo - Hinterkaifeck,
+Hinterkaifeck Flurkarte nach 1870 (domínio público, Königlich Bayerisches Vermessungsamt), Reuthaue 1.
+
+TRILHA SONORA (gravações reais, todas livres)
+- Violino solo, naipes de cordas, contrabaixo, harpa, piano de armário, glockenspiel e órgão de tubos:
+  VSCO-2 Community Edition, CC0
+- Batidas de madeira (passos no sótão): sintetizadas no próprio script (trilha_v20.py / montar.py)
+
+Narração: voz sintética (Gemini TTS, voz Algenib).
