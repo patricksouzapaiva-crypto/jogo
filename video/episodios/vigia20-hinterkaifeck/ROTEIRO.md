@@ -2,7 +2,7 @@
 
 > Fatos e fontes: `PESQUISA.md`. Documento é dito como documento; o que foi contado depois é dito como "contam".
 > As vítimas têm nome. Nenhum rosto delas é inventado: só fotos e papéis reais de 1922 e lugares/objetos gerados.
-> Nada de corpo na tela. Duração estimada: ~15 min (cerca de 2.100 palavras).
+> Nada de corpo na tela. Duração estimada: ~11 min (cerca de 1.500 palavras).
 
 ### 1. Gancho (0:00)
 
