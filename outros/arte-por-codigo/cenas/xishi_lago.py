@@ -306,6 +306,15 @@ if ESTILO != "cartoon":
 if ESTILO == "cartoon":
     import cartoon
     cartoon.cartoonizar(sc, co, personagens=[(corpo_xs, rig_xs)])
+if arg("clipe", ""):                      # animação: quadros em pasta, "em 2s"
+    import animacao
+    fim = animacao.animar(sc, co, rig_xs, arg("segundos", 10))
+    sc.render.use_freestyle = False           # lento demais por quadro; casco + Line Art já desenham as linhas
+    sc.frame_start = arg("de", 1); sc.frame_end = arg("ate", fim)
+    sc.render.filepath = os.path.join(arg("clipe", ""), "q_")
+    sc.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(animation=True)
+    print("ok clipe"); sys.exit(0)
 sc.render.filepath = SAIDA
 bpy.ops.render.render(write_still=True)
 print("ok", SAIDA)
