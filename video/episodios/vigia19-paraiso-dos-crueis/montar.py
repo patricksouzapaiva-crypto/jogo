@@ -407,14 +407,8 @@ def som():
         v = ler(NAR / f"{b}.wav"); i = int(T0[b] * SR); voz[i:i + len(v)] += v[: n - i]
     voz = voz / (np.abs(voz).max() or 1) * 0.85
     env = np.sqrt(np.convolve(voz ** 2, np.ones(SR // 5) / (SR // 5), "same")); env = np.clip(env / (env.max() or 1) * 4, 0, 1)
-    # cama contínua: drone grave + vento; chuva nas madrugadas de São Luís (gancho, Donana, Baronesa)
-    leito = [(0, T.vento(TOTAL, 0.5), 0.25)]                     # 11/12: o drone saiu, entrou a trilha (trilha_v19.py)
-    for b, k0, k1 in (("b1_gancho", T0["b1_gancho"] - 1, a("b1_gancho", "Pra entender esse paraíso")),
-                      ("b4_donana", T0["b4_donana"] - 1, T0["b4_donana"] + DURB["b4_donana"]),
-                      ("b5_baronesa", T0["b5_baronesa"] - 1, a("b5_baronesa", "A notícia corre a cidade"))):
-        d = k1 - k0; ch = T.chuva(d, 0.8); fade = np.minimum(1, np.minimum(np.arange(len(ch)), len(ch) - np.arange(len(ch))) / (2 * SR))
-        leito.append((k0, ch * fade, 0.35))
-    cama = T.misturar(TOTAL, leito) * 0.2
+    # 12/12: vento e chuva saíram (o usuário ouviu um chiado por cima da trilha); o fundo agora é só trilha + efeitos
+    cama = np.zeros(n, np.float32)
     F = []
     for b, fr, s, g in (("b1_gancho", "E ele está fechado", T.batida_madeira(1, 0.5, 0.6), 0.5),
                         ("b2_bandeirante", "Perdão. Perdão pelos", T.subida(3, 0.5), 0.4),
@@ -435,7 +429,7 @@ def som():
     if sr_m != SR: mus = np.interp(np.arange(n) * sr_m / SR, np.arange(len(mus)), mus).astype(np.float32)
     mus = np.pad(mus, (0, max(0, n - len(mus))))[:n]
     envl = np.convolve(env, np.ones(SR) / SR, "same")                        # a música abaixa devagar sob a voz
-    fundo = (cama[:n] + ef) * (1 - 0.45 * env) + mus * 0.30 * (1 - 0.5 * np.clip(envl * 1.5, 0, 1))
+    fundo = (cama[:n] + ef) * (1 - 0.45 * env) + mus * 0.42 * (1 - 0.5 * np.clip(envl * 1.5, 0, 1))
     out = voz + fundo
     a_ = int((FIM_VOZ + 4) * SR); out[a_:] *= np.linspace(1, 0.15, n - a_)          # nunca silêncio digital
     out += T.ruido_rosa(n, 5).astype(np.float32) * 0.0015
