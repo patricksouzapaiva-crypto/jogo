@@ -21,6 +21,11 @@ VERMELHO = (178, 38, 30)
 rng = np.random.default_rng(56)
 CABECA = (0.465, 0.415)   # centro da cabeça na imagem 01 (fração da largura/altura)
 ZOOM, FOCO = 1.10, (0.50, 0.33)   # cabeça e pescoço grandes
+# textos e posições (outros shorts mudam só isto; ver outros/hasshaku-narracao/capa.py)
+FRASE = "SE A LAMPARINA AMANHECER SEM ÓLEO…"
+GRANDE = ("NÃO DURMA", "AQUI")
+KANJI = "ろくろ首"
+TIRA = (70, 90, 196, 634)
 
 
 def textura_papel(w, h):
@@ -89,19 +94,22 @@ def main(img, saida):
     d.rectangle((cx0, cy0, cx1, cy1), fill=PAPEL)
     caixa(d, (cx0, cy0, cx1, cy1), larg=6)
     meio = (cx0 + cx1) / 2
-    centrado(d, meio, cy0 + 40, "SE A LAMPARINA AMANHECER SEM ÓLEO…", ImageFont.truetype(MINCHO, 37), NANQUIM)
+    tf = 37
+    while d.textlength(FRASE, font=ImageFont.truetype(MINCHO, tf)) > (cx1 - cx0) - 40:   # cabe dentro da moldura
+        tf -= 1
+    centrado(d, meio, cy0 + 40 + (37 - tf) * 0.6, FRASE, ImageFont.truetype(MINCHO, tf), NANQUIM)
     d.line((meio - 300, cy0 + 106, meio + 300, cy0 + 106), fill=NANQUIM, width=3)
     fg = ImageFont.truetype(MINCHO, 128)
-    for (txt, y) in (("NÃO DURMA", cy0 + 128), ("AQUI", cy0 + 262)):
+    for (txt, y) in ((GRANDE[0], cy0 + 128), (GRANDE[1], cy0 + 262)):
         w = d.textlength(txt, font=fg)
         d.text((meio - w / 2, y), txt, font=fg, fill=VERMELHO, stroke_width=3, stroke_fill=(110, 18, 14))
 
     # tira vertical com ろくろ首 a pincel (como o nome da peça numa gravura)
-    tx0, ty0, tx1, ty1 = 70, 90, 196, 634
+    tx0, ty0, tx1, ty1 = TIRA
     d.rectangle((tx0, ty0, tx1, ty1), fill=(244, 234, 210))
     caixa(d, (tx0, ty0, tx1, ty1), larg=4)
     fp = ImageFont.truetype(PINCEL, 104)
-    for i, ch in enumerate("ろくろ首"):
+    for i, ch in enumerate(KANJI):
         w = d.textlength(ch, font=fp)
         d.text(((tx0 + tx1) / 2 - w / 2, ty0 + 36 + i * 122), ch, font=fp, fill=NANQUIM)
 
