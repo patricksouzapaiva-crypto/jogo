@@ -1,12 +1,14 @@
-# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v2 (12/12)
+# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v3 (12/12)
 
 > Fatos e fontes: `PESQUISA.md`. O que está nas crônicas é dito como crônica; o que foi contado depois é dito como
 > "contam" ou "relatos posteriores". Nada de inventar mortos: os registros da cidade não contam nenhum.
 > Imagens: gravuras e documentos reais de época (Commons, licença conferida) + lugares gerados. Nenhum rosto real inventado.
-> Seção 9 ("A nossa teoria") é FICÇÃO NOSSA, dita na narração como teoria do canal, sem prova. Ela se apoia só em
-> três fatos reais: Troffea dançou sem música; a proibição de agosto vetou tambor e pandeiro e liberou cordas; em Saverne
-> as cruzes de óleo eram pintadas na sola e no peito do pé. Na descrição do YouTube, deixar claro que é teoria do canal.
-> Duração estimada: ~12 min (cerca de 1.700 palavras).
+> Seção 9 ("A nossa teoria": Troffea começou de propósito um ritual de batidas pra abrir uma porta; quem olhava era
+> puxado pro ritual) é FICÇÃO NOSSA, dita na narração como teoria do canal, sem prova. Apoia-se em fatos reais:
+> Paracelso disse que ela fingiu de propósito; ela dançou sem música; foi levada embora e a dança continuou; a cidade
+> pôs tambores nos palcos; a proibição de agosto vetou tambor e pandeiro e liberou cordas; em Saverne as cruzes de óleo
+> eram pintadas na sola e no peito do pé; as crônicas não dizem o que foi de Troffea depois. Na descrição do YouTube, deixar claro que é teoria do canal.
+> Duração estimada: ~12 min (cerca de 1.780 palavras).
 
 ### 1. Gancho (0:00)
 
@@ -184,39 +186,59 @@ Se uma cidade inteira acredita que alguma coisa vai acontecer com ela… quanto 
 
 Essa é a explicação mais aceita. E ela faz sentido.
 
-Mas tem três detalhes nessa história que ela não explica. E eles me incomodam.
+Mas tem detalhes nessa história que ela não explica. E eles me incomodam.
 
-A partir daqui, eu vou sair dos documentos. O que vem agora não está em crônica nenhuma. É uma teoria nossa, aqui do Último Abrigo. Sem prova. Só três detalhes reais, e uma pergunta.
+A partir daqui, eu vou sair dos documentos. O que vem agora não está em crônica nenhuma. É uma teoria nossa, aqui do Último Abrigo. Sem prova. Só alguns detalhes reais, e uma ideia que não sai da minha cabeça.
 
-O primeiro detalhe é o começo. Frau Troffea dançou sem música. Isso todo mundo repete. Mas ninguém dança sem ritmo. Quem dança, dança no compasso de alguma coisa.
+Lembra do Paracelso? Ele disse que Frau Troffea fez tudo de propósito.
 
-E se ela estivesse ouvindo uma batida? Uma batida baixa, compassada, que ninguém mais na rua ouvia. Que não vinha das casas.
+E se ele estava certo? Só que não pelo motivo que ele imaginou.
 
-Vinha de baixo.
+Ninguém dança sem ritmo. E existe uma coisa, em quase toda cultura antiga, que usa ritmo, batida repetida, por horas, até a pessoa entrar em transe.
 
-O segundo detalhe é a proibição. Quando o conselho mudou de ideia, ele não calou a música inteira. As cordas continuaram permitidas. O que foi proibido foi o tambor e o pandeiro.
+Um ritual.
+
+E se Frau Troffea não estivesse doente? E se ela soubesse exatamente o que estava fazendo? Uma batida no chão de pedra. Sempre no mesmo compasso. Hora depois de hora. Dia depois de dia.
+
+Não uma dança.
+
+Uma chave, girando devagar numa porta.
+
+E todo ritual tem uma regra: quanto mais gente participa, mais forte ele fica.
+
+No começo, era só ela. Quem olhava sentia alguma coisa puxando. Um pé batendo sozinho. Depois o outro. Primeiro trinta. Depois cem. Depois quatrocentos.
+
+Eles não estavam pegando uma doença.
+
+Estavam sendo chamados pra dentro do ritual.
+
+Agora olha o que aconteceu quando a cidade mandou Frau Troffea pra longe. A dança não parou. Continuou sem ela.
+
+Porque um ritual, depois que começa, não precisa mais de quem começou.
+
+E aí a cidade fez o pior que podia fazer. Montou palcos. Contratou tambores. Tocou dia e noite.
+
+Sem saber, Estrasburgo inteira estava ajudando a abrir a porta.
+
+E talvez alguém tenha percebido. Porque, quando o conselho mudou de ideia, ele não calou a música inteira. As cordas continuaram permitidas. O que foi proibido foi o tambor e o pandeiro.
 
 Só o que bate.
 
-Por que uma cidade com medo se preocuparia justamente com a batida?
+E tem o último detalhe. Em Saverne, os padres não benziam a cabeça dos dançarinos. Não benziam o peito. Pintavam cruzes de óleo sagrado na sola dos pés.
 
-Talvez porque alguém, naqueles palcos, reparou no que acontecia quando os tambores tocavam. Os dançarinos não estavam seguindo os músicos. Estavam respondendo. Batendo o pé no chão, no mesmo ritmo, cada vez mais forte.
+A única parte do corpo que batia no chão.
 
-Como quem bate numa porta.
+Como quem fecha uma porta que já estava quase aberta.
 
-E o terceiro detalhe é a cura. Em Saverne, os padres não benziam a cabeça dos dançarinos. Não benziam o peito. Pintavam cruzes de óleo sagrado na sola dos pés.
+E fechou. Em setembro, a dança acabou.
 
-A única parte do corpo que encosta no chão.
+Mas ninguém nunca perguntou a coisa mais importante.
 
-Como quem sela uma porta.
+O que Frau Troffea estava tentando deixar entrar?
 
-Se a gente estiver certo, a dança de 1518 não foi uma doença. Foi uma conversa. Alguma coisa batia do outro lado. E quatrocentas pessoas, com os pés sangrando, passaram um verão inteiro batendo de volta.
+E ela, a primeira a chegar em Saverne… o que aconteceu com ela depois disso?
 
-Mais de dez vezes, ao longo do mesmo rio, isso tinha acontecido antes. E, com o passar das gerações, os surtos foram sumindo.
-
-Talvez porque a gente aprendeu a não ouvir.
-
-Ou talvez porque, do outro lado, alguém já recebeu a resposta que queria.
+As crônicas não dizem. Ninguém sabe.
 
 ### 10. Fecho (14:10)
 
