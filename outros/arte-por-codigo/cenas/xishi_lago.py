@@ -116,6 +116,8 @@ def montanha(dist, alt, largura, cor, semente):
     obj(o, com_ruido(mat(f"mont{semente}", cor, rug=.9), 0.05, .18))
 
 
+SEM_LINHA = bpy.data.collections.new("sem_linha"); sc.collection.children.link(SEM_LINHA)
+
 def pico(x, y, alt, larg, cor):
     """morro cárstico: torre arredondada com encosta irregular."""
     bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1, location=(x, y, 0))
@@ -136,6 +138,9 @@ def pico(x, y, alt, larg, cor):
     tx = bpy.data.textures.new("rocha", "CLOUDS"); tx.noise_scale = .35; tx.noise_depth = 4
     d = o.modifiers.new("rocha", "DISPLACE"); d.texture = tx; d.strength = .22; d.mid_level = .5
     obj(suave(o), com_ruido(mat("pico", cor, rug=.9), .3, .2))
+    for c_ in list(o.users_collection):
+        c_.objects.unlink(o)
+    SEM_LINHA.objects.link(o)
 
 for (x, y, a, l) in ((-70, 230, 60, 20), (-30, 250, 85, 22), (10, 240, 70, 18), (55, 260, 95, 24), (95, 235, 65, 19),
                      (-48, 170, 48, 15), (-12, 185, 58, 14), (30, 175, 44, 13), (68, 160, 52, 16),
@@ -210,47 +215,20 @@ for (x, y) in ((0.95, 2.6), (-1.35, 5.6), (2.4, 9.5)):
     luz = bpy.data.lights.new("lant", "POINT"); luz.energy = 25; luz.color = (1, .45, .15); luz.shadow_soft_size = .2
     lo = bpy.data.objects.new("lant", luz); lo.location = (x, y, 1.75); sc.collection.objects.link(lo)
 
-# ------------------------------------------------------------------ Xi Shi (de costas, olhando o lago)
-m_seda = com_ruido(mat("seda", (0.70, 0.07, 0.06), rug=.35, sss=.1), 14, .25)
-m_ouro = mat("ouro", (0.95, 0.62, 0.18), rug=.25, metal=.9)
-m_cab = mat("cabelo", (0.012, 0.010, 0.012), rug=.28)
-m_pele = mat("pele", (0.85, 0.60, 0.48), rug=.5, sss=.3)
+# ------------------------------------------------------------------ Xi Shi: personagem gerada automaticamente (MPFB + hanfu)
 X, Y = -0.25, 4.9
-bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=.46, radius2=.13, depth=1.25, location=(X, Y, .85))
-v = suave(bpy.context.object); obj(v, m_seda)
-for p in v.data.vertices:                                   # dobras do tecido
-    a = math.atan2(p.co.y, p.co.x); f = .5 - p.co.z / 1.25
-    p.co.x *= 1 + .06 * math.sin(a * 7) * f; p.co.y *= 1 + .06 * math.sin(a * 7) * f
-bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=.145, depth=.38, location=(X, Y, 1.62)); obj(suave(bpy.context.object), m_seda)
-bpy.ops.mesh.primitive_torus_add(major_radius=.17, minor_radius=.045, location=(X, Y, 1.42)); obj(bpy.context.object, m_ouro)
-for s in (-1, 1):                                           # mangas largas caindo
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=.13, radius2=.06, depth=.7, location=(X + s * .17, Y + .02, 1.3))
-    o = suave(bpy.context.object); o.rotation_euler = (0, s * .12, 0); obj(o, m_seda)
-bpy.ops.mesh.primitive_cylinder_add(radius=.05, depth=.12, location=(X, Y, 1.86)); obj(bpy.context.object, m_pele)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=.13, location=(X, Y, 2.02)); h = suave(bpy.context.object); h.scale = (.92, .95, 1.1); obj(h, m_cab)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=.09, location=(X, Y + .03, 2.18)); obj(suave(bpy.context.object), m_cab)   # coque
-bpy.ops.mesh.primitive_cylinder_add(radius=.008, depth=.32, location=(X + .02, Y + .05, 2.2))
-g = bpy.context.object; g.rotation_euler = (0, 1.25, .2); obj(g, m_ouro)                                               # grampo
-bpy.ops.mesh.primitive_cube_add(location=(X, Y - .05, 1.42))                                                        # cabelo longo nas costas
-c = bpy.context.object; c.scale = (.12, .03, .6); obj(c, m_cab)
-bpy.ops.object.modifier_add(type="SUBSURF"); c.modifiers[-1].levels = 2; suave(c)
+m_ouro = mat("ouro", (0.95, 0.62, 0.18), rug=.25, metal=.9)
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "personagens"))
+import personagem
+rig_xs, corpo_xs = personagem.criar(pos=(X, Y, 0.2), rot_z=math.radians(arg("giro", 180.0)),
+                                    cartoon=arg("estilo", "pintura") == "cartoon")
 
 # ------------------------------------------------------------------ vagalumes e pétalas
 m_vag = mat("vaga", (1, .9, .5), emis=(1, .85, .4), forca=25)
 for _ in range(45):
     bpy.ops.mesh.primitive_ico_sphere_add(radius=rng.uniform(.012, .025), location=(rng.uniform(-4, 6), rng.uniform(1.5, 12), rng.uniform(.3, 3)))
     obj(bpy.context.object, m_vag)
-
-# faixa de seda (pibo) passando pelos braços e voando ao vento
-cv = bpy.data.curves.new("faixa", "CURVE"); cv.dimensions = "3D"
-sp = cv.splines.new("BEZIER"); pts = [(X - .5, Y + .25, 1.05), (X - .24, Y - .02, 1.32), (X, Y - .12, 1.5),
-                                      (X + .24, Y - .02, 1.32), (X + .55, Y + .15, 1.2), (X + 1.05, Y + .4, 1.45)]
-sp.bezier_points.add(len(pts) - 1)
-for bp, c in zip(sp.bezier_points, pts):
-    bp.co = c; bp.handle_left_type = bp.handle_right_type = "AUTO"
-cv.extrude = .045; cv.twist_mode = "MINIMUM"
-fo = bpy.data.objects.new("faixa", cv); sc.collection.objects.link(fo)
-obj(fo, mat("faixa_m", (0.95, 0.55, 0.35), rug=.3, sss=.4, transm=.2))
 
 # folhas de lótus e flores na água
 m_lotus = com_ruido(mat("lotus", (0.06, 0.16, 0.05), rug=.35), 6, .3)
@@ -266,13 +244,21 @@ for _ in range(40):
         f.scale = (1, 1, 1.4); obj(suave(f), m_flor)
 
 # ------------------------------------------------------------------ câmera
-cam = bpy.data.cameras.new("cam"); cam.lens = 32
-cam.dof.use_dof = True; cam.dof.aperture_fstop = 4.0; cam.dof.focus_distance = 7.2
+cam = bpy.data.cameras.new("cam"); cam.lens = arg("lente", 32.0)
+cam.dof.use_dof = True; cam.dof.aperture_fstop = 4.0; cam.dof.focus_distance = arg("foco", 7.2)
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
-co.location = (0.9, -2.2, 1.35)
-alvo = Vector((-0.4, 14, 3.2)); co.rotation_euler = (alvo - co.location).to_track_quat("-Z", "Y").to_euler()
+co.location = (arg("cx", 0.9), arg("cy", -2.2), arg("cz", 1.35))
+alvo = Vector((arg("ax", -0.4), arg("ay", 14.0), arg("az", 3.2))); co.rotation_euler = (alvo - co.location).to_track_quat("-Z", "Y").to_euler()
+
+# luz suave no rosto para planos próximos (como o rebatedor de um set de filmagem)
+if arg("luz_rosto", 0.0) > 0:
+    lr = bpy.data.lights.new("rosto", "AREA"); lr.energy = arg("luz_rosto", 0.0); lr.size = 1.2; lr.color = (1, .82, .66)
+    lo = bpy.data.objects.new("rosto", lr); sc.collection.objects.link(lo)
+    lo.location = co.location + Vector((0.6, 0.3, 0.35))
+    lo.rotation_euler = (alvo - lo.location).to_track_quat("-Z", "Y").to_euler()
 
 # ------------------------------------------------------------------ render e acabamento de pintura
+ESTILO = arg("estilo", "pintura")
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
 sc.cycles.samples = arg("amostras", 64); sc.cycles.use_denoising = True
 sc.cycles.volume_step_rate = 4; sc.cycles.max_bounces = 6
@@ -287,34 +273,39 @@ ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("linhas")
 if ls.linestyle is None:
     ls.linestyle = bpy.data.linestyles.new("tinta")
 ls.linestyle.color = (0.06, 0.03, 0.04); ls.linestyle.thickness = 1.6; ls.linestyle.alpha = .75
+ls.select_by_collection = True; ls.collection = SEM_LINHA; ls.collection_negation = "EXCLUSIVE"
 ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
 # compositor: Kuwahara = pinceladas de pintura; brilho nas luzes
-sc.use_nodes = True
-cn = sc.compositing_node_group if hasattr(sc, "compositing_node_group") else None
-if cn is None and hasattr(sc, "node_tree") and sc.node_tree is not None:
-    cn = sc.node_tree
-if cn is None:
-    cn = bpy.data.node_groups.new("comp", "CompositorNodeTree"); sc.compositing_node_group = cn
-for n in list(cn.nodes):
-    cn.nodes.remove(n)
-rl = cn.nodes.new("CompositorNodeRLayers")
-kw = cn.nodes.new("CompositorNodeKuwahara")
-kw.inputs["Size"].default_value = 5
-gl = cn.nodes.new("CompositorNodeGlare")
-gl.inputs["Type"].default_value = "Bloom"; gl.inputs["Quality"].default_value = "High"
-gl.inputs["Threshold"].default_value = 0.9; gl.inputs["Strength"].default_value = 0.6; gl.inputs["Size"].default_value = 0.7
-saida_n = None
-for t in ("NodeGroupOutput", "CompositorNodeComposite"):
-    try:
-        saida_n = cn.nodes.new(t); break
-    except Exception:
-        pass
-if saida_n.bl_idname == "NodeGroupOutput":
-    cn.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
-cn.links.new(rl.outputs["Image"], kw.inputs[0])
-cn.links.new(kw.outputs[0], gl.inputs[0])
-cn.links.new(gl.outputs[0], saida_n.inputs[0])
+if ESTILO != "cartoon":
+    sc.use_nodes = True
+    cn = sc.compositing_node_group if hasattr(sc, "compositing_node_group") else None
+    if cn is None and hasattr(sc, "node_tree") and sc.node_tree is not None:
+        cn = sc.node_tree
+    if cn is None:
+        cn = bpy.data.node_groups.new("comp", "CompositorNodeTree"); sc.compositing_node_group = cn
+    for n in list(cn.nodes):
+        cn.nodes.remove(n)
+    rl = cn.nodes.new("CompositorNodeRLayers")
+    kw = cn.nodes.new("CompositorNodeKuwahara")
+    kw.inputs["Size"].default_value = 5
+    gl = cn.nodes.new("CompositorNodeGlare")
+    gl.inputs["Type"].default_value = "Bloom"; gl.inputs["Quality"].default_value = "High"
+    gl.inputs["Threshold"].default_value = 0.9; gl.inputs["Strength"].default_value = 0.6; gl.inputs["Size"].default_value = 0.7
+    saida_n = None
+    for t in ("NodeGroupOutput", "CompositorNodeComposite"):
+        try:
+            saida_n = cn.nodes.new(t); break
+        except Exception:
+            pass
+    if saida_n.bl_idname == "NodeGroupOutput":
+        cn.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    cn.links.new(rl.outputs["Image"], kw.inputs[0])
+    cn.links.new(kw.outputs[0], gl.inputs[0])
+    cn.links.new(gl.outputs[0], saida_n.inputs[0])
 
+if ESTILO == "cartoon":
+    import cartoon
+    cartoon.cartoonizar(sc, co, personagens=[(corpo_xs, rig_xs)])
 sc.render.filepath = SAIDA
 bpy.ops.render.render(write_still=True)
 print("ok", SAIDA)
