@@ -3,7 +3,7 @@
 > Fatos e fontes: `PESQUISA.md`. O que está nas crônicas é dito como crônica; o que foi contado depois é dito como
 > "contam" ou "relatos posteriores". Nada de inventar mortos: os registros da cidade não contam nenhum.
 > Imagens: gravuras e documentos reais de época (Commons, licença conferida) + lugares gerados. Nenhum rosto real inventado.
-> Duração estimada: ~13 min (cerca de 1.800 palavras).
+> Duração estimada: ~10 min (cerca de 1.300 palavras).
 
 ### 1. Gancho (0:00)
 
