@@ -1,9 +1,12 @@
-# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v1 (12/12)
+# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v2 (12/12)
 
 > Fatos e fontes: `PESQUISA.md`. O que está nas crônicas é dito como crônica; o que foi contado depois é dito como
 > "contam" ou "relatos posteriores". Nada de inventar mortos: os registros da cidade não contam nenhum.
 > Imagens: gravuras e documentos reais de época (Commons, licença conferida) + lugares gerados. Nenhum rosto real inventado.
-> Duração estimada: ~10 min (cerca de 1.300 palavras).
+> Seção 9 ("A nossa teoria") é FICÇÃO NOSSA, dita na narração como teoria do canal, sem prova. Ela se apoia só em
+> três fatos reais: Troffea dançou sem música; a proibição de agosto vetou tambor e pandeiro e liberou cordas; em Saverne
+> as cruzes de óleo eram pintadas na sola e no peito do pé. Na descrição do YouTube, deixar claro que é teoria do canal.
+> Duração estimada: ~12 min (cerca de 1.700 palavras).
 
 ### 1. Gancho (0:00)
 
@@ -12,6 +15,8 @@ Estrasburgo. Verão de 1518.
 Numa rua estreita de pedra, uma mulher sai de casa e começa a dançar.
 
 Não tem música. Não tem festa. Ninguém está tocando nada.
+
+Pelo menos, nada que outra pessoa conseguisse ouvir.
 
 Ela só dança.
 
@@ -29,7 +34,9 @@ O mais estranho ainda não é isso. O mais estranho é o que a cidade decidiu fa
 
 Ela contratou músicos.
 
-Essa é a Praga da Dança de 1518. E tudo o que eu vou te contar está escrito nos documentos da própria cidade.
+Essa é a Praga da Dança de 1518. E quase tudo o que eu vou te contar está escrito nos documentos da própria cidade.
+
+O resto é uma teoria nossa. E, no final, você decide se ela faz sentido.
 
 ### 2. Uma cidade com medo (1:20)
 
@@ -79,7 +86,7 @@ No fim da primeira semana, mais de trinta pessoas dançavam pelas ruas de Estras
 
 Homens. Mulheres. Gente que, dias antes, só estava olhando.
 
-Contam que suavam sem parar, com o olhar vidrado, os braços se debatendo. Os sapatos e os tamancos se enchiam de sangue.
+Contam que suavam sem parar, com o olhar vidrado, os braços se debatendo, os pés batendo no chão de pedra. Os sapatos e os tamancos se enchiam de sangue.
 
 E não era festa. Ninguém ali estava se divertindo.
 
@@ -171,7 +178,47 @@ Isso não é coisa só da Idade Média. Em 1962, na Tanzânia, uma crise de riso
 
 Ninguém foi envenenado. Ninguém estava fingindo.
 
-### 9. Fecho (12:20)
+Se uma cidade inteira acredita que alguma coisa vai acontecer com ela… quanto tempo até acontecer?
+
+### 9. A nossa teoria (12:20)
+
+Essa é a explicação mais aceita. E ela faz sentido.
+
+Mas tem três detalhes nessa história que ela não explica. E eles me incomodam.
+
+A partir daqui, eu vou sair dos documentos. O que vem agora não está em crônica nenhuma. É uma teoria nossa, aqui do Último Abrigo. Sem prova. Só três detalhes reais, e uma pergunta.
+
+O primeiro detalhe é o começo. Frau Troffea dançou sem música. Isso todo mundo repete. Mas ninguém dança sem ritmo. Quem dança, dança no compasso de alguma coisa.
+
+E se ela estivesse ouvindo uma batida? Uma batida baixa, compassada, que ninguém mais na rua ouvia. Que não vinha das casas.
+
+Vinha de baixo.
+
+O segundo detalhe é a proibição. Quando o conselho mudou de ideia, ele não calou a música inteira. As cordas continuaram permitidas. O que foi proibido foi o tambor e o pandeiro.
+
+Só o que bate.
+
+Por que uma cidade com medo se preocuparia justamente com a batida?
+
+Talvez porque alguém, naqueles palcos, reparou no que acontecia quando os tambores tocavam. Os dançarinos não estavam seguindo os músicos. Estavam respondendo. Batendo o pé no chão, no mesmo ritmo, cada vez mais forte.
+
+Como quem bate numa porta.
+
+E o terceiro detalhe é a cura. Em Saverne, os padres não benziam a cabeça dos dançarinos. Não benziam o peito. Pintavam cruzes de óleo sagrado na sola dos pés.
+
+A única parte do corpo que encosta no chão.
+
+Como quem sela uma porta.
+
+Se a gente estiver certo, a dança de 1518 não foi uma doença. Foi uma conversa. Alguma coisa batia do outro lado. E quatrocentas pessoas, com os pés sangrando, passaram um verão inteiro batendo de volta.
+
+Mais de dez vezes, ao longo do mesmo rio, isso tinha acontecido antes. E, com o passar das gerações, os surtos foram sumindo.
+
+Talvez porque a gente aprendeu a não ouvir.
+
+Ou talvez porque, do outro lado, alguém já recebeu a resposta que queria.
+
+### 10. Fecho (14:10)
 
 Hoje, Estrasburgo é uma cidade bonita, cheia de turistas. As ruas estreitas continuam lá. A catedral continua lá.
 
@@ -179,10 +226,10 @@ Não tem nenhuma placa na rua de Frau Troffea.
 
 A gente nunca vai saber o que ela sentiu naquela tarde de julho, quando os pés começaram a se mover sozinhos, sem música nenhuma.
 
-Mas a gente sabe o que a cidade fez. Primeiro tentou curar com música. Depois tentou curar com silêncio. E no fim, só calçou sapatos vermelhos nos pés de quem não conseguia parar e rezou.
+Mas a gente sabe o que a cidade fez. Primeiro tentou curar com música. Depois tentou curar com silêncio. E no fim, calçou sapatos vermelhos nos pés de quem não conseguia parar, pintou cruzes nas solas, e rezou.
 
-Quinhentos anos depois, a pergunta continua.
+Quinhentos anos depois, ninguém sabe o que aquelas pessoas ouviram.
 
-Se uma cidade inteira acredita que alguma coisa vai acontecer com ela…
+Mas se um dia, numa noite quieta, você ouvir uma batida baixa, compassada, que não vem de lugar nenhum…
 
-Quanto tempo até acontecer?
+Não bata o pé.
