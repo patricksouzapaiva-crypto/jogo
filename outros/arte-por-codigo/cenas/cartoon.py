@@ -25,7 +25,7 @@ PALETA = {
     "madeira": (0.80, 0.62, 0.50), "poste": (0.48, 0.34, 0.33), "agua": (0.58, 0.72, 0.84),
     "lotus": (0.46, 0.66, 0.52), "flor": (0.98, 0.70, 0.76), "ouro": (0.98, 0.80, 0.48),
     "grampo": (0.98, 0.80, 0.48), "hanfu_seda": (0.92, 0.48, 0.47), "hanfu_jade": (0.56, 0.78, 0.72),
-    "hanfu_forro": (0.99, 0.93, 0.84), "hanfu_pibo": (0.74, 0.66, 0.93), "hanfu_fita": (0.96, 0.62, 0.68),
+    "hanfu_forro": (0.99, 0.93, 0.84), "hanfu_pibo": (0.74, 0.66, 0.93), "hanfu_fita": (0.96, 0.62, 0.68), "hanfu_barra": (0.99, 0.93, 0.84),
     "hanfu_gola": (0.40, 0.66, 0.63), "hanfu_faixa": (0.98, 0.80, 0.48), "coque": (0.22, 0.19, 0.32),
     "pico": (0.62, 0.58, 0.74), "mont": (0.70, 0.64, 0.80),
 }
@@ -70,7 +70,7 @@ def _base_do_material(m):
     return cor, lig, alfa, emis
 
 
-def toon(nome, cor, ligado=None, alfa=None, emis=0.0, faixas=3, rim=True, de=None):
+def toon(nome, cor, ligado=None, alfa=None, emis=0.0, faixas=3, rim=True, de=None, anel=False):
     """material cel shading; reaproveita texturas ligadas (ex.: olhos, cabelo) copiando o material original."""
     m = de.copy() if de is not None else bpy.data.materials.new(nome)
     m.name = nome; m.use_nodes = True
@@ -121,6 +121,33 @@ def toon(nome, cor, ligado=None, alfa=None, emis=0.0, faixas=3, rim=True, de=Non
         nt.links.new(mm.outputs[0], add.inputs["Factor"])
         nt.links.new(final, add.inputs[6]); add.inputs[7].default_value = (1, .95, .88, 1)
         final = add.outputs[2]
+    if anel:                                # "anel de anjo" (tenshi no wa): faixa de brilho do cabelo de anime,
+        vt = nt.nodes.new("ShaderNodeVectorTransform")    # presa à câmera, recortada em pontas de mecha
+        vt.vector_type = "NORMAL"; vt.convert_from = "WORLD"; vt.convert_to = "CAMERA"
+        nt.links.new(geo.outputs["Normal"], vt.inputs[0])
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(vt.outputs[0], sep.inputs[0])
+        fx = nt.nodes.new("ShaderNodeValToRGB"); fx.color_ramp.interpolation = "CONSTANT"
+        e = fx.color_ramp.elements; e[0].color = (0, 0, 0, 1); e[1].position = 0.63; e[1].color = (1, 1, 1, 1)
+        e2 = e.new(0.71); e2.color = (0, 0, 0, 1)
+        mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1
+        nt.links.new(sep.outputs["Y"], mr.inputs["Value"])
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        onda = nt.nodes.new("ShaderNodeTexWave"); onda.inputs["Scale"].default_value = 14.0
+        onda.wave_profile = "SAW"; onda.bands_direction = "X"
+        nt.links.new(tc.outputs["Object"], onda.inputs["Vector"])
+        zz = nt.nodes.new("ShaderNodeMath"); zz.operation = "MULTIPLY_ADD"        # borda em zigue-zague
+        zz.inputs[1].default_value = 0.07; zz.inputs[2].default_value = -0.035
+        nt.links.new(onda.outputs["Fac"], zz.inputs[0])
+        soma = nt.nodes.new("ShaderNodeMath"); soma.operation = "ADD"
+        nt.links.new(mr.outputs[0], soma.inputs[0]); nt.links.new(zz.outputs[0], soma.inputs[1])
+        nt.links.new(soma.outputs[0], fx.inputs[0])
+        mask = fx
+        mk = nt.nodes.new("ShaderNodeMath"); mk.operation = "MULTIPLY"; mk.inputs[1].default_value = 0.85
+        nt.links.new(mask.outputs[0], mk.inputs[0])
+        brilho = nt.nodes.new("ShaderNodeMix"); brilho.data_type = "RGBA"
+        nt.links.new(mk.outputs[0], brilho.inputs["Factor"]); nt.links.new(final, brilho.inputs[6])
+        brilho.inputs[7].default_value = (0.66, 0.60, 0.82, 1)
+        final = brilho.outputs[2]
     em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.0
     nt.links.new(final, em.inputs["Color"])
     if alfa is not None:                    # cabelo em mechas: mantém a transparência da textura
@@ -204,7 +231,7 @@ def cor_por_distancia(o, cam_pos, cor):
     return tuple(c * (1 - f) + a * f for c, a in zip(cor, alvo))
 
 
-def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
+def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",), linhas=True):
     for o in list(cena.objects):
         if any(o.name.startswith(p) for p in pular) or any(sl.material and sl.material.name.startswith("nevoa") for sl in o.material_slots):
             bpy.data.objects.remove(o); continue
@@ -233,7 +260,8 @@ def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
                 usa_copia = lig is not None or alfa is not None
                 rosto = m.name.startswith(("cartoon_pele", "cartoon_pescoco"))
                 feitos[chave] = toon(f"toon_{m.name}", cor, lig, alfa, emis, de=m if usa_copia else None,
-                                     rim=not o.name.startswith("pico") and not rosto, faixas=2 if rosto else 3)
+                                     rim=not o.name.startswith("pico") and not rosto, faixas=2 if rosto else 3,
+                                     anel="cabelo" in m.name or m.name.startswith("coque"))
             slot.material = feitos[chave]
     for o in cena.objects:                  # contorno: mais grosso perto, nenhum no que está muito longe
         if o.type != "MESH" or o.hide_render:
@@ -246,6 +274,11 @@ def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
         contorno(o, espessura * (1 + d / 12) * o.get("contorno_escala", 1.0))
     for corpo, rig in personagens:
         rosto_limpo(corpo, rig)
+    if personagens and linhas:
+        try:
+            linhas_internas(cena)
+        except Exception as e:                # sem Line Art: segue só com o casco
+            print("linhas_internas falhou:", e)
     cam.data.dof.use_dof = False              # desenho animado: tudo nítido
     cena.render.engine = "BLENDER_EEVEE"
     cena.eevee.taa_render_samples = 16
@@ -275,6 +308,36 @@ def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
             dirc = Vector((-0.55, 0, 0)) + d * 1.0 + Vector((0, 0, -0.6))
             o.rotation_euler = dirc.to_track_quat("-Z", "Y").to_euler()
             o.data.color = (1.0, 0.93, 0.85); o.data.energy = 3.0
+
+
+def linhas_internas(cena, prefixos=("hanfu_", "cartoon_cabelo", "franja_", "lateral_", "costas_", "cartoon_coque"),
+                    angulo=115, raio=0.001):
+    """Line Art (Grease Pencil): traço fino nas dobras (crease), onde uma peça entra na outra (intersection)
+    e na troca de material (ex.: barra da saia) - as "linhas internas" do desenho de anime.
+    O casco invertido continua fazendo o contorno de fora."""
+    import math
+    col = bpy.data.collections.get("linha_arte") or bpy.data.collections.new("linha_arte")
+    if col.name not in cena.collection.children:
+        cena.collection.children.link(col)
+    for o in cena.objects:
+        if o.type == "MESH" and not o.hide_render and o.name.startswith(prefixos) and o.name not in col.objects:
+            col.objects.link(o)
+    bpy.ops.object.grease_pencil_add(type="LINEART_COLLECTION", location=(0, 0, 0))
+    gp = bpy.context.object; gp.name = "linhas_internas"
+    md = next(m for m in gp.modifiers if m.type == "LINEART")
+    md.source_type = "COLLECTION"; md.source_collection = col
+    md.use_contour = False; md.use_crease = True; md.use_crease_on_smooth = True
+    md.crease_threshold = math.radians(angulo)
+    md.use_intersection = True; md.use_material = True; md.use_loose = False
+    md.radius = raio; md.opacity = 0.85
+    mat = bpy.data.materials.new("tinta_linha_arte")
+    bpy.data.materials.create_gpencil_data(mat)
+    mat.grease_pencil.color = (*CONTORNO, 1)
+    gp.data.materials.clear(); gp.data.materials.append(mat)
+    md.target_material = mat
+    if gp.data.layers:
+        md.target_layer = gp.data.layers[0].name
+    return gp
 
 
 def animar_em_2s(cena):

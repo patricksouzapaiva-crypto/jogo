@@ -133,7 +133,8 @@ def _manga_larga(nome, caminho, raios, queda, mat, n=40, m=36):
     return o
 
 
-def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35)):
+def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35), simular=True):
+    """simular=True: saia e mangas por molde + simulação de tecido (costura.py); False: formas por código (rápido)."""
     sc = bpy.context.scene
     seda = _mat("hanfu_seda", cor, padrao=38)
     forro = _mat("hanfu_forro", cor2, rug=.35, sheen=.6)
@@ -187,6 +188,8 @@ def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35)):
                               for i in range(1, NZ - 1)] + [aneis[-1]]
     bm = bmesh.new(); vs = []
     for zi, r in zip(zs, aneis):
+        if simular and zi < cint - 0.03:                    # abaixo da amarração a saia cobre: sem blusa
+            continue
         vs.append([bm.verts.new((cx + math.cos(-math.pi + 2 * math.pi * (k + .5) / NA) * r[k],
                                  cy + math.sin(-math.pi + 2 * math.pi * (k + .5) / NA) * r[k], zi)) for k in range(NA)])
     for a1, a2 in zip(vs, vs[1:]):
@@ -213,30 +216,55 @@ def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35)):
     raio_cint = rx + 0.03; ach = (ry + 0.02) / raio_cint
     perfil = [(raio_cint, cint + 0.01), (raio_cint * 1.08, cint - 0.15), (raio_cint * 1.25, cint - 0.4),
               (raio_cint * 1.5, cint - 0.75), (raio_cint * 1.85, 0.02), (raio_cint * 1.95, 0.0)]
-    saia = _lathe("hanfu_saia", perfil, pregas=0.035, n_pregas=40, achatar=ach, centro=(cx, cy))
-    saia.data.materials.append(seda)
-    s = saia.modifiers.new("espessura", "SOLIDIFY"); s.thickness = 0.005
-    saia.modifiers.new("suave", "SUBSURF").levels = 1
-    pecas.append(saia)
-    barra = _lathe("hanfu_gola_barra", [(raio_cint * 1.78 * 1.04, 0.075), (raio_cint * 1.95 * 1.04, 0.0)], achatar=ach, centro=(cx, cy))
-    barra.data.materials.append(_mat("hanfu_gola_b", (0.98, 0.92, 0.82)))
-    barra.modifiers.new("suave", "SUBSURF").levels = 1
-    pecas.append(barra)
-
-    # --- mangas inteiras, largas, caindo com o peso do tecido
     from rosto_cartoon import faixa
+    barra_m = _mat("hanfu_barra", (0.98, 0.92, 0.82))
+    # mangas: dobras modeladas (controle total, como recomenda o Blender Studio para peças sempre visíveis)
     for l, sg in (("L", 1), ("R", -1)):
         omb = _osso(rig, f"upperarm01.{l}"); cot = _osso(rig, f"lowerarm01.{l}"); pul = _osso(rig, f"wrist.{l}")
         omb = omb + (Vector((cx, cy, omb.z)) - omb) * 0.2
         fim = pul + (pul - cot).normalized() * 0.03
         pecas.append(_manga_larga(f"hanfu_manga_{l}", [omb, (omb + cot) / 2, cot, (cot + fim) / 2, fim],
                                   [0.066, 0.064, 0.072, 0.11, 0.15], 0.20, jade))
+    for o in pecas:
+        if o.name.startswith(("hanfu_manga", "hanfu_blusa")):
+            import costura
+            costura.normais_lisas(o, mistura=1.0, repeticoes=60 if "blusa" in o.name else 25)
+
+    mangas = []
+    if simular:
+        import costura
+        saia = costura.saia_franzida("hanfu_saia", (cx, cy), raio_cint, raio_cint * ach, cint + 0.005, 0.03)
+        saia.data.materials.append(seda); saia.data.materials.append(barra_m)
+        nz_s = len(saia.data.polygons) // 72
+        for p in saia.data.polygons:                         # barra clara nas 2 últimas fileiras
+            if p.index // 72 >= nz_s - 2:
+                p.material_index = 1
+        costura.colisor(corpo); costura.chao(0.0)
+        costura.tecido(saia, massa=0.25, tensao=40, dobra=25.0)
+        costura.simular([saia], quadros=70)
+        costura.tirar_de_dentro(saia, [o for o in pecas if o.name.startswith("hanfu_manga")], (cx, cy))
+        for o in [saia]:
+            costura.anime_ficar(o)
+            o.modifiers.new("espessura", "SOLIDIFY").thickness = 0.004
+            o.modifiers.new("suave", "SUBSURF").levels = 1
+        pecas.append(saia)
+    else:
+        saia = _lathe("hanfu_saia", perfil, pregas=0.035, n_pregas=40, achatar=ach, centro=(cx, cy))
+        saia.data.materials.append(seda)
+        s = saia.modifiers.new("espessura", "SOLIDIFY"); s.thickness = 0.005
+        saia.modifiers.new("suave", "SUBSURF").levels = 1
+        pecas.append(saia)
+        barra = _lathe("hanfu_gola_barra", [(raio_cint * 1.78 * 1.04, 0.075), (raio_cint * 1.95 * 1.04, 0.0)], achatar=ach, centro=(cx, cy))
+        barra.data.materials.append(barra_m)
+        barra.modifiers.new("suave", "SUBSURF").levels = 1
+        pecas.append(barra)
+
 
     # --- faixa fina na cintura + laço com duas alças e fitas longas caindo
-    f = _lathe("hanfu_faixa", [(raio_cint * 1.035, cint - 0.022), (raio_cint * 1.035, cint + 0.008)], segs=72, achatar=ach, centro=(cx, cy))
+    f = _lathe("hanfu_faixa", [(raio_cint * 1.09, cint - 0.022), (raio_cint * 1.09, cint + 0.012)], segs=72, achatar=ach, centro=(cx, cy))
     f.data.materials.append(faixa_m); pecas.append(f)
     fita = _mat("hanfu_fita", (0.85, 0.3, 0.35), rug=.35, sheen=.5)
-    K = Vector((cx + 0.012, cy - raio_cint * ach * 1.04 - 0.012, cint - 0.008))
+    K = Vector((cx + 0.012, cy - raio_cint * ach * 1.09 - 0.012, cint - 0.008))
     eixoK = Vector((cx, cy + 0.2, cint))
     for sg in (1, -1):
         laco = [K, K + Vector((sg * 0.035, -0.012, 0.03)), K + Vector((sg * 0.075, -0.008, 0.012)),
