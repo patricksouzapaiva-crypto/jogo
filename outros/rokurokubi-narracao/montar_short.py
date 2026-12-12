@@ -358,7 +358,7 @@ def main():
 
     video = TMP / "_video.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "21",
                            "-tune", "grain", "-pix_fmt", "yuv420p", str(video)], stdin=subprocess.PIPE)
     fim_voz = FALA + 2.66
     teste = [float(x) for x in os.environ.get("QUADROS", "").split(",") if x]   # conferência: só esses tempos
@@ -379,7 +379,9 @@ def main():
             quadro = quadro * max(0.0, 1 - (tt - ESCURO[0]) / 0.3)
         if tt >= IMPACTO:                                        # clarão quente no corte
             quadro = quadro + 0.45 * math.exp(-(tt - IMPACTO) / 0.10) * np.float32([0.75, 0.88, 1.0])
-        quadro = quadro + np.random.default_rng(q).normal(0, 0.03, quadro.shape[:2])[..., None].astype(np.float32)
+        # grão de filme: em meia resolução e trocando a cada 2 quadros (aparência igual, arquivo bem menor)
+        grao = np.random.default_rng(q // 2).normal(0, 0.028, (H // 2, W // 2)).astype(np.float32)
+        quadro = quadro + cv2.resize(grao, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
         tela = quadro * somb
         if 11.3 <= tt < 22.55:                                   # o coração também aperta as bordas
             pulso = sum(v * math.exp(-(tt - b) / 0.12) for b, v in BATIDAS if 0 <= tt - b < 0.6)
