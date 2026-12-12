@@ -111,10 +111,30 @@ def main(img, saida):
     selo = Image.new("RGB", (hs, hs), VERMELHO)
     sd = ImageDraw.Draw(selo)
     sd.rectangle((8, 8, hs - 9, hs - 9), outline=PAPEL, width=4)
-    fs = ImageFont.truetype(MINCHO, 33)
-    for i, palavra in enumerate(("ÚLTIMO", "ABRIGO")):
-        w = sd.textlength(palavra, font=fs)
-        sd.text((hs / 2 - w / 2, 42 + i * 52), palavra, font=fs, fill=PAPEL)
+    # letras centradas pela tinta real (acento incluído), com folga dentro da borda interna
+    util = hs - 2 * 30
+    tam = 40
+    while True:
+        fs = ImageFont.truetype(MINCHO, tam)
+        caixas = [sd.textbbox((0, 0), p, font=fs) for p in ("ÚLTIMO", "ABRIGO")]
+        larg = max(b[2] - b[0] for b in caixas)
+        esp = 14
+        alt = sum(b[3] - b[1] for b in caixas) + esp
+        if larg <= util and alt <= util:
+            break
+        tam -= 1
+    y = (hs - alt) / 2
+    for p, b in zip(("ÚLTIMO", "ABRIGO"), caixas):
+        x = (hs - (b[2] - b[0])) / 2 - b[0]
+        if "LT" in p:   # a fonte não aproxima o par L-T sozinha: desenha em duas partes
+            a, c = p.split("LT")
+            aperto = fs.size * 0.16
+            x += aperto / 2
+            sd.text((x, y - b[1]), a + "L", font=fs, fill=PAPEL)
+            sd.text((x + sd.textlength(a + "L", font=fs) - aperto, y - b[1]), "T" + c, font=fs, fill=PAPEL)
+        else:
+            sd.text((x, y - b[1]), p, font=fs, fill=PAPEL)
+        y += (b[3] - b[1]) + esp
     ruido = Image.fromarray((rng.random((hs, hs)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2))
     r = np.asarray(ruido, np.float32)
     gasto = Image.fromarray(np.where(r > np.percentile(r, 7), 240, 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
