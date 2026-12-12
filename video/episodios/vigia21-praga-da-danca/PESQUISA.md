@@ -49,3 +49,24 @@ The Public Domain Review (10/07/2018). Fontes primárias citadas por eles NÃO c
 
 ## Cultura pop
 Jonathan Glazer, Strasbourg 1518 (2020); Florence + the Machine, "Choreomania" (2022).
+
+## Aprofundamento (12/12, 2ª rodada)
+Lidas também: National Geographic (Olivia Campbell, out/2025) e de novo PDR e Wikipedia EN. Artigo de Lynneth Miller
+(Dance Research, 2017) bloqueado (403), não lido.
+- Troffea dança na rua estreita de pedra, na frente da casa de enxaimel, até o céu escurecer; cai; no dia seguinte volta
+  a dançar, pés inchados e sangrando [PDR, NatGeo]. Terceiro dia: vendedores, carregadores, mendigos, peregrinos,
+  padres e freiras olhando [PDR].
+- Crônica da família Imlin: 400 em um mês [PDR]. Daniel Specklin (arquiteto e cronista, séc. XVI): palcos, salões,
+  músicos, Saverne. Sebastian Brant (síndico da cidade, autor de "A Nau dos Insensatos", 1494): "doença natural, vinda
+  do sangue superaquecido"; exceções da proibição (cordas em casamento ou primeira missa; nada de pandeiro e tambor).
+- Músicos pagos: tambores, rabecas, flautas e trompas; gente forte e sadia para dançar junto e segurar os doentes.
+- Os médicos NÃO receitaram sangria: receitaram dançar mais.
+- Goldmeyer (1636, 118 anos depois): "dançaram dia e noite até cair inconscientes e morrer". Único texto citado que
+  fala em morte. Os "15 por dia" vêm de John Waller. Élisabeth Clementz: fontes da cidade não falam em mortos.
+- Contexto [NatGeo/Renberg]: três anos de fome antes de 1518, revoltas camponesas, mortes por desnutrição, enchentes,
+  temperaturas extremas, verão de 1518 muito quente; cometa de 1492 visto como presságio. Sífilis [PDR/Waller].
+- Fim: setembro; Wikipedia fala de capela no alto de um monte (fonte fraca). PDR: em uma semana o fluxo de peregrinos
+  para Saverne diminuiu.
+- Não confirmados (não usar): "Kleinlawel", Wencker, Bundschuh, granizo de 1517.
+- Paracelso (c. 1526): Troffea fingiu "para tornar o engano o mais perfeito possível", para envergonhar o marido.
+- Comparação moderna: epidemia de riso de Tanganica, 1962–63 (Waller).
