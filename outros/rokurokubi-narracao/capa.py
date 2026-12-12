@@ -78,15 +78,6 @@ def main(img, saida):
     d = ImageDraw.Draw(base)
     caixa(d, (M - 10, M - 10, W - M + 10, H - M + 10), larg=6)
 
-    # anel de pincel vermelho em volta da cabeça (chama o olho)
-    anel = Image.new("L", (W, H), 0)
-    ad = ImageDraw.Draw(anel)
-    for k in range(7):
-        e = k * 5
-        ad.arc((CAB[0] - 175 - e, CAB[1] - 185 + e, CAB[0] + 190 + e, CAB[1] + 170 - e),
-               start=200 + k * 3, end=200 + 330 - k * 9, fill=255, width=7)
-    anel = anel.filter(ImageFilter.GaussianBlur(1.2))
-    base.paste(Image.new("RGB", (W, H), VERMELHO), (0, 0), anel)
 
     # cartucho do título (papel colado sobre a gravura), na parte de baixo
     cx0, cy0, cx1, cy1 = 64, 1290, W - 64, 1720
