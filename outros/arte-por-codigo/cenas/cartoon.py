@@ -25,7 +25,8 @@ PALETA = {
     "madeira": (0.80, 0.62, 0.50), "poste": (0.48, 0.34, 0.33), "agua": (0.58, 0.72, 0.84),
     "lotus": (0.46, 0.66, 0.52), "flor": (0.98, 0.70, 0.76), "ouro": (0.98, 0.80, 0.48),
     "grampo": (0.98, 0.80, 0.48), "hanfu_seda": (0.92, 0.48, 0.47), "hanfu_jade": (0.56, 0.78, 0.72),
-    "hanfu_forro": (0.99, 0.90, 0.72), "hanfu_faixa": (0.98, 0.80, 0.48), "coque": (0.22, 0.19, 0.32),
+    "hanfu_forro": (0.99, 0.93, 0.84), "hanfu_pibo": (0.74, 0.66, 0.93), "hanfu_fita": (0.96, 0.62, 0.68),
+    "hanfu_gola": (0.40, 0.66, 0.63), "hanfu_faixa": (0.98, 0.80, 0.48), "coque": (0.22, 0.19, 0.32),
     "pico": (0.62, 0.58, 0.74), "mont": (0.70, 0.64, 0.80),
 }
 CABELO = (0.22, 0.19, 0.32)   # preto de desenho animado = índigo profundo
@@ -217,8 +218,8 @@ def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
             continue
         for i, slot in enumerate(o.material_slots):
             m = slot.material
-            if m is None or m.name == "contorno_tinta":
-                continue
+            if m is None or m.name == "contorno_tinta" or m.name.startswith("plano_"):
+                continue                     # traços "plano_*": tinta chapada, ficam como estão
             chave = (m.name, o.name if o.type == "MESH" and o.name.startswith("pico") else "")
             if chave not in feitos:
                 cor, lig, alfa, emis = _base_do_material(m)
@@ -230,18 +231,19 @@ def cartoonizar(cena, cam, espessura=0.006, personagens=(), pular=("nevoa",)):
                 if achou and fixa == CABELO:
                     alfa = None
                 usa_copia = lig is not None or alfa is not None
+                rosto = m.name.startswith(("cartoon_pele", "cartoon_pescoco"))
                 feitos[chave] = toon(f"toon_{m.name}", cor, lig, alfa, emis, de=m if usa_copia else None,
-                                     rim=not o.name.startswith("pico"))
+                                     rim=not o.name.startswith("pico") and not rosto, faixas=2 if rosto else 3)
             slot.material = feitos[chave]
     for o in cena.objects:                  # contorno: mais grosso perto, nenhum no que está muito longe
         if o.type != "MESH" or o.hide_render:
             continue
         d = (o.matrix_world.translation - cam.location).length
-        if d > 60 or o.name.startswith(("Plane", "esfera")):
+        if d > 60 or o.name.startswith(("Plane", "esfera")) or o.get("sem_contorno"):
             continue
         if any(o.name.startswith(k) for k in ("Ico",)) or any(k in o.name for k in ("eyebrow", "eyelash", "high-poly", "long0", "fundo", "brilho", "bochecha", "flor")):
             continue
-        contorno(o, espessura * (1 + d / 12))
+        contorno(o, espessura * (1 + d / 12) * o.get("contorno_escala", 1.0))
     for corpo, rig in personagens:
         rosto_limpo(corpo, rig)
     cam.data.dof.use_dof = False              # desenho animado: tudo nítido

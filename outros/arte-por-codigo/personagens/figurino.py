@@ -27,7 +27,7 @@ def _apontar(rig, nome, direcao):
 
 def posar(rig, maos_juntas=True):
     for lado, s in (("L", 1), ("R", -1)):
-        _apontar(rig, f"upperarm01.{lado}", (s * 0.18, 0.02, -1))
+        _apontar(rig, f"upperarm01.{lado}", (s * 0.30, 0.04, -1))   # braço afastado: fica por fora da saia
         if maos_juntas:
             _apontar(rig, f"lowerarm01.{lado}", (-s * 0.55, -0.85, -0.25))
         else:
@@ -94,6 +94,42 @@ def _lathe(nome, perfil, segs=72, pregas=0.0, n_pregas=18, centro=(0, 0), achata
     o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o)
     for p in o.data.polygons:
         p.use_smooth = True
+    return o
+
+
+def _manga_larga(nome, caminho, raios, queda, mat, n=40, m=36):
+    """manga inteira (ombro -> pulso) como tubo varrido: abre em sino e a parte de baixo cai com o peso
+    do tecido ("bolsa" da manga hanfu). Raio com pequenas pregas."""
+    from rosto_cartoon import _catmull
+    eixo = _catmull(caminho, n); rs = _catmull([(r, 0, 0) for r in raios], n)
+    bm = bmesh.new(); aneis = []
+    Z = Vector((0, 0, 1))
+    for i, p in enumerate(eixo):
+        t = i / (n - 1)
+        T = (eixo[min(i + 1, n - 1)] - eixo[max(i - 1, 0)]).normalized()
+        U = T.cross(Z); U = U.normalized() if U.length > 1e-4 else Vector((1, 0, 0))
+        V = U.cross(T).normalized()
+        r = rs[i].x; cai = queda * max(0.0, (t - 0.35) / 0.65) ** 1.6
+        anel = []
+        for j in range(m):
+            a = 2 * math.pi * j / m
+            rr = r * (1 + 0.05 * t * math.sin(a * 9))
+            off = U * math.cos(a) * rr + V * math.sin(a) * rr
+            if off.z < 0:
+                off += Vector((0, 0, -cai * (-off.z / max(rr, 1e-4)) ** 1.5))
+            anel.append(bm.verts.new(p + off))
+        aneis.append(anel)
+    for a0, a1 in zip(aneis, aneis[1:]):
+        for j in range(m):
+            bm.faces.new((a0[j], a0[(j + 1) % m], a1[(j + 1) % m], a1[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(nome); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o)
+    for f in me.polygons:
+        f.use_smooth = True
+    o.data.materials.append(mat)
+    o.modifiers.new("espessura", "SOLIDIFY").thickness = 0.004
+    o.modifiers.new("suave", "SUBSURF").levels = 1
     return o
 
 
@@ -165,16 +201,6 @@ def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35)):
     mw = blusa.matrix_world
     s = blusa.modifiers.new("espessura", "SOLIDIFY"); s.thickness = 0.004
     blusa.modifiers.new("suave", "SUBSURF").levels = 2
-    # mangas superiores: tubo do ombro ao cotovelo, unindo à manga larga
-    for l in "LR":
-        omb = _osso(rig, f"upperarm01.{l}"); cot = _osso(rig, f"lowerarm01.{l}")
-        omb = omb + (Vector((cx, cy, omb.z)) - omb) * 0.25
-        eixo = cot - omb
-        m = _lathe(f"hanfu_ombro_{l}", [(0.068, 0), (0.06, eixo.length * .5), (0.055, eixo.length + 0.02)], segs=40)
-        m.location = omb; m.rotation_mode = "QUATERNION"
-        m.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(eixo.normalized())
-        m.data.materials.append(jade); m.modifiers.new("suave", "SUBSURF").levels = 1
-        pecas.append(m)
     pecas.append(blusa)
 
     # --- saia longa, evasê, com pregas, da cintura ao chão
@@ -187,49 +213,68 @@ def hanfu(corpo, rig, cor=(0.62, 0.05, 0.05), cor2=(0.95, 0.72, 0.35)):
     raio_cint = rx + 0.03; ach = (ry + 0.02) / raio_cint
     perfil = [(raio_cint, cint + 0.01), (raio_cint * 1.08, cint - 0.15), (raio_cint * 1.25, cint - 0.4),
               (raio_cint * 1.5, cint - 0.75), (raio_cint * 1.85, 0.02), (raio_cint * 1.95, 0.0)]
-    saia = _lathe("hanfu_saia", perfil, pregas=0.06, n_pregas=22, achatar=ach, centro=(cx, cy))
+    saia = _lathe("hanfu_saia", perfil, pregas=0.035, n_pregas=40, achatar=ach, centro=(cx, cy))
     saia.data.materials.append(seda)
     s = saia.modifiers.new("espessura", "SOLIDIFY"); s.thickness = 0.005
     saia.modifiers.new("suave", "SUBSURF").levels = 1
     pecas.append(saia)
+    barra = _lathe("hanfu_gola_barra", [(raio_cint * 1.78 * 1.04, 0.075), (raio_cint * 1.95 * 1.04, 0.0)], achatar=ach, centro=(cx, cy))
+    barra.data.materials.append(_mat("hanfu_gola_b", (0.98, 0.92, 0.82)))
+    barra.modifiers.new("suave", "SUBSURF").levels = 1
+    pecas.append(barra)
 
-    # --- mangas largas: do cotovelo, caindo abaixo do pulso
-    for l in "LR":
-        cot = _osso(rig, f"lowerarm01.{l}"); pul = _osso(rig, f"wrist.{l}")
-        eixo = (pul - cot); comp = eixo.length
-        perfil = [(0.045, 0), (0.07, comp * .45), (0.11, comp * .85), (0.13, comp * 1.02)]
-        m = _lathe(f"hanfu_manga_{l}", perfil, segs=40, pregas=.05, n_pregas=9)
-        m.data.materials.append(jade)
-        m.location = cot
-        m.rotation_mode = "QUATERNION"; m.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(eixo.normalized())
-        so = m.modifiers.new("espessura", "SOLIDIFY"); so.thickness = 0.004
-        m.modifiers.new("suave", "SUBSURF").levels = 1
-        pecas.append(m)
+    # --- mangas inteiras, largas, caindo com o peso do tecido
+    from rosto_cartoon import faixa
+    for l, sg in (("L", 1), ("R", -1)):
+        omb = _osso(rig, f"upperarm01.{l}"); cot = _osso(rig, f"lowerarm01.{l}"); pul = _osso(rig, f"wrist.{l}")
+        omb = omb + (Vector((cx, cy, omb.z)) - omb) * 0.2
+        fim = pul + (pul - cot).normalized() * 0.03
+        pecas.append(_manga_larga(f"hanfu_manga_{l}", [omb, (omb + cot) / 2, cot, (cot + fim) / 2, fim],
+                                  [0.066, 0.064, 0.072, 0.11, 0.15], 0.20, jade))
 
-    # --- faixa larga na cintura e laço com pontas caindo
-    f = _lathe("hanfu_faixa", [(raio_cint * 1.03, cint - 0.035), (raio_cint * 1.03, cint + 0.015)], segs=72, achatar=ach, centro=(cx, cy))
+    # --- faixa fina na cintura + laço com duas alças e fitas longas caindo
+    f = _lathe("hanfu_faixa", [(raio_cint * 1.035, cint - 0.022), (raio_cint * 1.035, cint + 0.008)], segs=72, achatar=ach, centro=(cx, cy))
     f.data.materials.append(faixa_m); pecas.append(f)
-    for dx, inc in ((-0.03, .08), (0.03, -.06)):
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(cx + dx, cy - raio_cint * ach * 1.1, cint - 0.22))
-        p = bpy.context.object; p.scale = (0.03, 0.26, 1); p.rotation_euler = (math.radians(90), inc, 0)
-        p.data.materials.append(faixa_m); pecas.append(p)
+    fita = _mat("hanfu_fita", (0.85, 0.3, 0.35), rug=.35, sheen=.5)
+    K = Vector((cx + 0.012, cy - raio_cint * ach * 1.04 - 0.012, cint - 0.008))
+    eixoK = Vector((cx, cy + 0.2, cint))
+    for sg in (1, -1):
+        laco = [K, K + Vector((sg * 0.035, -0.012, 0.03)), K + Vector((sg * 0.075, -0.008, 0.012)),
+                K + Vector((sg * 0.07, -0.006, -0.018)), K + Vector((sg * 0.03, -0.01, -0.012)), K]
+        pecas.append(faixa(f"hanfu_laco_{sg}", laco, [0.008, 0.016, 0.02, 0.016, 0.01, 0.008], 0.003, fita, eixoK,
+                           horizontal=True, contorno=0.5))
+        cauda = [K, K + Vector((sg * 0.02, -0.02, -0.12)), K + Vector((sg * 0.012, -0.045, -0.3)),
+                 K + Vector((sg * 0.04, -0.07, -0.5)), K + Vector((sg * 0.03, -0.09, -0.66))]
+        pecas.append(faixa(f"hanfu_fita_{sg}", cauda, [0.01, 0.016, 0.018, 0.017, 0.004], 0.003, fita, eixoK,
+                           horizontal=True, contorno=0.5))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, location=K, segments=16, ring_count=8)
+    no = bpy.context.object; no.name = "hanfu_no"; no.scale = (1, 0.6, 1); no.data.materials.append(fita); pecas.append(no)
 
-    # --- gola cruzada (jiaoling): faixa clara pintada na blusa, do pescoço até a cintura, cruzando à frente
-    blusa.data.materials.append(forro)
-    pp = _osso(rig, "neck01")
-    def dist_seg(p, a, b):
-        ab = b - a; t = max(0, min(1, (p - a).dot(ab) / ab.length_squared)); return (p - (a + ab * t)).length
-    for s_, larg in ((1, .022), (-1, .022)):
-        a = Vector((s_ * 0.06, pesc - 0.005)); b = Vector((-s_ * 0.085, cint + 0.07))
-        for p in blusa.data.polygons:
-            c = mw @ p.center
-            if False and c.y < pp.y + 0.01 and dist_seg(Vector((c.x, c.z)), a, b) < larg:
-                if s_ == -1 or c.x * s_ > -0.02 or True:
-                    p.material_index = 1
-    for p in blusa.data.polygons:                           # barra do pescoço
-        c = mw @ p.center
-        if False:
-            p.material_index = 1
+    # --- gola cruzada (jiaoling): duas faixas claras do pescoço até a faixa da cintura, lado esquerdo por cima
+    gola = _mat("hanfu_gola", (0.98, 0.92, 0.82), rug=.4, sheen=.4)
+    def sup(a, z, folga):
+        i = min(range(NZ), key=lambda i: abs(zs[i] - z)); k = int((a + math.pi) / (2 * math.pi) * NA) % NA
+        r = aneis[i][k] + folga
+        return Vector((cx + math.cos(a) * r, cy + math.sin(a) * r, z))
+    meio = math.pi / 2
+    for sg, folga in ((-1, 0.006), (1, 0.011)):                 # o lado +x passa por cima
+        angs = [(1.25, pesc + 0.012), (0.55, pesc + 0.004), (-0.55, pesc - 0.035), (-1.2, (pesc + cint) / 2 + 0.03),
+                (-1.57 - 0.35, cint + 0.03), (-1.57 - 0.6, cint + 0.005)]
+        pts = [sup(a if sg == 1 else math.pi - a, z, folga) for a, z in angs]
+        pecas.append(faixa(f"hanfu_gola_{sg}", pts, [0.016, 0.02, 0.022, 0.022, 0.02, 0.016], 0.004, gola,
+                           Vector((cx, cy, cint)), horizontal=True, contorno=0.5))
+
+    # --- pibo: xale de seda leve, apoiado nos cotovelos e passando pelas costas, pontas caindo
+    pibo = _mat("hanfu_pibo", (0.6, 0.5, 0.85), rug=.3, sheen=.7)
+    lados = []
+    for l, sg in (("L", 1), ("R", -1)):
+        cot = _osso(rig, f"lowerarm01.{l}"); omb = _osso(rig, f"upperarm01.{l}")
+        lados.append([Vector((cot.x + sg * 0.13, cot.y - 0.03, 0.32)), Vector((cot.x + sg * 0.12, cot.y - 0.06, cot.z - 0.28)),
+                      Vector((cot.x + sg * 0.095, cot.y - 0.02, cot.z + 0.01)), Vector((omb.x + sg * 0.07, cy + 0.08, omb.z - 0.13)),
+                      Vector((cx + sg * 0.1, cy + 0.17, omb.z - 0.2))])
+    caminho = lados[0] + [Vector((cx, cy + 0.19, lados[0][-1].z - 0.02))] + lados[1][::-1]
+    larg = [0.008, 0.05, 0.06, 0.065, 0.07, 0.07, 0.07, 0.065, 0.06, 0.05, 0.008]
+    pecas.append(faixa("hanfu_pibo", caminho, larg, 0.003, pibo, Vector((cx, cy, cint)), n=90, horizontal=True, contorno=0.5))
 
     esconder_pele(corpo, rig, pesc + 0.005)
     for p in pecas:                                         # roupa acompanha o esqueleto ao animar
