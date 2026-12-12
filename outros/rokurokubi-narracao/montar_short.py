@@ -320,22 +320,7 @@ def main():
         zx, dx, dy, ca = 1.0, 0.0, 0.0, 0.0
         if 11.3 <= tt < 22.55:                                   # o coração: pulso no zoom
             zx += 0.014 * sum(v * math.exp(-(tt - b) / 0.09) for b, v in BATIDAS if 0 <= tt - b < 0.5)
-        if nome == "07":                                         # o pescoço sobe: tremor e cores se separando
-            u = min(1.0, max(0.0, (tt - 18.85) / (22.55 - 18.85)))
-            dx = 7 * u ** 2 * ruido_suave(tt * 3, 1)
-            dy = 7 * u ** 2 * ruido_suave(tt * 3, 2)
-            ca = 6 * u ** 2
-        if nome == "08" and tt >= IMPACTO:                       # o impacto do gongo
-            e = tt - IMPACTO
-            zx *= 1 + 0.10 * math.exp(-e / 0.18)
-            dx += 16 * math.exp(-e / 0.35) * ruido_suave(tt * 9, 3)
-            dy += 16 * math.exp(-e / 0.35) * ruido_suave(tt * 9, 4)
-            ca = max(ca, 14 * math.exp(-e / 0.30))
-        if nome == "12" and tt >= GONGO_FIM:                     # o golpe final no rosto dela
-            e = tt - GONGO_FIM
-            zx *= 1 + 0.05 * math.exp(-e / 0.25)
-            dx += 10 * math.exp(-e / 0.4) * ruido_suave(tt * 9, 5)
-            ca = max(ca, 8 * math.exp(-e / 0.35))
+        # 12/12 (usuário: os cortes "com falha" não combinam): sem tremor, sem cores separadas, sem impacto seco
         img, M = janela(fontes[nome], p, a0, a1, zx, dx, dy, matriz=True)
         if nome in luzes:                                        # a chama tremendo e a luz quente
             fl = chama(tt, int(nome))
@@ -349,8 +334,8 @@ def main():
         if nome in NEVOA:
             n = nevoa(tt, NEVOA[nome])
             img = img * (1 - n) + n * np.float32([0.80, 0.78, 0.74])
-        if nome == "12" and tt >= GONGO_FIM + 0.2:               # a linha no pescoço acende em vermelho
-            u = min(1.0, (tt - GONGO_FIM - 0.2) / 2.5)
+        if nome == "12" and tt >= GONGO_FIM - 0.1:               # a linha no pescoço acende em vermelho
+            u = min(1.0, (tt - GONGO_FIM + 0.1) / 2.5)
             pulso = 0.85 + 0.15 * math.sin(2 * math.pi * 0.8 * tt)
             m = para_tela(pescoco, M) * u * pulso
             img = img * (1 - 0.55 * m) + m * np.float32([0.10, 0.06, 0.80])
@@ -365,20 +350,14 @@ def main():
     for q in ([round(x * FPS) for x in teste] or range(int(DUR * FPS))):
         tt = q / FPS
         k = max(i for i in range(len(PLANOS)) if ini[i] <= tt)
-        if FLASH[0] <= tt < FLASH[1]:                            # subliminar: a cabeça na lamparina, avermelhada
-            img = janela(fontes["08"], 0.0, (0.60, 0.40, 1.45), (0.60, 0.40, 1.45),
-                         dx=12 * ruido_suave(tt * 20, 7))
-            img = np.clip((img - 0.5) * 1.5 + 0.5, 0, 1) * np.float32([0.45, 0.45, 1.15])
-            quadro = aberracao(img, 12)
-        else:
-            quadro = plano(k, tt)
-            if k > 0 and PLANOS[k][4] == "suave" and tt - ini[k] < 0.45:
-                u = (tt - ini[k]) / 0.45
-                quadro = plano(k - 1, tt, 1.0) * (1 - u) + quadro * u
-        if ESCURO[0] <= tt < ESCURO[1]:                          # some no escuro, segura, corta seco
-            quadro = quadro * max(0.0, 1 - (tt - ESCURO[0]) / 0.3)
-        if tt >= IMPACTO:                                        # clarão quente no corte
-            quadro = quadro + 0.45 * math.exp(-(tt - IMPACTO) / 0.10) * np.float32([0.75, 0.88, 1.0])
+        quadro = plano(k, tt)
+        if k > 0 and PLANOS[k][4] == "suave" and tt - ini[k] < 0.45:
+            u = (tt - ini[k]) / 0.45
+            quadro = plano(k - 1, tt, 1.0) * (1 - u) + quadro * u
+        if ESCURO[0] <= tt < ESCURO[1]:                          # escurece devagar no silêncio
+            quadro = quadro * max(0.0, 1 - (tt - ESCURO[0]) / 0.45)
+        if IMPACTO <= tt < IMPACTO + 0.6:                        # e a cabeça aparece saindo do escuro (sem corte seco)
+            quadro = quadro * ((tt - IMPACTO) / 0.6) ** 0.8
         # grão de filme: em meia resolução e trocando a cada 2 quadros (aparência igual, arquivo bem menor)
         grao = np.random.default_rng(q // 2).normal(0, 0.028, (H // 2, W // 2)).astype(np.float32)
         quadro = quadro + cv2.resize(grao, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
@@ -386,7 +365,7 @@ def main():
         if 11.3 <= tt < 22.55:                                   # o coração também aperta as bordas
             pulso = sum(v * math.exp(-(tt - b) / 0.12) for b, v in BATIDAS if 0 <= tt - b < 0.6)
             tela = tela * (1 - 0.10 * pulso * (1 - somb))
-        flash = FLASH[0] <= tt < FLASH[1]
+        flash = False
         sai_gancho = 1.0 - min(1.0, max(0.0, (tt - fim_voz - 0.5) / 0.8))   # no fim fica só o rosto dela
         # gancho: entra crescendo de leve no começo
         if flash:

@@ -110,7 +110,8 @@ def compor():
 
     # orquestra (com reverb de sala e o silêncio antes de "A cabeça")
     tmp = Path("/tmp/claude-0/outros/rokurokubi-narracao/_orq.wav")
-    o.salvar(str(tmp), rev=0.45, corte=DUR, silencios=[(SUBIA_FIM + 0.05, CABECA - SUBIA_FIM - 0.1, 0.25)])
+    # 12/12 (usuário: cortes "com som de falha" não combinam): sem silêncio seco; o eco morre sozinho
+    o.salvar(str(tmp), rev=0.45, corte=DUR)
     orq, _ = sf.read(str(tmp), always_2d=True)
     tmp.unlink()
 
@@ -128,10 +129,10 @@ def compor():
     y = amaciar(cama, 9.0) * 0.45 * gc + amaciar(musica, 20.0) * 1.1 * gm
     if gc == 0 or gm == 0:
         return y.astype(np.float32)
-    # silêncio também na chuva: só o eco antes de "A cabeça…"
+    # antes de "A cabeça…" tudo baixa (sem cortar)
     t = np.arange(M.n) / SR
-    g = np.interp(t, [0, SUBIA_FIM + 0.05, SUBIA_FIM + 0.35, CABECA - 0.06, CABECA, DUR],
-                  [1, 1, 0.08, 0.08, 1, 1])
+    g = np.interp(t, [0, SUBIA_FIM, SUBIA_FIM + 0.6, CABECA - 0.25, CABECA, DUR],
+                  [1, 1, 0.40, 0.40, 1, 1])   # a chuva e a música baixam devagar e voltam, sem buraco
     y = y * g[:, None]
     y = sosfilt(butter(2, 9000, fs=SR, output="sos"), y, axis=0)
     y = sosfilt(butter(2, 30, "hp", fs=SR, output="sos"), y, axis=0)
