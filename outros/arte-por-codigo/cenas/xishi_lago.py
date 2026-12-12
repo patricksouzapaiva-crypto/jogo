@@ -313,6 +313,10 @@ if arg("clipe", ""):                      # animação: quadros em pasta, "em 2s
     sc.frame_start = arg("de", 1); sc.frame_end = arg("ate", fim)
     sc.render.filepath = os.path.join(arg("clipe", ""), "q_")
     sc.render.image_settings.file_format = "PNG"
+    sc.render.use_overwrite = False; sc.render.use_placeholder = True   # retoma de onde parou
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(arg("clipe", ""), "cena.blend"))
+    if arg("so_salvar", 0):
+        print("ok cena salva"); sys.exit(0)
     bpy.ops.render.render(animation=True)
     print("ok clipe"); sys.exit(0)
 sc.render.filepath = SAIDA
