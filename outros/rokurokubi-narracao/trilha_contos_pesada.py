@@ -57,9 +57,15 @@ def compor():
     o.cresc("vc", "D2", CABECA + 2.0, 9.0, 0.06, 0.03, pan=-0.2)
     o.cresc("cb", "D1", DE_MANHA + 3.0, DUR - DE_MANHA - 3.0, 0.08, 0.20, pan=-0.1)
 
-    # abertura: biwa grave (sawari) e o tema no koto, uma oitava abaixo
-    M.por(koto(hz("D2"), 0.20, dur=7.0, sawari=0.7), 0.15, pan=-0.1)
-    t = frase_koto(M, 0.9, MIYAKO, vel=0.15, oitava=-1, motivo=[5, 6, 5, 3, 2, 3])
+    # abertura: nota grave e o tema no koto, uma oitava abaixo. 12/12 (usuário: "som meio metálico que
+    # começa tudo, quero menos metálico"): sem o sawari e com os agudos aparados, a abertura fica redonda e quente
+    ab = Mix(DUR)
+    ab.por(koto(hz("D2"), 0.20, dur=7.0, sawari=0.0), 0.15, pan=-0.1)
+    t = frase_koto(ab, 0.9, MIYAKO, vel=0.15, oitava=-1, motivo=[5, 6, 5, 3, 2, 3])
+    corte = int(min(DUR, t + 4.0) * SR)
+    quente = sosfilt(butter(2, 1600, fs=SR, output="sos"), ab.y[:corte], axis=0)
+    quente = sosfilt(butter(1, 90, "hp", fs=SR, output="sos"), quente, axis=0)
+    M.y[:corte] += (quente * 1.25).astype(np.float32)
     # "Contam que…": o shakuhachi responde ao tema, devagar
     frase_flauta(M, max(t + 0.4, CONTAM + 0.4), MIYAKO, vel=0.11, motivo=[5, 6, 5, 3])
 
