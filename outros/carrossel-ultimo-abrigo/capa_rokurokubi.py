@@ -55,38 +55,67 @@ def recorte(img):
 def pescoco(fig, pos, p2, p3):
     """continua o pescoço da gravura: o tubo começa DENTRO do pescoço (aparecendo aos poucos), na mesma
     direção e largura, e segue pela curva até p3. Devolve a camada (RGBA do tamanho do panorama)."""
+    from scipy import ndimage
     a = np.asarray(fig, np.float32)
     lum = a[..., :3].mean(2)
     pele = (a[..., 3] > 200) & (lum > 90)
     pele[int(fig.height * 0.5):] = False
-    ys, xs = np.nonzero(pele)
-    xmax = xs.max()
-    sel = (xs > xmax - 0.09 * fig.width) & (xs < xmax - 0.035 * fig.width)   # um trecho antes da ponta
-    P = np.stack([xs[sel], ys[sel]], 1).astype(float)
-    c = P.mean(0)
-    _, _, vt = np.linalg.svd(P - c, full_matrices=False)
-    dirc = vt[0] if vt[0][1] < 0 else -vt[0]                    # aponta para cima (a saída do pescoço)
+    pele[:, :fig.width - int(0.3 * fig.width)] = False
+    lab, _ = ndimage.label(pele)
+    pele = lab == np.argmax(np.bincount(lab.ravel())[1:]) + 1         # só o pescoço
+    xmax = np.nonzero(pele)[1].max()
+    # centro do pescoço linha a linha (só onde a borda da imagem não corta)
+    linhas = []
+    for y in range(fig.height // 2):
+        xs = np.nonzero(pele[y])[0]
+        if len(xs) > 20 and xs.max() < xmax - 3:
+            linhas.append((y, xs.min(), xs.max()))
+    linhas = np.array(linhas, float)
+    yc = linhas[0, 0] + 8                                            # um pouco abaixo de onde o corte da imagem começa
+    jan = linhas[(linhas[:, 0] >= yc) & (linhas[:, 0] < yc + 50)]
+    cx = (jan[:, 1] + jan[:, 2]) / 2
+    k_ = np.polyfit(jan[:, 0], cx, 1)[0]                              # dx/dy do eixo
+    dirc = np.array([-k_, -1.0]); dirc /= np.linalg.norm(dirc)        # sobe pelo pescoço
     nrm = np.array([-dirc[1], dirc[0]])
-    TODOS = np.stack([xs, ys], 1).astype(float)
-    na_linha = (np.abs((TODOS - c) @ dirc) < 1.5) & (np.abs((TODOS - c) @ nrm) < 0.15 * fig.width)
-    lado = (TODOS[na_linha] - c) @ nrm
-    larg = int(lado.max() - lado.min()) + 6
-    meio = c + nrm * (lado.max() + lado.min()) / 2
-    viz = TODOS[na_linha].astype(int)
-    pele_cor = np.median(a[viz[:, 1], viz[:, 0], :3], axis=0)
-    lsel = lum[viz[:, 1], viz[:, 0]]
-    lado_sombra = 1 if lsel[lado > np.median(lado)].mean() < lsel[lado <= np.median(lado)].mean() else -1
+    r0 = jan[0]
+    meio = np.array([(r0[1] + r0[2]) / 2, r0[0]])
+    larg_l = (r0[2] - r0[1]) * abs(dirc[1])
+    # perfil de cor da gravura na seção transversal (média de alguns cortes logo abaixo)
+    larg = int(round(larg_l)) + 4
+    perfil = np.zeros((larg, 4))
+    for b in np.linspace(6, 24, 7):
+        for j in range(larg):
+            p = meio - dirc * b + nrm * (j + 0.5 - larg / 2)
+            perfil[j] += a[int(round(p[1])), int(round(p[0]))]
+    perfil /= 7
+    perfil[:, :3] = ndimage.uniform_filter1d(perfil[:, :3], 3, axis=0)
+    # contorno de tinta do lado em que a gravura tem a linha (a mais escura logo ao lado da pele)
+    ry = int(r0[0]) + 20
+    xs_ = np.nonzero(pele[ry])[0]
+    def escuro(x0_, x1_):
+        seg = a[ry, max(0, x0_):x1_]
+        seg = seg[seg[:, 3] > 120]
+        return seg[:, :3].mean(1).min() if len(seg) else 255
+    e_esq, e_dir = escuro(xs_.min() - 6, xs_.min() + 1), escuro(xs_.max(), xs_.max() + 7)
+    tinta = np.array([38, 34, 40, 255], float)
+    lado_esq = (nrm[0] < 0)                                        # índice 0 do perfil fica do lado -nrm
+    if min(e_esq, e_dir) < 90:
+        if (e_esq < e_dir) != lado_esq:
+            perfil[:3] = tinta
+        else:
+            perfil[-3:] = tinta
     # corta a gravura nessa linha (com borda suave): o resto do pescoço passa a ser o tubo
     yy_, xx_ = np.mgrid[0:fig.height, 0:fig.width]
     ao_longo = (xx_ - meio[0]) * dirc[0] + (yy_ - meio[1]) * dirc[1]
-    zona = (yy_ < fig.height * 0.5) & (xx_ > xmax - 0.3 * fig.width) & (np.abs((xx_ - meio[0]) * nrm[0] + (yy_ - meio[1]) * nrm[1]) < larg)
-    corte = np.where(zona, np.clip(-ao_longo / 25, 0, 1), 1)
-    a = a.copy()
-    a[..., 3] *= corte
-    fig_cortada = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-    p0 = np.array(pos, float) + meio - dirc * 50
-    p1 = p0 + dirc * 260
-    n = 1000
+    lateral = np.abs((xx_ - meio[0]) * nrm[0] + (yy_ - meio[1]) * nrm[1])
+    zona = (yy_ < fig.height * 0.5) & (xx_ > xmax - 0.3 * fig.width) & (lateral < larg)
+    corte = np.where(zona, np.clip(-ao_longo / 4 + 0.5, 0, 1), 1)
+    a2 = a.copy()
+    a2[..., 3] *= corte
+    fig_cortada = Image.fromarray(np.clip(a2, 0, 255).astype(np.uint8), "RGBA")
+    p0 = np.array(pos, float) + meio - dirc * 10
+    p1 = p0 + dirc * 230
+    n = 1400
     t = np.linspace(0, 1, n)[:, None]
     pts = (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * np.array(p2, float) + t ** 3 * np.array(p3, float)
     tang = np.gradient(pts, axis=0)
@@ -94,39 +123,24 @@ def pescoco(fig, pos, p2, p3):
     nor = np.stack([-tang[:, 1], tang[:, 0]], 1)
     if nor[0] @ nrm < 0:
         nor = -nor
-    tinta = np.array([38, 34, 40], float)
     cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(cam)
-    k = 2
-    for j in range(0, larg, k):
-        u = (j + k / 2) / larg * 2 - 1
-        if abs(u) > 0.91:
-            cor = tinta
-        else:
-            v = 0.82 + 0.20 * math.sqrt(max(0.0, 1 - (u / 0.9) ** 2))
-            if u * lado_sombra > 0.40:                           # a faixa de sombra do mesmo lado da gravura
-                v *= 0.86
-            cor = np.clip(pele_cor * v, 0, 255)
-        cor = tuple(int(x) for x in cor) + (255,)
-        o0, o1 = j - larg / 2, min(larg, j + k + 1) - larg / 2
+    for j in range(larg):
+        cor = tuple(int(x) for x in np.clip(perfil[j], 0, 255))
+        o0, o1 = j - larg / 2, j + 1.6 - larg / 2
         for i in range(n - 1):
             d.polygon([tuple(pts[i] + nor[i] * o0), tuple(pts[i + 1] + nor[i + 1] * o0),
                        tuple(pts[i + 1] + nor[i + 1] * o1), tuple(pts[i] + nor[i] * o1)], fill=cor)
-    cam = cam.filter(ImageFilter.GaussianBlur(0.6))
+    cam = cam.filter(ImageFilter.GaussianBlur(0.5))
     q = np.asarray(cam, np.float32).copy()
-    q[..., :3] *= (1 + np.random.default_rng(3).normal(0, 0.035, q.shape[:2]))[..., None]   # grão de papel
-    # aparece aos poucos nos primeiros 70 px (por cima do pescoço da gravura): sem degrau
-    dist = np.full((H, W), 1e9, np.float32)
-    ini = pts[:90]
+    q[..., :3] *= (1 + np.random.default_rng(3).normal(0, 0.03, q.shape[:2]))[..., None]   # grão de papel
+    # entra em 10 px por cima da gravura: sem degrau
     yy, xx = np.mgrid[0:H, 0:W]
-    x0, x1 = int(ini[:, 0].min() - larg), int(ini[:, 0].max() + larg)
-    y0, y1 = int(ini[:, 1].min() - larg), int(ini[:, 1].max() + larg)
-    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
-    sub = np.stack([xx[y0:y1, x0:x1], yy[y0:y1, x0:x1]], -1).astype(np.float32)
-    s = (sub - p0) @ dirc                                       # distância ao longo do pescoço desde p0
-    rampa = np.clip(s / 45, 0, 1)
-    q[y0:y1, x0:x1, 3] *= rampa
-    return Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA"), fig_cortada
+    s_ = (np.stack([xx, yy], -1).astype(np.float32) - p0) @ dirc
+    perto = np.hypot(xx - p0[0], yy - p0[1]) < larg * 2
+    q[..., 3] *= np.where(perto, np.clip(s_ / 10, 0, 1), 1)
+    tubo = Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA")
+    return tubo, fig_cortada
 
 
 # ------------------------------------------------------------------ luzes
