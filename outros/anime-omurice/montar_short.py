@@ -40,9 +40,9 @@ PLANOS = [
     ("07", 2.5, 0.5, 1.0),  # ovos batidos
     ("08", 3, 0.0, 1.0),    # ovos na frigideira (começa a 2ª volta da música)
     ("09b", 4, 0.5, 1.0),   # omelete enrolando
-    ("10", 4, 0.3, 1.0),    # omelete sobre o arroz
-    ("11b", 6, 0.2, 1.0),   # o corte (momento uau)
-    ("12", 5, 0.4, 1.0),    # molho e salsinha
+    ("10", 6, 0.2, 1.0),    # omelete sobre o arroz (fica mais, assentando)
+    ("11b", 3, 0.35, 1.0),  # o corte: só o começo, troca de cena antes de o pedaço sair errado
+    ("12", 6, 0.2, 1.0),    # molho e salsinha
     ("13", None, 0.0, 0.74),  # a primeira colherada, até o fim
 ]
 COM_SOM = set()   # clipes do Firefly vêm sem som
