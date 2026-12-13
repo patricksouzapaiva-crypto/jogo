@@ -77,15 +77,15 @@ poe("ovo", 9.50, 0.12, 1.0, -4, f_in=0.005, f_out=0.15)
 # 07 ovos batidos: toquinhos de hashi na tigela de vidro
 t = 11.0
 while t < 12.45:
-    poe("talheres", t + rng.normal(0, 0.008), 0.0, 0.10, -5 + rng.normal(0, 1.5), f_out=0.02)
+    poe("talheres", t + rng.normal(0, 0.008), 0.12, 0.24, -6 + rng.normal(0, 1.5), f_out=0.03)
     t += 0.14
 # 08 ovos caindo na manteiga: líquido + chiado subindo
 poe("despejar", 12.50, 0.0, 1.6, -5, f_in=0.05, f_out=0.3)
 poe("chiado", 12.85, 6.0, 9.0, -10, f_in=0.3, f_out=0.4)
 # 09 omelete enrolando: chiado baixo e duas batidinhas no cabo
 poe("chiado", 14.38, 9.0, 17.0, -15, f_in=0.2, f_out=0.6)
-poe("talher", 14.90, 0.0, 0.22, -16, f_out=0.05)
-poe("talher", 15.25, 0.0, 0.22, -17, f_out=0.05)
+poe("talher", 14.78, 0.12, 0.42, -16, f_out=0.08)
+poe("talher", 15.13, 0.12, 0.42, -17, f_out=0.08)
 # 10 omelete pousando no arroz
 poe("ovo", 17.75, 1.20, 1.60, -13, f_in=0.01, f_out=0.1)
 poe("prato", 17.80, 0.0, 0.35, -22, f_out=0.08)
@@ -94,7 +94,7 @@ poe("faca_madeira", 20.80, 0.0, 1.2, -10, f_in=0.03, f_out=0.25)
 # 12 molho
 poe("despejar", 22.70, 1.4, 3.2, -6, f_in=0.1, f_out=0.4)
 # 13 colher no prato
-poe("talher", 26.50, 0.0, 0.30, -10, f_out=0.06)
+poe("talher", 26.38, 0.12, 0.50, -10, f_out=0.08)
 
 # acabamento: sem graves embolados, fade no fim, volume moderado (a música do app entra por cima)
 f_out = int(2.0 * SR)
