@@ -1,6 +1,6 @@
 """Capa do short "Lámen em anime": a tigela pronta (imagem 18) com título aconchegante.
 
-Uso: python3 capa.py IMAGEM_18.png SAIDA.png
+Uso: python3 capa.py IMAGEM_18.png SAIDA.png [instagram]
 """
 import sys
 from pathlib import Path
@@ -31,7 +31,9 @@ def texto(base, xy, s, fonte, cor, contorno=0, cor_contorno=MARROM, sombra=18, a
     d.text(xy, s, font=fonte, fill=cor, anchor=ancora, stroke_width=contorno, stroke_fill=cor_contorno)
 
 
-def main(img, saida):
+def main(img, saida, modo="youtube"):
+    ig = modo == "instagram"   # o feed do Instagram corta a capa em 3:4 (some ~240 px em cima e embaixo)
+    dy = 250 if ig else 0
     im = Image.open(img).convert("RGB").resize((W, H), Image.LANCZOS)
     # leve zoom na tigela e luz quente
     z = 1.06
@@ -56,21 +58,26 @@ def main(img, saida):
     f_pincel = ImageFont.truetype(str(F_PINCEL), 96)
     f_rodape = ImageFont.truetype(str(F_TITULO), 84)
 
-    texto(im, (W // 2, 150), "DO ZERO AO PRATO", f_peq, CREME, contorno=8, sombra=10)
-    texto(im, (W // 2, 330), "LÁMEN", f_grande, CREME, contorno=18)
+    texto(im, (W // 2, 150 + dy), "DO ZERO AO PRATO", f_peq, CREME, contorno=8, sombra=10)
+    texto(im, (W // 2, 330 + dy), "LÁMEN", f_grande, CREME, contorno=18)
     # carimbo vermelho com ラーメン, como o selo de uma lojinha de Tóquio
     selo = Image.new("RGBA", (420, 150), (0, 0, 0, 0))
     ds = ImageDraw.Draw(selo)
     ds.rounded_rectangle((6, 6, 414, 144), 26, fill=VERMELHO + (235,), outline=CREME, width=6)
     ds.text((210, 78), "ラーメン", font=f_pincel, fill=CREME, anchor="mm")
     selo = selo.rotate(-4, resample=Image.BICUBIC, expand=True)
-    im.alpha_composite(selo, (W // 2 - selo.width // 2, 470))
+    im.alpha_composite(selo, (W // 2 - selo.width // 2, 470 + dy))
 
-    texto(im, (W // 2, 1785), "em anime", f_rodape, CREME, contorno=8, sombra=10)
+    if ig:
+        texto(im, (W // 2, 1480), "em anime", f_rodape, CREME, contorno=8, sombra=10)
+        f_marca = ImageFont.truetype(str(F_PINCEL), 54)
+        texto(im, (W // 2, 1572), "雨の台所", f_marca, CREME, contorno=5, sombra=8)
+    else:
+        texto(im, (W // 2, 1785), "em anime", f_rodape, CREME, contorno=8, sombra=10)
     im.convert("RGB").save(saida)
     im.convert("RGB").save(Path(saida).with_suffix(".jpg"), quality=92)
     print("ok", saida)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

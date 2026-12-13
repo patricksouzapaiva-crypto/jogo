@@ -20,6 +20,9 @@ TRILHA = f"{RAIZ}/previas/outros/anime-lamen/trilha_lamen_v4.wav"
 COZINHA = f"{RAIZ}/video/painel/sons/ep09_cozinha.mp3"   # só leitura
 SAIDA = f"{BASE}/Lamen_anime_short.mp4"
 LEVE = f"{BASE}/Lamen_anime_short_leve.mp4"
+# marca d'água do canal Ame no Daidokoro (gerada por outros/ame-no-daidokoro/marca.py)
+MARCA = "/tmp/claude-0/outros/ame-no-daidokoro/marca_dagua.png"
+COM_MARCA = f"{BASE}/Lamen_AmeNoDaidokoro.mp4"
 
 B = 60 / 90          # uma batida da trilha
 DUR = 33.4           # duração da trilha v3
@@ -147,6 +150,13 @@ def main():
     run(["ffmpeg", "-v", "error", "-y", "-i", SAIDA, "-vf", "scale=540:960",
          "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-c:a", "aac",
          "-b:a", "128k", "-movflags", "+faststart", LEVE])
+    if os.path.exists(MARCA):
+        # canto de cima à esquerda, abaixo do cabeçalho do Reels; entra devagar (sem salto)
+        run(["ffmpeg", "-v", "error", "-y", "-i", SAIDA, "-loop", "1", "-i", MARCA, "-filter_complex",
+             "[1:v]scale=760:-1,format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1[m];"
+             "[0:v][m]overlay=0:190:shortest=1[v]", "-map", "[v]", "-map", "0:a",
+             "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-c:a", "copy",
+             "-movflags", "+faststart", COM_MARCA])
     print("ok", SAIDA)
 
 
