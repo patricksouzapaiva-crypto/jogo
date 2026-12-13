@@ -1,8 +1,8 @@
 """Monta o short "Lámen em anime" (1080x1920, ~33 s).
 
 Uso: python3 montar_short.py
-Lê clipes em /tmp/claude-0/outros/anime-lamen/clipes/NN.mp4 e a trilha v3 em
-previas/outros/anime-lamen/trilha_lamen_v3.wav. Saída em
+Lê clipes em /tmp/claude-0/outros/anime-lamen/clipes/NN.mp4 e a trilha v4 em
+previas/outros/anime-lamen/trilha_lamen_v4.wav. Saída em
 /tmp/claude-0/outros/anime-lamen/Lamen_anime_short.mp4 (+ _leve.mp4).
 
 Regras: sem efeito de falha / glitch, sem corte seco (dissolve curto),
@@ -16,7 +16,7 @@ BASE = "/tmp/claude-0/outros/anime-lamen"
 CLIP = f"{BASE}/clipes"
 TMP = f"{BASE}/tmp_montagem"
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-TRILHA = f"{RAIZ}/previas/outros/anime-lamen/trilha_lamen_v3.wav"
+TRILHA = f"{RAIZ}/previas/outros/anime-lamen/trilha_lamen_v4.wav"
 COZINHA = f"{RAIZ}/video/painel/sons/ep09_cozinha.mp3"   # só leitura
 SAIDA = f"{BASE}/Lamen_anime_short.mp4"
 LEVE = f"{BASE}/Lamen_anime_short_leve.mp4"
@@ -71,6 +71,8 @@ def main():
     ts = inicios()
     fins = ts[1:] + [DUR]
     segs = []
+    video = f"{TMP}/video.mp4"
+    so_audio = os.path.exists(video) and not os.environ.get("REFAZER_VIDEO")
     for i, (n, _, ent, vel) in enumerate(PLANOS):
         ultimo = i == len(PLANOS) - 1
         dur = fins[i] - ts[i] + (0 if ultimo else D)
@@ -88,6 +90,9 @@ def main():
                    f":y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}")
         vf += f",trim=duration={dur:.3f},setpts=PTS-STARTPTS,format=yuv420p"
         seg = f"{TMP}/p{i:02d}.mp4"
+        if so_audio:  # vídeo já montado: só troca o som (REFAZER_VIDEO=1 refaz tudo)
+            segs.append(seg)
+            continue
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ent}", "-t", f"{fonte:.3f}",
              "-i", f"{CLIP}/{n}.mp4", "-an", "-vf", vf,
              "-c:v", "libx264", "-crf", "14", "-preset", "medium", seg])
@@ -104,10 +109,10 @@ def main():
         fc.append(f"{ant}[{i}:v]xfade=transition=fade:duration={D}:offset={ts[i]:.3f}{sai}")
         ant = sai
     fc.append(f"{ant}fade=t=in:st=0:d=0.4,fade=t=out:st={DUR-1.4:.2f}:d=1.4[v]")
-    video = f"{TMP}/video.mp4"
-    run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", ";".join(fc),
-         "-map", "[v]", "-t", f"{DUR}", "-c:v", "libx264", "-crf", "15",
-         "-preset", "slow", video])
+    if not so_audio:
+        run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", ";".join(fc),
+             "-map", "[v]", "-t", f"{DUR}", "-c:v", "libx264", "-crf", "15",
+             "-preset", "slow", video])
 
     # áudio: trilha + leito de cozinha baixo + som próprio de 04/05/07
     ai = ["-i", TRILHA, "-stream_loop", "-1", "-i", COZINHA]
