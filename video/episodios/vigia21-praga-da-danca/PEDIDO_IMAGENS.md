@@ -71,3 +71,25 @@ Prefixo para colar antes de cada prompt:
 
 Se o gerador permitir, gere D04, D11, D26, D29 e D31 em duas variações cada: são os planos mais longos e os mais
 importantes para a teoria.
+
+## Fitas caseiras (VÍDEO, estilo câmera VHS/Hi8 dos anos 90)
+Para a seção 9 (a teoria) e o fecho: a sensação de vídeo encontrado. **Gerar como vídeo** (5–8 s cada, Veo/Kling/Runway),
+16:9 ou 4:3, sem texto. O visual de fita (cor lavada, chiado, tracking, barras 4:3) eu aplico depois com `vhs.py`,
+então o vídeo pode sair limpo. Se só der para gerar imagem, eu faço a câmera na mão por cima.
+
+Prefixo para colar antes de cada prompt:
+`Amateur handheld home video shot on a 1990s camcorder, shaky, autofocus hunting, slight motion blur, natural dim light, no people's faces visible, realistic, no text —`
+
+- **V01 A rua à noite:** walking slowly down a narrow old cobbled street in Strasbourg at night, half-timbered houses, a few warm street lamps, nobody around, the camera tilts down to the stones now and then.
+- **V02 A cruz na pedra:** the camera points straight down at old cobblestones under a flashlight, a hand brushes away dust and reveals a small cross carved into one stone.
+- **V03 Subindo o morro:** climbing a forest path on a hill at dusk toward a small old stone chapel, heavy breathing implied by the shaky camera, wind in the trees.
+- **V04 Dentro da capela:** inside a dark empty stone chapel, a flashlight beam sweeps over an old painted wooden statue of a saint, then down to a pair of old worn red leather shoes on the floor.
+- **V05 O porão:** going down narrow stone steps into the cellar of an old house, flashlight, cobwebs, an old heavy wooden trapdoor set into the stone floor with an iron ring.
+- **V06 A batida:** close-up of the closed wooden trapdoor in the flashlight beam, dust on it jumping slightly in a steady rhythm, as if something knocks from underneath; the camera backs away.
+- **V07 Alguém na praça:** a long zoomed-in shot across an empty old town square at night, far away a single person in dark clothes dancing alone under a street lamp, the zoom shakes and loses focus.
+- **V08 A câmera no chão:** the camcorder is dropped and lies sideways on the cobblestones, still recording, the street lamp light flickers, the ground fills half the frame; nothing moves.
+
+Ordem de uso prevista: V01–V02 na abertura da teoria, V03–V04 em "a cura em Saverne", V05–V06 em "como quem bate
+numa porta", V07 no fecho da teoria, V08 no último plano antes de "Não bata o pé".
+Na primeira fita aparece a marca "RECRIAÇÃO" no canto (o YouTube exige aviso para cena realista gerada, e a
+narração já diz que é teoria do canal).
