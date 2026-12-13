@@ -4,7 +4,8 @@ bem macio. Escala pentatônica japonesa yo (mi bemol, fá, lá bemol, si bemol, 
 anime/J-pop (IV–V–iii–vi, "ōdō shinkō"). Melodia e harmonia próprias: nada copiado da música do vídeo.
 
 Partitura escrita aqui → MIDI (pretty_midi) → tocada com o banco de sons FluidR3 GM (fluidsynth) → acabamento.
-Sem estalos, sem chiado, sem cortes secos (regra dos shorts: nenhum som de falha).
+Versão 3 (pedido: menos seca, mais melódica): mais sala, notas ligadas, pad e cordas por baixo o tempo todo,
+cordas cantando a melodia e um contracanto do piano. Sem estalos, sem chiado, sem cortes secos (regra dos shorts: nenhum som de falha).
 
 Uso: python3 trilha_lamen.py PASTA_SAIDA  → trilha_lamen.wav (e trilha_lamen.mid)
 """
@@ -67,6 +68,8 @@ def compor():
     bai = pm.Instrument(program=32, name="baixo acustico")
     sino = pm.Instrument(program=112, name="furin")
     taiko = pm.Instrument(program=116, name="taiko")
+    pad = pm.Instrument(program=89, name="pad quente")
+    vln = pm.Instrument(program=48, name="cordas na melodia")
 
     def t_de(c, bt):                                         # leve ritardando no último compasso
         if c >= 10:
@@ -95,15 +98,20 @@ def compor():
                 padrao = [o_, q5, t3, q5, o_, q5, t3, q5][:int(nb * 2)]
                 for k, s in enumerate(padrao):
                     ini, vel = humano(t_de(c, b0 + k * 0.5), [60, 46, 50, 46, 56, 46, 50, 46][k] + (6 if cheio else 0))
-                    koto.notes.append(pm.Note(vel, nota(s) + 12, ini, ini + 1.3 * B))
+                    koto.notes.append(pm.Note(vel, nota(s) + 12, ini, ini + 2.6 * B))
             # piano: acorde suave no tempo 1 (e no 3 na segunda volta)
             if c >= 1:
                 for bb in ([0, 2] if cheio and nb == 4 else [0]):
-                    for s in (t3, q5, o_):
-                        ini, vel = humano(t_de(c, b0 + bb), 44 if not cheio else 50, jt=0.006)
+                    for k_, s in enumerate((t3, q5, o_)):
+                        ini, vel = humano(t_de(c, b0 + bb) + 0.045 * k_, 42 if not cheio else 48, jt=0.006)
                         pia.notes.append(pm.Note(vel, nota(s) + 12, ini, t_de(c, b0 + nb) + 0.05))
             # baixo a partir do compasso 1; violão (arpejo largo) e cordas na segunda volta
             if c >= 1:
+                for s in (b_, o_, t3, q5):                   # pad quente: liga um compasso no outro
+                    pad.notes.append(pm.Note(30 if not cheio else 36, nota(s) + 12, t_de(c, b0), t_de(c, b0 + nb) + 0.4))
+                if not cheio:
+                    for s in (o_, t3, q5):
+                        cor.notes.append(pm.Note(30, nota(s) + 12, t_de(c, b0) + 0.05, t_de(c, b0 + nb) + 0.3))
                 ini, vel = humano(t_de(c, b0), 60 + (6 if cheio else 0), jt=0.005)
                 bai.notes.append(pm.Note(vel, nota(b_) + 12, ini, t_de(c, b0 + nb - 0.15)))
             if cheio:
@@ -113,7 +121,7 @@ def compor():
                 for s in (o_, t3, q5):
                     cor.notes.append(pm.Note(40, nota(s) + 12, t_de(c, b0) + 0.05, t_de(c, b0 + nb) + (0.8 if c == 10 else 0.12)))
                 if c < 10:                                   # taiko macio, como um coração calmo
-                    for bb, v in ((0, 46), (2, 34)):
+                    for bb, v in ((0, 30), (2, 22)):
                         if bb < nb:
                             ini, vel = humano(t_de(c, b0 + bb), v, jt=0.004, jv=3)
                             taiko.notes.append(pm.Note(vel, nota("C3"), ini, ini + 0.6))
@@ -121,15 +129,20 @@ def compor():
     for c, bt, d, s in MELODIA:
         fim = t_de(c, bt + d)
         if c <= 4:
-            ini, vel = humano(t_de(c, bt), 70, jt=0.008, jv=5)
-            shaku.notes.append(pm.Note(vel, nota(s), ini, fim - 0.03))
+            ini, vel = humano(t_de(c, bt), 72, jt=0.008, jv=4)
+            shaku.notes.append(pm.Note(vel, nota(s), ini, fim + 0.12))       # ligada na próxima nota
         else:
-            ini, vel = humano(t_de(c, bt), 94, jt=0.006)
-            pia.notes.append(pm.Note(vel, nota(s), ini, fim + 0.1))
-            pia.notes.append(pm.Note(int(vel * 0.55), nota(s) + 12, ini + 0.003, fim + 0.1))
+            ini, vel = humano(t_de(c, bt), 92, jt=0.006)
+            pia.notes.append(pm.Note(vel, nota(s), ini, fim + 0.25))
+            pia.notes.append(pm.Note(int(vel * 0.5), nota(s) + 12, ini + 0.003, fim + 0.25))
+            vln.notes.append(pm.Note(58, nota(s) - 12, ini + 0.02, fim + 0.15))   # cordas cantando junto
+    # contracanto: na primeira volta, o piano responde lá em cima, devagar
+    for c, bt, d, s in [(1, 2, 2, "Eb6"), (2, 2, 2, "F6"), (3, 2, 2, "Bb5"), (4, 1, 3, "C6")]:
+        ini, vel = humano(t_de(c, bt), 50, jt=0.006, jv=4)
+        pia.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d) + 0.3))
     for c, bt, d, s in RESPOSTA:
         ini, vel = humano(t_de(c, bt), 66, jt=0.006, jv=4)
-        shaku.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d)))
+        shaku.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d) + 0.15))
     # fim: glissando de koto descendo, o acorde do piano soando e o sininho
     for k, s in enumerate(["Eb6", "C6", "Bb5", "Ab5", "F5", "Eb5", "C5", "Bb4", "Ab4", "Eb4"]):
         ini, vel = humano(t_de(10, 0) + k * 0.09, 62 - 2 * k, jt=0.004)
@@ -140,10 +153,10 @@ def compor():
     for c in range(11):                                      # pedal do piano a cada compasso
         pia.control_changes += [pm.ControlChange(64, 0, t_de(c, 0)), pm.ControlChange(64, 100, t_de(c, 0) + 0.06)]
     pia.control_changes.append(pm.ControlChange(64, 0, t_de(10, 4) + 2.2))
-    for ins, vol, pan in ((koto, 100, 40), (shaku, 100, 70), (pia, 104, 80), (vio, 62, 30), (cor, 62, 64),
-                          (bai, 80, 60), (sino, 70, 96), (taiko, 70, 56)):
+    for ins, vol, pan in ((koto, 98, 40), (shaku, 100, 70), (pia, 102, 80), (vio, 60, 30), (cor, 72, 64),
+                          (bai, 76, 60), (sino, 70, 96), (taiko, 56, 56), (pad, 64, 64), (vln, 70, 50)):
         ins.control_changes = [pm.ControlChange(7, vol, 0), pm.ControlChange(10, pan, 0),
-                               pm.ControlChange(91, 80, 0)] + ins.control_changes
+                               pm.ControlChange(91, 115, 0), pm.ControlChange(93, 40, 0)] + ins.control_changes
         mid.instruments.append(ins)
     return mid, t_de(10, 4) + 3.0
 
@@ -156,12 +169,24 @@ def main():
     bruto = saida / "_bruto.wav"
     mid.write(str(m))
     subprocess.run(["fluidsynth", "-ni", "-g", "0.6", "-r", "44100", "-R", "1", "-C", "1",
-                    "-o", "synth.reverb.room-size=0.7", "-o", "synth.reverb.width=1.0",
-                    "-o", "synth.reverb.level=0.6", "-F", str(bruto), SF2, str(m)],
+                    "-o", "synth.reverb.room-size=0.88", "-o", "synth.reverb.width=1.0", "-o", "synth.reverb.damp=0.35",
+                    "-o", "synth.reverb.level=0.9", "-F", str(bruto), SF2, str(m)],
                    check=True, stdout=subprocess.DEVNULL)
     y, sr = sf.read(str(bruto), always_2d=True)
     bruto.unlink()
     y = y[:int(dur * sr)]
+    from scipy.signal import fftconvolve
+    rr = np.random.default_rng(3)
+    n_ir = int(3.0 * sr)
+    tt = np.arange(n_ir) / sr
+    ir = rr.standard_normal((n_ir, 2)) * np.exp(-tt / 0.75)[:, None]
+    ir = sosfilt(butter(2, 5000, fs=sr, output="sos"), ir, axis=0)
+    ir /= np.sqrt((ir ** 2).sum(0))
+    sala = np.stack([fftconvolve(y[:, k], ir[:, k])[:len(y)] for k in range(2)], 1)
+    y = y * 0.82 + sala * 0.30
+    # a segunda volta cresce um pouco (sem salto: sobe em 2 s)
+    tt = np.arange(len(y)) / sr
+    y *= np.interp(tt, [0, 5 * COMP - 1.0, 5 * COMP + 1.0, len(y) / sr], [1.0, 1.0, 1.3, 1.3])[:, None]
     y = sosfilt(butter(2, 40, "hp", fs=sr, output="sos"), y, axis=0)
     y = sosfilt(butter(2, 12000, fs=sr, output="sos"), y, axis=0)    # macio, sem agudo áspero
     f_in, f_out = int(0.05 * sr), int(2.5 * sr)
