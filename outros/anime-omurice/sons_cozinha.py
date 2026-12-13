@@ -3,7 +3,7 @@ mas os sons da cozinha fazem parte da cena (pedido do usuário).
 
 v2: a v1 usava amostras soltas do pacote Sonniss e ficou ruim. Agora a base são gravações de cozinha do Mixkit
 (uso comercial liberado, sem atribuição), baixadas para /tmp/claude-0/outros/anime-omurice/mixkit/ (fora do git):
-  120 faca cortando legumes · 119 ovo caindo na frigideira + chiado · 125 fritura · 1819 talher mexendo em louça
+  120 faca cortando legumes · 125 fritura · 1819 talher mexendo em louça
   3143 tigela na mesa · 1809 frigideira de ferro pousando · 2933 líquido sendo despejado · 1843 louça
 O chiado da frigideira é UMA camada contínua com volume automatizado (sobe e desce com a cena), em vez de
 pedaços colados: assim não há emendas. Cada evento entra e sai com fade curto: nenhum estalo, nenhum som de falha.
@@ -42,7 +42,9 @@ def rms90(x):
 
 S = {
     "faca": carrega(f"{MK}/120.mp3"),
-    "frigideira": carrega(f"{MK}/119.mp3"),          # ovo cai na frigideira (0.19 s) e chia 24 s, estável
+    "frigideira": carrega(f"{SFX}/chiado.flac", "highpass=f=350"),  # chiado com estalinhos, sem grave (o 119 do Mixkit
+                                                     # tinha 74% da energia abaixo de 400 Hz: soava como aspirador)
+    "ovo_cai": carrega(f"{SFX}/fritura.flac", "highpass=f=250"),
     "fritura": carrega(f"{MK}/125.mp3"),
     "mexer": carrega(f"{MK}/1819.mp3"),              # talher batendo em louça: os ovos sendo batidos
     "tigela": carrega(f"{MK}/3143.mp3", "lowpass=f=5000"),
@@ -80,7 +82,7 @@ def poe(nome, t, ini, fim, db, f_in=0.008, f_out=0.04, env=None):
 
 
 # fundo: cozinha baixinha
-poe("ambiente", 0, 0, DUR, -24, f_in=0.8, f_out=2.0)
+poe("ambiente", 0, 0, DUR, -28, f_in=0.8, f_out=2.0)
 
 # 01 cebola (0–1.88): faca na tábua no ritmo da lâmina (golpes reais da gravação, um a cada ~0.4 s)
 golpes = [0.39, 0.93, 1.39, 1.79, 2.35, 3.02]       # inícios dos golpes na gravação 120
@@ -88,7 +90,7 @@ for t, g in zip((0.30, 0.70, 1.08, 1.46), golpes):
     poe("faca", t, g - 0.02, g + 0.22, -4 + rng.normal(0, 1.0), f_in=0.004, f_out=0.06)
 
 # 02–03 frigideira (1.88–8.0): uma camada contínua de chiado com o volume acompanhando a cena
-poe("frigideira", 1.88, 1.0, 8.5, 0, f_in=0.05, f_out=0.6, env=[
+poe("frigideira", 1.88, 0.5, 8.0, 0, f_in=0.05, f_out=0.6, env=[
     (1.88, -9), (3.70, -8),       # 02 frango na manteiga
     (3.75, -6), (5.20, -5),       # 04 arroz saltando: fogo alto
     (5.62, -14), (7.30, -15),     # 03 ketchup: chiado ao fundo
@@ -101,15 +103,16 @@ poe("panela_pousa", 5.22, 0.15, 0.85, -16, f_in=0.005, f_out=0.1)  # a frigideir
 poe("tigela", 7.62, 0.22, 0.60, -14, f_in=0.004, f_out=0.08)
 
 # 06 ovo (9.38–10.94): casca abrindo (ataque do 119) e a gema caindo na tigela
-poe("frigideira", 9.45, 0.16, 0.30, -18, f_in=0.003, f_out=0.05)
+poe("louca", 9.45, 0.10, 0.22, -26, f_in=0.003, f_out=0.05)
 poe("louca", 10.20, 0.10, 0.30, -22, f_in=0.003, f_out=0.06)
 
 # 07 ovos batidos (10.94–12.5): talher em louça, gravação real em vez de toques picotados
 poe("mexer", 10.98, 2.0, 3.55, -8, f_in=0.08, f_out=0.25)
 
-# 08–10 frigideira dos ovos (12.5–18.8): o ovo cai na manteiga (ataque em 0.19 s) e o chiado continua
-poe("frigideira", 12.50 - 0.15, 0.04, 6.6, 0, f_in=0.02, f_out=0.8, env=[
-    (12.35, -5), (13.40, -6),     # 08 cai e chia forte
+# 08–10 frigideira dos ovos (12.5–18.8): o ovo cai na manteiga (estalo de fritura) e o chiado continua
+poe("ovo_cai", 12.50, 0.0, 1.8, -7, f_in=0.01, f_out=0.4)
+poe("frigideira", 12.50, 8.0, 14.6, 0, f_in=0.15, f_out=0.8, env=[
+    (12.50, -6), (13.40, -6),     # 08 cai e chia forte
     (14.38, -11), (16.80, -12),   # 09 omelete enrolando: fogo baixo
     (16.88, -16), (18.70, -26)])  # 10 sai da frigideira
 poe("panela_pousa", 15.05, 0.15, 0.85, -20, f_in=0.005, f_out=0.1)  # sacudidela no cabo ao enrolar
