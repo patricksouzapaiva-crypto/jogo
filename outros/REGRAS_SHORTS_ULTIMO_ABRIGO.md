@@ -20,3 +20,8 @@ corte seco para o silêncio.
 - Todo prompt entregue já vem INTEIRO, numa caixa só: estilo, objetos fixos e negativo ("Avoid: ...") embutidos.
 - Nada de blocos separados para copiar e juntar. Um plano = uma caixa de imagem + uma caixa de vídeo.
 - Sempre mandar o arquivo de prompts para baixar.
+
+## Canal Ame no Daidokoro (comida em anime), pedido do usuário em 13/12
+- Os vídeos saem SEM SOM (sem trilha de áudio), para ele pôr os sons em alta do TikTok e do Instagram no app.
+- Cortes em ritmo regular (~2 s) para casar com qualquer música do app.
+- Sempre com a marca d'água 雨の台所 @amenodaidokoro.
