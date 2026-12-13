@@ -106,7 +106,7 @@ poe("estouro", 5.18, 2.58, 3.80, -3, f_in=0.004, f_out=0.4)  # o arroz cai de vo
 poe("panela", 5.20, 0.15, 0.85, -12, f_in=0.004, f_out=0.1)
 poe("bisnaga", 5.75, 0.0, 1.35, -3, f_in=0.004, f_out=0.12)  # ketchup espremido no arroz
 
-poe("fundo", 7.3, 0.0, DUR - 7.3, -33, f_in=0.8, f_out=1.5)
+poe("fundo", 7.3, 0.0, DUR - 7.3, -33, f_in=0.8, f_out=4.5)
 
 # 05 tigela saindo do arroz (7.5–9.38)
 poe("colher", 7.62, 0.0, 0.45, -14, f_in=0.003, f_out=0.12)
@@ -136,11 +136,8 @@ poe("bisnaga", 20.95, 0.70, 1.30, -10, f_in=0.02, f_out=0.15)
 # 12 molho (22.5–26.25): líquido grosso despejado devagar
 poe("molho", 22.70, 0.60, 4.00, -8, f_in=0.08, f_out=0.6)
 
-# 13 colherada (26.25–fim): colher na louça e o molho pingando da colher
-poe("colher", 26.35, 0.0, 0.45, -12, f_in=0.003, f_out=0.12)
-poe("gota", 27.80, 3.00, 3.60, -14, f_in=0.003, f_out=0.15)
-poe("gota", 28.70, 5.15, 5.80, -16, f_in=0.003, f_out=0.15)
-poe("gota", 29.60, 7.30, 7.90, -19, f_in=0.003, f_out=0.15)
+# 13 colherada (26.25–fim): a colher só levanta o omurice, não toca em nada; sem colher nem gotas
+# (o usuário achou que não combinavam). Fica só a fritura baixinha ao fundo, sumindo até o fim.
 
 # acabamento: fade no fim, volume presente (ASMR), sem graves
 f_out = int(2.0 * SR)
