@@ -1,9 +1,10 @@
-"""Trilha original do short do lámen em anime, no clima da música do vídeo real de referência
-(violão dedilhado, piano, cordas suaves e uma flauta; nostálgica, ~86 bpm, dó menor abrindo para mi bemol maior).
-Melodia e harmonia próprias: nada copiado da música do vídeo.
+"""Trilha original do short do lámen em anime, com cara de música japonesa (pedido do usuário: "mais estilo japonês,
+igual ao vídeo real"): koto dedilhando, shakuhachi na melodia, piano nostálgico, sininho de vento (furin) e um taiko
+bem macio. Escala pentatônica japonesa yo (mi bemol, fá, lá bemol, si bemol, dó) e a sequência das baladas de
+anime/J-pop (IV–V–iii–vi, "ōdō shinkō"). Melodia e harmonia próprias: nada copiado da música do vídeo.
 
 Partitura escrita aqui → MIDI (pretty_midi) → tocada com o banco de sons FluidR3 GM (fluidsynth) → acabamento.
-Sem estalos, sem chiado de vinil, sem cortes secos (regra dos shorts: nenhum som de falha).
+Sem estalos, sem chiado, sem cortes secos (regra dos shorts: nenhum som de falha).
 
 Uso: python3 trilha_lamen.py PASTA_SAIDA  → trilha_lamen.wav (e trilha_lamen.mid)
 """
@@ -17,100 +18,134 @@ import soundfile as sf
 from scipy.signal import butter, sosfilt
 
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
-BPM = 86.0
+BPM = 90.0
 B = 60.0 / BPM                 # uma batida
-COMP = 4 * B                   # um compasso (4/4) ≈ 2,79 s
-rng = np.random.default_rng(86)
+COMP = 4 * B                   # um compasso (4/4) ≈ 2,67 s
+rng = np.random.default_rng(90)
 
-# notas
 N = {n: i for i, n in enumerate(["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"])}
 def nota(s):                   # "Eb5" → número MIDI
-    nome, oit = (s[:-1], int(s[-1]))
-    return 12 * (oit + 1) + N[nome]
+    return 12 * (int(s[-1]) + 1) + N[s[:-1]]
 
-# acordes por compasso (ciclo vi–IV–I–V em mi bemol, fim em I)
-ACORDES = ["Cm", "Ab", "Eb", "Bb", "Cm", "Ab", "Eb", "Bb", "Ab", "Eb"]
-FORMA = {  # baixo, quinta, oitava, terça (para o dedilhado)
-    "Cm": ("C2", "G2", "C3", "Eb3", "G3"),
-    "Ab": ("Ab1", "Eb2", "Ab2", "C3", "Eb3"),
+# compasso 0: abertura; 1–4 e 5–8: IV–V–iii–vi; 9: IV|V; 10: I (fim)
+ACORDES = ["Eb", "Ab", "Bb", "Gm", "Cm", "Ab", "Bb", "Gm", "Cm", "AbBb", "Eb"]
+FORMA = {  # baixo, quinta, oitava, terça, quinta de cima
     "Eb": ("Eb2", "Bb2", "Eb3", "G3", "Bb3"),
+    "Ab": ("Ab1", "Eb2", "Ab2", "C3", "Eb3"),
     "Bb": ("Bb1", "F2", "Bb2", "D3", "F3"),
+    "Gm": ("G1", "D2", "G2", "Bb2", "D3"),
+    "Cm": ("C2", "G2", "C3", "Eb3", "G3"),
 }
-
-# melodia do piano: (compasso, batida, duração em batidas, nota)
+# melodia: (compasso, batida, duração, nota) — só notas da escala yo
 MELODIA = [
-    (2, 0, 1.5, "G5"), (2, 1.5, 0.5, "F5"), (2, 2, 1, "Eb5"), (2, 3, 1, "Bb4"),
-    (3, 0, 1, "D5"), (3, 1, 1, "Eb5"), (3, 2, 2, "F5"),
-    (4, 0, 1, "G5"), (4, 1, 0.5, "Ab5"), (4, 1.5, 0.5, "G5"), (4, 2, 1, "F5"), (4, 3, 1, "Eb5"),
-    (5, 0, 1.5, "C5"), (5, 1.5, 0.5, "Eb5"), (5, 2, 2, "Bb4"),
-    (6, 0, 1, "G5"), (6, 1, 2, "Bb5"), (6, 3, 0.5, "Ab5"), (6, 3.5, 0.5, "G5"),
-    (7, 0, 2, "F5"), (7, 2, 0.5, "D5"), (7, 2.5, 0.5, "Eb5"), (7, 3, 1, "F5"),
-    (8, 0, 1, "Eb5"), (8, 1, 0.5, "C5"), (8, 1.5, 0.5, "Bb4"), (8, 2, 1, "Ab4"), (8, 3, 1, "Bb4"),
-    (9, 0, 4, "Eb5"),
+    (1, 0, 1, "C5"), (1, 1, 0.5, "Bb4"), (1, 1.5, 0.5, "Ab4"), (1, 2, 1, "F4"), (1, 3, 1, "Ab4"),
+    (2, 0, 2, "Bb4"), (2, 2, 1, "C5"), (2, 3, 1, "Eb5"),
+    (3, 0, 1.5, "F5"), (3, 1.5, 0.5, "Eb5"), (3, 2, 1, "C5"), (3, 3, 1, "Bb4"),
+    (4, 0, 3, "C5"), (4, 3, 0.5, "Bb4"), (4, 3.5, 0.5, "C5"),
+    (5, 0, 1, "Eb5"), (5, 1, 0.5, "F5"), (5, 1.5, 0.5, "Eb5"), (5, 2, 1, "C5"), (5, 3, 1, "Ab4"),
+    (6, 0, 1, "Bb4"), (6, 1, 1, "C5"), (6, 2, 1, "Eb5"), (6, 3, 1, "F5"),
+    (7, 0, 1.5, "Bb5"), (7, 1.5, 0.5, "Ab5"), (7, 2, 1, "F5"), (7, 3, 1, "Eb5"),
+    (8, 0, 2, "C5"), (8, 2, 1, "Eb5"), (8, 3, 1, "F5"),
+    (9, 0, 1, "Eb5"), (9, 1, 1, "C5"), (9, 2, 1, "Bb4"), (9, 3, 1, "C5"),
+    (10, 0, 4, "Eb5"),
 ]
-# a flauta responde nas pausas do piano, na segunda metade
-FLAUTA = [
-    (6, 2.5, 1.5, "Eb6"), (7, 1.0, 1.0, "D6"), (7, 2.0, 2.0, "Bb5"),
-    (8, 2.0, 2.0, "C6"), (9, 0.0, 3.5, "Bb5"),
-]
+# o shakuhachi responde nas pausas do piano (segunda volta)
+RESPOSTA = [(5, 3.5, 0.5, "C6"), (6, 2.5, 1.5, "Bb5"), (8, 0.5, 1.5, "Ab5"), (8, 2.5, 1.5, "Bb5"), (10, 0.5, 3.0, "Bb5")]
 
 
-def humano(t, v, jt=0.012, jv=8):
-    return t + rng.normal(0, jt), int(np.clip(v + rng.normal(0, jv), 20, 120))
+def humano(t, v, jt=0.010, jv=7):
+    return max(0.0, t + rng.normal(0, jt)), int(np.clip(v + rng.normal(0, jv), 20, 120))
 
 
 def compor():
     mid = pm.PrettyMIDI(initial_tempo=BPM)
-    vio = pm.Instrument(program=25, name="violao")          # violão de aço
+    koto = pm.Instrument(program=107, name="koto")
+    shaku = pm.Instrument(program=77, name="shakuhachi")
     pia = pm.Instrument(program=0, name="piano")
-    cor = pm.Instrument(program=48, name="cordas")
-    fla = pm.Instrument(program=73, name="flauta")
+    vio = pm.Instrument(program=24, name="violao de nylon")
+    cor = pm.Instrument(program=49, name="cordas lentas")
     bai = pm.Instrument(program=32, name="baixo acustico")
+    sino = pm.Instrument(program=112, name="furin")
+    taiko = pm.Instrument(program=116, name="taiko")
 
-    def t_de(c, bt):                                         # tempo com um leve ritardando no último compasso
-        t = c * COMP + bt * B
-        if c >= 9:
+    def t_de(c, bt):                                         # leve ritardando no último compasso
+        if c >= 10:
             x = bt / 4
-            t = 9 * COMP + B * 4 * (x + 0.35 * x * x)
-        return t
+            return 10 * COMP + B * 4 * (x + 0.4 * x * x)
+        return c * COMP + bt * B
+
+    def furin(t0, notas, v=40):
+        for k, s in enumerate(notas):
+            ini, vel = humano(t0 + k * 0.16 + rng.uniform(0, 0.05), v, jv=6)
+            sino.notes.append(pm.Note(vel, nota(s), ini, ini + 2.5))
+
+    # abertura: um glissando de koto subindo pela escala yo e o sininho de vento
+    for k, s in enumerate(["Eb3", "F3", "Ab3", "Bb3", "C4", "Eb4", "F4", "Ab4", "Bb4", "C5", "Eb5"]):
+        ini, vel = humano(0.05 + k * 0.075, 58 + 2 * k, jt=0.004)
+        koto.notes.append(pm.Note(vel, nota(s), ini, ini + 2.2))
+    furin(1.2, ["Bb6", "Eb7", "C7"])
 
     for c, ac in enumerate(ACORDES):
-        b_, q_, o_, t3, q5 = FORMA[ac]
-        forte = 0 if c < 2 else (1 if c < 6 else 2)
-        # dedilhado em colcheias: baixo, quinta, oitava, terça, quinta-de-cima, terça, oitava, terça
-        padrao = [b_, q_, o_, t3, q5, t3, o_, t3] if c < 9 else [b_, q_, o_, t3, q5]
-        for k, s in enumerate(padrao):
-            ini, vel = humano(t_de(c, k * 0.5), [70, 52, 58, 56, 62, 54, 56, 52][k % 8] + 6 * forte)
-            dur = (1.6 if k == 0 else 1.1) * B if c < 9 else 3.5 * B
-            vio.notes.append(pm.Note(vel, nota(s), max(0, ini), ini + dur))
-        # baixo e cordas entram depois da apresentação
-        if c >= 2:
-            ini, vel = humano(t_de(c, 0), 62 + 4 * forte, jt=0.006)
-            bai.notes.append(pm.Note(vel, nota(b_) + 12 if nota(b_) < 36 else nota(b_), ini, t_de(c, 3.8 if c < 9 else 4)))
-        if c >= 4:
-            for s in (o_, t3, q5):
-                v = 34 + 10 * (forte - 1)
-                cor.notes.append(pm.Note(v, nota(s) + 12, t_de(c, 0) + 0.05, t_de(c, 4) + (0.6 if c == 9 else 0.15)))
+        partes = [(ac, 0, 4)] if ac != "AbBb" else [("Ab", 0, 2), ("Bb", 2, 2)]
+        cheio = c >= 5
+        for ac_, b0, nb in partes:
+            b_, q_, o_, t3, q5 = FORMA[ac_]
+            # koto: dedilhado em colcheias (a partir do compasso 1)
+            if 1 <= c <= 9:
+                padrao = [o_, q5, t3, q5, o_, q5, t3, q5][:int(nb * 2)]
+                for k, s in enumerate(padrao):
+                    ini, vel = humano(t_de(c, b0 + k * 0.5), [60, 46, 50, 46, 56, 46, 50, 46][k] + (6 if cheio else 0))
+                    koto.notes.append(pm.Note(vel, nota(s) + 12, ini, ini + 1.3 * B))
+            # piano: acorde suave no tempo 1 (e no 3 na segunda volta)
+            if c >= 1:
+                for bb in ([0, 2] if cheio and nb == 4 else [0]):
+                    for s in (t3, q5, o_):
+                        ini, vel = humano(t_de(c, b0 + bb), 44 if not cheio else 50, jt=0.006)
+                        pia.notes.append(pm.Note(vel, nota(s) + 12, ini, t_de(c, b0 + nb) + 0.05))
+            # baixo a partir do compasso 1; violão (arpejo largo) e cordas na segunda volta
+            if c >= 1:
+                ini, vel = humano(t_de(c, b0), 60 + (6 if cheio else 0), jt=0.005)
+                bai.notes.append(pm.Note(vel, nota(b_) + 12, ini, t_de(c, b0 + nb - 0.15)))
+            if cheio:
+                for k, s in enumerate((b_, q_, o_, t3)):
+                    ini, vel = humano(t_de(c, b0) + k * 0.035, 52)
+                    vio.notes.append(pm.Note(vel, nota(s) + 12, ini, t_de(c, b0 + nb)))
+                for s in (o_, t3, q5):
+                    cor.notes.append(pm.Note(40, nota(s) + 12, t_de(c, b0) + 0.05, t_de(c, b0 + nb) + (0.8 if c == 10 else 0.12)))
+                if c < 10:                                   # taiko macio, como um coração calmo
+                    for bb, v in ((0, 46), (2, 34)):
+                        if bb < nb:
+                            ini, vel = humano(t_de(c, b0 + bb), v, jt=0.004, jv=3)
+                            taiko.notes.append(pm.Note(vel, nota("C3"), ini, ini + 0.6))
+    # melodia: shakuhachi na primeira volta; piano (com o shakuhachi uma oitava abaixo, baixinho) na segunda
     for c, bt, d, s in MELODIA:
-        ini, vel = humano(t_de(c, bt), 74 if c < 6 else 82, jt=0.008)
-        pia.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d) + 0.08))
-        if c >= 6:                                           # a melodia dobra uma oitava abaixo (mais cheia)
-            pia.notes.append(pm.Note(int(vel * 0.6), nota(s) - 12, ini + 0.004, t_de(c, bt + d) + 0.08))
-    for c, bt, d, s in FLAUTA:
-        ini, vel = humano(t_de(c, bt), 64, jt=0.006, jv=4)
-        fla.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d)))
-    # acorde final do piano (mi bemol, aberto)
+        fim = t_de(c, bt + d)
+        if c <= 4:
+            ini, vel = humano(t_de(c, bt), 70, jt=0.008, jv=5)
+            shaku.notes.append(pm.Note(vel, nota(s), ini, fim - 0.03))
+        else:
+            ini, vel = humano(t_de(c, bt), 94, jt=0.006)
+            pia.notes.append(pm.Note(vel, nota(s), ini, fim + 0.1))
+            pia.notes.append(pm.Note(int(vel * 0.55), nota(s) + 12, ini + 0.003, fim + 0.1))
+    for c, bt, d, s in RESPOSTA:
+        ini, vel = humano(t_de(c, bt), 66, jt=0.006, jv=4)
+        shaku.notes.append(pm.Note(vel, nota(s), ini, t_de(c, bt + d)))
+    # fim: glissando de koto descendo, o acorde do piano soando e o sininho
+    for k, s in enumerate(["Eb6", "C6", "Bb5", "Ab5", "F5", "Eb5", "C5", "Bb4", "Ab4", "Eb4"]):
+        ini, vel = humano(t_de(10, 0) + k * 0.09, 62 - 2 * k, jt=0.004)
+        koto.notes.append(pm.Note(vel, nota(s), ini, ini + 3.0))
     for s in ("Eb3", "Bb3", "G4", "Bb4"):
-        pia.notes.append(pm.Note(58, nota(s), t_de(9, 0) + 0.02, t_de(9, 4) + 1.5))
-    # pedal do piano: troca a cada compasso
-    for c in range(10):
+        pia.notes.append(pm.Note(54, nota(s), t_de(10, 0) + 0.02, t_de(10, 4) + 1.8))
+    furin(t_de(10, 2), ["Eb7", "Bb6", "C7", "Eb7"], v=36)
+    for c in range(11):                                      # pedal do piano a cada compasso
         pia.control_changes += [pm.ControlChange(64, 0, t_de(c, 0)), pm.ControlChange(64, 100, t_de(c, 0) + 0.06)]
-    pia.control_changes.append(pm.ControlChange(64, 0, t_de(9, 4) + 2.0))
-    for ins, vol, pan in ((vio, 100, 44), (pia, 96, 76), (cor, 70, 64), (fla, 72, 84), (bai, 84, 60)):
+    pia.control_changes.append(pm.ControlChange(64, 0, t_de(10, 4) + 2.2))
+    for ins, vol, pan in ((koto, 100, 40), (shaku, 100, 70), (pia, 104, 80), (vio, 62, 30), (cor, 62, 64),
+                          (bai, 80, 60), (sino, 70, 96), (taiko, 70, 56)):
         ins.control_changes = [pm.ControlChange(7, vol, 0), pm.ControlChange(10, pan, 0),
-                               pm.ControlChange(91, 70, 0)] + ins.control_changes
+                               pm.ControlChange(91, 80, 0)] + ins.control_changes
         mid.instruments.append(ins)
-    return mid, t_de(9, 4) + 3.0
+    return mid, t_de(10, 4) + 3.0
 
 
 def main():
