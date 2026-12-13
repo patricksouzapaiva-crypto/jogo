@@ -33,7 +33,7 @@ FPS = 30
 PLANOS = [
     ("01", 4, 0.3, 1.0),    # cebola picada
     ("02", 3, 0.0, 1.0),    # frango na manteiga
-    ("04", 3, 1.1, 1.0),    # arroz saltando (só o salto)
+    ("04", 3, 1.4, 1.0),    # arroz saltando (só o salto, sem as linhas de velocidade)
     ("03", 4, 0.6, 1.0),    # ketchup e o arroz ficando laranja
     ("06", 3, 0.2, 1.0),    # ovo quebrando
     ("07", 3, 0.5, 1.0),    # ovos batidos
