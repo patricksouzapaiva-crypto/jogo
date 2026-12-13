@@ -6,7 +6,7 @@
 ## Som (no app)
 Escolha um áudio em alta: lo-fi calmo, piano fofo ou uma música "cozy" japonesa.
 - Os cortes do vídeo têm ritmo regular, de cerca de 2 s, e combinam com quase qualquer batida.
-- Ajuste o início do áudio para a música "abrir" no corte do omelete, por volta dos 19 s.
+- Ajuste o início do áudio para a música "abrir" no corte do omelete, por volta dos 20,6 s.
 
 ## Legenda (copie e cole)
 
