@@ -1,0 +1,17 @@
+# Regras dos shorts do Último Abrigo (pedidos do usuário)
+
+Valem para todo short novo, além de `video/REGRAS_SHORTS.md` (só leitura).
+
+## Nenhum som de falha (13/12)
+Nenhum short pode ter som com cara de falha: chiado curto, estalo, "glitch", pedaço de palavra cortado,
+corte seco para o silêncio.
+
+- Falas recortadas do gerador de voz (ex.: o "Era eu" da Yuki-onna, o "Pode sair" da Hasshaku-sama) passam por
+  `rokurokubi-narracao/recortar_fala.py`. Ele corta das bordas qualquer trecho só de agudo (a ponta do "s" de
+  "apenas" e o chiado que o gerador deixa no fim) e só mantém a fala a partir da voz de verdade.
+- Antes de mandar o short, ouvir/conferir as emendas: o início e o fim de cada fala colada e o fim da narração.
+- Na trilha: onde a história prende o fôlego, tudo só baixa e volta (nada de silêncio seco).
+
+## Também já pedido (12/12)
+- Na imagem: sem tremor, sem cores separadas, sem clarão, sem impacto seco nas trocas. Trocas suaves.
+- Até 45 s (meta de 30 a 40 s).
