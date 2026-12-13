@@ -31,12 +31,13 @@ FPS = 30
 
 # (clipe, duração em batidas, ponto de entrada no clipe, velocidade)
 PLANOS = [
-    ("01", 4, 0.3, 1.0),    # cebola picada
+    ("01", 3, 0.3, 1.0),    # cebola picada
     ("02", 3, 0.0, 1.0),    # frango na manteiga
     ("04", 3, 1.4, 1.0),    # arroz saltando (só o salto, sem as linhas de velocidade)
-    ("03", 4, 0.6, 1.0),    # ketchup e o arroz ficando laranja
-    ("06", 3, 0.2, 1.0),    # ovo quebrando
-    ("07", 3, 0.5, 1.0),    # ovos batidos
+    ("03", 3, 0.9, 1.0),    # ketchup e o arroz ficando laranja
+    ("05", 3, 0.4, 1.0),    # arroz moldado no prato
+    ("06", 2.5, 0.2, 1.0),  # ovo quebrando
+    ("07", 2.5, 0.5, 1.0),  # ovos batidos
     ("08", 3, 0.0, 1.0),    # ovos na frigideira (começa a 2ª volta da música)
     ("09b", 4, 0.5, 1.0),   # omelete enrolando
     ("10", 4, 0.3, 1.0),    # omelete sobre o arroz
