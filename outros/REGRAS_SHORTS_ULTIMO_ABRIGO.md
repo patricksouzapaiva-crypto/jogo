@@ -22,6 +22,7 @@ corte seco para o silêncio.
 - Sempre mandar o arquivo de prompts para baixar.
 
 ## Canal Ame no Daidokoro (comida em anime), pedido do usuário em 13/12
-- Os vídeos saem SEM SOM (sem trilha de áudio), para ele pôr os sons em alta do TikTok e do Instagram no app.
+- Os vídeos saem SEM MÚSICA, para ele pôr os sons em alta do TikTok e do Instagram no app, mas COM os sons da cozinha sincronizados (faca, chiado, ovo, talheres...), porque fazem parte da cena.
+- Sons de cozinha: Sonniss GDC (uso comercial liberado), baixados para /tmp; nada de efeito de falha, todo som com fade.
 - Cortes em ritmo regular (~2 s) para casar com qualquer música do app.
 - Sempre com a marca d'água 雨の台所 @amenodaidokoro.
