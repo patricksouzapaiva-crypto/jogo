@@ -15,3 +15,8 @@ corte seco para o silêncio.
 ## Também já pedido (12/12)
 - Na imagem: sem tremor, sem cores separadas, sem clarão, sem impacto seco nas trocas. Trocas suaves.
 - Até 45 s (meta de 30 a 40 s).
+
+## Prompts (pedido do usuário, 13/12)
+- Todo prompt entregue já vem INTEIRO, numa caixa só: estilo, objetos fixos e negativo ("Avoid: ...") embutidos.
+- Nada de blocos separados para copiar e juntar. Um plano = uma caixa de imagem + uma caixa de vídeo.
+- Sempre mandar o arquivo de prompts para baixar.
