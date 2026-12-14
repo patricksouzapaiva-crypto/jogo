@@ -18,7 +18,7 @@ Assista até o sininho. 🔔
 
 雨の台所 · a cozinha da chuva
 
-#kitsune #anime #historiaemanime #raposa #japao #folclorejapones #animação #emocionante #inverno #yokai
+#kitsune #anime #folclorejapones #historiaemanime #emocionante
 ```
 
 ## Ao postar

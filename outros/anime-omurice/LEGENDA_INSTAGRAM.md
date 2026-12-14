@@ -20,7 +20,7 @@ Você comeria agora ou guardaria pra depois? 👇
 
 雨の台所 · a cozinha da chuva
 
-#omurice #anime #animefood #comidajaponesa #comidaemanime #receitajaponesa #oddlysatisfying #cozy #japao #omelete
+#omurice #anime #animefood #comidajaponesa #receitajaponesa
 ```
 
 ## Ao postar

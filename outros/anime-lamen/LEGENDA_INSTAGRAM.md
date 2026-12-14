@@ -16,7 +16,7 @@ Coloque o som 🔊 e me conta: qual ingrediente você colocaria a mais? 👇
 雨の台所 · a cozinha da chuva
 Música original.
 
-#lamen #ramen #anime #animefood #comidajaponesa #comidaemanime #receitajaponesa #asmrfood #cozy #japao
+#ramen #anime #animefood #comidajaponesa #asmrfood
 ```
 
 ## Ao postar

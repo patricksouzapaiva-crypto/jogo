@@ -28,7 +28,7 @@ E você, abriria a janela? 👇
 
 Lenda da Hasshaku-sama (八尺様, "a de oito shaku"), a mulher altíssima de chapéu branco das histórias de terror japonesas.
 
-#shorts #terror #lendasjaponesas #hasshakusama #yokai #creepypasta #historiasdeterror #lendas
+#shorts #terror #lendasjaponesas #yokai #hasshakusama
 ```
 
 A pergunta no fim puxa comentário com resposta de uma palavra. A descrição para na batida na janela: o sal preto e a estátua quebrada ficam para quem assiste.

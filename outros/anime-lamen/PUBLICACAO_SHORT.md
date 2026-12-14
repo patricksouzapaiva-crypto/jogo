@@ -27,7 +27,7 @@ Qual ingrediente você colocaria a mais? 👇
 
 Música original feita para este vídeo.
 
-#shorts #anime #ramen #lamen #comidajaponesa #japao #animefood #asmr #cozy
+#shorts #anime #ramen #comidajaponesa #asmr
 ```
 
 A pergunta no fim puxa comentário fácil, de uma palavra ("gengibre!", "milho!").

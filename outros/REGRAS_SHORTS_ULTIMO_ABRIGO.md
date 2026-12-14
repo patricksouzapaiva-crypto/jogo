@@ -40,3 +40,7 @@ corte seco para o silêncio.
 - Nunca usar o áudio da referência no modelo (a música tem que ser original).
 - Entregar sempre principal + alternativa (MP3 320k + WAV 24-bit em previas/), explicando a diferença.
 - Nada abaixo desse nível vai para o usuário: se uma geração sair fraca, gerar outra seed antes de entregar.
+
+## Hashtags — REGRA GERAL (14/12)
+- **Sempre somente 5 hashtags** em toda legenda/descrição (Instagram, Shorts, carrossel, qualquer canal).
+- Escolher as 5 mais certeiras: 1–2 amplas (#anime, #shorts) + 3 específicas do tema.

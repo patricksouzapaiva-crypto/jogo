@@ -28,7 +28,7 @@ E você, guardaria esse segredo para sempre? 👇
 
 Lenda da Yuki-onna (雪女, "a mulher da neve"), um dos yokai mais antigos do Japão, famosa pela versão de Lafcadio Hearn em "Kwaidan" (1904).
 
-#shorts #terror #lendasjaponesas #yukionna #yokai #historiasdeterror #lendas #japao
+#shorts #terror #lendasjaponesas #yokai #yukionna
 ```
 
 A pergunta no fim puxa comentário com resposta de uma palavra. A descrição para antes do "Era eu": quem é a esposa fica para quem assiste.

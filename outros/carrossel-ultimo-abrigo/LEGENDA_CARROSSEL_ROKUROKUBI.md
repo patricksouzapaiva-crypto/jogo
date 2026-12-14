@@ -11,4 +11,4 @@ Arrasta até o fim e me diz: você ficaria acordado ou fingiria que estava dormi
 
 Salva pra contar no escuro e manda pra quem dorme de luz acesa.
 
-#lendasjaponesas #folclorejapones #yokai #rokurokubi #terror #historiasdeterror #lendasurbanas #japao #ultimoabrigo
+#lendasjaponesas #folclorejapones #yokai #rokurokubi #terror

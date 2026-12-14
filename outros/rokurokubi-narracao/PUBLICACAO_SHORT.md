@@ -28,7 +28,7 @@ E você, ficaria acordado ou fingiria que estava dormindo? 👇
 
 Lenda da rokurokubi, um dos yokai mais antigos dos contos de assombração japoneses (kaidan).
 
-#shorts #terror #lendasjaponesas #yokai #rokurokubi #kaidan #historiasdeterror #lendas
+#shorts #terror #lendasjaponesas #yokai #rokurokubi
 ```
 
 A pergunta no fim puxa comentário (resposta curta, de um lado ou de outro). Não fala do pescoço nem do final: quem lê a descrição antes ainda tem motivo para ver.
