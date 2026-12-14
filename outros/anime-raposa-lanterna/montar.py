@@ -39,10 +39,10 @@ def main(trilha, atraso=0.0):
     sf.write(f"{BASE}/audio_final.wav", mix, SR, subtype="FLOAT")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{BASE}/audio_final.wav", "-af",
                     "alimiter=limit=0.89:level=false", "-c:a", "pcm_s24le", f"{BASE}/audio_lim.wav"], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", MARCA, "-i", f"{BASE}/audio_lim.wav",
-                    "-filter_complex", "[1:v]format=rgba[m];[0:v][m]overlay=0:190:shortest=1[v]",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-loop", "1", "-i", MARCA, "-i", f"{BASE}/audio_lim.wav",
+                    "-filter_complex", "[1:v]format=rgba[m];[0:v][m]overlay=0:190:eof_action=pass[v]",
                     "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
-                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-shortest", "-movflags", "+faststart",
                     f"{BASE}/A_Raposa_e_a_Lanterna_AmeNoDaidokoro.mp4"], check=True)
     print("ok")
 
