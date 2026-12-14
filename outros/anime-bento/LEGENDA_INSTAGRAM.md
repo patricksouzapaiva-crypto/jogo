@@ -1,6 +1,6 @@
 # O Bentô do Papai — legenda do Instagram (Ame no Daidokoro)
 
-**Vídeo:** `previas/outros/anime-bento/O_Bento_do_Papai_AmeNoDaidokoro.mp4` (56 s, 1080×1920, trilha própria + marca d'água)
+**Vídeo:** `previas/outros/anime-bento/O_Bento_do_Papai_AmeNoDaidokoro.mp4` (= versão DIZI, escolhida; 56 s, 1080×1920, trilha própria + marca d'água)
 **Capa:** `capa_instagram.jpg` → ao postar: "Editar capa" → "Adicionar da galeria".
 **Som:** poste com o **som original** do vídeo. Não coloque música do app: a trilha faz parte da história.
 

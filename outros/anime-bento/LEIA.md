@@ -15,3 +15,5 @@ e `capBentoErhu.txt` (+ `musica-lua-silenciosa/letraLua.txt`, 68 BPM, Ré maior,
 - **DIZI** = seed 42: `"5:0:26,31:26:4,62:30:6,108:36:12,132:48:8"` (ápice com taiko/orquestra a partir de 36 s).
 - **ERHU** = seed 43: `"0:0:33,76:33:4,112:37:11,129:48:8"` + 5 dB em 23–31 s (ápice a partir de 37 s).
 Ambas: `editar_trilha.py ... 56 "<segmentos>" 1.5` → `GRAVE=-3 FADE=4 master.sh` → `montar.py`.
+
+## ✅ ESCOLHIDA pelo usuário (14/12): versão **DIZI** (seed 42).
