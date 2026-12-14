@@ -23,6 +23,11 @@ corte seco para o silêncio.
 
 ## Canal Ame no Daidokoro (comida em anime), pedido do usuário em 13/12
 - Os vídeos saem SEM MÚSICA, para ele pôr os sons em alta do TikTok e do Instagram no app, mas COM os sons da cozinha sincronizados (faca, chiado, ovo, talheres...), porque fazem parte da cena.
-- Sons de cozinha: Sonniss GDC (uso comercial liberado), baixados para /tmp; nada de efeito de falha, todo som com fade.
+- Sons de cozinha no estilo ASMR (aprovado no omurice, v3 de outros/anime-omurice/sons_cozinha.py): gravações reais,
+  próximas, secas e nítidas, um som para cada ação e no momento dela. Fonte: FSD50K só CC0 (busca pelas descrições do
+  conjunto Atotti/fsd50k-cc0-Qwen3-Omni-captioned no Hugging Face) + Mixkit.
+  NÃO usar: ambiente de cozinha de fundo nem chiado com ronco grave (soa como aspirador); cortar graves (highpass).
+  Se a cena não tem contato (ex.: colher só levantando), não inventar som: só a fritura baixinha sumindo.
+  Nada de efeito de falha; todo som com fade.
 - Cortes em ritmo regular (~2 s) para casar com qualquer música do app.
 - Sempre com a marca d'água 雨の台所 @amenodaidokoro.
