@@ -4,6 +4,18 @@
 **Capa:** `capa_reels_9x16_1080x1920.jpg` (grade: `capa_instagram_3x4_1080x1440.jpg`) → ao postar: "Editar capa" → "Adicionar da galeria".
 **Som:** poste com o **som original** do vídeo. Não coloque música do app: a trilha faz parte da história.
 
+## Título (YouTube Shorts / TikTok)
+
+```
+Todo dia ele fazia o mesmo bentô… até que um dia foi ela 🍙
+```
+
+Alternativas:
+- `O bentô que o pai fez por 20 anos 🍙`
+- `Ela guardou o bentô do pai a vida inteira 🍙`
+
+No YouTube, a descrição usa a mesma legenda abaixo (as 5 hashtags já contam; não somar #shorts além delas — trocar `#historiaemanime` por `#shorts` lá).
+
 ## Legenda (copiar e colar)
 
 ```
