@@ -31,3 +31,12 @@ corte seco para o silêncio.
   Nada de efeito de falha; todo som com fade.
 - Cortes em ritmo regular (~2 s) para casar com qualquer música do app.
 - Sempre com a marca d'água 雨の台所 @amenodaidokoro.
+
+## Músicas instrumentais por referência — NÍVEL OBRIGATÓRIO (aprovado 14/12)
+"Esse é o nível que temos que manter." Referências aprovadas: `outros/musica-elegia/` e `outros/musica-lua-silenciosa/`.
+- Sempre o processo de `outros/musica-elegia/LEIA.md`: analisar a referência (tom, BPM, instrumento líder,
+  presença da melodia, graves, espectrograma); ACE-Step 1.5 turbo + LM 1.7B local e grátis; caption com o líder
+  "upfront"; tags de estrutura na letra; 3–4 seeds; descartar as fracas; `master.sh` (−14 LUFS, dinâmica preservada).
+- Nunca usar o áudio da referência no modelo (a música tem que ser original).
+- Entregar sempre principal + alternativa (MP3 320k + WAV 24-bit em previas/), explicando a diferença.
+- Nada abaixo desse nível vai para o usuário: se uma geração sair fraca, gerar outra seed antes de entregar.
