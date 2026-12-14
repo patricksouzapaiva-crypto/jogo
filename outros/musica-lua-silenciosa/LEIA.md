@@ -12,3 +12,5 @@ Mesmo processo aprovado da Elegia (ver `outros/musica-elegia/LEIA.md`):
 - **principal** = seed 3: erhu canta do começo ao fim (94% de linha melódica, igual à referência), clima constante.
 - **alternativa** = seed 4: mais cinematográfica — clímax no meio, volta a ficar íntima e termina suave.
 - Descartada: seed 8 (final cortado e um buraco aos 10 s).
+
+## ✅ APROVADO pelo usuário (14/12): "Ficaram perfeitos" — principal e alternativa.
