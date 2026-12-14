@@ -1,6 +1,6 @@
 """Capa da história "O Bentô do Papai" (Ame no Daidokoro): a foto antiga de pai e filha + título no alto.
 
-Uso: python3 capa.py QUADRO.png SAIDA.png [instagram]
+Uso: python3 capa.py QUADRO.png SAIDA.png [instagram|feed34|feed45]
 """
 import sys
 from pathlib import Path
@@ -28,32 +28,37 @@ def texto(base, xy, s, fonte, cor, contorno=0, cor_contorno=ESCURO, sombra=18):
     ImageDraw.Draw(base).text(xy, s, font=fonte, fill=cor, anchor="mm", stroke_width=contorno, stroke_fill=cor_contorno)
 
 
-def main(img, saida, modo="youtube"):
-    ig = modo == "instagram"          # o feed corta em 3:4 (~240 px somem em cima e embaixo): sobe o bloco do título
-    dy = 0  # título no alto (y 330–640), dentro do corte 3:4 do perfil (240–1680)
-    im = Image.open(img).convert("RGBA").resize((W, H), Image.LANCZOS)
-    grad = Image.new("L", (1, H))
-    for y in range(H):
-        a = int(150 * (1 - y / 820) ** 1.1) if y < 820 else 0
-        grad.putpixel((0, y), a)
-    veu = Image.new("RGBA", (W, H), (40, 20, 10, 255)); veu.putalpha(grad.resize((W, H)))
+FORMATOS = {  # nome: (altura, recorte y0 no quadro 9:16, escala do título, y do título)
+    "instagram": (1920, 0, 1.0, 335),     # capa do Reel 9:16 (título dentro do corte 3:4 do perfil)
+    "feed34": (1440, 200, 0.86, 120),     # 1080x1440, grade do perfil / post 3:4
+    "feed45": (1350, 270, 0.80, 105),     # 1080x1350, post do feed 4:5
+}
+
+
+def main(img, saida, modo="instagram"):
+    alt, y0, k, ty = FORMATOS.get(modo, FORMATOS["instagram"])
+    im = Image.open(img).convert("RGBA").resize((W, H), Image.LANCZOS).crop((0, y0, W, y0 + alt))
+    lim = int(820 * k) if y0 else 820
+    grad = Image.new("L", (1, alt))
+    for y in range(alt):
+        grad.putpixel((0, y), int(150 * (1 - y / lim) ** 1.1) if y < lim else 0)
+    veu = Image.new("RGBA", (W, alt), (40, 20, 10, 255)); veu.putalpha(grad.resize((W, alt)))
     im.alpha_composite(veu)
-    f_peq = ImageFont.truetype(str(F_TITULO), 60)
-    f_grande = ImageFont.truetype(str(F_TITULO), 150)
-    f_pincel = ImageFont.truetype(str(F_PINCEL), 92)
-    texto(im, (W // 2, 335), "O BENTÔ", f_grande, CREME, contorno=14)
-    texto(im, (W // 2, 468), "DO PAPAI", ImageFont.truetype(str(F_TITULO), 120), CREME, contorno=12)
-    selo = Image.new("RGBA", (420, 140), (0, 0, 0, 0))
+    texto(im, (W // 2, ty), "O BENTÔ", ImageFont.truetype(str(F_TITULO), int(150 * k)), CREME, contorno=int(14 * k))
+    texto(im, (W // 2, ty + int(133 * k)), "DO PAPAI", ImageFont.truetype(str(F_TITULO), int(120 * k)), CREME,
+          contorno=int(12 * k))
+    sw, sh = int(420 * k), int(140 * k)
+    selo = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     ds = ImageDraw.Draw(selo)
-    ds.rounded_rectangle((6, 6, 414, 134), 24, fill=VERMELHO + (235,), outline=CREME, width=6)
-    ds.text((210, 72), "父のお弁当", font=ImageFont.truetype(str(F_PINCEL), 78), fill=CREME, anchor="mm")
+    ds.rounded_rectangle((6, 6, sw - 6, sh - 6), int(24 * k), fill=VERMELHO + (235,), outline=CREME, width=6)
+    ds.text((sw // 2, sh // 2 + 2), "父のお弁当", font=ImageFont.truetype(str(F_PINCEL), int(78 * k)), fill=CREME, anchor="mm")
     selo = selo.rotate(-4, resample=Image.BICUBIC, expand=True)
-    im.alpha_composite(selo, (W // 2 - selo.width // 2, 535))
-    f_marca = ImageFont.truetype(str(F_PINCEL), 54)
-    texto(im, (W // 2, (1630 if ig else 1830)), "雨の台所", f_marca, CREME, contorno=5, sombra=8)
+    im.alpha_composite(selo, (W // 2 - selo.width // 2, ty + int(200 * k)))
+    my = 1630 if alt == 1920 else alt - 60
+    texto(im, (W // 2, my), "雨の台所", ImageFont.truetype(str(F_PINCEL), int(54 * k)), CREME, contorno=5, sombra=8)
     im.convert("RGB").save(saida)
     im.convert("RGB").save(Path(saida).with_suffix(".jpg"), quality=92)
-    print("ok", saida)
+    print("ok", saida, im.size)
 
 
 if __name__ == "__main__":
