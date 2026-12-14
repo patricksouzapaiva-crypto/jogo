@@ -18,3 +18,11 @@ A música gerada é **original** (só descrição em texto; o áudio de referên
 - Descartadas: A_s7 (bateria o tempo todo), D_s5 (escura, pouca melodia).
 
 Mídia (não vai pro git): `previas/outros/musica-elegia/`.
+
+## ✅ APROVADO pelo usuário (14/12) — "esse é o nível que eu quero manter"
+Padrão para as próximas músicas por referência:
+1. Analisar a referência (tom, modo, BPM, instrumento líder, arco de volume, espectrograma) — nunca usar o áudio dela no modelo.
+2. ACE-Step 1.5 turbo + LM 1.7B local (bf16, CPU), caption descritiva com o instrumento líder "upfront",
+   percussão só no clímax, e **tags de estrutura na letra** ([Intro]…[Outro - fade out]) — foi o que deu o salto de qualidade.
+3. Gerar 3–4 seeds, avaliar (arco, presença da melodia, graves, espectrograma), descartar as fracas.
+4. Masterizar com `master.sh` (ganho linear −14 LUFS, preserva dinâmica). Entregar principal + alternativa.
