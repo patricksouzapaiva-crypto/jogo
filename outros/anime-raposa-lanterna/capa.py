@@ -41,7 +41,6 @@ def main(img, saida, modo="youtube"):
     f_peq = ImageFont.truetype(str(F_TITULO), 60)
     f_grande = ImageFont.truetype(str(F_TITULO), 150)
     f_pincel = ImageFont.truetype(str(F_PINCEL), 92)
-    texto(im, (W // 2, 1220 + dy), "UMA HISTÓRIA SEM PALAVRAS", f_peq, CREME, contorno=7, sombra=10)
     texto(im, (W // 2, 1360 + dy), "A RAPOSA", f_grande, CREME, contorno=14)
     texto(im, (W // 2, 1495 + dy), "E A LANTERNA", ImageFont.truetype(str(F_TITULO), 110), CREME, contorno=12)
     selo = Image.new("RGBA", (420, 140), (0, 0, 0, 0))
