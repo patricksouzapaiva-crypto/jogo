@@ -1,7 +1,8 @@
 Trilha sonora original — "A Dança de Troffea" (composição do canal Último Abrigo)
 Tocada só com gravações reais de instrumentos, todas em domínio público (CC0):
 
-- VSCO-2 Community Edition (Versilian Studios) — violino solo, oboé, viola, violoncelo, contrabaixo, fagote, tímpano.
+- VSCO-2 Community Edition (Versilian Studios) — violino solo, oboé, viola, violoncelo, contrabaixo, fagote, tuba,
+  trombone, tímpano.
 - VCSL — Versilian Community Sample Library — flautas doces barrocas, saltério de arco, harpa folk,
   órgão renascentista, tambor de moldura (adufe), tambor de cordão, pandeiro, darbuka, címbalos de dedo.
 - Freesound.org (CC0):
@@ -9,4 +10,5 @@ Tocada só com gravações reais de instrumentos, todas em domínio público (CC
   · gaita de foles medieval, bordão — luis_audp (260864)
   · sino fúnebre — aoristos (329324)
   · sino das doze badaladas — Astounded (481969)
+  · coro (multidão cantando vogais longas) — GameSoundCon 2024 Walla, Shane Vincent / ShangusBurger (763910, 763914, 763894)
   · sino distante, St Peter's Church, Kinver — TicAshfield (824588)

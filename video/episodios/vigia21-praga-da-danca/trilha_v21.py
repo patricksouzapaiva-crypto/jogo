@@ -19,6 +19,9 @@ INSTRUMENTOS (todos gravações reais, licença CC0):
       gaita de foles medieval, bordão em lá (260864, luis_audp);
       sino de defunto (329324, aoristos); sino grande, badalada das 12 (481969, Astounded);
       sino distante de igreja (824588, TicAshfield).
+CORO (v5, pedido "um coro atrás dando grandeza, mas sinistro; bardo medieval mais pesado, orquestra profana"):
+  gravação real de uma multidão cantando vogais longas (GameSoundCon 2024, CC0), afinada nota a nota com os
+  formantes preservados; segue a harmonia. Tuba e trombone (VSCO) dão o peso por baixo no clímax.
 Arco (acompanha o roteiro v4):
   1 gancho     a rabeca sozinha, lenta, longe; adufe abafado bem baixo; "Essa é a Praga" = sino grande
   2 cidade     sanfona (bordão ré + lá) + flauta doce tenor triste + harpa; sinos distantes
@@ -79,8 +82,33 @@ def preparar():
         sf.write(dst, x, SR)
 
 
+CORO = {   # coro de verdade: multidão média cantando vogais longas (GameSoundCon 2024, Shane Vincent / ShangusBurger, CC0)
+    "ah": ("763910", 1.6, 6.8, 53.15, range(41, 63)),     # "ä" em fá3
+    "uh": ("763914", 1.6, 6.6, 53.15, range(41, 63)),     # "uh" em fá3
+    "oo": ("763894", 1.9, 7.8, 65.25, range(55, 74)),     # "uu" em fá4 (vozes agudas)
+}
+COROD = Path("/tmp/claude-0/v21/baixados/coro")
+
+
+def preparar_coro():
+    """afina o coro gravado em cada nota (rubberband, com os formantes preservados: a voz continua humana)"""
+    import subprocess
+    for vg, (arq, i, f, base, notas) in CORO.items():
+        for n in notas:
+            dst = INST / f"coro_{vg}_{n}.wav"
+            if dst.exists(): continue
+            r = 2 ** ((n - base) / 12)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(i), "-t", str(f - i), "-i", str(COROD / f"{arq}.wav"),
+                            "-af", f"rubberband=pitch={r:.6f}:formant=preserved:pitchq=quality,"
+                                   "afade=t=in:d=0.25,afade=t=out:st=%.2f:d=0.6" % (f - i - 0.6), "-ar", str(SR), str(dst)], check=True)
+
+
 preparar()
+preparar_coro()
 o = Orquestra(M.TOTAL)
+for vg in CORO:
+    for f in glob.glob(str(INST / f"coro_{vg}_*.wav")):
+        o.tab.setdefault("coro_" + vg, []).append((int(re.search(r"_(\d+)\.wav$", f).group(1)), "p", f))
 
 
 def vcsl(g, pad, din=None):
@@ -185,6 +213,31 @@ def cordas(prog, t0, u, vel, oit=3, pan=0.0):
         o.nota("vc", nota_ac(r, oit - 1), t, d * 1.02, vel, ataque=0.35, solta=0.5, pan=pan - 0.25)
         o.nota("vla", nota_ac(q, oit), t, d * 1.02, vel * 0.8, ataque=0.35, solta=0.5, pan=pan + 0.05)
         o.nota("vlns", nota_ac(te, oit + 1), t, d * 1.02, vel * 0.7, ataque=0.35, solta=0.5, pan=pan + 0.3)
+
+
+def coro(prog, t0, d_comp, vel, vg="uh", pan=0.0, ataque=0.8):
+    """CORO (gravação real afinada): um acorde por compasso, ligado. uh/ah = vozes graves (fundamental + quinta
+    + terça), oo = vozes agudas (terça + quinta no alto). É o que dá grandeza e o ar de igreja sinistra."""
+    for b, ac in enumerate(prog):
+        r, te, q = AC[ac]; t = t0 + b * d_comp; d = d_comp * 1.06
+        if vg == "oo":
+            vozes = [nota_ac(te, 4), nota_ac(q, 4)]
+            vozes = [n - 12 if n > 72 else n for n in vozes]
+        else:
+            rr = nota_ac(r, 3); rr = rr - 12 if rr > 55 else rr
+            vozes = [rr, rr + 7, nota_ac(te, 3) if nota_ac(te, 3) > rr + 7 else nota_ac(te, 4)]
+            vozes = [n - 12 if n > 62 else n for n in vozes]
+        for j, n in enumerate(vozes):
+            o.nota("coro_" + vg, n, t + 0.03 * j, d, vel * (1.0 if j == 0 else 0.8), ataque=ataque, solta=1.0,
+                   pan=pan + (-0.35, 0.35, 0.0)[j % 3])
+
+
+def metais(prog, t0, d_comp, vel):
+    """a orquestra profana: tuba na fundamental, trombone na quinta — peso por baixo do coro"""
+    for b, ac in enumerate(prog):
+        r, _, q = AC[ac]; t = t0 + b * d_comp; d = d_comp * 1.04
+        o.nota("tuba", nota_ac(r, 2) if r not in ("A", "Bb") else nota_ac(r, 1), t, d, vel, ataque=0.5, solta=0.8, pan=-0.15)
+        o.nota("trombone", nota_ac(q, 3) if q not in ("A", "Bb") else nota_ac(q, 2), t, d, vel * 0.7, ataque=0.5, solta=0.8, pan=0.15)
 
 
 def orgao(prog, t0, d_comp, vel):
@@ -302,9 +355,11 @@ u = 0.4
 def g1(t, k, nb):
     frase(corta(A, nb), "vln", t, u, 0.3, pan=0.15, leg=0.98)
     harpa(H(HA, nb), t, u, 0.16)
+    if k >= 1: coro(H(HA, nb), t, 6 * u, 0.07, "oo")
     if k >= 1: baixo(H(HA, nb), t, u, 0.12, g="cb_pizz")
 fim = enquanto(t0 + 0.2, tp - 1, u, 8, g1)
 sino(tp, "grande", 0.11); adufe(tp, 0.2); o.golpe("timp", tp, 0.14, transp=-12)
+coro(["Dm", "Bb", "A", "Dm"], tp - 0.3, 2.7, 0.13, "ah", ataque=0.4); metais(["Dm", "Bb", "A", "Dm"], tp - 0.3, 2.7, 0.07)
 nb = max(1, int((ate(B1) + 0.5 - tp - 1.2) / (6 * 0.45)))               # a harpa continua até a cidade (sem buraco)
 harpa((["Dm", "Bb", "A", "Dm"] * 4)[:nb], tp + 1.2, 0.45, 0.12)
 
@@ -359,7 +414,8 @@ tm = a(B3, "a música continuava tocando", ant=0.9)
 u = 0.42
 def g6(t, k, nb):
     frase(corta(C, nb), "vln", t, u, 0.24, pan=0.15, leg=1.0)
-    cordas(H(HC, nb), t, u, 0.1)
+    cordas(H(HC, nb), t, u, 0.08); coro(H(HC, nb), t, 6 * u, 0.1, "uh")
+    if k >= 1 or nb: coro(H(HC, nb), t, 6 * u, 0.06, "oo")
     if k == 0: sino(t, "defunto", 0.09, pan=-0.35, st=-5)   # um sino só, no começo das mortes
 fim = enquanto(t0 + 1, tm - 2, u, 8, g6)
 frase(A[:13], "fl_alt", tm, 0.24, 0.12, pan=0.5, des=0.4)          # a banda ao longe, desafinada
@@ -374,7 +430,7 @@ def g7(t, k, nb):
     harpa(H(HC, nb), t, u, 0.14)
 enquanto(t0 + 0.3, ts - 1, u, 8, g7)
 sino(ts + 1, "defunto", 0.08, pan=0.4, st=-3)
-nc = max(1, int((t1 - ts) / 3.6)); orgao((["Dm", "Gm", "A", "Dm"] * 8)[:nc], ts + 0.5, 3.6, 0.08)
+nc = max(1, int((t1 - ts) / 3.6)); orgao((["Dm", "Gm", "A", "Dm"] * 8)[:nc], ts + 0.5, 3.6, 0.08); coro((["Dm", "Gm", "A", "Dm"] * 8)[:nc], ts + 0.5, 3.6, 0.1, "ah")
 frase(C[:10], "vln", ts + 3, 0.5, 0.13, pan=0.3, leg=1.0) if t1 - ts > 20 else None
 
 # 8 · explicação: o tema A lento no saltério de arco, harpa e cordas; na última frase UMA batida volta
@@ -383,6 +439,7 @@ u = 0.5
 def g8(t, k, nb):
     frase(corta(A, nb), "salterio" if k % 2 == 0 else "fl_ten", t, u, 0.16, tr=0 if k % 2 == 0 else -12, pan=0.3, leg=1.0)
     harpa(H(HA, nb), t, u, 0.13); cordas(H(HA, nb), t, u, 0.06)
+    if k % 2: coro(H(HA, nb), t, 6 * u, 0.05, "oo")
 enquanto(t0 + 1.0, t1 - 0.3, u, 8, g8)
 tq = a(B5, "Se uma cidade inteira")
 adufe(tq + 4.5, 0.26); o.golpe("timp", tq + 4.5, 0.16, transp=-12)
@@ -402,12 +459,15 @@ while tb < tf - 0.2:                            # pulso do ritual (semínima pon
 def g9(t, k, nb):
     frase(corta(B, nb), "vla", t, u, 0.14, tr=-12, pan=0.25)
     baixo(H(HB, nb), t, u, 0.13, g="cb_pizz")
+    if t > tr: coro(H(HB, nb), t, 6 * u, 0.07 + 0.05 * min(1, (t - tr) / max(1, tsb - tr)), "uh")
+    if t > tc: coro(H(HB, nb), t, 6 * u, 0.06, "oo"); metais(H(HB, nb), t, 6 * u, 0.06)
     if t > tr: frase(corta(B, nb), "fagote", t, u, 0.12, tr=-12, pan=-0.1); cordas(H(HB, nb), t, u, 0.07, oit=3)
     if t > tc: frase(corta(B, nb), "vln", t, u, 0.12, pan=0.35); frase(terca(corta(B, nb)), "oboe", t, u, 0.09)
 enquanto(ti + 1.6, tsb, u, 4, g9)
 sino(tu + 2, "defunto", 0.1, pan=-0.3, st=-7)                     # um só
 cordas(["Dm", "Bb", "Gm", "A"] * 2, tu + 1, (tf - tu - 1) / 48, 0.09)
 sino(tf, "grande", 0.2, dur=6); sino(tf + 0.05, "defunto", 0.12, st=-7)
+coro(["Dm"], tf, 6.0, 0.15, "ah", ataque=0.2); coro(["Dm"], tf, 6.0, 0.09, "oo", ataque=0.2); metais(["Dm"], tf, 5.0, 0.09)
 tO = a(B6, "O que Frau Troffea estava tentando")
 o.cresc("vc_trem", "D#3", tO, 6, 0.05, 0.18, pan=-0.2); o.cresc("vla_trem", "A3", tO + 0.3, 6, 0.05, 0.14, pan=0.2)
 harpa(["Dm", "Bb", "A"], tf + 2, 0.5, 0.1)
@@ -416,6 +476,7 @@ harpa(["Dm", "Bb", "A"], tf + 2, 0.5, 0.1)
 t0, tn = ate(B6) - 1.0, a(B7, "Não bata o pé", ant=0.1)
 u = 0.55
 frase(A, "vln", t0 + 1.5, u, 0.24, pan=0.15, leg=1.0); harpa(HA, t0 + 1.5, u, 0.14); cordas(HA, t0 + 1.5, u, 0.06)
+coro(HA, t0 + 1.5, 6 * u, 0.06, "oo")
 for j in range(3): adufe(tn + 1.4 + j * 1.25, 0.24 - j * 0.04)
 frase(A[-4:], "fl_ten", M.FIM_VOZ + 2.0, 0.5, 0.18, tr=-12, pan=-0.2); harpa(["Dm"], M.FIM_VOZ + 2.0, 0.5, 0.12)
 
