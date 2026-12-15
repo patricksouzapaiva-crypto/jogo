@@ -42,6 +42,15 @@ Nasceu dos erros apontados pelo usuário nos rascunhos (Ep. 08 e rascunho 1 do E
 - [ ] Sustos (liberados no Ep. 09 v3): silêncio antes, ameaça anunciada, rosto nunca mostrado, saída lenta depois.
 
 ## Som
+- [ ] **REGRA DA TRILHA (15/12, Vigia 21 — "nunca faça de outra maneira"):** trilha é SEMPRE composição original
+      tocada com INSTRUMENTOS REAIS GRAVADOS (bancos de amostras livres: VSCO-2, VCSL, Freesound CC0, Commons…).
+      Primeiro buscar e baixar as gravações reais dos instrumentos que o episódio pede (época, lugar, cultura);
+      depois compor bem feito (tema, variações, arco que acompanha o roteiro). NUNCA sintetizar instrumento
+      (onda serra, senoide, "sino" feito por parciais, oboé "anasalado" por filtro): soa sintético e foi reprovado.
+      Faltou um instrumento? Procurar outra gravação real — não imitar.
+      Se os bancos que já usamos não tiverem o instrumento, ou a gravação não for boa o bastante, SEMPRE buscar
+      bancos novos de licença livre (ex.: Philharmonia, Sonatina, Iowa MIS, Freesound CC0, Commons, archive.org)
+      e registrar o novo banco aqui e nos créditos. Qualidade alta acima de pressa.
 - [ ] Trilha composta por parte (uma faixa por momento), checada contra "pancada" (`trilha/analisar.py`).
 - [ ] Mix: poucos "aviso mix" (≤ 40 num episódio); música presente mas abaixo da voz.
 

@@ -20,6 +20,7 @@ Arquivo de entrada para uma conversa nova do Claude Code continuar a produção 
 - Nada de dados pessoais em pedidos externos; o contato do canal é ultimoabrigoofc@gmail.com.
 - Não apagar arquivos do usuário sem confirmar.
 - Áudio: nunca silêncio digital; trilha sem sustos; nunca alterar o tom da voz do narrador.
+- Trilha: SEMPRE composição original com instrumentos REAIS gravados (bancos livres), nunca instrumento sintetizado (regra de 15/12, ver `video/QUALIDADE.md` › Som).
 - Vídeo de 10+ min: mandar primeiro a versão baixa (960×540); o final vai em partes < 400 MiB + zip de juntar
   (`video/painel/ferramentas/partes.py`).
 - Ferramentas grátis ou crédito que já existe; dizer o custo antes de gerar algo pago.
