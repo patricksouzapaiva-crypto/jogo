@@ -53,9 +53,13 @@ liberada para uso comercial no Brasil.
 - Um "som herói" por plano (faca, fritura, batedor) e no máximo um de apoio.
 
 ## 5. Estado do teste
-O primeiro teste com o HunyuanVideo-Foley esbarrou no limite diário grátis de GPU do Hugging Face
-(ZeroGPU). Trechos prontos em /tmp/claude-0/outros/estudo-sons/seg/ (s0–s4). Rodar
-`python3 hunyuan.py 0 1 2 3 4` quando a cota renovar.
+Sem esperar a cota do Hugging Face: o código aberto do GitHub (Tencent-Hunyuan/HunyuanVideo-Foley, modelo XL)
+roda aqui no contêiner, só com CPU, ~3 s por passo (50 passos = ~2 min por trecho de 5–8 s).
+Truques para caber na RAM (pesos ficam em /dev/shm): `foley_cpu.py` em duas etapas
+(1: codificadores SigLIP2/CLAP/Synchformer -> características; 2: modelo principal por mmap, sem cópia, + DAC).
+Primeiro teste: omurice, 5 trechos × 2 sementes; os golpes de faca saíram em 0,36/0,76/1,15/1,82 s,
+batendo com a lâmina do vídeo. `montar_foley.py` junta os trechos e põe no vídeo
+(previas/outros/ame-no-daidokoro/Omurice_som_ANTES_x_DEPOIS.mp4).
 
 Fontes: HunyuanVideo-Foley (arXiv 2508.16930), PhyAVBench (arXiv 2512.23994),
 ControlFoley (arXiv 2604.15086), cartões dos modelos no Hugging Face (licenças).
