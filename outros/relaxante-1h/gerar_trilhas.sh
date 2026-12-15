@@ -19,7 +19,12 @@ lote() { # BPM TOM SEEDS
     [ -f $D/L1h_s$s.flac ] && master $D/L1h_s$s.flac $D/M_s$s.flac && rm -f $D/L1h_s$s.flac && echo "MASTER $s"
   done
 }
-lote 68 "G minor" 11,12,13,14,15,16,17,18
-lote 66 "D minor" 21,22,23,24,25,26,27
-lote 70 "A minor" 31,32,33,34,35,36,37
+if [ "$1" = retomar ]; then # depois de reinício do contêiner: só o que falta
+  lote 66 "D minor" 25,26,27
+  lote 70 "A minor" 31,32,33,34,35
+else
+  lote 68 "G minor" 11,12,13,14,15,16,17,18
+  lote 66 "D minor" 21,22,23,24,25,26,27
+  lote 70 "A minor" 31,32,33,34,35,36,37
+fi
 echo FIM
