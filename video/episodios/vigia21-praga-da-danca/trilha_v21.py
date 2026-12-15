@@ -188,15 +188,15 @@ while t < t1 - comp(B) * u * 0.6:
 # 5 · cura: a banda da cidade (alegre e errada), vai desafinando
 t0, t1 = ate(B2) - 1.2, a(B3, "E aí vem a pergunta")
 u = 0.22
-zs = saltarello(t0 + 1, t1 + 2, u, 0.2, 0.2, fim_v=1.25)
-sanfona(t0, t1 - t0 + 3, ("D3", "A3"), 0.2, zumbido=zs, z=0.55)
+zs = saltarello(t0 + 1, t1 + 2, u, 0.11, 0.1, fim_v=1.25)
+sanfona(t0, t1 - t0 + 3, ("D3", "A3"), 0.12, zumbido=zs, z=0.55)
 t, k = t0 + 1, 0
 while t < t1 - 4:
     des = min(0.35, k * 0.07)                       # a banda vai ficando azeda
-    frase(A + B, "oboe", t, u, 0.2, orq=oc, des=des)
-    frase(A + B, "flauta", t, u, 0.12, tr=-5 if k % 2 else 0, pan=-0.35)   # às vezes em quarta paralela
-    frase(A + B, "vln", t, u, 0.12, tr=-12, pan=0.35)
-    harpa_baixo(A + B, t, u, 0.16)
+    frase(A + B, "oboe", t, u, 0.1, orq=oc, des=des)
+    frase(A + B, "flauta", t, u, 0.065, tr=-5 if k % 2 else 0, pan=-0.35)   # às vezes em quarta paralela
+    frase(A + B, "vln", t, u, 0.065, tr=-12, pan=0.35)
+    harpa_baixo(A + B, t, u, 0.09)
     for j in range(0, comp(A + B), 3): o.toque("glock", "D7" if j % 6 else "A6", t + j * u, 0.05, pan=0.5)
     t += comp(A + B) * u; k += 1
 
@@ -238,7 +238,7 @@ sino(ti, "D3", 0.3); bumbo(ti, 0.3)
 bordao("cb", "D2", ti, tf - ti + 2, 0.3)
 bpm = 72; tb, zs = ti + 1.6, []
 while tb < tf - 0.2:                            # pulso do ritual: vai ficando mais forte e mais denso
-    p = (tb - ti) / (tf - ti); v = 0.12 + 0.22 * p
+    p = (tb - ti) / (tf - ti); v = 0.1 + 0.14 * p
     bumbo(tb, v); zs.append(tb)
     if tb > tr: o.golpe("timp", tb + 0.01, v * 0.45, transp=-12)
     if tb > tc: tabor(tb + 30 / bpm, v * 0.5, k=1)
@@ -273,4 +273,18 @@ def anasalar(x):
 
 o.buf += anasalar(oc.buf); o.seco += anasalar(oc.seco); del oc
 o.salvar(sys.argv[1], rev=0.38, corte=M.TOTAL)
+
+
+def nivelar(arq):
+    """compressor lento (janela de 4 s): a banda da cura e o clímax do ritual não podem cobrir a voz;
+    os trechos quietos sobem um pouco. Mantém ~metade da diferença original."""
+    import soundfile as sf
+    y, sr = sf.read(arq, dtype="float32"); m = y.mean(1); k = sr * 4
+    c = np.cumsum(np.pad(m.astype(np.float64) ** 2, (k // 2, k - k // 2))); rms = np.sqrt(np.maximum((c[k:] - c[:-k]) / k, 1e-12))[: len(m)]
+    alvo = np.median(rms[rms > 1e-4]); g = np.clip(alvo / rms, 0.3, 2.0) ** 0.6
+    c = np.cumsum(np.pad(g.astype(np.float64), (sr, sr))); g = ((c[2 * sr:] - c[:-2 * sr]) / (2 * sr))[: len(m)]
+    y = y * g[:, None].astype(np.float32); sf.write(arq, y / np.abs(y).max() * 0.89, sr)
+
+
+nivelar(sys.argv[1])
 print("trilha ok", sys.argv[1])
