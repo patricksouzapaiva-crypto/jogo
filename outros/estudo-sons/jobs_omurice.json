@@ -1,0 +1,27 @@
+[
+ {
+  "id": "s0",
+  "video": "/dev/shm/s0.mp4",
+  "prompt": "close-up ASMR kitchen: chef knife chopping onion on a wooden cutting board, then chicken sizzling in butter in an iron skillet, rice tossed in the hot pan, ketchup squeezed"
+ },
+ {
+  "id": "s1",
+  "video": "/dev/shm/s1.mp4",
+  "prompt": "close-up ASMR kitchen: rice pressed into a bowl and turned onto a plate, an egg cracked on a bowl edge, eggs whisked with a metal whisk in a ceramic bowl"
+ },
+ {
+  "id": "s2",
+  "video": "/dev/shm/s2.mp4",
+  "prompt": "close-up ASMR kitchen: beaten eggs poured into a hot oiled skillet, sizzling, omelette rolled with chopsticks, omelette slid onto rice on a plate"
+ },
+ {
+  "id": "s3",
+  "video": "/dev/shm/s3.mp4",
+  "prompt": "close-up ASMR kitchen: knife slicing softly into a fluffy omelette, thick demi-glace sauce poured slowly, parsley sprinkled"
+ },
+ {
+  "id": "s4",
+  "video": "/dev/shm/s4.mp4",
+  "prompt": "close-up ASMR kitchen: metal spoon scooping soft omurice from a ceramic plate, quiet room"
+ }
+]
