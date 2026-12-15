@@ -20,5 +20,9 @@ marca 雨の台所 @amenodaidokoro sempre, sem glitch, sem corte seco, sem som d
 6. Render: `npx hyperframes render -f 30 -q delivery -w 2 -o SAIDA.mp4`.
    Ele exige 1 GB livre; com o disco cheio, copiar o projeto para /dev/shm e renderizar lá (TMPDIR=/dev/shm/...).
 
-Pendência: o render do teste usou só o leito de cozinha; os sons próprios dos clipes (04, 05, 07 no
-omurice) entram como `<audio>` extras com data-start / data-fade-in / data-fade-out.
+## Som (padrão aprovado em 15/12/2026: "muito melhor")
+O som dos objetos é gerado pela IA assistindo o vídeo (HunyuanVideo-Foley XL, rodando em CPU aqui):
+nada de bibliotecas de amostras como base. Passo a passo em ../estudo-sons/ESTUDO_SONS_DE_OBJETOS.md:
+1. Renderizar o short (sem som) e cortar em trechos de 5–8 s nas trocas de cena.
+2. `foley_cpu.py feat jobs.json` e depois `foley_cpu.py gen jobs.json 50 1,2` (2 versões por trecho).
+3. Escolher a versão de cada trecho (descartar as quase mudas) e `montar_foley.py` para pôr no vídeo.

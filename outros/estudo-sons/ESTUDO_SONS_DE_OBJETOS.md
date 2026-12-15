@@ -52,7 +52,24 @@ liberada para uso comercial no Brasil.
 - Picos claros, fundo baixo: o silêncio entre os sons faz parte do ASMR. Não preencher com chiado.
 - Um "som herói" por plano (faca, fritura, batedor) e no máximo um de apoio.
 
-## 5. Estado do teste
+## 5. Decisão
+Aprovado pelo usuário (15/12/2026): "muito melhor essa versão de sons com a IA assistindo o vídeo".
+Vira o padrão para os sons de objetos dos vídeos.
+
+## 6. Como preparar a máquina (o /dev/shm some quando o contêiner reinicia)
+- `git clone --depth 1 https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley /dev/shm/hvf` e aplicar os ajustes:
+  feature_utils.py sem `.cuda()` fixo (usa o device do Synchformer, autocast só em GPU);
+  synchformer.py com a anotação `mel: "torchaudio.transforms.MelSpectrogram"` entre aspas.
+- Pacotes extras em /dev/shm/pylib (pip --target --no-deps): timm easydict omegaconf sentencepiece av
+  descript-audiotools flatten-dict julius ffmpy tensorboard absl-py randomname; e o sitecustomize.py que
+  faz todo torch.load usar mmap. Python/torch: o venv de /tmp/claude-0/outros/musica-elegia.
+- Pesos em /dev/shm/w (tencent/HunyuanVideo-Foley: hunyuanvideo_foley_xl.pth, vae_128d_48k.pth,
+  synchformer_state_dict.pth) e em HF_HOME=/dev/shm/hfhome (google/siglip2-base-patch16-512,
+  laion/larger_clap_general com pytorch_model.bin).
+- RAM real ~12 GB: na etapa feat tirar o hunyuanvideo_foley_xl.pth do /dev/shm; na etapa gen tirar
+  synchformer, siglip2 e clap e baixar o XL de novo.
+
+## 7. Estado do teste
 Sem esperar a cota do Hugging Face: o código aberto do GitHub (Tencent-Hunyuan/HunyuanVideo-Foley, modelo XL)
 roda aqui no contêiner, só com CPU, ~3 s por passo (50 passos = ~2 min por trecho de 5–8 s).
 Truques para caber na RAM (pesos ficam em /dev/shm): `foley_cpu.py` em duas etapas
