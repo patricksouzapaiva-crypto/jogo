@@ -16,9 +16,14 @@ O mundo inteiro ficou branco e calado.
 Senta aqui, perto do braseiro. As brasas estão vermelhas e estalam baixinho.
 Tem chá quente na chaleira de ferro. O vapor sobe e some no escuro.
 Segura a xícara com as duas mãos. Sente o calor voltando aos dedos.
-`[K00b: fileira de velas acesas num quarto de tatame, uma delas acabou de apagar, flocos de neve na janela]`
+`[SALA DAS VELAS: a sala das cem velas (velas.py, noite 3) parada, com 90 acesas e as 10 da frente apagadas, frias, sem fumaça; a câmera passa devagar pelas apagadas e para nas acesas]`
 Esta noite, as velas estão acesas outra vez.
-Cem chamas, como no Japão antigo. Uma história… uma vela a menos.
+Mas não são mais cem.
+Lembra? Na noite das cem histórias, cada história contada apaga uma vela.
+Dez histórias já foram contadas aqui. Dez velas já se apagaram.
+Olha ali, na frente. Estão frias. O pavio preto, a cera parada.
+Restam noventa chamas acesas.
+Esta noite, mais cinco vão se apagar.
 As histórias de hoje são histórias de inverno.
 No norte do Japão, a neve chegava tão alta que cobria as portas das casas. As famílias ficavam semanas fechadas, em volta do fogo.
 E, para a noite passar, os velhos contavam histórias.
@@ -364,21 +369,25 @@ Desde aquela noite, eu nunca mais fecho a loja sem antes olhar a rua.
 Para quem precisar.
 
 ## FECHO — O VIGIA
-`[K39: as velas quase todas apagadas, fios de fumaça subindo, a janela do abrigo com neve acumulada no canto]`
-Pronto. Cinco fios de fumaça sobem no quarto agora.
+Igual ao #2: o fim do conto 5 volta ao livro, a capa fecha, só a vela fica e escurece (encerramento.py). Depois entra
+a SALA DAS VELAS (velas.py, noite 3): começa com 90 acesas e as 5 desta noite se apagam uma a uma, com sopro e
+fumaça. A voz entra depois, bem calma, quase sussurrando. Na frase "Restam oitenta e cinco velas" aparece na tela
+"百物語 · 第三夜 / Restam 85 velas." (já sai assim do velas.py com EP=3). No fim, tela escura e 20 s de neve e vento
+baixo para quem dorme. (Texto também em `fecho/FECHO.md`.)
+
+`[SALA DAS VELAS: as 5 velas desta noite se apagam, uma a uma; fumaça subindo; neve na janela]`
+Cinco velas se apagaram esta noite.
 O futon de Tottori… a moça do pingente de gelo… a cascata de Kurosaka… os seis Jizō de chapéu… e a mãe que voltava pela neve.
 Todos eles, de algum jeito, falavam de frio.
 E de quem aquece a gente quando o frio chega.
-Um irmão. Um estranho. Um monge. Uma estátua de pedra. Uma mãe.
-O braseiro virou cinza morna. A noite ficou mais funda.
-Lá fora, a neve continua caindo. Ela cobre tudo, sem pressa. Ninguém vai sair de casa esta noite.
+Um irmão. Um estranho. Uma estátua de pedra. Uma mãe.
+Quinze histórias já foram contadas nesta casa.
+Restam oitenta e cinco velas.
 *(pausa)*
+Lá fora, a neve continua caindo. Ela cobre tudo, sem pressa. Ninguém vai sair de casa esta noite.
 Se essas histórias te fizeram companhia, se inscreve no Último Abrigo. Sem pressa.
-Domingo que vem, tem mais.
-`[K40: a última vela se apaga, um fio de fumaça, o abrigo escuro e tranquilo, a neve azulada na janela]`
+Domingo que vem, mais cinco velas.
 Puxa o cobertor até o queixo.
-Deixa o dia de amanhã para amanhã.
 O abrigo está trancado. Lá fora, a neve guarda a porta.
-Você está quente aqui.
-Dorme.
-Boa noite.
+E, se você já dormiu…
+boa noite.

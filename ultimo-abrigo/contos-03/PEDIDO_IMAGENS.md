@@ -1,4 +1,4 @@
-# CONTOS DO ABRIGO #3 — CONTOS DE INVERNO — PEDIDO DE IMAGENS (K00a–K40 + capas)
+# CONTOS DO ABRIGO #3 — CONTOS DE INVERNO — PEDIDO DE IMAGENS (K00a e K01–K38 + capas)
 Estilo: XILOGRAVURA JAPONESA (ukiyo-e) de NEVE. Mesmo aspecto calmo e bonito do #1 e do #2. Sai DOM 20/12.
 
 ## O objetivo
@@ -86,11 +86,8 @@ da história, não do desenho. Mesmo nas cenas assustadoras (K14, K20, K23), a i
 > Calm, quiet, safe.
 - Animação: neve caindo, vapor da chaleira, chama tremendo.
 
-**K00b** `k00b_cem_velas_neve` · "Cem chamas… Uma história, uma vela a menos"
-> [ESTILO] A dark tatami room seen from above at an angle, rows of about a hundred small candles on low stands, most
-> already blown out with thin wisps of smoke, only five still lit at the far end; a round paper window in the
-> background with snow piled on its sill outside and soft blue light. No people. Indigo darkness, warm candlelight.
-- Animação: fumaça subindo, 5 chamas tremendo.
+**K00b** — NÃO GERAR. No lugar dela entra a nossa SALA DAS CEM VELAS animada (a mesma do fim do #2), agora com
+**90 velas acesas e as 10 da frente apagadas**: dez histórias já foram contadas. A conta é exata, por isso é feita aqui.
 
 ### 1 · O FUTON DE TOTTORI
 **K01** `k01_estalagem_tottori` · "Eu tinha uma estalagem pequena, em Tottori" ★ GERAR PRIMEIRO (referência de estilo)
@@ -318,16 +315,9 @@ da história, não do desenho. Mesmo nas cenas assustadoras (K14, K20, K23), a i
 > Soft gold light. Peaceful, hopeful.
 - Animação: luz da manhã, pétalas.
 
-### FECHO
-**K39** `k39_velas_neve` · "Cinco fios de fumaça sobem no quarto agora"
-> [ESTILO] The same dark tatami room as K00b, now only one candle still lit, thin smoke from all the others, snow
-> piled on the round window outside, the brazier with grey ash and a few red embers. Quiet, sleepy, almost dark.
-- Animação: a chama tremendo.
-
-**K40** `k40_ultima_vela` · tela final
-> [ESTILO] The engawa veranda from K00a with the lamp out: only the snowy garden in soft blue moonlight, the stone
-> lantern and the pine under snow, a few flakes still falling. A place to rest the eyes.
-- Animação: só a neve caindo, 60 s.
+### FECHO — NÃO GERAR
+O fecho é a SALA DAS CEM VELAS animada (como no #2): começa com 90 acesas, as 5 desta noite se apagam uma a
+uma e aparece na tela "Restam 85 velas."
 
 ### CAPAS (1280×720)
 **KC1** `kc1_capa_moca_gelo` — a K10 com mais contraste: a moça do gelo na porta, à direita, espaço livre à
