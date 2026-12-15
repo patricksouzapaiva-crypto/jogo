@@ -17,7 +17,8 @@ AQUI = Path(__file__).parent
 sys.path.insert(0, str(AQUI.parents[1] / "painel" / "ferramentas"))
 import terror as T  # noqa
 
-V = Path("/tmp/claude-0/v21"); IMG, REAIS, NAR, FIL, FIT = V / "geradas", V / "reais", V / "narracao4", V / "filmes", V / "fitas"
+V = Path("/tmp/claude-0/v21"); IMG, REAIS, NAR, FIL, FIT = V / "geradas_perg", V / "reais", V / "narracao4", V / "filmes", V / "fitas"
+# 15/12: as imagens geradas entram em pergaminho (pergaminho.py: geradas/ → geradas_perg/)
 W, H, FPS, SR = T.W, T.H, T.FPS, T.SR
 BLOCOS = ["n1_gancho", "n1b_cidade", "n2_troffea", "n3_cura", "n4_silencio", "n5_explica", "n6_teoria", "n7_fecho"]   # narração v4
 GAP = 1.6
@@ -200,6 +201,14 @@ def plano(t0, fn, corte=False): PLANOS.append((t0, fn, corte, sys._getframe(2).f
 
 
 def tom(im, ling):
+    """15/12: as geradas já vêm em pergaminho sépia — sem tingir de azul/vermelho; a noite e a teoria só escurecem"""
+    if ling == "noite": return T.vinheta(im * 0.82, 0.7)
+    if ling == "doc": return T.vinheta(im, 0.45)
+    if ling == "teoria": return T.vinheta(im * np.float32([0.9, 0.92, 1.0]) * 0.9, 0.75)
+    return T.vinheta(im, 0.5)
+
+
+def _tom_antigo(im, ling):
     if ling == "noite": return T.vinheta(im * np.float32([1.12, 0.92, 0.78]) * 0.85, 0.7)       # azul da noite
     if ling == "doc": return T.vinheta(im, 0.45)
     if ling == "teoria": return T.vinheta(im * np.float32([0.85, 0.85, 1.08]) * 0.9, 0.75)     # a teoria: vermelho sujo
@@ -459,7 +468,39 @@ def montar():
     PLANOS.sort(key=lambda p: p[0])
 
 
-FUSAO = 0.7
+FUSAO = 1.1   # 15/12: transição de tinta (precisa de um pouco mais de tempo que a fusão)
+
+
+_MANCHA = {}
+
+
+def mancha(i):
+    """campo da TRANSIÇÃO DE TINTA do plano i (fixo por plano): ruído em várias escalas + um centro onde a tinta cai
+    primeiro. Valor baixo = a tinta chega antes."""
+    if i not in _MANCHA:
+        if len(_MANCHA) > 3: _MANCHA.pop(next(iter(_MANCHA)))
+        r = np.random.default_rng(1518 + i); h, w = H // 4, W // 4; acc = np.zeros((h, w), np.float32); amp = 1.0
+        for e in (40, 20, 10, 5, 2):
+            n = r.standard_normal((h // e + 2, w // e + 2)).astype(np.float32)
+            acc += cv2.resize(n, (w, h), interpolation=cv2.INTER_CUBIC) * amp; amp *= 0.55
+        acc = (acc - acc.min()) / (acc.max() - acc.min())
+        cy, cx = r.uniform(0.3, 0.7), r.uniform(0.25, 0.75); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        rad = np.hypot(yy / h - cy, (xx / w - cx) * W / H); rad /= rad.max()
+        _MANCHA[i] = cv2.resize(0.55 * rad + 0.45 * acc, (W, H), interpolation=cv2.INTER_CUBIC)
+    return _MANCHA[i]
+
+
+TINTA = np.float32([0.07, 0.09, 0.13])     # BGR: tinta ferrogálica (marrom quase preto)
+
+
+def transicao_tinta(a, b, k, i):
+    """a cena nova aparece por uma mancha de tinta que se espalha sobre o pergaminho: a borda da mancha é escura,
+    irregular e molhada (tinta viva), o miolo já mostra a imagem nova"""
+    n = mancha(i); fr = k * 1.16 - 0.08
+    m = np.clip((fr - n) / 0.035, 0, 1)[..., None]                      # onde a tinta já passou → imagem nova
+    borda = np.exp(-((n - fr) / 0.045) ** 2)[..., None] * (1 - 0.5 * k)  # a frente úmida da tinta
+    im = a * (1 - m) + b * m
+    return im * (1 - 0.85 * borda) + TINTA * 0.85 * borda
 
 
 def quadro(t, f):
@@ -468,7 +509,7 @@ def quadro(t, f):
     im = ps[i][1](t - ps[i][0], f, t, d)
     if i > 0 and not ps[i][2] and t < ps[i][0] + FUSAO:
         dp = ps[i][0] - ps[i - 1][0]; k = T.suave((t - ps[i][0]) / FUSAO)
-        im = ps[i - 1][1](t - ps[i - 1][0], f, t, dp) * (1 - k) + im * k
+        im = transicao_tinta(ps[i - 1][1](t - ps[i - 1][0], f, t, dp), im, k, i)
     if t < 1.0: im = im * T.suave(t)
     return np.clip(im, 0, 1)
 
