@@ -1,6 +1,8 @@
 # Tendências: personagens de terror em alta (15/12, pesquisa na web)
 Pedido: personagens em alta (analog horror, games) para repetir o efeito do Juiz Holden (nome famoso + "baseado em algo real?").
 
+## Escolhidos (15/12): FREDDY e HUGGY WUGGY. Reserva: Backrooms, Alternates, Hannibal, Chucky.
+
 ## O que está em alta
 - **Backrooms**: o filme da A24 (Kane Parsons, estreia 29/05/2026) fez ~US$ 400 milhões, a maior bilheteria da história do estúdio.
   História real: a foto original (4chan 2011, o post de 2019 criou o mito) foi achada em maio de 2024 por 4 pessoas num Discord:

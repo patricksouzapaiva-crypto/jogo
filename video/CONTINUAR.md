@@ -325,3 +325,10 @@ juntos, com a instrução "tudo na mesma pasta, dois cliques". Partes já cortad
   cfg_weight 0.4 (a 0.4/0.5 embolou palavras). REPROVADO pelo usuário (03/12): erra pronúncia ("TV" vira "Tivi")
   e fala sem sequência. Venv e modelo apagados. Narração segue só com Gemini.
 - Junji e Kaidan postados pelo usuário (03/12): vídeos e partes apagados daqui.
+
+## PERSONAGENS EM ALTA (15/12) — escolhidos pelo usuário: FREDDY e HUGGY WUGGY
+Fórmula do Holden: nome famoso primeiro no título + pergunta "foi real?". Pesquisa em pesquisas/2026-12-15_tendencias_personagens.md.
+- FREDDY (FNAF): a teoria do massacre na Chuck E. Cheese de Aurora (14/12/1993), contada como teoria, nunca como fato.
+- HUGGY WUGGY (Poppy Playtime): os alertas de 2022 da polícia e das escolas no Reino Unido.
+Também aprovados antes: Hannibal, Chucky. Reserva: Backrooms (a foto de Oshkosh), os Alternates (Mandela Catalogue).
+Datas sugeridas (falta o usuário confirmar): 05/01 Vigia 21 · 08/01 Freddy · 12/01 Huggy Wuggy.
