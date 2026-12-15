@@ -229,12 +229,15 @@ def gaita(t0, d, v=0.2, pan=-0.15):
 _k_def = [0]
 
 
-def sino(t, qual="defunto", v=0.3, pan=0.0, st=0):
-    """sino de igreja gravado: defunto (3 badaladas diferentes, alternadas), grande (12 badaladas), longe"""
+def sino(t, qual="defunto", v=0.3, pan=0.0, st=0, dur=None):
+    """sino de igreja gravado: defunto (3 badaladas diferentes, alternadas), grande (12 badaladas), longe.
+    15/12: o sino não pode ficar ressoando nem bater sem parar (incomoda) — corta em dur s com fade de 1,5 s"""
     if qual == "defunto": nome = f"sino_def{_k_def[0] % 3 + 1}"; _k_def[0] += 1
     else: nome = {"grande": "sino_grande", "longe": "sinos_longe"}[qual]
     x = carregar(str(INST / f"{nome}.wav"))
     if st: x = reamostrar(x, 2 ** (-st / 12))
+    dur = dur or {"grande": 4.5, "longe": 4.0}.get(qual, 5.0)
+    x = x[: int(dur * SR)].copy(); f = min(len(x), int(1.5 * SR)); x[-f:] *= (np.linspace(1, 0, f) ** 2)[:, None]
     o._por(x, t, v, pan, molhado=1.0)
 
 
@@ -301,17 +304,18 @@ def g1(t, k, nb):
     harpa(H(HA, nb), t, u, 0.16)
     if k >= 1: baixo(H(HA, nb), t, u, 0.12, g="cb_pizz")
 fim = enquanto(t0 + 0.2, tp - 1, u, 8, g1)
-sino(tp, "grande", 0.38); adufe(tp, 0.35); o.golpe("timp", tp, 0.22, transp=-12)
+sino(tp, "grande", 0.11); adufe(tp, 0.2); o.golpe("timp", tp, 0.14, transp=-12)
+nb = max(1, int((ate(B1) + 0.5 - tp - 1.2) / (6 * 0.45)))               # a harpa continua até a cidade (sem buraco)
+harpa((["Dm", "Bb", "A", "Dm"] * 4)[:nb], tp + 1.2, 0.45, 0.12)
 
 # 2 · cidade: flauta doce tenor no tema A, harpa e cordas com a harmonia; sinos ao longe
 t0, t1 = ate(B1) - 0.5, ate(B1b)
-sino(t0 + 0.3, "longe", 0.12, pan=-0.45)
 u = 0.45
 def g2(t, k, nb):
     frase(corta(A, nb), "fl_ten", t, u, 0.26, tr=-12, pan=-0.15, leg=0.97)
     frase(terca(corta(A, nb)), "vln", t, u, 0.1, tr=-12, pan=0.35) if k else None
     harpa(H(HA, nb), t, u, 0.15); cordas(H(HA, nb), t, u, 0.07)
-fim = enquanto(t0 + 2.5, t1, u, 8, g2)
+fim = enquanto(t0 + 0.8, t1, u, 8, g2)
 
 # 3 · Troffea: o adufe começa a dança (6/8); a rabeca gira a frase B; harpa e baixo marcam
 t0, t1 = ate(B1b) - 1.0, a(B2, "No fim da primeira semana")
@@ -356,7 +360,7 @@ u = 0.42
 def g6(t, k, nb):
     frase(corta(C, nb), "vln", t, u, 0.24, pan=0.15, leg=1.0)
     cordas(H(HC, nb), t, u, 0.1)
-    for b in range(0, len(H(HC, nb)), 2): sino(t + b * 6 * u, "defunto", 0.13, pan=-0.35, st=-5)
+    if k == 0: sino(t, "defunto", 0.09, pan=-0.35, st=-5)   # um sino só, no começo das mortes
 fim = enquanto(t0 + 1, tm - 2, u, 8, g6)
 frase(A[:13], "fl_alt", tm, 0.24, 0.12, pan=0.5, des=0.4)          # a banda ao longe, desafinada
 harpa(HA[:4], tm, 0.24, 0.08, padrao="danca")
@@ -369,7 +373,7 @@ def g7(t, k, nb):
     frase(corta(C, nb), "fl_ten", t, u, 0.22, pan=-0.1, leg=1.0)
     harpa(H(HC, nb), t, u, 0.14)
 enquanto(t0 + 0.3, ts - 1, u, 8, g7)
-sino(ts - 1, "longe", 0.13, pan=0.35); sino(ts + 4, "defunto", 0.11, pan=0.4, st=-3)
+sino(ts + 1, "defunto", 0.08, pan=0.4, st=-3)
 nc = max(1, int((t1 - ts) / 3.6)); orgao((["Dm", "Gm", "A", "Dm"] * 8)[:nc], ts + 0.5, 3.6, 0.08)
 frase(C[:10], "vln", ts + 3, 0.5, 0.13, pan=0.3, leg=1.0) if t1 - ts > 20 else None
 
@@ -387,7 +391,7 @@ adufe(tq + 4.5, 0.26); o.golpe("timp", tq + 4.5, 0.16, transp=-12)
 t0, t1 = ate(B5) - 1.0, ate(B6)
 ti = a(B6, "E agora vem a nossa teoria", ant=0.4); tr = a(B6, "No começo, era só ela"); tc = a(B6, "E aí a cidade fez o pior")
 tsb = a(B6, "Só o que bate", ant=0.5); tu = a(B6, "E tem o último detalhe"); tf = a(B6, "E fechou", ant=0.1)
-sino(ti, "grande", 0.3, st=-2); adufe(ti, 0.3)
+sino(ti, "grande", 0.13, st=-2); adufe(ti, 0.3)
 bpm = 72; u = 60 / bpm / 2; tb = ti + 1.6
 while tb < tf - 0.2:                            # pulso do ritual (semínima pontuada = 3 colcheias)
     p = (tb - ti) / (tf - ti); v = 0.12 + 0.15 * p
@@ -401,9 +405,9 @@ def g9(t, k, nb):
     if t > tr: frase(corta(B, nb), "fagote", t, u, 0.12, tr=-12, pan=-0.1); cordas(H(HB, nb), t, u, 0.07, oit=3)
     if t > tc: frase(corta(B, nb), "vln", t, u, 0.12, pan=0.35); frase(terca(corta(B, nb)), "oboe", t, u, 0.09)
 enquanto(ti + 1.6, tsb, u, 4, g9)
-for j in range(4): sino(tu + 2 + j * 6.0, "defunto", 0.18, pan=-0.3, st=-7)
+sino(tu + 2, "defunto", 0.1, pan=-0.3, st=-7)                     # um só
 cordas(["Dm", "Bb", "Gm", "A"] * 2, tu + 1, (tf - tu - 1) / 48, 0.09)
-sino(tf, "grande", 0.45); sino(tf + 0.05, "defunto", 0.2, st=-7)
+sino(tf, "grande", 0.2, dur=6); sino(tf + 0.05, "defunto", 0.12, st=-7)
 tO = a(B6, "O que Frau Troffea estava tentando")
 o.cresc("vc_trem", "D#3", tO, 6, 0.05, 0.18, pan=-0.2); o.cresc("vla_trem", "A3", tO + 0.3, 6, 0.05, 0.14, pan=0.2)
 harpa(["Dm", "Bb", "A"], tf + 2, 0.5, 0.1)
