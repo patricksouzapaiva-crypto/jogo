@@ -73,12 +73,19 @@ def gravar(entrada, saida):
     return False
 
 
-def cortar_contexto(bruto, txt, saida):
+def cortar_contexto(bruto, txt, saida, entrada_ctx=""):
     """acha as 4 primeiras palavras do bloco no áudio e corta o contexto antes delas"""
-    ws = palavras(bruto); alvo = norm(txt).split()[:4]; ini = None
+    import difflib
+    ws = palavras(bruto); alvo = norm(txt).split()[:5]; ini = None
     for L in (4, 3, 2):
         ini = next((ws[i][1] for i in range(len(ws) - L + 1) if [norm(w[0]).strip() for w in ws[i:i + L]] == alvo[:L]), None)
         if ini is not None: break
+    if ini is None:     # 15/12: o Whisper escreve números ("500") e troca palavras — busca aproximada por letras
+        ctx = len(norm(entrada_ctx).split()) if entrada_ctx else 0
+        notas = [(difflib.SequenceMatcher(None, " ".join(alvo), " ".join(norm(w[0]).strip() for w in ws[i:i + 5])).ratio(), i)
+                 for i in range(max(0, int(ctx * 0.6)), len(ws))]
+        r, i = max(notas)
+        if r >= 0.55: ini = ws[i][1]; print(f"   começo aproximado ({r:.2f}): {' '.join(w[0] for w in ws[i:i + 6])}", flush=True)
     if ini is None: raise SystemExit(f"não achei o começo ({' '.join(alvo)}): {' '.join(w[0] for w in ws[:40])}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, ini - 0.12):.2f}", "-i", str(bruto),
                     "-af", "afade=t=in:d=0.03", str(saida)], check=True)
@@ -99,7 +106,7 @@ if __name__ == "__main__":
                 bruto = N / f"{b}_t{j}_bruto.wav"; tj = N / f"{b}_t{j}.wav"
                 if not tj.exists():
                     if not bruto.exists() and not gravar(entrada, bruto): print("PAROU (cota?)", b, flush=True); break
-                    if k: cortar_contexto(bruto, t, tj)
+                    if k: cortar_contexto(bruto, t, tj, entrada.read_text().split("\n\n")[0])
                     else: shutil.copy(bruto, tj)
                 v = tom(tj); tomadas.append((abs(v - ALVO), v, tj)); print(f"  {b} tomada {j}: {v:+.2f} st", flush=True)
                 if abs(v - ALVO) <= TOL: break
