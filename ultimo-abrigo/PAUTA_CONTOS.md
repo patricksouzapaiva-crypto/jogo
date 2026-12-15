@@ -25,13 +25,13 @@ Gancho: a limpeza de fim de ano (susuharai); as lendas dizem que objetos jogados
 Já contados (não repetir): Mujina, Yuki-onna, Rokurokubi, Hōichi, Okiku (#1) · Chawan no naka, Kikuka no chigiri,
 Wakai, Hōmurareta himitsu, Akinosuke (#2).
 
-## REGRA DA TRILHA (usuário, 15/12: "esses episódios a trilha deve ser com instrumentos japoneses sempre")
-- Só instrumentos JAPONESES gravados de verdade: koto, shakuhachi, shamisen, bonshō (sino de templo), rin.
-  Nada de piano, harpa, cordas ocidentais, sintetizador ou amostra "processada/esticada".
-- Composição de verdade (melodia nas escalas miyako-bushi / yo, baixo que se move, frases que respondem),
-  nunca só um som contínuo. Sinos só pontuais.
-- Gerador: `contos-03/trilha_c3.py` (v2). Fontes conferidas: koto RutgerMuller (Freesound 364807/365215/365242),
-  shakuhachi 159550, shamisen 365262, bonshō 397352, rin 885478 — todos CC0.
+## REGRA DA TRILHA (usuário, 15/12)
+- A base é SEMPRE a trilha do Contos #2 (`contos-02/trilha.py`, "quase perfeita"), com melhorias pontuais por episódio.
+  A versão só com koto/shakuhachi/shamisen foi recusada ("não gostei").
+- #3 APROVADO (15/12: "aprovado"): `contos-03/trilha_c3.py` = trilha do #2 + shakuhachi gravado (Freesound 159550)
+  + ambiente da estação (inverno: vento, lareira, pinheiros, nevasca, cascata; sem grilos) + uma cor por conto
+  + koto um pouco mais presente nos respiros da voz.
+- Próximos episódios: copiar o trilha_c3.py e trocar só CAMAS (ambiente) e COR (cor de cada conto).
 
 ## REGRA DAS VELAS (usuário, 15/12: "é exatamente isso que eu quero")
 A contagem aparece na NARRAÇÃO e no VÍDEO, sempre.
