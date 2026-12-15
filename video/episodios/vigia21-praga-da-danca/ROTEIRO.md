@@ -1,10 +1,10 @@
-# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v3 (12/12)
+# A Praga da Dança: A Cidade Que Não Conseguia Parar (Último Abrigo, Vigia 21) — v4 (15/12)
 
 > Fatos e fontes: `PESQUISA.md`. O que está nas crônicas é dito como crônica; o que foi contado depois é dito como
-> "contam" ou "relatos posteriores". Nada de inventar mortos: os registros da cidade não contam nenhum.
+> "contam" ou "relatos posteriores". As mortes são contadas como "as crônicas e as lendas contam" (sem desmentir na narração).
 > Imagens: gravuras e documentos reais de época (Commons, licença conferida) + lugares gerados. Nenhum rosto real inventado.
 > Seção 9 ("A nossa teoria": Troffea começou de propósito um ritual de batidas pra abrir uma porta; quem olhava era
-> puxado pro ritual) é FICÇÃO NOSSA, dita na narração como teoria do canal, sem prova. Apoia-se em fatos reais:
+> puxado pro ritual) é FICÇÃO NOSSA. Na narração, só anunciar "agora vem uma teoria nossa", sem explicar que não há prova (tira o peso). Apoia-se em fatos reais:
 > Paracelso disse que ela fingiu de propósito; ela dançou sem música; foi levada embora e a dança continuou; a cidade
 > pôs tambores nos palcos; a proibição de agosto vetou tambor e pandeiro e liberou cordas; em Saverne as cruzes de óleo
 > eram pintadas na sola e no peito do pé; as crônicas não dizem o que foi de Troffea depois. Na descrição do YouTube, deixar claro que é teoria do canal.
@@ -36,9 +36,9 @@ O mais estranho ainda não é isso. O mais estranho é o que a cidade decidiu fa
 
 Ela contratou músicos.
 
-Essa é a Praga da Dança de 1518. E quase tudo o que eu vou te contar está escrito nos documentos da própria cidade.
+Essa é a Praga da Dança de 1518. Uma história real.
 
-O resto é uma teoria nossa. E, no final, você decide se ela faz sentido.
+E, no final, eu vou te contar uma teoria nossa sobre o que estava acontecendo de verdade naquelas ruas.
 
 ### 2. Uma cidade com medo (1:20)
 
@@ -124,19 +124,17 @@ Com música nas praças, a dança virou espetáculo. Mais gente vinha olhar. E m
 
 ### 6. Quantos morreram? (7:50)
 
-Aqui é preciso tomar cuidado.
+E aí vem a pergunta que todo mundo faz. Quantas pessoas morreram?
 
-Você vai encontrar em muitos lugares que, no auge, quinze pessoas morriam por dia em Estrasburgo. De infarto, de derrame, de exaustão.
+As crônicas e as lendas daquele verão contam que, no auge, quinze pessoas morriam por dia em Estrasburgo.
 
-Esse número é famoso. Mas ele não está nos registros da cidade.
+De infarto. De derrame. De exaustão.
 
-Os documentos de Estrasburgo daquele verão falam da dança, dos palcos, dos músicos, das carroças. Não falam em mortos. Nenhum.
+Uma crônica conta que eles dançaram dia e noite, até cair desacordados no chão. E morrer.
 
-As mortes aparecem em relatos escritos depois. Uma crônica de 1636, mais de cem anos mais tarde, diz que aquelas pessoas dançaram dia e noite até cair desacordadas e morrer.
+E, enquanto isso, a música continuava tocando.
 
-Então a verdade é essa: a gente não sabe se alguém morreu. Pode ter sido ninguém. Podem ter sido dezenas.
-
-O que a gente sabe é que, em agosto, a cidade entendeu que tinha piorado tudo.
+Em agosto, a cidade finalmente entendeu que tinha piorado tudo.
 
 ### 7. O silêncio (9:00)
 
@@ -184,11 +182,9 @@ Se uma cidade inteira acredita que alguma coisa vai acontecer com ela… quanto 
 
 ### 9. A nossa teoria (12:20)
 
-Essa é a explicação mais aceita. E ela faz sentido.
+Essa é a explicação mais aceita. Mas tem detalhes que ela não explica.
 
-Mas tem detalhes nessa história que ela não explica. E eles me incomodam.
-
-A partir daqui, eu vou sair dos documentos. O que vem agora não está em crônica nenhuma. É uma teoria nossa, aqui do Último Abrigo. Sem prova. Só alguns detalhes reais, e uma ideia que não sai da minha cabeça.
+E agora vem a nossa teoria.
 
 Lembra do Paracelso? Ele disse que Frau Troffea fez tudo de propósito.
 

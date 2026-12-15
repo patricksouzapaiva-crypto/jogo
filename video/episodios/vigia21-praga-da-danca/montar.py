@@ -17,9 +17,9 @@ AQUI = Path(__file__).parent
 sys.path.insert(0, str(AQUI.parents[1] / "painel" / "ferramentas"))
 import terror as T  # noqa
 
-V = Path("/tmp/claude-0/v21"); IMG, REAIS, NAR, FIL, FIT = V / "geradas", V / "reais", V / "narracao", V / "filmes", V / "fitas"
+V = Path("/tmp/claude-0/v21"); IMG, REAIS, NAR, FIL, FIT = V / "geradas", V / "reais", V / "narracao4", V / "filmes", V / "fitas"
 W, H, FPS, SR = T.W, T.H, T.FPS, T.SR
-BLOCOS = ["b1_gancho", "b2_troffea", "b3_cura", "b4_silencio", "b5_teoria"]
+BLOCOS = ["n1_gancho", "n1b_cidade", "n2_troffea", "n3_cura", "n4_silencio", "n5_explica", "n6_teoria", "n7_fecho"]   # narração v4
 GAP = 1.6
 ANTON = str(AQUI.parents[1] / "painel" / "fontes" / "Anton-400-latin.ttf")
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
@@ -278,7 +278,7 @@ CINZA, BR = (150, 150, 150), (215, 215, 215)
 
 def montar():
     # ---------------------------------------------------------------- 1. gancho + 2. uma cidade com medo
-    B = "b1_gancho"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    B = "n1_gancho"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     preto(0)
     foto(T0[B] - 0.3, "D01", "filme", (1.0, 1.12), leg="ESTRASBURGO · VERÃO DE 1518")
     foto(A("Numa rua estreita de pedra"), "D02", "filme", (1.0, 1.12))
@@ -300,10 +300,11 @@ def montar():
     maquina(A("Ela contratou músicos", ant=0.1), ["A CIDADE CONTRATOU", "MÚSICOS."], [BR, R])
     titulo(A("Essa é a Praga da Dança", ant=0.05), ["A PRAGA DA DANÇA"], [150], [(200, 20, 20)])
     doc(A("quase tudo o que eu vou"), "PROIB", z=(1.0, 1.1))
-    foto(A("O resto é uma teoria"), "D31v1", "teoria", (1.15, 1.3), escuro=0.8)
+    foto(A("E, no final, eu vou te contar"), "D31v1", "teoria", (1.15, 1.3), escuro=0.8)
 
-    maquina(A("Estrasburgo, em 1518, era", ant=1.8), ["ESTRASBURGO · 1518", "UMA CIDADE COM MEDO"], [CINZA, BR])
-    doc(A("Estrasburgo, em 1518, era", ant=0.1), "SCHEDEL_C", z=(1.0, 1.1))
+    B = "n1b_cidade"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    maquina(T0[B] - 2.6, ["ESTRASBURGO · 1518", "UMA CIDADE COM MEDO"], [CINZA, BR])
+    doc(T0[B] - 0.2, "SCHEDEL_C", z=(1.0, 1.1))
     foto(A("Ficava na beira do Reno"), "D01", "filme", (1.15, 1.3), (0.55, 0.5))
     doc(A("Era a cidade de Sebastian"), "NARREN", z=(1.0, 1.06))
     filme(A("Mas por baixo da riqueza"), "FAUST", 342)
@@ -318,7 +319,7 @@ def montar():
     foto(A("Ou achava que sabia", ant=0.05), "D28", "noite", (1.0, 1.15), escuro=0.8)
 
     # ---------------------------------------------------------------- 3. Frau Troffea + 4. o contágio
-    B = "b2_troffea"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    B = "n2_troffea"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     maquina(T0[B] - 2.6, ["14 DE JULHO DE 1518", "FRAU TROFFEA"], [CINZA, BR])
     foto(T0[B] - 0.2, "D03", "filme", (1.0, 1.12))
     foto(A("Senhora Troffea"), "D06", "filme", (1.1, 1.25), (0.5, 0.6))
@@ -342,7 +343,7 @@ def montar():
     filme(A("Porque, se aquilo era"), "HAXAN", 5146, vel=0.85)
 
     # ---------------------------------------------------------------- 5. a cura + 6. quantos morreram?
-    B = "b3_cura"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    B = "n3_cura"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     maquina(T0[B] - 2.6, ["AGOSTO DE 1518", "A CURA"], [CINZA, BR])
     foto(T0[B] - 0.2, "D16", "filme", (1.0, 1.1))
     foto(A("Primeiro, ouviu os médicos"), "D16", "filme", (1.15, 1.3), (0.6, 0.5))
@@ -358,18 +359,16 @@ def montar():
     foto(A("Com música nas praças"), "D18", "filme", (1.15, 1.3), (0.5, 0.45))
     foto(A("E mais gente entrava"), "D11v1", "filme", (1.1, 1.25), escuro=0.9)
 
-    maquina(A("Aqui é preciso tomar", ant=1.8), ["1518", "QUANTOS MORRERAM?"], [CINZA, BR])
-    foto(A("Aqui é preciso tomar", ant=0.1), "D07", "noite", (1.0, 1.1), escuro=0.85)
-    maquina(A("Você vai encontrar"), ["“15 MORTOS POR DIA”"], [BR])
-    maquina(A("Esse número é famoso"), ["“15 MORTOS POR DIA”", "NÃO ESTÁ NOS REGISTROS DA CIDADE."], [CINZA, R])
-    doc(A("Os documentos de Estrasburgo"), "PROIB", z=(1.05, 1.2), c0=(0.5, 0.4), c1=(0.5, 0.6))
-    filme(A("As mortes aparecem"), "NOSF4", 522.5, vel=0.8)
-    maquina(A("Uma crônica de 1636"), ["CRÔNICA DE 1636", "MAIS DE CEM ANOS DEPOIS"], [BR, CINZA])
-    foto(A("Então a verdade é essa"), "D07", "noite", (1.15, 1.3), escuro=0.8)
-    foto(A("O que a gente sabe é"), "D18", "noite", (1.0, 1.1), escuro=0.75)
+    maquina(A("E aí vem a pergunta", ant=0.1), ["1518", "QUANTOS MORRERAM?"], [CINZA, BR])
+    foto(A("Quantas pessoas morreram"), "D07", "noite", (1.0, 1.12), escuro=0.85)
+    maquina(A("As crônicas e as lendas"), ["15 MORTOS", "POR DIA."], [BR, R])
+    foto(A("De infarto"), "D14", "noite", (1.1, 1.25), escuro=0.85)
+    filme(A("Uma crônica conta"), "NOSF4", 522.5, vel=0.8)
+    foto(A("E, enquanto isso, a música"), "D20", "noite", (1.0, 1.15))
+    foto(A("Em agosto, a cidade"), "D18", "noite", (1.0, 1.1), escuro=0.75)
 
     # ---------------------------------------------------------------- 7. o silêncio + 8. o que foi aquilo?
-    B = "b4_silencio"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    B = "n4_silencio"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     maquina(T0[B] - 2.6, ["AGOSTO – SETEMBRO DE 1518", "O SILÊNCIO"], [CINZA, BR])
     foto(T0[B] - 0.2, "D22", "filme", (1.0, 1.1))
     foto(A("Se aquilo era castigo"), "D09", "noite", (1.0, 1.12))
@@ -387,8 +386,9 @@ def montar():
     foto(A("Em mais ou menos uma semana"), "D24", "filme", (1.15, 1.3), escuro=0.9)
     foto(A("No começo de setembro"), "D02", "filme", (1.0, 1.1))
 
-    maquina(A("Por quinhentos anos", ant=1.8), ["1518 – HOJE", "O QUE FOI AQUILO?"], [CINZA, BR])
-    doc(A("Por quinhentos anos", ant=0.1), "HECKER", z=(1.0, 1.1))
+    B = "n5_explica"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    maquina(T0[B] - 2.6, ["1518 – HOJE", "O QUE FOI AQUILO?"], [CINZA, BR])
+    doc(T0[B] - 0.2, "HECKER", z=(1.0, 1.1))
     maquina(A("Paracelso, o médico"), ["PARACELSO, c. 1526:", "“ELA FINGIU.”"], [CINZA, BR])
     foto(A("Começou a dançar só pra"), "D05", "filme", (1.1, 1.25), escuro=0.9)
     doc(A("No século vinte"), "ERGOT", z=(1.0, 1.12))
@@ -403,11 +403,10 @@ def montar():
     foto(A("Se uma cidade inteira"), "D01", "noite", (1.0, 1.12), escuro=0.8)
 
     # ---------------------------------------------------------------- 9. a nossa teoria
-    B = "b5_teoria"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
-    titulo(T0[B] - 2.6, ["TEORIA DO ÚLTIMO ABRIGO", "A PORTA"], [64, 150], [(150, 150, 150), (200, 20, 20)])
-    fita(T0[B] - 0.2, "V01")
-    fita(A("Mas tem detalhes nessa"), "V02")
-    maquina(A("A partir daqui"), ["A PARTIR DAQUI:", "TEORIA DO CANAL. SEM PROVA."], [CINZA, R])
+    B = "n6_teoria"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
+    fita(T0[B] - 0.4, "V01")
+    fita(A("Mas tem detalhes que ela"), "V02")
+    titulo(A("E agora vem a nossa", ant=0.15), ["TEORIA DO ÚLTIMO ABRIGO", "A PORTA"], [64, 150], [(150, 150, 150), (200, 20, 20)])
     foto(A("Lembra do Paracelso"), "D03", "teoria", (1.0, 1.12))
     foto(A("E se ele estava certo"), "D30", "teoria", (1.0, 1.12))
     foto(A("Ninguém dança sem ritmo"), "D29v1", "teoria", (1.0, 1.15))
@@ -444,6 +443,7 @@ def montar():
     foto(A("As crônicas não dizem"), "D26v2", "noite", (1.1, 1.25), escuro=0.75)
 
     # ---------------------------------------------------------------- 10. fecho
+    B = "n7_fecho"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(A("Hoje, Estrasburgo é"), "D33", "noite", (1.0, 1.12))
     foto(A("Não tem nenhuma placa"), "D34", "noite", (1.0, 1.12))
     foto(A("A gente nunca vai saber"), "D04", "filme", (1.1, 1.3), (0.5, 0.65))
@@ -499,7 +499,7 @@ def som():
             t1 = PLANOS[k + 1][0] if k + 1 < len(PLANOS) else p[0] + 6
             s = T.chiado_fita(t1 - p[0], 0.6); i = int(p[0] * SR); s = s[: max(0, n - i)]; ef[i:i + len(s)] += s * 0.5
     # batidas surdas e lentas, como alguém do outro lado (baixas, nunca susto)
-    for b, fr in (("b5_teoria", "Uma batida no chão"), ("b5_teoria", "Como quem bate"), ("b5_teoria", "Como quem fecha uma porta")):
+    for b, fr in (("n6_teoria", "Uma batida no chão"), ("n6_teoria", "Como quem fecha uma porta")):
         try: t0 = a(b, fr, ant=-0.4)
         except KeyError: continue
         s = T.batida_madeira(3, 0.9, 0.5); i = int(t0 * SR); s = s[: max(0, n - i)]; ef[i:i + len(s)] += s * 0.35
