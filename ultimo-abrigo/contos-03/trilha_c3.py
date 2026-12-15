@@ -187,7 +187,7 @@ def arpejo(o, g, prog, t0, vel=0.35, padrao=(0, 2, 3, 4, 3, 2), passo=1.0, pan=0
     """harpa/piano: as notas do acorde subindo e descendo devagar (0 = baixo uma oitava acima)"""
     t = t0
     for c, d in acordes(prog):
-        bx, vz = VOZ[c]; nts = [midi(bx) + 12] + [midi(n) for n in vz] + [midi(vz[0]) + 12, midi(vz[1]) + 12]
+        bx, vz = VOZ[c]; nts = [midi(bx) + 12] + [midi(n) for n in vz] + [midi(vz[0]) + 12, midi(vz[1]) + 12, midi(vz[2]) + 12]
         k = 0; tt = t
         while tt < t + d - 0.05:
             n = nts[padrao[k % len(padrao)]]
