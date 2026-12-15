@@ -479,12 +479,18 @@ def ler(arq):
     return np.frombuffer(raw, np.float32).copy()
 
 
+def media(x, k):
+    """média móvel rápida (soma acumulada)"""
+    c = np.cumsum(np.pad(x.astype(np.float64), (k // 2, k - k // 2)))
+    return ((c[k:] - c[:-k]) / k)[: len(x)].astype(np.float32)
+
+
 def som():
     n = int(TOTAL * SR); voz = np.zeros(n, np.float32)
     for b in BLOCOS:
         v = ler(NAR / f"{b}.wav"); i = int(T0[b] * SR); voz[i:i + len(v)] += v[: n - i]
     voz = voz / (np.abs(voz).max() or 1) * 0.85
-    env = np.sqrt(np.convolve(voz ** 2, np.ones(SR // 5) / (SR // 5), "same")); env = np.clip(env / (env.max() or 1) * 4, 0, 1)
+    env = np.sqrt(np.maximum(media(voz ** 2, SR // 5), 0)); env = np.clip(env / (env.max() or 1) * 4, 0, 1)
     ef = np.zeros(n, np.float32)
     # chiado de fita sob cada fita VHS (só na seção da teoria e no fecho)
     fitas = [p for p in PLANOS if getattr(p[1], "__qualname__", "").startswith("fita")]
@@ -504,7 +510,7 @@ def som():
     mus, sr_m = sf.read(str(tri), dtype="float32", always_2d=True); mus = mus.mean(1)
     if sr_m != SR: mus = np.interp(np.arange(n) * sr_m / SR, np.arange(len(mus)), mus).astype(np.float32)
     mus = np.pad(mus, (0, max(0, n - len(mus))))[:n]
-    envl = np.convolve(env, np.ones(SR) / SR, "same")
+    envl = media(env, SR)
     fundo = ef * (1 - 0.45 * env) + mus * 0.42 * (1 - 0.5 * np.clip(envl * 1.5, 0, 1))
     out = voz + fundo
     a_ = int((FIM_VOZ + 4) * SR); out[a_:] *= np.linspace(1, 0.15, n - a_)          # nunca silêncio digital
