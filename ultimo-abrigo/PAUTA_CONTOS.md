@@ -24,3 +24,10 @@ Gancho: a limpeza de fim de ano (susuharai); as lendas dizem que objetos jogados
 
 Já contados (não repetir): Mujina, Yuki-onna, Rokurokubi, Hōichi, Okiku (#1) · Chawan no naka, Kikuka no chigiri,
 Wakai, Hōmurareta himitsu, Akinosuke (#2).
+
+## REGRA DAS VELAS (usuário, 15/12: "é exatamente isso que eu quero")
+A contagem aparece na NARRAÇÃO e no VÍDEO, sempre.
+- Abertura: a sala das cem velas (`contos-02/abertura/velas.py`, EP = número do episódio) parada, com 100 − 5·(EP−1)
+  acesas e as apagadas frias na frente; o Vigia diz quantas histórias já foram contadas e quantas velas restam.
+- Fecho: as 5 do episódio se apagam uma a uma e aparece "百物語 · 第N夜 / Restam X velas."; o Vigia diz o número.
+- #3: 90 → 85 · #4: 85 → 80 · #5: 80 → 75.
