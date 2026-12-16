@@ -12,3 +12,10 @@ Aqui o violão vira **koto** (melodia e acordes dedilhados) + **shamisen** (ritm
 refrão. Taiko só no último refrão.
 
 Uso: `BPM=100 TOM="F# minor" .../venv/bin/python ../relaxante-1h/gerar_faixas.py VJ SEEDS 90 caption.txt letra.txt PASTA`
+
+## Resultado (16/12)
+4 seeds, 90 s, todas em Fá# menor. Com exceção da s4, saíram a ~100 BPM, como a referência.
+- **principal = s1**: começa só com koto, o verso fica mais calmo e o refrão vem cheio, crescendo até o final.
+- **alternativa = s2**: introdução, verso bem mais quieto e refrão longo e cheio na segunda metade.
+- Descartadas: s3 (cheia do começo ao fim, sem arco) e s4 (andamento errado, ~136 BPM).
+Master −14 LUFS em MP3 320k: `previas/outros/musica-violao-japones/` (fora do git).
