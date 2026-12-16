@@ -39,3 +39,12 @@ A contagem aparece na NARRAÇÃO e no VÍDEO, sempre.
   acesas e as apagadas frias na frente; o Vigia diz quantas histórias já foram contadas e quantas velas restam.
 - Fecho: as 5 do episódio se apagam uma a uma e aparece "百物語 · 第N夜 / Restam X velas."; o Vigia diz o número.
 - #3: 90 → 85 · #4: 85 → 80 · #5: 80 → 75.
+
+## Efeitos do Contos #3 (ElevenLabs, 16/12; ver video/painel/sons/BIBLIOTECA_SFX.md)
+Sempre baixos e sem susto, por cima da cama de inverno:
+- 5 velas apagando no fecho: `objetos/vela_apagando_sopro` (um por vela, com variações de tom e volume)
+- Abertura do livro: `objetos/pagina_livro_antigo` e `livro_antigo_fechando` no fim
+- Futon: `contos/porta_shoji_deslizando`, `contos/chaleira_ferro_fogo`
+- Pingente de gelo: `contos/gelo_estalando`, `contos/pingente_gelo_caindo`
+- Jizō: `contos/passos_neve_lentos`, `contos/pedra_arrastando_leve` (as estátuas andando)
+- Mãe: `contos/passos_neve_lentos`, `contos/chaleira_ferro_fogo`
