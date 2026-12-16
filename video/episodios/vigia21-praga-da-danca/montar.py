@@ -308,7 +308,7 @@ def montar():
     foto(A("O mais estranho ainda"), "D16", "filme", (1.0, 1.1), escuro=0.9)
     maquina(A("Ela contratou músicos", ant=0.1), ["A CIDADE CONTRATOU", "MÚSICOS."], [BR, R])
     titulo(A("Essa é a Praga da Dança", ant=0.05), ["A PRAGA DA DANÇA"], [150], [(200, 20, 20)])
-    doc(A("quase tudo o que eu vou"), "PROIB", z=(1.0, 1.1))
+    doc(A("Uma história real"), "PROIB", z=(1.0, 1.1))
     foto(A("E, no final, eu vou te contar"), "D31v1", "teoria", (1.15, 1.3), escuro=0.8)
 
     B = "n1b_cidade"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
