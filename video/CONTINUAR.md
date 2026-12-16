@@ -331,4 +331,5 @@ Fórmula do Holden: nome famoso primeiro no título + pergunta "foi real?". Pesq
 - FREDDY (FNAF): a teoria do massacre na Chuck E. Cheese de Aurora (14/12/1993), contada como teoria, nunca como fato.
 - HUGGY WUGGY (Poppy Playtime): os alertas de 2022 da polícia e das escolas no Reino Unido.
 Também aprovados antes: Hannibal, Chucky. Reserva: Backrooms (a foto de Oshkosh), os Alternates (Mandela Catalogue).
-Datas sugeridas (falta o usuário confirmar): 05/01 Vigia 21 · 08/01 Freddy · 12/01 Huggy Wuggy.
+**Vigia 21 AGENDADO (16/12) pelo vidIQ: ter 05/01/2027 18h, https://www.youtube.com/watch?v=z5Ixj63L4rk** (privado até lá; capa C; falta o usuário subir o .srt no Studio).
+Datas sugeridas (falta o usuário confirmar): 08/01 Freddy · 12/01 Huggy Wuggy.
