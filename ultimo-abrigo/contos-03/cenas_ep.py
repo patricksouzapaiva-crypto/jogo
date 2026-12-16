@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "contos-02"))
 from multiplano import P, Q, QV  # noqa: E402,F401
 
 K = str(C3 / "k") + "/"
+NATURAL = 0.65   # usuário (16/12): "faça de forma bem natural" — câmera lenta e contida, como quem olha a gravura
 FRIA, QUENTE, NOITE = (215, 210, 205), (200, 185, 165), (205, 195, 185)
 INTERIOR = {"K00a", "K02", "K03", "K04", "K05", "K08", "K10", "K11", "K12", "K13", "K14", "K17", "K22", "K23", "K24", "K28", "K33", "K35"}
 
@@ -20,6 +21,7 @@ def C(k, mov, foco, efeitos, luzes=(), rig=(), **kw):
            if r["tipo"] == "pessoa" and "caixa" in r else r for r in rig]       # pessoa: folga em cima (coque, cabelo)
     if k in INTERIOR: kw.setdefault("fundo", "plano")
     kw.setdefault("cor_nevoa", QUENTE if k in INTERIOR else FRIA)
+    kw["forca"] = kw.get("forca", 1.0) * NATURAL
     return dict(png=K + k + ".png", mov=mov, foco=foco, efeitos=tuple(efeitos), luzes=list(luzes), rigidos=list(rig), **kw)
 
 
