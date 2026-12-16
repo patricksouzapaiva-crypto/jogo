@@ -2,12 +2,12 @@
 
 Vídeo final: 12:14 (734,2 s). Data de estreia: a definir (O Vigia sai ter/sex às 18h).
 
-## Título (escolha um)
-1. A Praga da Dança de 1518: a cidade que não conseguia parar de dançar (recomendado)
-2. Ela começou a dançar e não parou mais: Estrasburgo, 1518
-3. 400 pessoas dançando sem música: a história real mais estranha da Europa
+## Título (escolha um) — combinando com a capa C, escolhida em 16/12
+1. Em 1518, uma cidade inteira começou a dançar e não conseguia parar (recomendado)
+2. A Praga da Dança de 1518: a cidade que não conseguia parar de dançar
+3. A epidemia que fez 400 pessoas dançarem até cair (1518)
 
-## Capas (teste A/B "Testar e comparar") — v3: a capa sozinha conta o vídeo
+## Capas — ESCOLHIDA: C `Vigia21_capa_C_real.jpg` (16/12). Antes era teste A/B "Testar e comparar") — v3: a capa sozinha conta o vídeo
 `gerar_capas.py` → `previas/vigia21/capas/` (fora do git; v1 e v2 recusadas ficam em subpastas):
 - A `Vigia21_capa_A_multidao.jpg`: "NÃO CONSEGUIAM PARAR DE DANÇAR" / "1518 · HISTÓRIA REAL" (a multidão em frenesi)
 - B `Vigia21_capa_B_caidos.jpg`: "DANÇARAM ATÉ CAIR" / "1518 · HISTÓRIA REAL" (dançando em volta de um homem caído)
