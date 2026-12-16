@@ -88,7 +88,6 @@ salvar(im, "Vigia21_capa_A_multidao.jpg")
 # B — dançando em volta de quem já caiu (D14), anel no homem caído
 im = noite(tratar(recorte(IMG / "23_D14_o_desmaio.png", 0.5, 0.62, 1.2), sat=0.8, preto=0.03, vinheta=0.5, ruido=8))
 im = grade(im, sat=0.35)
-im = anel(im, 655, 535, 200, 92)
 im = titulo(im, ["DANÇARAM", "ATÉ CAIR"], 0, 20, [BR, VERM], [130, 150], centro=True, passo=1.0)
 im = tarja(im, "1518 · HISTÓRIA REAL", 40, 640)
 salvar(im, "Vigia21_capa_B_caidos.jpg")

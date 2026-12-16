@@ -10,7 +10,7 @@ Vídeo final: 12:14 (734,2 s). Data de estreia: a definir (O Vigia sai ter/sex �
 ## Capas (teste A/B "Testar e comparar") — v3: a capa sozinha conta o vídeo
 `gerar_capas.py` → `previas/vigia21/capas/` (fora do git; v1 e v2 recusadas ficam em subpastas):
 - A `Vigia21_capa_A_multidao.jpg`: "NÃO CONSEGUIAM PARAR DE DANÇAR" / "1518 · HISTÓRIA REAL" (a multidão em frenesi)
-- B `Vigia21_capa_B_caidos.jpg`: "DANÇARAM ATÉ CAIR" / "1518 · HISTÓRIA REAL" (dançando em volta de um homem caído, anel vermelho)
+- B `Vigia21_capa_B_caidos.jpg`: "DANÇARAM ATÉ CAIR" / "1518 · HISTÓRIA REAL" (dançando em volta de um homem caído)
 - C `Vigia21_capa_C_real.jpg`: "ISSO ACONTECEU DE VERDADE" (metade gravura real, metade a cena)
 
 ## Descrição
