@@ -70,31 +70,38 @@ def tarja(img, texto, x, y, tam=44, fundo=VERM, cor=BR):
     return img
 
 
-# A — o rosto em transe (D12, bem de perto)
-im = tratar(recorte(IMG / "21_D12_olhar_vidrado.png", 0.36, 0.53, 3.0), sat=0.9, preto=0.08, vinheta=0.55, ruido=9)
+def noite(img, k=0.55):
+    """escurece e esfria um pouco uma imagem de dia, sem perder o rosto"""
+    a = np.asarray(img).astype(np.float32) / 255
+    a = a ** 1.2 * np.array([1.0, 0.95, 1.02]) * (1 - k * 0.3)
+    return Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
+
+
+# v3 (16/12): a capa sozinha tem que contar o vídeo — gente dançando sem conseguir parar, gente caindo, 1518, é real.
+# A — a multidão em frenesi com a mulher em transe na frente
+im = tratar(recorte(IMG / "21_D12_olhar_vidrado.png", 0.47, 0.50, 1.45), sat=0.9, preto=0.08, vinheta=0.6, ruido=8)
+im = grade(im, sat=0.4)
+im = titulo(im, ["NÃO CONSEGUIAM", "PARAR DE", "DANÇAR"], 0, 18, [BR, BR, VERM], [100, 100, 150], centro=True, passo=0.98)
+im = tarja(im, "1518 · HISTÓRIA REAL", 470, 636)
+salvar(im, "Vigia21_capa_A_multidao.jpg")
+
+# B — dançando em volta de quem já caiu (D14), anel no homem caído
+im = noite(tratar(recorte(IMG / "23_D14_o_desmaio.png", 0.5, 0.62, 1.2), sat=0.8, preto=0.03, vinheta=0.5, ruido=8))
 im = grade(im, sat=0.35)
-im = titulo(im, ["ELA NÃO", "PARAVA", "DE DANÇAR"], 36, 60, [BR, VERM, BR], [120, 150, 92], passo=1.0)
-im = tarja(im, "ESTRASBURGO · 1518", 40, 610)
-salvar(im, "Vigia21_capa_A_rosto.jpg")
+im = anel(im, 655, 535, 200, 92)
+im = titulo(im, ["DANÇARAM", "ATÉ CAIR"], 0, 20, [BR, VERM], [130, 150], centro=True, passo=1.0)
+im = tarja(im, "1518 · HISTÓRIA REAL", 40, 640)
+salvar(im, "Vigia21_capa_B_caidos.jpg")
 
-# B — o pé descalço batendo na pedra (D29)
-im = tratar(recorte(IMG / "39_D29_a_batida_v1.png", 0.40, 0.50, 1.2), sat=0.75, preto=0.06, gama=0.95, vinheta=0.6)
-im = grade(im, sat=0.45)
-im = titulo(im, ["400 PESSOAS.", "SEM MÚSICA."], 620, 60, [BR, VERM], [104, 104], passo=1.0)
-im = titulo(im, ["DIAS SEM PARAR"], 640, 600, [BR], [60], brilho=False)
-salvar(im, "Vigia21_capa_B_pes.jpg")
-
-# C — os sapatos vermelhos no escuro (D26)
-im = tratar(recorte(IMG / "36_D26_os_sapatos_vermelhos_v2.png", 0.52, 0.47, 1.3), sat=1.1, preto=0.12, gama=1.35, vinheta=0.85)
-im = grade(im, vermelho=1.3, sat=0.2)
-im = titulo(im, ["NÃO ERA", "UMA DANÇA."], 0, 40, [BR, VERM], [130, 130], centro=True, passo=1.0)
-im = tarja(im, "1518 · HISTÓRIA REAL", 470, 630)
-salvar(im, "Vigia21_capa_C_sapatos.jpg")
-
-# D — a gravura real (Hondius, segundo Bruegel)
-im = tratar(recorte(V / "reais" / "The_dancing_mania_by_Hondius_Wellcome_M0013485.jpg", 0.5, 0.5, 1.0), sat=0.6, preto=0.05, vinheta=0.6, quente=True)
-im = titulo(im, ["ISSO", "ACONTECEU."], 40, 300, [BR, VERM], [130, 150], passo=1.0)
-salvar(im, "Vigia21_capa_D_gravura.jpg")
+# C — metade gravura real, metade a cena: "isso aconteceu de verdade"
+esq = tratar(recorte(V / "reais" / "The_dancing_mania_by_Hondius_Wellcome_M0013485.jpg", 0.82, 0.45, 1.3, w=640), sat=0.5, vinheta=0.4, ruido=6)
+dir_ = grade(tratar(recorte(IMG / "21_D12_olhar_vidrado.png", 0.40, 0.52, 2.2, w=640), sat=0.9, preto=0.08, vinheta=0.4), sat=0.4)
+im = Image.new("RGB", (W, H)); im.paste(esq, (0, 0)); im.paste(dir_, (640, 0))
+d = ImageDraw.Draw(im); d.rectangle((632, 0, 648, H), fill=VERM)
+im = titulo(im, ["ISSO ACONTECEU", "DE VERDADE"], 0, 14, [BR, VERM], [104, 118], centro=True, passo=1.0)
+im = tarja(im, "GRAVURA REAL", 40, 640, tam=38, fundo=(20, 16, 14))
+im = tarja(im, "1518", 1110, 640, tam=38)
+salvar(im, "Vigia21_capa_C_real.jpg")
 fs = sorted(OUT.glob("Vigia21_capa_*.jpg")); fol = Image.new("RGB", (1280, 360 * ((len(fs) + 1) // 2)))
 for i, f in enumerate(fs): fol.paste(Image.open(f).resize((640, 360)), ((i % 2) * 640, (i // 2) * 360))
 fol.save(OUT.parent / "capas_contato.jpg", quality=85)
