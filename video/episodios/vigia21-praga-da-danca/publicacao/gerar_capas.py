@@ -1,7 +1,5 @@
 """Ep. 21 A Praga da Dança — capas (16/12). Três para o "Testar e comparar" do YouTube.
-A  ELA NÃO CONSEGUIA PARAR (D06: a mulher dançando sozinha na rua escura)
-B  400 PESSOAS. NINGUÉM PARAVA. (D12: a multidão em transe)
-C  NÃO ERA UMA DANÇA. (D30: o ritual à noite, anel vermelho nela)
+v2 (16/12, as primeiras foram recusadas): rosto em transe, pé descalço, sapatos vermelhos, gravura real.
 Uso: python3 gerar_capas.py → /home/user/jogo/previas/vigia21/capas/ (fora do git)"""
 from pathlib import Path
 import numpy as np
@@ -58,24 +56,45 @@ def salvar(img, nome):
     p = OUT / nome; img.save(p, quality=92); print("ok", p.name, round(p.stat().st_size / 1e6, 2), "MB")
 
 
-# A — sozinha na rua escura
-im = tratar(recorte(IMG / "14_D06_ate_escurecer.png", 0.5, 0.55, 1.05), sat=0.75, vinheta=0.6)
-im = titulo(im, ["ELA NÃO", "CONSEGUIA", "PARAR."], 40, 40, [BR, BR, VERM], [118, 118, 150], passo=1.0)
-im = titulo(im, ["ESTRASBURGO, 1518"], 800, 640, [OURO], [52], brilho=False)
-salvar(im, "Vigia21_capa_A_sozinha.jpg")
+def grade(img, vermelho=1.0, sat=0.25):
+    """quase preto e branco, só os vermelhos ficam vivos"""
+    a = np.asarray(img).astype(np.float32); cinza = a.mean(axis=2, keepdims=True)
+    rs = np.clip((a[..., 0] - a[..., 1:].max(axis=2)) / 60, 0, 1)[..., None] * vermelho
+    m = sat + (1 - sat) * rs
+    return Image.fromarray(np.clip(cinza + (a - cinza) * m, 0, 255).astype(np.uint8))
 
-# B — a multidão em transe
-im = tratar(recorte(IMG / "21_D12_olhar_vidrado.png", 0.5, 0.45, 1.1), sat=0.8, vinheta=0.6)
-im = titulo(im, ["400 PESSOAS."], 40, 26, [BR], [120])
-im = titulo(im, ["NINGUÉM", "PARAVA."], 40, 440, [BR, VERM], [110, 140], passo=1.0)
-salvar(im, "Vigia21_capa_B_multidao.jpg")
 
-# C — o ritual
-im = tratar(recorte(IMG / "41_D30_o_ritual.png", 0.5, 0.55, 1.1), sat=0.75, vinheta=0.65)
-im = anel(im, 600, 470, 110, 210)
-im = titulo(im, ["NÃO ERA", "UMA DANÇA."], 640, 40, [BR, VERM], [112, 112], passo=1.0)
-im = titulo(im, ["1518"], 1060, 620, [OURO], [70], brilho=False)
-salvar(im, "Vigia21_capa_C_ritual.jpg")
+def tarja(img, texto, x, y, tam=44, fundo=VERM, cor=BR):
+    d = ImageDraw.Draw(img); f = ImageFont.truetype(ANTON, tam); w = d.textlength(texto, font=f)
+    d.rectangle((x, y, x + w + 28, y + tam * 1.32), fill=fundo); d.text((x + 14, y + tam * 0.08), texto, font=f, fill=cor)
+    return img
+
+
+# A — o rosto em transe (D12, bem de perto)
+im = tratar(recorte(IMG / "21_D12_olhar_vidrado.png", 0.36, 0.53, 3.0), sat=0.9, preto=0.08, vinheta=0.55, ruido=9)
+im = grade(im, sat=0.35)
+im = titulo(im, ["ELA NÃO", "PARAVA", "DE DANÇAR"], 36, 60, [BR, VERM, BR], [120, 150, 92], passo=1.0)
+im = tarja(im, "ESTRASBURGO · 1518", 40, 610)
+salvar(im, "Vigia21_capa_A_rosto.jpg")
+
+# B — o pé descalço batendo na pedra (D29)
+im = tratar(recorte(IMG / "39_D29_a_batida_v1.png", 0.40, 0.50, 1.2), sat=0.75, preto=0.06, gama=0.95, vinheta=0.6)
+im = grade(im, sat=0.45)
+im = titulo(im, ["400 PESSOAS.", "SEM MÚSICA."], 620, 60, [BR, VERM], [104, 104], passo=1.0)
+im = titulo(im, ["DIAS SEM PARAR"], 640, 600, [BR], [60], brilho=False)
+salvar(im, "Vigia21_capa_B_pes.jpg")
+
+# C — os sapatos vermelhos no escuro (D26)
+im = tratar(recorte(IMG / "36_D26_os_sapatos_vermelhos_v2.png", 0.52, 0.47, 1.3), sat=1.1, preto=0.12, gama=1.35, vinheta=0.85)
+im = grade(im, vermelho=1.3, sat=0.2)
+im = titulo(im, ["NÃO ERA", "UMA DANÇA."], 0, 40, [BR, VERM], [130, 130], centro=True, passo=1.0)
+im = tarja(im, "1518 · HISTÓRIA REAL", 470, 630)
+salvar(im, "Vigia21_capa_C_sapatos.jpg")
+
+# D — a gravura real (Hondius, segundo Bruegel)
+im = tratar(recorte(V / "reais" / "The_dancing_mania_by_Hondius_Wellcome_M0013485.jpg", 0.5, 0.5, 1.0), sat=0.6, preto=0.05, vinheta=0.6, quente=True)
+im = titulo(im, ["ISSO", "ACONTECEU."], 40, 300, [BR, VERM], [130, 150], passo=1.0)
+salvar(im, "Vigia21_capa_D_gravura.jpg")
 fs = sorted(OUT.glob("Vigia21_capa_*.jpg")); fol = Image.new("RGB", (1280, 360 * ((len(fs) + 1) // 2)))
 for i, f in enumerate(fs): fol.paste(Image.open(f).resize((640, 360)), ((i % 2) * 640, (i // 2) * 360))
 fol.save(OUT.parent / "capas_contato.jpg", quality=85)

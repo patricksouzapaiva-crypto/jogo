@@ -6,13 +6,14 @@ Vídeo final: 12:14 (734,2 s). Data de estreia: a definir (O Vigia sai ter/sex �
 1. A Praga da Dança de 1518: a cidade que não conseguia parar de dançar (recomendado)
 2. Ela começou a dançar e não parou mais: Estrasburgo, 1518
 3. 400 pessoas dançando sem música: a história real mais estranha da Europa
-Combina: capa C com o 1, capa A com o 2, capa B com o 3.
 
-## Capas (teste A/B "Testar e comparar")
+## Capas (teste A/B "Testar e comparar") — v2, as primeiras foram recusadas
 `gerar_capas.py` → `previas/vigia21/capas/` (fora do git):
-- A `Vigia21_capa_A_sozinha.jpg`: "ELA NÃO CONSEGUIA PARAR." / "ESTRASBURGO, 1518"
-- B `Vigia21_capa_B_multidao.jpg`: "400 PESSOAS. NINGUÉM PARAVA."
-- C `Vigia21_capa_C_ritual.jpg`: "NÃO ERA UMA DANÇA." / "1518" (anel vermelho)
+- A `Vigia21_capa_A_rosto.jpg`: "ELA NÃO PARAVA DE DANÇAR" / "ESTRASBURGO · 1518" (o rosto em transe, de perto)
+- B `Vigia21_capa_B_pes.jpg`: "400 PESSOAS. SEM MÚSICA." / "DIAS SEM PARAR" (o pé descalço na pedra)
+- C `Vigia21_capa_C_sapatos.jpg`: "NÃO ERA UMA DANÇA." / "1518 · HISTÓRIA REAL" (os sapatos vermelhos)
+- D `Vigia21_capa_D_gravura.jpg`: "ISSO ACONTECEU." (gravura real de Hondius, segundo Bruegel)
+Combina: A com o título 2, B com o 3, C com o 1. O teste A/B aceita 3: sugestão A, C e D.
 
 ## Descrição
 Estrasburgo, julho de 1518. Uma mulher sai de casa, para no meio da rua e começa a dançar. Sem música. Sem parar. Um mês depois, eram centenas.
