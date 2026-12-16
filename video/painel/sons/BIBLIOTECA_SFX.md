@@ -5,7 +5,7 @@ Os efeitos são reutilizáveis e servem para vários vídeos. A trilha continua 
 
 ## 1. ElevenLabs (gerados para o canal), em `elevenlabs/` (mp3 original) e `prontos_elevenlabs/` (wav 48 kHz/24 bits)
 Para gerar de novo ou acrescentar: `python3 video/painel/ferramentas/sfx_elevenlabs.py [nome ...]` (a lista `SONS` está no script).
-A ElevenLabs é usada **só para efeitos, nunca para narração**. O lote de 16/12 gastou cerca de 1.000 dos 10.000 créditos do mês, que renovam em 16/01.
+REGRA: o ElevenLabs é usado **somente para efeitos sonoros, nunca para música nem narração**. O lote de 16/12 gastou cerca de 1.000 dos 10.000 créditos do mês, que renovam em 16/01.
 Nos `prontos_elevenlabs/` todos os efeitos já estão no mesmo nível (−23 LUFS, pico ≤ −2 dB), com fade de 10 ms nas pontas. O volume final se acerta na mixagem.
 
 | Pasta | Sons | Onde usar |

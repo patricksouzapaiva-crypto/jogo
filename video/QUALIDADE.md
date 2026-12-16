@@ -42,6 +42,8 @@ Nasceu dos erros apontados pelo usuário nos rascunhos (Ep. 08 e rascunho 1 do E
 - [ ] Sustos (liberados no Ep. 09 v3): silêncio antes, ameaça anunciada, rosto nunca mostrado, saída lenta depois.
 
 ## Som
+- [ ] **REGRA DO ELEVENLABS (16/12):** o ElevenLabs serve SOMENTE para efeitos sonoros. NUNCA para música/trilha
+      e NUNCA para narração. Biblioteca e script: `video/painel/sons/BIBLIOTECA_SFX.md`.
 - [ ] **REGRA DA TRILHA (15/12, Vigia 21 — "nunca faça de outra maneira"):** trilha é SEMPRE composição original
       tocada com INSTRUMENTOS REAIS GRAVADOS (bancos de amostras livres: VSCO-2, VCSL, Freesound CC0, Commons…).
       Primeiro buscar e baixar as gravações reais dos instrumentos que o episódio pede (época, lugar, cultura);
