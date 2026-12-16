@@ -100,7 +100,7 @@ CENAS = [
 CAB = """# A Bicicleta do Vovô: prompts para ANIMAR (imagem → vídeo)
 
 Escrevi um prompt para cada imagem que você gerou (pasta **"bicicleta"** no Drive), descrevendo o que está nela.
-É só subir a imagem do mesmo número e colar a caixa inteira: o estilo e o que evitar já estão dentro.
+Cada bloco diz **qual arquivo subir** (ex.: `05.png`) e **como salvar o vídeo** (ex.: `05.mp4`). Suba a imagem e cole a caixa inteira: o estilo e o que evitar já estão dentro.
 
 **Configuração:** 5 s, 9:16, sem som (a música eu encaixo depois). ⭐ = gere 2 versões e fique com a melhor.
 Ponha os vídeos na mesma pasta **"bicicleta"** com o número da cena no nome (01.mp4, 02.mp4…).
@@ -113,7 +113,9 @@ câmera acompanhando (já está no prompt) ajuda muito.
 def main():
     out = [CAB]
     for n, tit, est, p, obs in CENAS:
-        bloco = f"---\n\n## {n}. {tit}{(' ' + est) if est else ''}\n\n```\n{p} {BASE} {EVITAR}\n```\n"
+        bloco = (f"---\n\n## 🖼️ {n}.png → 🎬 {n}.mp4  |  {tit}{(' ' + est) if est else ''}\n\n"
+                 f"**Imagem para subir:** `{n}.png` (pasta bicicleta)  \n**Salvar o vídeo como:** `{n}.mp4`\n\n"
+                 f"**PROMPT para animar {n}.png**\n```\n{p} {BASE} {EVITAR}\n```\n")
         if obs:
             bloco += f"\n> {obs}\n"
         out.append(bloco)
