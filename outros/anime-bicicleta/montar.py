@@ -1,5 +1,5 @@
 """Monta "A Bicicleta do Vovô" (Ame no Daidokoro): 14 clipes Hailuo (1080x1920, 5.875 s)
-+ trilha de koto (ACE-Step, "Koto estilo violão" principal) cortada nos compassos + marca d'água.
++ trilha de koto contínua de 45 s (ACE-Step, mesmo estilo do "Koto estilo violão", sem emendas) + marca d'água.
 
 Uso: python3 montar.py
 Entrada: /dev/shm/bici/clips/01..14.mp4 e previas/outros/musica-violao-japones/Koto_estilo_violao_principal.mp3
@@ -11,26 +11,25 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 CLIPS = Path("/dev/shm/bici/clips")
 TMP = Path("/dev/shm/bici")
-MUSICA = RAIZ / "previas/outros/musica-violao-japones/Koto_estilo_violao_principal.mp3"
 MARCA = "/tmp/claude-0/outros/ame-no-daidokoro/marca_dagua.png"
 SAIDA = RAIZ / "previas/outros/anime-bicicleta/A_Bicicleta_do_Vovo_AmeNoDaidokoro.mp4"
 
 D = 0.4  # dissolve entre cenas (centrado na troca)
 
 # cena: (duração na linha do tempo, início dentro do clipe)
+# A música é UMA faixa contínua de 45 s (ACE-Step BC_s1, sem emendas); os cortes é que se encaixam nela:
+# introdução de koto 0–10,5 s | refrão 10,52–28 s | respiro em 28 s e parte suave até o fim natural (~42,5 s).
 CENAS = [
-    ("01", 3.40, 0.0), ("02", 3.20, 0.0), ("03", 3.13, 0.0),      # introdução de koto (música 0–9.73)
-    ("04", 2.20, 0.0), ("05", 2.50, 0.0), ("06", 2.50, 0.3),      # trecho calmo que sobe (43.33–50.53)
-    ("07", 3.30, 0.0), ("08", 3.00, 0.3), ("09", 3.00, 0.6),      # refrão entra quando a mão solta
-    ("10", 2.77, 0.0),                                            # (50.53–62.60)
-    ("11", 4.80, 0.0),                                            # oito anos depois: passagem suave (31.35–36.15)
-    ("12", 3.40, 0.0), ("13", 3.80, 0.5),                         # refrão final (72.14–79.34)
-    ("14", 4.00, 1.4),                                            # final (79.34–83.34, fade)
+    ("01", 2.90, 0.0), ("02", 2.60, 0.0), ("03", 2.70, 0.0), ("04", 2.32, 0.0),   # introdução
+    ("05", 2.60, 0.0), ("06", 2.80, 0.3), ("07", 3.40, 0.0),                      # refrão entra na fita (10,52 s)
+    ("08", 3.00, 0.3), ("09", 3.00, 0.6), ("10", 3.00, 0.0),
+    ("11", 4.60, 0.0),                                                            # oito anos depois, no respiro (28,3 s)
+    ("12", 3.30, 0.0), ("13", 4.00, 0.5), ("14", 4.78, 0.8),                      # parte suave e final
 ]
 
-# trechos da música (início, fim) — todos em começo de compasso (99,4 BPM, compasso 2,414 s)
-TRECHOS = [(0.0, 9.73), (43.33, 50.53), (50.53, 62.60), (31.35, 36.15), (72.14, 79.34), (79.34, 83.34)]
-XA = [0.08, 0.08, 0.7, 0.08, 0.08]  # emendas de áudio (a do "oito anos depois" é longa e suave)
+MUSICA_BRUTA = "/dev/shm/erhu/out/BC_s1.flac"
+EQ = ("highpass=f=28,lowshelf=f=140:g=-4,equalizer=f=250:t=q:w=1.0:g=-1.5,"
+      "equalizer=f=3200:t=q:w=1.2:g=1.0,highshelf=f=9000:g=2.0")
 
 
 def sh(*a):
@@ -38,26 +37,15 @@ def sh(*a):
 
 
 def trilha():
-    ent, filt = [], []
-    for i, (a, b) in enumerate(TRECHOS):
-        fim = b + (XA[i] if i < len(TRECHOS) - 1 else 0)
-        ent += ["-ss", f"{a}", "-t", f"{fim - a:.3f}", "-i", str(MUSICA)]
-        filt.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
-    cur = "a0"
-    for i in range(1, len(TRECHOS)):
-        filt.append(f"[{cur}][a{i}]acrossfade=d={XA[i - 1]}:c1=qsin:c2=qsin[c{i}]")
-        cur = f"c{i}"
-    total = sum(b - a for a, b in TRECHOS)
-    filt.append(f"[{cur}]afade=t=in:d=0.25,afade=t=out:st={total - 2.6:.2f}:d=2.6:curve=qsin[s]")
-    sh(*ent, "-filter_complex", ";".join(filt), "-map", "[s]", "-c:a", "pcm_s24le", str(TMP / "trilha_bruta.wav"))
-    # nível: mede e leva a -14 LUFS, depois limitador
+    sh("-i", MUSICA_BRUTA, "-t", "45", "-af", f"{EQ},afade=t=in:d=0.15,afade=t=out:st=43.6:d=1.4",
+       "-ar", "48000", "-c:a", "pcm_s24le", str(TMP / "trilha_bruta.wav"))
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(TMP / "trilha_bruta.wav"), "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     lufs = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
     sh("-i", str(TMP / "trilha_bruta.wav"), "-af", f"volume={-14 - lufs:.2f}dB,alimiter=limit=0.89:level=false",
        "-c:a", "pcm_s24le", str(TMP / "trilha.wav"))
-    print(f"trilha {total:.2f} s, {lufs:.1f} LUFS -> -14")
-    return total
+    print(f"trilha contínua 45 s, {lufs:.1f} LUFS -> -14")
+    return 45.0
 
 
 def video(total):
