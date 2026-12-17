@@ -25,3 +25,8 @@ Assista até o sininho. 🔔
 - **Primeiro comentário (fixe):** `Querem mais histórias de animais míticos? Qual seria o próximo: dragão, fênix ou tanuki? 👇`
 - **Selo de IA:** se o Instagram perguntar, marque que foi feito com IA.
 - **Compartilhar também no Feed:** deixe ativado.
+
+## Trilha nivelada (17/12)
+O usuário reclamou que a música "abaixa e aumenta sem sentido". A faixa original (RapF_master) tinha LRA 16 LU, com quedas de
+até −44 dB e um golpe de +29 dB aos 19 s. Correção: `nivelar_trilha.py` (curva de ganho lenta 5:1, rampa leve no clímax) +
+`acompressor` 3:1 (limiar 0,08, ataque 8 ms, release 450 ms) + ganho para −14 LUFS + limitador → LRA 2,2 LU. Remontado com `montar.py`.
