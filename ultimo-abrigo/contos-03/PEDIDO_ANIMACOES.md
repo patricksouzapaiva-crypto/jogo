@@ -5,6 +5,10 @@ e o mais assombroso. As outras 24 continuam com a nossa câmera 2.5D, aprovada (
 
 ## Como gerar
 - **Imagem → vídeo**, usando a imagem do Drive como **primeiro quadro**.
+- **Câmera sempre travada.** Se a ferramenta tiver opção de movimento de câmera (camera motion, motion strength,
+  camera control), coloque em **estática / 0 / none**: ela pesa mais que o texto. Confira o clipe: se o fim estiver
+  mais perto que o começo (zoom), ou se a porta, o chão ou a fogueira saírem do quadro, gere de novo.
+  (Lição do k10, 18/12: a 1ª versão deu zoom de 2× e perdeu a sala; com a câmera travada ficou aprovada.)
 - **Duração:** 10 s. Se a ferramenta só fizer 5 s, gere 5 s.
 - **Formato:** 16:9, na maior resolução possível.
 - **Sem som.** A trilha e os efeitos são nossos.
@@ -14,12 +18,14 @@ e o mais assombroso. As outras 24 continuam com a nossa câmera 2.5D, aprovada (
 ## BLOCO DE MOVIMENTO — colar no começo de TODO prompt
 > Animate this exact ukiyo-e woodblock print, keeping it a hand-printed woodblock illustration on aged washi paper
 > in every frame: same flat colors, same black keylines, same paper texture, same faces and clothes. Very slow, calm,
-> natural movement, like a living painting; a quiet bedtime ghost story. Locked-off camera, or at most an extremely
-> slow gentle push-in. No cuts. Falling snow drifts down softly as small round white dots. Fire, lantern and
+> natural movement, like a living painting; a quiet bedtime ghost story. Static locked camera. No zoom, no push-in,
+> no camera movement at all: the whole scene, every wall, door frame, floor and object stays in frame exactly as in
+> the first image for the entire clip. No cuts. Falling snow drifts down softly as small round white dots. Fire, lantern and
 > candle flames flicker gently. People move little, slowly and naturally: breathing, blinking, a small turn of the head.
 
 ## NEGATIVO
-> photorealistic, 3D render, anime, cartoon, morphing, warping faces, extra fingers, extra limbs, new characters,
+> zoom, push-in, dolly, pan, tilt, camera movement, close-up, reframing, cropping, photorealistic, 3D render, anime,
+> cartoon, saturated colors, vivid blue, glossy, clean digital look, morphing, warping faces, extra fingers, extra limbs, new characters,
 > text, watermark, fast motion, camera shake, zoom burst, flicker, scene change, blood, gore
 
 ---
