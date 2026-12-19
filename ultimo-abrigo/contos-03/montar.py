@@ -23,7 +23,7 @@ ADIANTA = 1.2
 SR = 48000; SAIDA = EP / "ContosDoAbrigo03.mp4"
 ANIM = C3 / "anim"; ANIMADAS = {"K03", "K05", "K07", "K10", "K13", "K14", "K20", "K21", "K23", "K27", "K29", "K30", "K33", "K36", "K37"}
 PARADA = C3 / "pecas" / "sala_parada_120s.mp4"
-ERHU = C3 / "erhu_ia" / "erhu_30min.wav"
+ERHU = C3 / "erhu_ia" / "erhu_30min.flac"
 SONS = Path("/home/user/jogo/previas/biblioteca_sons/prontos_elevenlabs")
 FECHO_VOZ_INI = 21.0                    # a voz do fecho entra depois das 5 velas apagarem (5,0 … 17,8 s) e a fumaça subir
 CAMA = {"abertura": "abertura", "conto1": "futon", "conto2": "gelo", "conto3": "cascata", "conto4": "jizo", "conto5": "mae"}
@@ -268,7 +268,7 @@ def juntar():
     f.append(f"[{ant}]fade=t=in:d=1.5,tpad=stop_mode=clone:stop_duration=10,trim=0:{tot:.3f}[vo]")
     mix = EP / "mix.wav" if (EP / "mix.wav").exists() else audio(L)
     subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-i", str(mix), "-filter_complex", ";".join(f), "-map", "[vo]",
-                    "-map", f"{len(segs)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+                    "-map", f"{len(segs)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF_FINAL", "20"), "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(SAIDA)], check=True)
     ws = json.load(open(EP / "palavras.json"))
     fe = next(l for l in lin if l["nome"] == "fecho"); vi = fe["ini"] + FECHO_VOZ_INI
