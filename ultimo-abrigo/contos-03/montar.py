@@ -251,6 +251,8 @@ def audio(L):
         l = next(l for l in lin if l["nome"] == peca); por(fx, som(nome, db), l["ini"] + t)
 
     y = voz + musica + cama + fx
+    k = int(3 * SR)                                            # o começo da cama nasce do zero: preenche com a neve de mais adiante
+    y[:k] += cama[10 * SR:10 * SR + k] * np.cos(np.linspace(0, np.pi / 2, k))[:, None] ** 2
     y = y * (0.99 / max(0.99, float(np.abs(y).max())))
     sf.write(str(EP / "mix.wav"), y, SR, subtype="PCM_24")
     print(f"mix: total {lufs(y):.1f} LUFS · voz {lufs(voz):.1f} · trilha {lufs(musica):.1f} · inverno {lufs(cama):.1f} · "
