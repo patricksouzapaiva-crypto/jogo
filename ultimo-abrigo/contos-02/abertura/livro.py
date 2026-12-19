@@ -26,7 +26,7 @@ class Livro:
         al = cv2.resize(al, (e5.shape[1], e5.shape[0]), interpolation=cv2.INTER_LINEAR)
         s.f = e5.shape[1] / 2048.0
         s.papel = np.dstack([e5[:, :, :3], al])
-        capa = _hd("capa.png", f"{PR}/capa.png")
+        capa = _hd("capa.png", f"{PR}/capa.png" if EP == 2 else f"{PR}/capa_ep{EP}.png")
         s.capa = np.dstack([capa[:, :, :3], np.full(capa.shape[:2], 255, np.uint8)])
         s.T = 9.0                      # espessura (mundo)
         s.cache = {}

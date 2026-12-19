@@ -24,7 +24,7 @@ def capa(ep=2):
         d.text((x0 + (w - cw) / 2 - bb[0], y - bb[1]), ch, font=f2, fill=tinta); y += 50
     c = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
     # leve absorção da tinta no papel
-    cv2.imwrite(f"{O}/capa.png", c)
+    cv2.imwrite(f"{O}/capa.png" if ep == 2 else f"{O}/capa_ep{ep}.png", c)   # #3+: capa própria (第三夜…)
 
 def aberto():
     s = cv2.imread(f"{P}/E05_aberto.jpg")
