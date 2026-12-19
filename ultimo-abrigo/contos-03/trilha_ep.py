@@ -26,6 +26,35 @@ def _faz(arg):
     T2.koto_frase = lambda j, t, esc, mot, vel=0.55, pan=0.1: orig(j, t, esc, mot, vel=vel * 0.7, pan=pan)
     sh = TC.japao.Japao.shakuhachi
     TC.japao.Japao.shakuhachi = lambda self, n, t, d, vel=0.5, pan=-0.2: sh(self, n, t, d, vel=vel * 0.7, pan=pan)
+    # v4.1 (usuário: "melhore esse som grave que toca o episódio todo, deixe ele mais agradável"): o bordão de
+    # violoncelo + contrabaixo em ré1 (D2) tocava sem parar e o laço da amostra reatacava o arco a cada poucos segundos.
+    # Agora: sem o contrabaixo, o violoncelo uma oitava acima (D3) e mais baixo, com uma quinta de viola (A3) bem
+    # suave por cima, um em cada três respira (fica de fora), e o laço de toda nota longa cruza em 3 s depois do ataque.
+    import numpy as np, orquestra as OQ
+    def cresc(self, g, n, t, d, v0, v1, pan=0.0, din="p"):
+        alvo = OQ.midi(n); x = self._amostra(g, alvo, din); total = int(d * OQ.SR); SRq = OQ.SR
+        y = np.zeros((total, 2), np.float32); pos = 0; xf = int(3.0 * SRq); off = int(0.6 * SRq)
+        while pos < total:
+            seg = x[off if pos else 0:]; k = min(len(seg), total - pos); s = seg[:k].copy()
+            if pos: s[:min(xf, k)] *= np.sin(np.linspace(0, np.pi / 2, min(xf, k)))[:, None] ** 2
+            if pos + k < total and k > xf: s[-xf:] *= np.cos(np.linspace(0, np.pi / 2, xf))[:, None] ** 2
+            y[pos:pos + k] += s
+            if pos + k >= total: break
+            pos += max(int(0.5 * SRq), k - xf)
+        env = np.linspace(v0, v1, total, dtype=np.float32) ** 1.6
+        f = min(int(2.0 * SRq), total // 3); env[-f:] *= np.sin(np.linspace(np.pi / 2, 0, f)) ** 2
+        f = min(int(1.0 * SRq), total // 4); env[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2
+        self._por(y * env[:, None], t, 1.0, pan)
+    conta = [0]
+    def cresc_bordao(self, g, n, t, d, v0, v1, pan=0.0, din="p"):
+        if n == "D2" and g == "cb": return
+        if n == "D2" and g == "vc":
+            conta[0] += 1
+            if conta[0] % 3 == 0: return
+            cresc(self, "vc", "D3", t, d, v0 * 0.6, v1 * 0.6, pan, din)
+            cresc(self, "vla", "A3", t + 4, max(6, d - 6), 0.0, v1 * 0.3, -pan, din); return
+        cresc(self, g, n, t, d, v0, v1, pan, din)
+    OQ.Orquestra.cresc = cresc_bordao
     for c in T2.COR.values(): c["tensao"] = c["tensao"] * 0.5; c["koto"] = c["koto"] * 0.8
     r, ult = [], -99.0                                          # mais espaçado: no mínimo 7 s entre dois enfeites
     for a, b in resp:

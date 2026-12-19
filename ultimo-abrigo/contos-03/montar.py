@@ -207,6 +207,9 @@ def audio(L):
         if k: e[:q] = np.sin(np.linspace(0, np.pi / 2, q)) ** 2
         if k < len(secs) - 1: e[-q:] = np.cos(np.linspace(0, np.pi / 2, q)) ** 2
         por(musica, x * e[:, None], d["ini"])
+    from scipy.signal import butter, sosfiltfilt                # v4.1: tira o ronco abaixo de 60 Hz e amacia o grave entre 80 e 200 Hz
+    musica = sosfiltfilt(butter(2, 60, "hp", fs=SR, output="sos"), musica, axis=0).astype(np.float32)
+    gr = sosfiltfilt(butter(2, [80, 200], "bp", fs=SR, output="sos"), musica, axis=0).astype(np.float32); musica -= 0.3 * gr
     musica *= 10 ** ((MUS_LUFS - lufs(musica)) / 20)
     G_FALA, G_PECA = 10 ** (-3.0 / 20), 1.0
     pts = [(0.0, G_PECA)]
