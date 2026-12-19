@@ -6,8 +6,8 @@ O que muda no #3:
     todas aprovadas, câmera travada) entram no lugar da câmera multiplano: o clipe de 10 s a 0,8× (quadros
     interpolados), em laço com dissolve de 2,5 s (a câmera é travada, então o laço não aparece);
   - a sala das velas PARADA (90 acesas, as 10 da frente frias) entra no meio da fala de abertura (marca SALA DAS VELAS);
-  - SOM (usuário, 19/12: "Aprovado, pode montar o vídeo" sobre o erhu de 30 min): a música é o erhu_30min.wav
-    (duas versões geradas no vidIQ, alternando), bem baixinha e contínua do início ao fim, no lugar da trilha_c3;
+  - SOM: a música é a trilha_ep.py (v4: a trilha aprovada do #2/#3, mais macia, cobrindo o episódio inteiro). O erhu
+    saiu (usuário, 19/12: "a música de fundo está roubando a cena ... faça parecido com as outras mas um pouco melhor");
     por baixo, o inverno gravado de trilha_c3 (vento, lareira, pinheiros, nevasca, cascata no conto 3), uma cama por
     conto; efeitos ElevenLabs baixos e sem susto nas frases (porta de correr, chaleira, gelo, passos, pedra), a página
     virando nas transições, o livro fechando, e os 5 sopros das velas no fecho. As peças são vídeo sem som.
@@ -23,7 +23,7 @@ ADIANTA = 1.2
 SR = 48000; SAIDA = EP / "ContosDoAbrigo03.mp4"
 ANIM = C3 / "anim"; ANIMADAS = {"K03", "K05", "K07", "K10", "K13", "K14", "K20", "K21", "K23", "K27", "K29", "K30", "K33", "K36", "K37"}
 PARADA = C3 / "pecas" / "sala_parada_120s.mp4"
-ERHU = C3 / "erhu_ia" / "erhu_30min.flac"
+MUS_LUFS = -27.0                        # a trilha inteira antes das rampas (falas −30, e −32 sob as palavras)
 SONS = Path("/home/user/jogo/previas/biblioteca_sons/prontos_elevenlabs")
 FECHO_VOZ_INI = 21.0                    # a voz do fecho entra depois das 5 velas apagarem (5,0 … 17,8 s) e a fumaça subir
 CAMA = {"abertura": "abertura", "conto1": "futon", "conto2": "gelo", "conto3": "cascata", "conto4": "jizo", "conto5": "mae"}
@@ -199,18 +199,26 @@ def audio(L):
         v, _ = sf.read(str(tmp), dtype="float32", always_2d=True); tmp.unlink(); por(voz, v, t)
     fim_voz = vi + sf.info(str(C3 / "narr" / "fecho.wav")).duration
 
-    # 2. o erhu (aprovado), contínuo; bem baixinho sob a voz, um pouco mais presente nas peças; no fim some devagar
-    er = ler48(ERHU)
-    if len(er) < n:                                            # laço com cruzamento de 8 s (não deve precisar: 32 min)
-        cf = 8 * SR; e = np.linspace(0, 1, cf)[:, None]
-        er = np.concatenate([er[:-cf], er[-cf:] * (1 - e) + er[:cf] * e, er[cf:]])[:max(n, 1)]
-    er = er[:n]; G_FALA, G_PECA = 10 ** (-7.5 / 20), 10 ** (-3.5 / 20)
+    # 2. a trilha (v4, trilha_ep.py: a do #2/#3 aprovada, mais macia), cobrindo o episódio inteiro, trechos cruzando
+    #    8 s; mais baixa que no #2 (usuário, 19/12: o erhu "roubando a cena"), abaixa mais 2 dB enquanto a voz fala
+    info = json.load(open(EP / "trilha_ep.json")); secs = sorted(info.values(), key=lambda d: d["ini"]); musica = np.zeros((n, 2), np.float32)
+    for k, d in enumerate(secs):
+        x = ler48(d["arquivo"]); q = int(8 * SR); e = np.ones(len(x), np.float32)
+        if k: e[:q] = np.sin(np.linspace(0, np.pi / 2, q)) ** 2
+        if k < len(secs) - 1: e[-q:] = np.cos(np.linspace(0, np.pi / 2, q)) ** 2
+        por(musica, x * e[:, None], d["ini"])
+    musica *= 10 ** ((MUS_LUFS - lufs(musica)) / 20)
+    G_FALA, G_PECA = 10 ** (-3.0 / 20), 1.0
     pts = [(0.0, G_PECA)]
     for l in lin:
         g = G_FALA if l["tipo"] == "fala" else G_PECA
         pts += [(l["ini"] + (0.0 if l["tipo"] == "fala" else 1.0), g), (l["fim"] - (2.0 if l["tipo"] == "fala" else 1.0), g)]
     pts = sorted(p for p in pts if p[0] < vi - 2) + [(vi - 2, G_PECA), (vi + 1.0, G_FALA), (fim_voz, G_FALA), (fim_voz + 14, 0.0), (tot, 0.0)]
-    musica = er * rampa(n, pts)[:, None]
+    fala = np.zeros(int(tot * 20) + 1, np.float32)              # a voz falando (de 50 em 50 ms), alisada em ~0,6 s
+    for w in ws: fala[int(w[1] * 20):int(w[2] * 20) + 1] = 1.0
+    fala = np.convolve(fala, np.hanning(25) / np.hanning(25).sum(), "same")
+    duck = 10 ** (-2.0 * np.interp(np.arange(n) / SR, np.arange(len(fala)) / 20, fala) / 20)
+    musica = musica * (rampa(n, pts) * duck)[:, None]
 
     # 3. o inverno gravado (trilha_c3.inverno_real), uma cama por conto, cruzando 6 s nas trocas; nunca silêncio digital
     sys.path.insert(0, str(AQUI)); import trilha_c3 as TC
@@ -228,7 +236,7 @@ def audio(L):
         if i < len(secs) - 1: env[-q:] = np.cos(np.linspace(0, np.pi / 2, q)) ** 2
         por(cama, x * env[:, None], a)
     TC._ATUAL[0] = "abertura"                                  # o fecho: dentro de casa, a lareira e o vento
-    cama *= 10 ** ((-35.0 - lufs(cama)) / 20)
+    cama *= 10 ** ((-38.0 - lufs(cama)) / 20)          # a trilha já traz o inverno dentro; esta é só a base contínua
     cama *= rampa(n, [(0, 1.0), (fim_voz, 1.0), (fim_voz + 6, 1.5), (tot, 1.5)])[:, None]   # no fim, só a neve e o vento
 
     # 4. efeitos: nas frases (achadas nas palavras da narração) e dentro das peças
@@ -245,7 +253,7 @@ def audio(L):
     y = voz + musica + cama + fx
     y = y * (0.99 / max(0.99, float(np.abs(y).max())))
     sf.write(str(EP / "mix.wav"), y, SR, subtype="PCM_24")
-    print(f"mix: total {lufs(y):.1f} LUFS · voz {lufs(voz):.1f} · erhu {lufs(musica):.1f} · inverno {lufs(cama):.1f} · "
+    print(f"mix: total {lufs(y):.1f} LUFS · voz {lufs(voz):.1f} · trilha {lufs(musica):.1f} · inverno {lufs(cama):.1f} · "
           f"mín {20 * np.log10(np.abs(y).max(1) + 1e-12)[:n - SR].min():.0f} dBFS", flush=True)
     return EP / "mix.wav"
 

@@ -1,0 +1,53 @@
+"""Contos do Abrigo #3 — trilha do episódio (v4, 19/12), no lugar do erhu.
+
+Usuário (19/12), sobre a montagem com o erhu: "a música de fundo está roubando a cena, e tirando o espírito do vídeo
+ser de dormir, quero que faça parecido com as outras mas deixe um pouco melhor".
+Então volta a trilha v3 (trilha_c3 = a composição aprovada do #2 + shakuhachi gravado + inverno + cor por conto), com
+as melhorias para dormir:
+  1. cobre o episódio inteiro, sem buracos: cada conto segue tocando por baixo da peça seguinte (o livro, as
+     transições, o fecho), e os trechos cruzam devagar (8 s);
+  2. mais macia: koto e shakuhachi mais suaves (−3 dB) e mais espaçados (no mínimo 7 s entre um e outro),
+     a tensão da segunda menor pela metade;
+  3. no mix ela fica mais baixa que no #2 e abaixa mais um pouco enquanto a voz fala.
+Saída: /tmp/claude-0/contos3/ep/trilha_<seção>.wav, com o início em <seção>.ini (no JSON trilha_ep.json).
+Uso: python3 trilha_ep.py [JOBS]"""
+import json, sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+AQUI = Path(__file__).parent; EP = Path("/tmp/claude-0/contos3/ep"); MARG = 4.0
+CAMA = {"abertura": "abertura", "conto1": "futon", "conto2": "gelo", "conto3": "cascata", "conto4": "jizo", "conto5": "mae"}
+
+
+def _faz(arg):
+    nome, dur, resp, saida, seed = arg
+    sys.path.insert(0, str(AQUI)); import trilha_c3 as TC
+    T2 = TC.T2; orig = T2.koto_frase
+    T2.koto_frase = lambda j, t, esc, mot, vel=0.55, pan=0.1: orig(j, t, esc, mot, vel=vel * 0.7, pan=pan)
+    sh = TC.japao.Japao.shakuhachi
+    TC.japao.Japao.shakuhachi = lambda self, n, t, d, vel=0.5, pan=-0.2: sh(self, n, t, d, vel=vel * 0.7, pan=pan)
+    for c in T2.COR.values(): c["tensao"] = c["tensao"] * 0.5; c["koto"] = c["koto"] * 0.8
+    r, ult = [], -99.0                                          # mais espaçado: no mínimo 7 s entre dois enfeites
+    for a, b in resp:
+        if b - a >= 1.0 and a - ult >= 7.0: r.append((a, b)); ult = a
+    TC.compor(CAMA[nome], dur, r, saida, seed)
+    return nome
+
+
+def main(jobs):
+    L = json.load(open(EP / "linha.json")); lin = L["linha"]; ws = json.load(open(EP / "palavras.json"))
+    falas = [l for l in lin if l["tipo"] == "fala"]; tot = L["total"] + 8; tarefas, info = [], {}
+    for i, l in enumerate(falas):
+        ini = 0.0 if i == 0 else l["ini"] - MARG
+        fim = falas[i + 1]["ini"] + MARG if i + 1 < len(falas) else tot
+        p = [w for w in ws if w[3] == l["nome"]]
+        resp = [(p[k][2] - ini, p[k + 1][1] - ini) for k in range(len(p) - 1)] + [(p[-1][2] - ini, fim - ini)]
+        s = EP / f"trilha_{l['nome']}.wav"; info[l["nome"]] = dict(ini=ini, fim=fim, arquivo=str(s))
+        tarefas.append((l["nome"], fim - ini, resp, s, 300 + i))
+    json.dump(info, open(EP / "trilha_ep.json", "w"), indent=1)
+    with ProcessPoolExecutor(jobs) as ex:
+        for n in ex.map(_faz, tarefas): print("trilha ok", n, flush=True)
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
