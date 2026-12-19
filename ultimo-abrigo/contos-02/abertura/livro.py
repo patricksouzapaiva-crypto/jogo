@@ -1,10 +1,10 @@
 """O livro 百物語 sobre o tatame: capa abrindo, ilustração impressa na folha, página virando, zoom até a imagem."""
-import cv2, numpy as np, math
+import cv2, os, numpy as np, math
 from motor import *
 
-P = f"{B}/pecas"; PR = f"{B}/prep"; HD = f"{B}/hd"; K = f"{B}/k"
+P = f"{B}/pecas"; PR = f"{B}/prep"; HD = f"{B}/hd"; K = os.environ.get("CONTOS_K", f"{B}/k")   # episódio 3+: CONTOS_K=/tmp/claude-0/contos3/k
 ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
-EP = 2
+EP = int(os.environ.get("CONTOS_EP", 2))
 KAN = ["一", "二", "三", "四", "五"]
 
 # geometria da textura E05 (em unidades de 2048 px)

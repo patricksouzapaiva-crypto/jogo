@@ -54,9 +54,12 @@ class Sala:
         # ordem de apagar: da frente para o fundo, da esquerda para a direita
         s.ordem = sorted(range(100), key=lambda k: (s.velas[k]["linha"], s.velas[k]["col"]))
         s.antes = 5 * (ep - 1); s.agora = 5
+        # VELAS_PARADA=1 (abertura do #3): a sala parada, nenhuma se apaga, sem texto; a câmera passa pelas apagadas
+        s.parada = bool(__import__("os").environ.get("VELAS_PARADA"))
+        if s.parada: s.agora = 0; s.txt = (dur + 10, dur + 11, dur + 12, dur + 13)
         s.t_apaga = {s.ordem[s.antes + n]: 5.0 + 3.2 * n for n in range(s.agora)}
         s.desenho = sorted(range(100), key=lambda k: -s.velas[k]["z"])
-        s.restam = 100 - s.antes - s.agora
+        s.restam = 100 - s.antes - (5 if s.parada else s.agora)
 
     def estado(s, k, t):
         """1 = acesa, 0 = apagada; e há quanto tempo apagou (para a fumaça)."""
@@ -69,6 +72,9 @@ class Sala:
         return 1.0, None
 
     def cam(s, t):
+        if s.parada:                                   # começa baixo, perto das apagadas da frente, e sobe às acesas
+            u = ease2(seg(t, 0, min(s.dur, 40.0)))
+            return (lerp(900, 963, u), lerp(700, 575, u)), lerp(1.55, 1.08, u) + 0.03 * seg(t, 40.0, max(41.0, s.dur))
         u = ease2(seg(t, 0, s.dur))
         return (lerp(963, 963, u), lerp(560, 600, u)), lerp(1.0, 1.13, u)
 

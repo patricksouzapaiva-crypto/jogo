@@ -4,8 +4,9 @@ import sys, cv2, numpy as np, math
 from motor import *
 from livro import Livro, mapa_luz, P, PR, HD, K
 
-EP = 2
-CONTO1 = ("K01", "O Rosto na Xícara")
+import os
+EP = int(os.environ.get("CONTOS_EP", 2))
+CONTO1 = tuple(os.environ.get("CONTOS_CONTO1", "K01|O Rosto na Xícara").split("|"))
 
 
 class Paisagem:
