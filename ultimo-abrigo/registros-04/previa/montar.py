@@ -6,7 +6,7 @@ import os, sys
 from pathlib import Path
 AQUI = Path(__file__).parent
 os.environ.setdefault("ABRIGO_TMP", "/tmp/claude-0/abrigo04")
-os.environ.setdefault("ABRIGO_VID", "/tmp/claude-0/reg4/fontes")
+os.environ.setdefault("ABRIGO_VID", "/tmp/claude-0/reg4/fontes_m")   # fontes realçadas (melhorar.py)
 sys.path.insert(0, str(AQUI.parents[1] / "registros-01" / "previa")); sys.path.insert(0, str(AQUI))
 import importlib.util
 import cv2, numpy as np
@@ -39,9 +39,33 @@ def ficha_dados(letra):
 M.ficha_dados = ficha_dados
 
 
+# Ambiente de rua (pedido de 20/12): grilos só como fundo — distantes, espaçados, timbre variado, nada de cricrilar
+# contínuo. O tráfego e o ar passam a ser a base; o ambiente inteiro entra bem mais baixo que no #3.
+def _grilos_fundo(d):
+    x = np.zeros(int(d * S2.SR)); R_ = np.random.default_rng(int(d * 1000) % 99991)
+    t = 0.0
+    while t < d:
+        t += R_.uniform(1.5, 6.0)                                      # pausas longas e irregulares
+        f = R_.uniform(3900, 4700); n = int(R_.uniform(0.12, 0.35) * S2.SR); p = int(t * S2.SR)
+        s = np.arange(n) / S2.SR; am = (np.sin(2 * np.pi * R_.uniform(18, 30) * s) > 0.3).astype(float)
+        c = np.sin(2 * np.pi * f * s) * am * S2.env(n, 0.04, 0.1) * R_.uniform(0.15, 0.6)
+        x[p:p + n] += c[:max(0, len(x) - p)]
+    return S2.lp(x, 4500)
+
+
+def _rua_fundo(d):
+    t = S2.tt(d); trafego = S2.lp(S2.ruido(d), 160) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t))
+    return (S2.norm(trafego) * 0.6 + S2.norm(S2.hp(S2.lp(S2.ruido(d), 1200), 200)) * 0.08
+            + _grilos_fundo(d) * 0.25)
+
+
+S2.AMB["rua"] = _rua_fundo
+G_AMB = 0.45                                                           # teto geral dos ambientes
+
+
 def passada(c, trechos, audio=0.8, amb="casa", pico=3.0, g_amb=0.8):
     chave = f"passada_{c['reg']}_{c['arq']}"
-    S.TRILHAS[chave] = lambda d, amb=amb, pico=pico, g=g_amb: S2.passada_som(d, amb, pico, g)
+    S.TRILHAS[chave] = lambda d, amb=amb, pico=pico, g=g_amb: S2.passada_som(d, amb, pico, min(g, 1.0) * G_AMB)
     for k, (a, z) in enumerate(trechos):
         toca(c, a, z, audio=audio, trilha=chave if k == 0 else "mesma", extra=PASSADA, sfx=[(0, "corte")] if k else [])
 
