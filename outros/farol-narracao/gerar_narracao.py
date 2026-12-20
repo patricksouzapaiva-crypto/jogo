@@ -1,0 +1,50 @@
+"""Narração do vídeo "Farol — Vista do Convés" (explicativo, 30 s): uma fala por cena, cada uma encaixada no tempo da cena.
+Voz: TTS do Gemini pelo proxy do ambiente (plano gratuito, nenhuma chave no código).
+Uso: python3 gerar_narracao.py PASTA [VOZ]   -> PASTA/linha_NN.wav
+"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kuchisake-narracao"))
+import gerar_narracao as G  # só leitura: reaproveita falar()/com_espera()
+
+DIRECAO = """Leia em português do Brasil, com sotaque brasileiro neutro (nunca português de Portugal).
+Você é o narrador de um vídeo curto de curiosidades científicas: voz calorosa, clara e envolvente, com um leve tom de
+encantamento, como quem revela um segredo interessante. Ritmo natural e firme, sem pressa e sem tom de locutor de rádio.
+Leia apenas a frase abaixo."""
+
+# (início na tela em s, fim máximo em s, texto) — cenas: 0 | 3,47 | 8,57 | 13,10 | 17,47 | 24,97 | 30
+LINHAS = [
+    (0.25, 3.30, "Como um farol pisca… sem nunca apagar?"),
+    (3.90, 5.75, "A lâmpada fica sempre acesa."),
+    (5.95, 8.45, "A lente concentra a luz em um único feixe."),
+    (8.90, 12.95, "E o conjunto de lentes gira, sem parar, ao redor da lâmpada."),
+    (13.35, 17.35, "Os feixes varrem o mar. E quando um deles alcança o barco…"),
+    (17.85, 24.70, "Do convés, a luz parece piscar. Um clarão… e, logo depois, escuro de novo."),
+    (25.25, 29.70, "O ritmo dos clarões ajuda os navegantes a identificar cada farol."),
+]
+
+PROMPT = ("Read aloud in Brazilian Portuguese (never European Portuguese), as a warm, curious science-documentary "
+          "narrator revealing an interesting secret. Natural, steady pace. Leave a short pause between sentences.")
+
+
+def falar_tudo(voz, saida):
+    """Uma chamada só, só com o texto: com qualquer instrução junto o modelo lê a instrução em voz alta. Depois separo por frase."""
+    texto = "\n\n".join(t for _, _, t in LINHAS)
+    corpo = {"contents": [{"parts": [{"text": texto}]}],
+             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": 0.6,
+                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}}}}
+    import base64, json, urllib.request, wave
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{G.MODELO}:generateContent",
+        data=json.dumps(corpo).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        d = json.load(r)
+    pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    with wave.open(saida, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+    return len(pcm) / 48000
+
+
+if __name__ == "__main__":
+    pasta = sys.argv[1]
+    for voz in sys.argv[2:] or ["Charon"]:
+        print(voz, f"{falar_tudo(voz, os.path.join(pasta, f'narracao_{voz}.wav')):.1f} s", flush=True)
