@@ -7,3 +7,12 @@ Vídeo do usuário (30 s, 1080×1920, explicativo com textos na tela e som de fu
 - `montar.py VIDEO NARRACAO SAIDA`: separa a fala em frases pelo Whisper, põe cada frase no começo da cena, abaixa ~9 dB
   o som original sob a voz e normaliza para −14 LUFS. Voz escolhida: Charon (Enceladus também gerada).
 - Saída: `previas/outros/farol-narracao/Farol_Vista_do_Conves_narrado.mp4` (fora do git).
+
+## v2 (20/12)
+O usuário não gostou da voz (Charon) e pediu música de fundo própria + efeitos do banco de qualidade, e **nunca** o som de
+rádio falhando (estava no áudio original do vídeo) → o áudio original sai inteiro.
+- Voz: **Sadaltager** (escolhida entre 5 amostras: Algieba, Sadaltager, Achird, Iapetus, Sulafat; em `previas/.../vozes/`).
+- Música: ACE-Step `capMusica.txt`/`letraMusica.txt` (piano, celesta, cordas, 84 BPM, Ré maior), seed 4 de 40 s; a 1ª rodada
+  de 32 s (seeds 1–3) saiu com silêncios no meio. Ducking de ~8 dB sob a voz.
+- Efeitos: Sonniss (`baixar_efeitos.py`): ondas, corda/madeira do barco, engrenagem das lentes, whooshes com o pico no corte,
+  brilho quando a lâmpada acende, sininhos nos clarões. `montar_v2.py VIDEO VOZ MUSICA SAIDA`. Fundo ~14 dB abaixo da voz, −14 LUFS.
