@@ -60,3 +60,6 @@ Se você é dono de algum desses vídeos e não quer que ele apareça, entre em 
 - Registro 04-3, Mompox (2021): câmeras da casa, X @andresjimenezdg (03/03/2021); Noticias Caracol, Blu Radio. https://x.com/andresjimenezdg/status/1367237730103607296 e https://x.com/andresjimenezdg/status/1367237759178571779
 - Registro 04-2, La Plata (2024): X @Labuenainfo1 (17/01/2024); N+. https://x.com/Labuenainfo1/status/1747593393809592320
 - Registro 04-1, Armênia (2021): câmera 8 do CAM, via Quindío Noticias (X, 03/08/2021), e o vídeo do prefeito José Manuel Ríos (X @ricarospina, 04/08/2021); Semana, El Heraldo, El País. https://x.com/QuindioNoticias/status/1422710622056243200 e https://x.com/ricarospina/status/1422899189978107910
+
+## Capas
+Aprovadas (20/12, v2): A quintal · B parede de câmeras · C vitrine de Mompox — gerar com publicacao/capas_ab.py.
