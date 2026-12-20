@@ -12,14 +12,14 @@ encantamento, como quem revela um segredo interessante. Ritmo natural e firme, s
 Leia apenas a frase abaixo."""
 
 # (início na tela em s, fim máximo em s, texto) — cenas: 0 | 3,47 | 8,57 | 13,10 | 17,47 | 24,97 | 30
-LINHAS = [
-    (0.25, 3.30, "Como um farol pisca… sem nunca apagar?"),
-    (3.90, 5.75, "A lâmpada fica sempre acesa."),
-    (5.95, 8.45, "A lente concentra a luz em um único feixe."),
-    (8.90, 12.95, "E o conjunto de lentes gira, sem parar, ao redor da lâmpada."),
-    (13.35, 17.35, "Os feixes varrem o mar. E quando um deles alcança o barco…"),
-    (17.85, 24.70, "Do convés, a luz parece piscar. Um clarão… e, logo depois, escuro de novo."),
-    (25.25, 29.70, "O ritmo dos clarões ajuda os navegantes a identificar cada farol."),
+LINHAS = [  # v3: inícios deslocados até 0,35 s dos cortes para TODAS as frases caberem na velocidade natural (sem esticar)
+    (0.20, 3.75, "Como um farol pisca… sem nunca apagar?"),
+    (3.85, 5.80, "A lâmpada fica sempre acesa."),
+    (5.90, 9.00, "A lente concentra a luz em um único feixe."),
+    (9.10, 13.35, "E o conjunto de lentes gira, sem parar, ao redor da lâmpada."),
+    (13.45, 18.05, "Os feixes varrem o mar. E quando um deles alcança o barco…"),
+    (18.15, 24.45, "Do convés, a luz parece piscar. Um clarão… e, logo depois, escuro de novo."),
+    (24.55, 29.95, "O ritmo dos clarões ajuda os navegantes a identificar cada farol."),
 ]
 
 PROMPT = ("Read aloud in Brazilian Portuguese (never European Portuguese), as a warm, curious science-documentary "

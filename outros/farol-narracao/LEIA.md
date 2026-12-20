@@ -16,3 +16,9 @@ rádio falhando (estava no áudio original do vídeo) → o áudio original sai 
   de 32 s (seeds 1–3) saiu com silêncios no meio. Ducking de ~8 dB sob a voz.
 - Efeitos: Sonniss (`baixar_efeitos.py`): ondas, corda/madeira do barco, engrenagem das lentes, whooshes com o pico no corte,
   brilho quando a lâmpada acende, sininhos nos clarões. `montar_v2.py VIDEO VOZ MUSICA SAIDA`. Fundo ~14 dB abaixo da voz, −14 LUFS.
+
+## v3 (20/12): voz "de dentro de um copo"
+Causa: `librosa.effects.time_stretch` (phase vocoder) para caber nas cenas deixava a voz oca/metálica. Correção: as falas foram
+deslocadas até 0,35 s dos cortes e todas cabem na **velocidade natural** (zero esticamento); se um dia precisar, só rubberband
+com formantes preservados (≤ 8 %), nunca phase vocoder. Voz reamostrada com soxr_vhq e tratada (corte em 320 Hz, presença em
+4,2 kHz, de-esser, compressão leve). Regra: **nunca** esticar voz com phase vocoder.

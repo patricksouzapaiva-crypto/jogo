@@ -32,6 +32,29 @@ EFEITOS = [  # inícios calculados para o PICO de cada efeito cair no corte/clar
 ]
 
 
+def estica(p, taxa):
+    """O phase vocoder (librosa) deixava a voz oca, 'de dentro de um copo'. Rubberband com formantes preservados."""
+    sf.write("/dev/shm/farol/_e_in.wav", p, SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/dev/shm/farol/_e_in.wav", "-af",
+                    f"rubberband=tempo={taxa:.4f}:formant=preserved:pitchq=quality:window=standard",
+                    "-c:a", "pcm_f32le", "/dev/shm/farol/_e_out.wav"], check=True)
+    print(f"   (esticada {taxa:.3f}x)")
+    return sf.read("/dev/shm/farol/_e_out.wav", dtype="float32")[0]
+
+
+# tratamento da voz: tira o "encaixotado" (250–450 Hz), dá presença, suaviza o s, compressão leve
+EQ_VOZ = ("highpass=f=75,equalizer=f=320:t=q:w=1.1:g=-3,equalizer=f=150:t=q:w=1:g=1,"
+          "equalizer=f=4200:t=q:w=1.0:g=2.5,highshelf=f=9000:g=1.5,deesser=i=0.4,"
+          "acompressor=threshold=0.125:ratio=2.5:attack=8:release=150:knee=4")
+
+
+def trata_voz(v):
+    sf.write("/dev/shm/farol/_v_in.wav", v, SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/dev/shm/farol/_v_in.wav", "-af", EQ_VOZ,
+                    "-c:a", "pcm_f32le", "/dev/shm/farol/_v_out.wav"], check=True)
+    return sf.read("/dev/shm/farol/_v_out.wav", dtype="float32")[0][:len(v)]
+
+
 def carrega(nome, ini, dur):
     y, sr = librosa.load(f"{SFX}/{nome}.flac", sr=SR, mono=True, offset=ini, duration=dur)
     return y.astype(np.float32)
@@ -43,18 +66,19 @@ def main(video, narr, musica, saida):
     n = int(dur * SR)
     # 1) voz
     voz, sr = sf.read(narr, dtype="float32")
-    voz = librosa.resample(voz, orig_sr=sr, target_sr=SR)
+    voz = librosa.resample(voz, orig_sr=sr, target_sr=SR, res_type="soxr_vhq")
     pts = M.cortes(M.palavras(librosa.resample(voz, orig_sr=SR, target_sr=16000)), voz, SR)
     trilha_voz = np.zeros(n, np.float32); mascara = np.zeros(n, np.float32)
     for i, (t0, t1, txt) in enumerate(LINHAS):
         p = M.apara(voz[pts[i]:pts[i + 1]], SR)
-        if len(p) / SR > t1 - t0:
-            p = librosa.effects.time_stretch(p, rate=min(1.15, len(p) / SR / (t1 - t0)))
+        if len(p) / SR > (t1 - t0) * 1.03:  # só em último caso, e com rubberband (preserva o timbre); nunca o phase vocoder
+            p = estica(p, min(1.08, len(p) / SR / (t1 - t0)))
         fi, fo = int(0.01 * SR), int(0.04 * SR)
         p[:fi] *= np.linspace(0, 1, fi); p[-fo:] *= np.linspace(1, 0, fo)
         a = int(t0 * SR); b = min(n, a + len(p))
         trilha_voz[a:b] += p[:b - a]; mascara[a:b] = 1
         print(f"{i + 1}: {t0:5.2f}-{t0 + len(p) / SR:5.2f} (cena até {t1:5.2f})  {txt}")
+    trilha_voz = trata_voz(trilha_voz)
     trilha_voz /= np.sqrt(np.mean(trilha_voz[mascara > 0] ** 2)) + 1e-9   # voz em RMS 1 (0 dB de referência)
     trilha_voz *= 10 ** (-18 / 20)
     # 2) música (estéreo), ducking de ~8 dB sob a voz, rampas suaves
