@@ -5,7 +5,10 @@
 
 ---
 
-## Título (escolha um)
+## Título
+**Escolhido (20/12): 7 Vídeos SOBRENATURAIS Mais Pesados Já Gravados | Registros do Abrigo #4**
+
+Opções que estavam na mesa:
 1. 7 Vídeos SOBRENATURAIS Mais Pesados Já Gravados | Registros do Abrigo #4 (recomendado)
 2. A Câmera Pegou o Vigia Sendo Derrubado | Registros do Abrigo #4
 3. 7 Gravações Reais que Nem o Prefeito Conseguiu Explicar | Registros do Abrigo #4
