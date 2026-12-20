@@ -46,5 +46,12 @@ def falar_tudo(voz, saida):
 
 if __name__ == "__main__":
     pasta = sys.argv[1]
+    import time, urllib.error
     for voz in sys.argv[2:] or ["Charon"]:
-        print(voz, f"{falar_tudo(voz, os.path.join(pasta, f'narracao_{voz}.wav')):.1f} s", flush=True)
+        for tentativa in range(8):  # plano gratuito: limite por minuto (429) -> espera e tenta de novo
+            try:
+                print(voz, f"{falar_tudo(voz, os.path.join(pasta, f'narracao_{voz}.wav')):.1f} s", flush=True); break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or tentativa == 7:
+                    raise
+                time.sleep(45)
