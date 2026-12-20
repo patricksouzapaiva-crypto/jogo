@@ -22,3 +22,10 @@ Causa: `librosa.effects.time_stretch` (phase vocoder) para caber nas cenas deixa
 deslocadas até 0,35 s dos cortes e todas cabem na **velocidade natural** (zero esticamento); se um dia precisar, só rubberband
 com formantes preservados (≤ 8 %), nunca phase vocoder. Voz reamostrada com soxr_vhq e tratada (corte em 320 Hz, presença em
 4,2 kHz, de-esser, compressão leve). Regra: **nunca** esticar voz com phase vocoder.
+
+## v4 (20/12): sem "som de falha" no fim + encerramento
+- Removidos os sininhos (Helinä: papel/alumínio, cheio de microtoques que soavam como chiado/falha) e o whoosh "Buffet"
+  (tremulado). Trocas de cena só com o whoosh limpo (Airy Forceful Soft). Regra: em efeitos, evitar texturas granuladas/tremuladas.
+- Encerramento: o quadro calmo de 28,7 s segura 7,5 s com zoom lento (+6 %) e escurece; frase final
+  "Da próxima vez que você vir um farol piscando… lembre: ele nunca apagou." (Sadaltager; saiu do gemini-2.5 porque o 3.8
+  estourou o limite diário → EQ de brilho para casar). Mar e música vão até o fim. Total 37,5 s.
