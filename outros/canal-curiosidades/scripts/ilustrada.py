@@ -354,8 +354,7 @@ def montar(plano_py, saida, escala=1.0, de=0.0, ate=None):
 
     sfx = [(rel(t), *s) for t, *s in ns.get("SONS", [])]
     for p in planos:
-        if p.d.get("trans") in ("chicote", "zoom"):
-            sfx.append((p.ini - 0.08, "whoosh.mp3", 0.35, 1.0))
+        # sem whoosh nas transições: soa como falha (pedido do usuário, vale para todos os projetos)
         if p.d.get("trans") == "flash":
             sfx.append((p.ini, "ep10_obturador.mp3", 0.4, 1.0))
 

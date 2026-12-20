@@ -29,3 +29,13 @@ com formantes preservados (≤ 8 %), nunca phase vocoder. Voz reamostrada com so
 - Encerramento: o quadro calmo de 28,7 s segura 7,5 s com zoom lento (+6 %) e escurece; frase final
   "Da próxima vez que você vir um farol piscando… lembre: ele nunca apagou." (Sadaltager; saiu do gemini-2.5 porque o 3.8
   estourou o limite diário → EQ de brilho para casar). Mar e música vão até o fim. Total 37,5 s.
+
+## v5 (20/12)
+- Frase final agora é a 8ª linha de `LINHAS`, gravada **na mesma chamada** da narração (mesmo modelo e voz
+  Sadaltager): timbre idêntico do começo ao fim. Hoje o modelo principal estourou o limite diário, então a narração
+  inteira saiu do modelo alternativo (`MODELO_TTS=gemini-2.5-flash-preview-tts`), tudo numa gravação só.
+- Removidos todos os whooshes e o "brilho": caíam exatamente na troca das falas e soavam como falha.
+  Proibidos em todos os projetos (ver `outros/REGRAS_SHORTS_ULTIMO_ABRIGO.md`).
+- Encerramento no estilo do vídeo: `quadro_final.py` apaga a legenda da última cena, mantém céu e ornamento e
+  escreve a frase final com a mesma tipografia (Fraunces creme + dourado itálico). A legenda antiga some antes
+  (quadro `_limpo`) e a nova aparece depois, sem as duas se sobreporem; fade para o preto no fim.

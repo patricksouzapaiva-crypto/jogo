@@ -20,6 +20,8 @@ LINHAS = [  # v3: inícios deslocados até 0,35 s dos cortes para TODAS as frase
     (13.45, 18.05, "Os feixes varrem o mar. E quando um deles alcança o barco…"),
     (18.15, 24.45, "Do convés, a luz parece piscar. Um clarão… e, logo depois, escuro de novo."),
     (24.55, 29.95, "O ritmo dos clarões ajuda os navegantes a identificar cada farol."),
+    # v5: a frase do encerramento entra na MESMA chamada (mesmo modelo, mesma voz, mesmo timbre da narração)
+    (30.45, 37.00, "Da próxima vez que você vir um farol piscando… lembre: ele nunca apagou."),
 ]
 
 PROMPT = ("Read aloud in Brazilian Portuguese (never European Portuguese), as a warm, curious science-documentary "

@@ -15,18 +15,14 @@ SFX = "/dev/shm/farol/sfx"
 # efeito: (arquivo, início no vídeo s, trecho do arquivo (ini, dur) s, ganho dB, fade_in, fade_out)
 # cortes de cena: 3,47 | 8,57 | 13,10 | 17,47 | 24,97 ; clarões: 1,0 · 3,4 · 20,0 · 22,5 · 25,0 · 27,4 · 29,9
 # v4: sem os sininhos (textura de papel/alumínio que soava como chiado) e sem o whoosh "buffet" (tremulado).
+# v5: sem NENHUM whoosh e sem o "brilho": caíam exatamente na troca das falas e soavam como falha (whoosh_1 é tremulado).
+#     Ficam só sons naturais e contínuos (mar, engrenagem, corda do barco). Regra geral: nada de whoosh/glitch nos shorts.
 EFEITOS = [  # inícios calculados para o PICO de cada efeito cair no corte/clarão
     ("ondas", 0.0, (5.0, 3.9), -14, 0.3, 0.8),          # mar ao pôr do sol
-    ("whoosh_1", 3.17, (0.0, 0.81), -12, 0.02, 0.2),    # clarão -> planta da lente (pico 0,3 s -> 3,47)
-    ("brilho", 4.25, (0.0, 1.5), -24, 0.0, 0.6),        # a lâmpada acende (pico -> 4,55)
-    ("whoosh_1", 8.27, (0.0, 0.81), -12, 0.02, 0.2),    # -> conjunto de lentes (pico 0,3 s -> 8,57)
     ("engrenagem_mini", 8.7, (2.0, 4.4), -21, 0.5, 0.8),   # lentes girando
-    ("whoosh_1", 12.80, (0.0, 0.81), -12, 0.02, 0.2),   # -> mapa (13,10)
     ("ondas", 13.2, (30.0, 4.3), -24, 0.8, 0.6),        # o mar, distante, no mapa
-    ("whoosh_lento", 15.1, (0.0, 2.8), -15, 0.4, 0.4),  # -> convés (pico 2,36 s -> 17,47)
     ("ondas", 17.3, (40.0, 20.2), -15, 0.6, 3.0),       # mar à noite, do barco, até o fim do encerramento
     ("corda_barco", 17.5, (10.0, 7.6), -17, 0.8, 1.0),  # madeira e corda do barco
-    ("whoosh_1", 24.67, (0.0, 0.81), -13, 0.02, 0.2),   # -> farol (24,97)
 ]
 
 
@@ -58,11 +54,11 @@ def carrega(nome, ini, dur):
     return y.astype(np.float32)
 
 
-# encerramento: a última imagem (quadro calmo, depois do clarão) segura com zoom lento e escurece; frase final por cima
-FECHO_WAV = "/dev/shm/farol/voz/fecho_Sadaltager.wav"   # "Da próxima vez que você vir um farol piscando… lembre: ele nunca apagou."
-FECHO_T, QUADRO_FINAL, EXTRA, XF = 30.45, 28.7, 7.5, 0.8
-# a frase final saiu do modelo TTS alternativo (o principal estourou o limite diário): é um pouco mais escura -> EQ casando o brilho
-EQ_FECHO = "equalizer=f=3000:t=q:w=1.5:g=3,highshelf=f=6000:g=2.5"
+# encerramento (v5): quadro final no estilo do vídeo (quadro_final.py: mesmo céu, ornamento e tipografia) com a frase de fechamento.
+# A frase final é a 8ª linha de LINHAS, gravada na MESMA chamada da narração (mesma voz e timbre).
+QUADRO_FECHO = "/dev/shm/farol/quadro_fecho.png"
+QUADRO_LIMPO = "/dev/shm/farol/quadro_fecho_limpo.png"   # mesmo quadro sem texto: a legenda velha some ANTES da nova aparecer
+EXTRA, XF, LIMPO, XF2 = 7.5, 0.8, 1.6, 0.7
 
 
 def main(video, narr, musica, saida):
@@ -84,11 +80,6 @@ def main(video, narr, musica, saida):
         a = int(t0 * SR); b = min(n, a + len(p))
         trilha_voz[a:b] += p[:b - a]; mascara[a:b] = 1
         print(f"{i + 1}: {t0:5.2f}-{t0 + len(p) / SR:5.2f} (cena até {t1:5.2f})  {txt}")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", FECHO_WAV, "-af", EQ_FECHO, "-ar", str(SR), "-c:a", "pcm_f32le",
-                    "/dev/shm/farol/_fecho.wav"], check=True)
-    fe = M.apara(sf.read("/dev/shm/farol/_fecho.wav", dtype="float32")[0], SR)
-    a = int(FECHO_T * SR); trilha_voz[a:a + len(fe)] += fe; mascara[a:a + len(fe)] = 1
-    print(f"fecho: {FECHO_T:5.2f}-{FECHO_T + len(fe) / SR:5.2f}")
     trilha_voz = trata_voz(trilha_voz)
     trilha_voz /= np.sqrt(np.mean(trilha_voz[mascara > 0] ** 2)) + 1e-9   # voz em RMS 1 (0 dB de referência)
     trilha_voz *= 10 ** (-18 / 20)
@@ -118,17 +109,16 @@ def main(video, narr, musica, saida):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "/dev/shm/farol/mix_v2.wav", "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     lufs = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(QUADRO_FINAL), "-i", video, "-frames:v", "1",
-                    "/dev/shm/farol/quadro_final.png"], check=True)
     fps = 30
-    nz = int((EXTRA + XF) * fps)
-    filtro = (f"[1:v]scale=2160:3840,zoompan=z='1+0.06*on/{nz}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-              f":d={nz}:s=1080x1920:fps={fps},format=yuv420p,setsar=1[z];"
+    card = EXTRA + XF + XF2 - LIMPO
+    filtro = (f"[1:v]scale=1080:1920,fps={fps},format=yuv420p,setsar=1,trim=duration={LIMPO:.3f}[l];"
+              f"[2:v]scale=1080:1920,fps={fps},format=yuv420p,setsar=1,trim=duration={card:.3f}[c];"
+              f"[l][c]xfade=transition=fade:duration={XF2}:offset={LIMPO - XF2:.3f}[z];"
               f"[0:v]fps={fps},format=yuv420p,setsar=1[a];"
               f"[a][z]xfade=transition=fade:duration={XF}:offset={dur_v - XF:.3f},"
               f"fade=t=out:st={dur - 1.8:.2f}:d=1.8[v]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-loop", "1", "-i", "/dev/shm/farol/quadro_final.png",
-                    "-i", "/dev/shm/farol/mix_v2.wav", "-filter_complex", filtro, "-map", "[v]", "-map", "2:a",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-loop", "1", "-i", QUADRO_LIMPO, "-loop", "1", "-i", QUADRO_FECHO,
+                    "-i", "/dev/shm/farol/mix_v2.wav", "-filter_complex", filtro, "-map", "[v]", "-map", "3:a",
                     "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-af",
                     f"highpass=f=30,volume={-14 - lufs:.2f}dB,alimiter=limit=0.89:level=false",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida], check=True)

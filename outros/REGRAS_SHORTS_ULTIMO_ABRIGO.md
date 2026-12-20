@@ -2,7 +2,12 @@
 
 Valem para todo short novo, além de `video/REGRAS_SHORTS.md` (só leitura).
 
-## Nenhum som de falha (13/12)
+## Nenhum som de falha (13/12; reforçado em 20/12: vale para TODOS os projetos)
+**Proibidos de vez, em qualquer vídeo:** whoosh/swoosh de transição (inclusive os "Airy Whooshes" do Sonniss),
+chiado de TV/rádio (`ep08_tv_chiado.mp3`), efeito "glitch", sininhos de vento (windchimes) e "shimmer/brilho" de
+power-up. No farol eles caíam bem na troca das falas e soavam como falha. Transição = só imagem; som de fundo
+contínuo e natural (mar, vento, ambiente). Os scripts de `canal-curiosidades/` já não tocam esses sons.
+
 Nenhum short pode ter som com cara de falha: chiado curto, estalo, "glitch", pedaço de palavra cortado,
 corte seco para o silêncio.
 

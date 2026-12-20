@@ -101,7 +101,6 @@ SONS = [
     ("1:linguistas", "ep09_papel.mp3", .35, 1.0),
     ("1:espiões", "teclado_mecanico.mp3", .22, 2.0),
     ("1:inteligência", "teclado_pc.mp3", .25, 1.0),
-    ("1:artificial", "ep08_tv_chiado.mp3", .18, 0.8),
     ("2:", "ep09_papel.mp3", .55, 1.6),
     ("2:um", "ep08_pincel.mp3", .45, 3.0),
     ("2:planeta-0.9", "ep09_sn_riser_cordas.mp3", .30, 1.6),

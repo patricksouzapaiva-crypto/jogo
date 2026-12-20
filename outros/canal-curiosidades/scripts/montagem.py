@@ -563,9 +563,10 @@ class Legenda:
 
 
 # ------------------------------------------------------------------ áudio
-SFX = {"carimbo": ("ep08_carimbo.mp3", 0.9), "chicote": ("whoosh.mp3", 0.45), "flash": ("ep10_obturador.mp3", 0.6),
-       "papel": ("ep09_papel.mp3", 0.5), "impacto": ("impacto.mp3", 0.35), "zoom": ("whoosh.mp3", 0.3),
-       "glitch": ("ep08_tv_chiado.mp3", 0.25), "tecla": ("tecla.mp3", 0.5)}
+# Sem whoosh e sem chiado de TV/"glitch": soam como falha (pedido do usuário, vale para todos os projetos).
+# Transições "chicote", "zoom" e "glitch" ficam só na imagem; mixar() ignora nomes fora deste dicionário.
+SFX = {"carimbo": ("ep08_carimbo.mp3", 0.9), "flash": ("ep10_obturador.mp3", 0.6),
+       "papel": ("ep09_papel.mp3", 0.5), "impacto": ("impacto.mp3", 0.35), "tecla": ("tecla.mp3", 0.5)}
 
 
 def mixar(video_mudo, saida, voz_wav, trilha, sfx, de, ate):
