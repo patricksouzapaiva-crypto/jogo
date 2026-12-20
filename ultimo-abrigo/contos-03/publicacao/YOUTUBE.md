@@ -1,10 +1,12 @@
 # Contos do Abrigo #3 — Contos de Inverno — pacote de publicação (sai DOM 20/12, 21h)
 
+**PUBLICADO (20/12, pelo usuário), com o título 1.**
+
 Vídeo final: entregue em 5 partes + `juntar_ContosDoAbrigo03.zip` (`previas/contos03/final/`, fora do git), 30:38, 1080p.
 Legenda PT: `ContosDoAbrigo03.srt`. Horário: 21h, como o #1 e o #2 (é para ouvir na hora de dormir).
 
 ## Título (mesma fórmula do #2, que teve nota 83 no vidIQ)
-1. **Histórias de Terror Para Dormir com Som de Neve | A Mulher de Gelo e Outros Fantasmas do Japão** ← usar
+1. **Histórias de Terror Para Dormir com Som de Neve | A Mulher de Gelo e Outros Fantasmas do Japão** ← escolhido
 2. 5 Histórias de Terror Japonesas Para Dormir: O Futon que Chorava à Noite (com som de neve)
 3. Histórias de Terror Para Dormir: Contos de Inverno do Japão Antigo, Narrados Baixinho
 
