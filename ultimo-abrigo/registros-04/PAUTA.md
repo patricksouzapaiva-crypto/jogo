@@ -19,3 +19,18 @@ Título (proposta): "7 Coisas SOBRENATURAIS Gravadas no NATAL | Registros do Abr
 ## Próximo passo
 Achar e baixar o vídeo de cada caso (TikTok, Facebook, Dailymotion, sites das notícias; YouTube exige login daqui),
 em /tmp/claude-0/reg4/dl (fora do git). Caso sem vídeo baixável cai para a reserva.
+
+## v2 (20/12) — usuário: "ache vídeos realmente sinistros e pesados, independente do lugar"
+Os de Natal ficaram fracos (o boneco de neve e o duende de pelúcia são engraçados, não dão medo); ficam de reserva em
+/tmp/claude-0/reg4/dl (missa de Nochebuena em Jalisco, a porta que bate, a árvore de Natal). Nova seleção, 7 → 1:
+| # | Caso | Arquivo (/tmp/claude-0/reg4/dl) | Fonte |
+|---|---|---|---|
+| 7 | Santa Luzia (MG), 07/05/2020 18h40: vulto em zigue-zague some atrás do poste | Twitter_recordtvminas_1267852974056972289.mp4 (27 s) | Record TV Minas / R7; Maria Salete, dona da câmera (DOL) |
+| 6 | México, 22/08/2024 4h26: uma luz que vira duas crianças andando no mato | Twitter_EarthquakeChil1_1831020507765821440.mp4 (46 s) | X @EarthquakeChil1 (4,8 mi de views), Noticias Caracol |
+| 5 | Tennessee (EUA), 2026: a mulher de roupa antiga que some ao passar por uma árvore | TikTok_..._7685928819005426957.mp4 (31 s) | TikTok @n.ggadatzsweetpea (2,4 mi), The Nerd Stash; Centennial Park, atrás do McDonald's |
+| 4 | O quintal (2025): figura branca sem cabeça andando, "olha a forma dos pés" | TikTok_..._7543840112724020481.mp4 (13 s) | TikTok @mundodesconocido_2, TV Azteca; local desconhecido |
+| 3 | México, out/2023, meia-noite: o cachorro que vira mulher perto do portão (nagual) | TikTok_..._7295912848482471174.mp4 (96 s) | Milenio via O Liberal |
+| 2 | La Plata (Argentina), 16/01/2024: a maca que anda sozinha no corredor do Hospital San Martín | Twitter_Labuenainfo1_1747593393809592320.mp4 (64 s) | X @Labuenainfo1 (3,7 mi), N+; "o piso não tem descida", ruídos à noite |
+| 1 | Armênia (Colômbia), 02/08/2021 23h23: o vigia da prefeitura jogado contra a parede e no chão, sozinho | Twitter_QuindioNoticias_1422710622056243200.mp4 (2:06) + Twitter_ricarospina (o prefeito) | Quindío Noticias, Semana, El Heraldo; o prefeito José Manuel Ríos divulgou e chamou o bispo |
+Título (proposta): "7 Vídeos SOBRENATURAIS Mais Pesados Já Gravados | Registros do Abrigo #4".
+Reserva forte: Mompox (Colômbia, 2021), o fantasma que empurra a estante de dia (Twitter_andresjimenezdg, 2 vídeos).
