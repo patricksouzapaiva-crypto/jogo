@@ -155,7 +155,7 @@ def caso6():
     toca(c, 13.5, 20.0, vel=0.5, falas=[(0.4, "m5")], trilha="vidro")
     toca(c, 20.0, 27.0, vel=0.5, falas=[(0.4, "m6")], z=1.3, alvo=MX_FIG, trilha="vidro")
     congela(c, 27.0, minimo=3.0, marca=dict(caixa=MX_FIG, fator=1.15, t0=0.3), z0=1.3, z1=1.7, alvo0=MX_FIG, alvo1=MX_FIG,
-            clarear=0.5, cl_t0=0.8, alvo_cl=MX_FIG, silencio=True, trilha=None)
+            clarear=0.25, cl_t0=0.8, alvo_cl=MX_FIG, silencio=True, trilha=None)
     toca(c, 36.0, 40.5, vel=1.0, falas=[(0.3, "m7")], trilha="drone")
     mesa([(0.3, "m8")], tela_fn=tf(c, 25.0), empurra=0.07, trilha="caixinha")
     mesa([(0.3, "m9")], tela_fn=tf(c, 20.0), empurra=0.06, trilha="caixinha")
@@ -176,7 +176,7 @@ def caso5():
          trilha="vidro")
     toca(c, 12.0, 15.0, vel=0.5, falas=[(0.3, "t5")], trilha="vidro")
     toca(c, 15.0, 17.5, vel=0.25, falas=[(0.4, "t6")], z=1.5, alvo=TN_SOME, marca=dict(caixa=TN_SOME, fator=1.1, t0=0.5),
-         clarear=0.4, alvo_cl=TN_SOME, trilha="vidro")
+         clarear=0.2, alvo_cl=TN_SOME, trilha="vidro")
     toca(c, 15.0, 19.0, vel=1.0, z=1.3, alvo=TN_SOME, silencio=True, trilha=None)           # na velocidade real
     mesa([(0.3, "t7")], tela_fn=tf(c, 12.0), empurra=0.07, trilha="piano")
     mesa([(0.3, "t8")], tela_fn=tf(c, 22.0), empurra=0.06, trilha="piano")
@@ -196,7 +196,7 @@ def caso4():
     congela(c, 5.0, falas=[(0.4, "q4")], minimo=4, marca=dict(caixa=Q_FIG5, fator=1.2, t0=0.3, seed=5), pancada=False,
             trilha="vidro")
     toca(c, 6.0, 9.0, vel=0.4, falas=[(0.3, "q5")], z=1.7, alvo=(48, 9, 24, 20), trilha="vidro")
-    toca(c, 8.0, 11.0, vel=0.3, falas=[(0.3, "q6")], z=1.7, alvo=(60, 9, 28, 20), clarear=0.4, alvo_cl=(60, 9, 28, 20),
+    toca(c, 8.0, 11.0, vel=0.3, falas=[(0.3, "q6")], z=1.7, alvo=(60, 9, 28, 20), clarear=0.15, alvo_cl=(60, 9, 28, 20),
          trilha="vidro")
     toca(c, 10.0, 12.5, vel=0.5, falas=[(0.3, "q7")], trilha="drone")
     toca(c, 3.0, 12.5, vel=1.0, silencio=True, trilha=None)                                 # na velocidade real
