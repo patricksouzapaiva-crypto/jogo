@@ -48,3 +48,9 @@ com formantes preservados (≤ 8 %), nunca phase vocoder. Voz reamostrada com so
   (`falar_dirigido`, igual Kuchisake/Yuki-onna), para a frase final sair falada na mesma voz humana.
 - `/dev/shm` foi apagado de novo: tudo do projeto agora fica em `/tmp/claude-0/outros/farol-narracao/`.
   A música foi regerada (seed 9 de 44 s; a nova seed 4 terminava em silêncio aos 28 s).
+
+## v7 (21/12) — frase final falada
+- Narração inteira (8 frases) regravada numa chamada só no modelo principal com direção; o modelo leu a direção em voz
+  alta antes do texto, então a gravação foi recortada no silêncio antes de "Como um farol" (2ª tomada, `voz7b`).
+- `EXTRA=8.0` (vídeo de 38 s), música FM_s9; a fala final termina em 36,5 s e o fade vai até 38 s.
+  −14,1 LUFS, LRA 4,0. Só a 1ª frase foi esticada (8%, rubberband com formantes preservados).
