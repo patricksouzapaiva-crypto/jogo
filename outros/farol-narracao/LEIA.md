@@ -39,3 +39,12 @@ com formantes preservados (≤ 8 %), nunca phase vocoder. Voz reamostrada com so
 - Encerramento no estilo do vídeo: `quadro_final.py` apaga a legenda da última cena, mantém céu e ornamento e
   escreve a frase final com a mesma tipografia (Fraunces creme + dourado itálico). A legenda antiga some antes
   (quadro `_limpo`) e a nova aparece depois, sem as duas se sobreporem; fade para o preto no fim.
+
+## v6 (21/12)
+- A v5 (modelo de voz alternativo) soou robótica. Voltou a narração **aprovada** (modelo principal, Sadaltager,
+  `previas/.../vozes/voz_Sadaltager.mp3`). O modelo principal está sem cota até ~08h UTC, então o encerramento
+  ficou **sem voz**: quadro final com a frase escrita + música resolvendo (`SEM_FECHO=1 EXTRA=5.0`).
+- Quando o modelo principal liberar: `gerar_narracao.py` grava as 8 frases numa chamada só, com direção de atuação
+  (`falar_dirigido`, igual Kuchisake/Yuki-onna), para a frase final sair falada na mesma voz humana.
+- `/dev/shm` foi apagado de novo: tudo do projeto agora fica em `/tmp/claude-0/outros/farol-narracao/`.
+  A música foi regerada (seed 9 de 44 s; a nova seed 4 terminava em silêncio aos 28 s).

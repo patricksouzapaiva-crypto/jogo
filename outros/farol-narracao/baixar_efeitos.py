@@ -5,7 +5,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 IDX = json.load(open(RAIZ / "video/painel/sons/sonniss/indice.json"))
-DEST = Path("/dev/shm/farol/sfx"); DEST.mkdir(parents=True, exist_ok=True)
+DEST = Path("/tmp/claude-0/outros/farol-narracao/sfx")  # /dev/shm é apagado de tempos em tempos
+DEST.mkdir(parents=True, exist_ok=True)
 # whooshes, brilho e sininhos removidos de vez: soavam como falha (proibidos em todos os projetos)
 EFEITOS = {
     "ondas": "justsoundeffects - Ocean Waves/JSE_Ocean Waves Gentle Sand_07.flac",

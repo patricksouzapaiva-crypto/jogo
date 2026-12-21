@@ -10,7 +10,7 @@ import montar as M
 from gerar_narracao import LINHAS
 
 SR = M.SR
-SFX = "/dev/shm/farol/sfx"
+SFX = "/tmp/claude-0/outros/farol-narracao/sfx"
 
 # efeito: (arquivo, início no vídeo s, trecho do arquivo (ini, dur) s, ganho dB, fade_in, fade_out)
 # cortes de cena: 3,47 | 8,57 | 13,10 | 17,47 | 24,97 ; clarões: 1,0 · 3,4 · 20,0 · 22,5 · 25,0 · 27,4 · 29,9
@@ -28,12 +28,12 @@ EFEITOS = [  # inícios calculados para o PICO de cada efeito cair no corte/clar
 
 def estica(p, taxa):
     """O phase vocoder (librosa) deixava a voz oca, 'de dentro de um copo'. Rubberband com formantes preservados."""
-    sf.write("/dev/shm/farol/_e_in.wav", p, SR, subtype="FLOAT")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/dev/shm/farol/_e_in.wav", "-af",
+    sf.write("/tmp/claude-0/outros/farol-narracao/_e_in.wav", p, SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/claude-0/outros/farol-narracao/_e_in.wav", "-af",
                     f"rubberband=tempo={taxa:.4f}:formant=preserved:pitchq=quality:window=standard",
-                    "-c:a", "pcm_f32le", "/dev/shm/farol/_e_out.wav"], check=True)
+                    "-c:a", "pcm_f32le", "/tmp/claude-0/outros/farol-narracao/_e_out.wav"], check=True)
     print(f"   (esticada {taxa:.3f}x)")
-    return sf.read("/dev/shm/farol/_e_out.wav", dtype="float32")[0]
+    return sf.read("/tmp/claude-0/outros/farol-narracao/_e_out.wav", dtype="float32")[0]
 
 
 # tratamento da voz: tira o "encaixotado" (250–450 Hz), dá presença, suaviza o s, compressão leve
@@ -43,10 +43,10 @@ EQ_VOZ = ("highpass=f=75,equalizer=f=320:t=q:w=1.1:g=-3,equalizer=f=150:t=q:w=1:
 
 
 def trata_voz(v):
-    sf.write("/dev/shm/farol/_v_in.wav", v, SR, subtype="FLOAT")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/dev/shm/farol/_v_in.wav", "-af", EQ_VOZ,
-                    "-c:a", "pcm_f32le", "/dev/shm/farol/_v_out.wav"], check=True)
-    return sf.read("/dev/shm/farol/_v_out.wav", dtype="float32")[0][:len(v)]
+    sf.write("/tmp/claude-0/outros/farol-narracao/_v_in.wav", v, SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/claude-0/outros/farol-narracao/_v_in.wav", "-af", EQ_VOZ,
+                    "-c:a", "pcm_f32le", "/tmp/claude-0/outros/farol-narracao/_v_out.wav"], check=True)
+    return sf.read("/tmp/claude-0/outros/farol-narracao/_v_out.wav", dtype="float32")[0][:len(v)]
 
 
 def carrega(nome, ini, dur):
@@ -56,9 +56,9 @@ def carrega(nome, ini, dur):
 
 # encerramento (v5): quadro final no estilo do vídeo (quadro_final.py: mesmo céu, ornamento e tipografia) com a frase de fechamento.
 # A frase final é a 8ª linha de LINHAS, gravada na MESMA chamada da narração (mesma voz e timbre).
-QUADRO_FECHO = "/dev/shm/farol/quadro_fecho.png"
-QUADRO_LIMPO = "/dev/shm/farol/quadro_fecho_limpo.png"   # mesmo quadro sem texto: a legenda velha some ANTES da nova aparecer
-EXTRA, XF, LIMPO, XF2 = 7.5, 0.8, 1.6, 0.7
+QUADRO_FECHO = "/tmp/claude-0/outros/farol-narracao/quadro_fecho.png"
+QUADRO_LIMPO = "/tmp/claude-0/outros/farol-narracao/quadro_fecho_limpo.png"   # mesmo quadro sem texto: a legenda velha some ANTES da nova aparecer
+EXTRA, XF, LIMPO, XF2 = float(__import__('os').environ.get('EXTRA', 7.5)), 0.8, 1.6, 0.7
 
 
 def main(video, narr, musica, saida):
@@ -104,9 +104,9 @@ def main(video, narr, musica, saida):
     fx *= (1 - 0.35 * np.clip(uniform_filter1d(mascara, int(0.4 * SR)) * 1.6, 0, 1))  # efeitos cedem um pouco à voz
     fx[-f:] *= np.linspace(1, 0, f)
     mix = mus + (trilha_voz + fx)[:, None]
-    sf.write("/dev/shm/farol/mix_v2.wav", mix, SR, subtype="FLOAT")
-    sf.write("/dev/shm/farol/voz_v2.wav", trilha_voz, SR, subtype="FLOAT")
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "/dev/shm/farol/mix_v2.wav", "-af", "ebur128", "-f", "null", "-"],
+    sf.write("/tmp/claude-0/outros/farol-narracao/mix_v2.wav", mix, SR, subtype="FLOAT")
+    sf.write("/tmp/claude-0/outros/farol-narracao/voz_v2.wav", trilha_voz, SR, subtype="FLOAT")
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "/tmp/claude-0/outros/farol-narracao/mix_v2.wav", "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     lufs = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
     fps = 30
@@ -118,7 +118,7 @@ def main(video, narr, musica, saida):
               f"[a][z]xfade=transition=fade:duration={XF}:offset={dur_v - XF:.3f},"
               f"fade=t=out:st={dur - 1.8:.2f}:d=1.8[v]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-loop", "1", "-i", QUADRO_LIMPO, "-loop", "1", "-i", QUADRO_FECHO,
-                    "-i", "/dev/shm/farol/mix_v2.wav", "-filter_complex", filtro, "-map", "[v]", "-map", "3:a",
+                    "-i", "/tmp/claude-0/outros/farol-narracao/mix_v2.wav", "-filter_complex", filtro, "-map", "[v]", "-map", "3:a",
                     "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-af",
                     f"highpass=f=30,volume={-14 - lufs:.2f}dB,alimiter=limit=0.89:level=false",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida], check=True)

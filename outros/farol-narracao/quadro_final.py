@@ -6,7 +6,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-F = "/dev/shm/farol/fonte/"
+F = "/tmp/claude-0/outros/farol-narracao/fonte/"
 CREME, OURO = (246, 238, 222), (242, 192, 112)
 Y0, Y1 = 238, 448          # faixa da legenda antiga (o ornamento fica acima, em ~150–210)
 

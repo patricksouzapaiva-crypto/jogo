@@ -9,7 +9,9 @@ import gerar_narracao as G  # só leitura: reaproveita falar()/com_espera()
 DIRECAO = """Leia em português do Brasil, com sotaque brasileiro neutro (nunca português de Portugal).
 Você é o narrador de um vídeo curto de curiosidades científicas: voz calorosa, clara e envolvente, com um leve tom de
 encantamento, como quem revela um segredo interessante. Ritmo natural e firme, sem pressa e sem tom de locutor de rádio.
-Leia apenas a frase abaixo."""
+Fale como uma pessoa de verdade contando algo que acha bonito: respiração natural, entonação viva, pequenas variações
+de ritmo, sorriso na voz. Nada de leitura robótica ou monótona. Deixe uma pausa curta entre as frases.
+A pergunta do início soa curiosa. A última frase é dita mais devagar e com carinho, fechando a história."""
 
 # (início na tela em s, fim máximo em s, texto) — cenas: 0 | 3,47 | 8,57 | 13,10 | 17,47 | 24,97 | 30
 LINHAS = [  # v3: inícios deslocados até 0,35 s dos cortes para TODAS as frases caberem na velocidade natural (sem esticar)
@@ -24,8 +26,17 @@ LINHAS = [  # v3: inícios deslocados até 0,35 s dos cortes para TODAS as frase
     (30.45, 37.00, "Da próxima vez que você vir um farol piscando… lembre: ele nunca apagou."),
 ]
 
+if os.environ.get("SEM_FECHO") == "1":  # narração aprovada (7 frases) e quadro final só com texto + música
+    LINHAS = LINHAS[:7]
+
 PROMPT = ("Read aloud in Brazilian Portuguese (never European Portuguese), as a warm, curious science-documentary "
           "narrator revealing an interesting secret. Natural, steady pace. Leave a short pause between sentences.")
+
+
+def falar_dirigido(voz, saida):
+    """v6: o jeito dos outros vídeos narrados (Kuchisake, Yuki-onna...): direção de atuação + "Texto:" numa chamada só,
+    no modelo principal. Sem direção a leitura sai correta mas fria ("voz de IA")."""
+    return G.falar(DIRECAO, "\n\n".join(t for _, _, t in LINHAS), voz, saida, 0.9)
 
 
 def falar_tudo(voz, saida):
@@ -52,7 +63,7 @@ if __name__ == "__main__":
     for voz in sys.argv[2:] or ["Charon"]:
         for tentativa in range(8):  # plano gratuito: limite por minuto (429) -> espera e tenta de novo
             try:
-                print(voz, f"{falar_tudo(voz, os.path.join(pasta, f'narracao_{voz}.wav')):.1f} s", flush=True); break
+                print(voz, f"{(falar_dirigido if os.environ.get('DIRIGIDO', '1') == '1' else falar_tudo)(voz, os.path.join(pasta, f'narracao_{voz}.wav')):.1f} s", flush=True); break
             except urllib.error.HTTPError as e:
                 if e.code != 429 or tentativa == 7:
                     raise
