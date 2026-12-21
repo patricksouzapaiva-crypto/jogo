@@ -2,6 +2,10 @@
 
 Valem para todo short novo, além de `video/REGRAS_SHORTS.md` (só leitura).
 
+## Legendas sempre no chat (21/12)
+Nunca mandar legenda/título/descrição como arquivo: escrever direto na resposta, cada texto num bloco de código
+(caixa de copiar). Sempre só 5 hashtags.
+
 ## Nenhum som de falha (13/12; reforçado em 20/12: vale para TODOS os projetos)
 **Proibidos de vez, em qualquer vídeo:** whoosh/swoosh de transição (inclusive os "Airy Whooshes" do Sonniss),
 chiado de TV/rádio (`ep08_tv_chiado.mp3`), efeito "glitch", sininhos de vento (windchimes) e "shimmer/brilho" de
