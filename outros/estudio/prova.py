@@ -1,0 +1,6 @@
+"""Prova rápida do modelo: prova.py vista largura amostras"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from nucleo import *;import tamarutaca as T,esqueleto as E,time
+v=sys.argv[1];s=limpar();preparar(larg=int(sys.argv[2]),amostras=int(sys.argv[3]),borrao=False,plano=True);s.world.node_tree.nodes['Background'].inputs[0].default_value=(*lin(hexa('#9fe0d8')),1);s.world.node_tree.nodes['Background'].inputs[1].default_value=1;s.cycles.max_bounces=0;P=T.criar();M=E.montar(P,dict(inc=.26,flex=-.055,pos=(0,0,.86),olhar=((-5,-6,1.6),(-5,-6,1.6))));E.aplicar(P,M);E.antenas(P,M);P['olhoe']['palp']=P['olhod']['palp']=float(sys.argv[4]) if len(sys.argv)>4 else .25;P['olhoe']['bravo']=-.5;P['olhod']['bravo']=.5
+sh=[x for k,o in P.items() if k!='antL' for x in(o if isinstance(o,list) else [o])];CH=lambda nt:no(nt,'ShaderNodeRGB').outputs[0];objeto('chao',[(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],[(0,1,2,3)],None,anime('ch','#f2e2b8',rim=0));sombras(sh,anime('sm','#b9b8b4',rim=0,luz_=None))
+c=camera(60,8);c.data.dof.use_dof=False;loc,al={'lado':((-.2,-17,2.0),(.45,0,.95)),'tres':((-9.6,-10.2,3.2),(-.1,0,.95)),'close':((-4.6,-3.2,1.9),(-1.55,0,1.30))}[v];mirar(c,loc,al);t=time.time();foto(f'/dev/shm/bl/m_{v}.png');print(v,round(time.time()-t,1))
