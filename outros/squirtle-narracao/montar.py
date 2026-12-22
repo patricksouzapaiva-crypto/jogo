@@ -129,7 +129,7 @@ def main(video, narr, musica, saida):
                        capture_output=True, text=True).stderr
     lufs = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", f"{B}/mix.wav", "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-af", f"highpass=f=30,volume={-14 - lufs:.2f}dB,alimiter=limit=0.89:level=false",
+                    "-c:v", "copy", "-af", f"highpass=f=30,volume={-14 - lufs:.2f}dB,alimiter=limit=0.80:level=false",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", saida], check=True)
     print("ok", saida, f"{dur:.1f} s, {lufs:.1f} LUFS -> -14")
 
