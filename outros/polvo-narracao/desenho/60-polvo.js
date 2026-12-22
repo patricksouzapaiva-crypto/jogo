@@ -10,7 +10,7 @@
     const faz=(nome,cor,dx,dy)=>{
       const [m,z]=camada(nome,e);z.drawImage(b,0,0,W2,H2);z.globalCompositeOperation='source-in';z.fillStyle=cor;z.fillRect(0,0,W2,H2);
       z.globalCompositeOperation='destination-out';z.drawImage(b,dx*f,dy*f,W2,H2);const q=Math.ceil(abs(dx*f))+1,v=Math.ceil(abs(dy*f))+1;z.clearRect(dx>0?0:W2-q,0,q,H2);z.clearRect(0,dy>0?0:H2-v,W2,v);return m};
-    const luz=faz('rim1','#ffefc0',-8,12),som=faz('rim2','#0a1248',15,-20);
+    const luz=faz('rim1','#f0ffd8',-8,12),som=faz('rim2','#0a1248',15,-20);
     x.save();x.setTransform(1,0,0,1,0,0);x.imageSmoothingQuality='high';
     x.globalCompositeOperation='multiply';x.globalAlpha=.40*k;x.drawImage(som,0,0,w,h);x.globalCompositeOperation='overlay';x.globalAlpha=.75*k*brilho;x.drawImage(luz,0,0,w,h);
     x.restore();

@@ -1,6 +1,6 @@
   // ================= RECIFE =================
   // Planejado como a noite da coruja: um sol que ancora a luz, quatro planos com névoa, jardim no chão e moldura escura na lente.
-  const SOL=[770,790,292];
+  const SOL=[740,500,300]; // onde o sol bate na superfície: só clarão, nunca um disco
   const RC={rosa:['#5c1a48','#c9445f','#ff8f80','#ffe2c4'],ouro:['#6b3326','#cf7f33','#ffc364','#fff1bd'],violeta:['#2d1d58','#6545ac','#a587ec','#e9d9ff'],teal:['#0b3a52','#1c7480','#55bba9','#d3f8dc'],azul:['#0d2a5a','#235c9e','#5aa6dc','#d2f2ff'],musgo:['#143a48','#3a7567','#93b97c','#f3e8a8']};
   const longe=(pal,k,fundo='#0d3a66')=>pal.map(v=>corMix(v,fundo,k));
   function mar(t){
@@ -11,25 +11,48 @@
       for(let i=0;i<70;i++){const x=r()*1400,y=r()**.8*1400,s=130+320*r();op(.05+.09*r(),()=>grupo(x,y,()=>{c.scale(1.9,.55);halo(0,0,s,['#6f55c8','#1fa3b0','#0a2f78','#c66aa0','#38c0c0'][i%5],'#00000000')}))}
       for(let i=0;i<34;i++){const x=r()*1500-200,y=120+r()*1000;op(.05+.08*r(),()=>folha(x,y,320+500*r(),(r()-.5)*30,5+18*r(),i%3?'#bff4ee':'#ffe3b0'))}
     }),-160,-60);
-    halo(sx,sy,R*3.1,'#ffeab6d0','#ffcf8a7a','#5fd0c84a','#2aa0b81c','#1a80a000');
-    // disco do sol visto através da superfície: a borda ondula em fatias
-    const E1=[],E2=[],borda=(y,l)=>sqrt(max(0,R*R-y*y))+l*(3.4*sin(y*.075+t*2.1)+2.2*sin(y*.17-t*2.9))*E(-R,R,y);
-    for(let y=-R;y<=R;y+=5){const m=4*sin(y*.045+t*1.5)*E(-.2*R,R,y);E1.push(sx-borda(y,1)+m,sy+y);E2.unshift(sy+y);E2.unshift(sx+borda(y,1)+m)}
-    const disco=[...E1,...E2];
-    pol(disco,vertical(sy-R,sy+R,'#fffef6','#fff4c9','#ffd98f','#ffad72'),'#fffbe0',2.5);
-    c.save();c.beginPath();c.moveTo(disco[0],disco[1]);for(let i=2;i<disco.length;i+=2)c.lineTo(disco[i],disco[i+1]);c.clip();
+    // água clara: o clarão se espalha para baixo e para os lados, sem borda
+    grupo(sx,sy+190,()=>{c.scale(1.25,1);halo(0,0,760,'#d9fff0e8','#8fead8b8','#45bfc890','#1f8fae48','#136a9400')});
+    halo(sx,sy+20,430,'#f6fff2f0','#d9ffeea0','#b4f8e450','#9ff0dc00');
+    // superfície vista de baixo: ondas em perspectiva, largas perto de nós e finas no horizonte
     const r=aleatorio(616);
-    for(let i=0;i<15;i++){const y=sy-R*.55+i*R*.105,x=sx-R+R*2*r()+24*sin(t*.9+i*2),w=120+260*r();folha(x-w/2,y,w,3*sin(t+i),3+7*(i/15),i%3?'#fff9e2a8':'#f7935f55')}
-    c.restore();
-    for(let i=0;i<4;i++){const w=R*(1.05-.2*i)*(1+.05*sin(t*1.7+i)),y=sy+R+16+i*19;op(.55-.11*i,()=>folha(sx-w/2+7*sin(t*1.4+i*1.6),y,w,0,7-i,'#ffdf9f'))}
-    arco(sx,sy,R*1.07,.7,3.3,'#fff6bf70',1.8);arco(sx,sy,R*1.07,-1.2,-.5,'#fff6bf45',1.4);
-    for(let i=0;i<9;i++){const x=(t*(7+3*r())+1430*r())%1740-341,y=sy+R*(1.3*r()-.6);op(.16+.2*r(),()=>folha(x,y,230+440*r(),-2,1+4*r(),'#fff0cf'))}
+    for(let j=0;j<22;j++){
+      const u=j/21,y=640-430*u**1.7,esc=.22+1.25*u,n=round(15-6*u);
+      for(let i=0;i<n;i++){
+        const w=(70+150*r())*esc,x=((r()*1500+t*(10+16*u)*(j%2?1:-1)+3000)%1500)-210,f=r()*6,o=.5+.5*sin(t*(1.3+.8*r())+f),k=exp(-(((x-sx)/(210+330*u))**2)),yy=y+6*esc*sin(t*1.1+f+x*.006),h=(2.4+5.5*r())*esc*(.6+.6*o);
+        op((.20+.80*k)*(.35+.65*o)*(1-.25*u),()=>{
+          p('M'+(x-w/2)+' '+yy+' Q'+(x-w*.2)+' '+(yy-h*1.8)+' '+(x+w*.08)+' '+(yy-h*.3)+' T'+(x+w/2)+' '+yy+' Q'+(x+w*.2)+' '+(yy+h*1.3)+' '+(x-w*.05)+' '+(yy+h*.5)+' T'+(x-w/2)+' '+yy+'Z',k>.45?'#fffbe2':'#aef3e6')})
+      }
+    }
+  }
+  // Arco de pedra do recife: enquadra a água clara e dá um lugar real ao fundo.
+  function arcoRecife(dx){
+    c.drawImage(textura('arcoPedra',1100,1150,()=>{
+      const r=aleatorio(4242),d='#2a7d98',esc='#175a7c',luz='#a6ecd8',T=[],I=[];
+      const topo=x=>250-120*sin(pi*E(60,1040,x))**.8+34*sin(x*.011+1)+18*sin(x*.031),vao=a=>[600+cos(a)*(330+26*sin(a*5+1)+14*sin(a*11)),640+sin(a)*(352+26*sin(a*4)+12*sin(a*9))];
+      for(let x=30;x<=1090;x+=8)T.push(x+(x<60?-10:0),topo(x)+6*r());
+      for(let i=0;i<=90;i++)I.push(vao(-pi*i/90));
+      // moradores no alto do arco
+      for(let x=50;x<1070;x+=9+11*r())mudinha(x,topo(x)+10,26+95*r()**2,d,luz+'80',r);
+      const forma=()=>{c.beginPath();c.moveTo(-10,1150);c.lineTo(34,900);c.lineTo(12,760);c.lineTo(52,600);c.lineTo(22,470);c.lineTo(44,400);for(let i=0;i<T.length;i+=2)c.lineTo(T[i],T[i+1]);c.lineTo(1110,1150);const A=I[0];c.lineTo(A[0]+18,1150);for(const v of I)c.lineTo(v[0],v[1]);c.lineTo(I[90][0]-14,1150);c.closePath()};
+      forma();pintar(vertical(120,1000,'#3b95a8',d,esc,'#1c6284'));
+      c.save();forma();c.clip();
+      for(let i=0;i<64;i++){const x=r()*1100,y=130+r()*900,w=34+80*r();op(.17,()=>pol([x,y,x+w,y-14-14*r(),x+w*.85,y+22,x+w*.4,y+46+40*r(),x+w*.05,y+26],i%2?luz:'#0b3a5c'))}
+      for(let i=0;i<9;i++){let x=60+r()*980,y=topo(x)+20;const l=[x,y];for(let k=0;k<4;k++){x+=(r()-.5)*50;y+=26+40*r();l.push(x,y)}ln(l,'#0f4668a0',3);ln(l.map((v,i)=>i%2?v:v+3),luz+'50',1.4)}
+      // sombra na parte de baixo do arco e fio de luz na quina
+      c.beginPath();I.forEach((v,i)=>i?c.lineTo(v[0],v[1]-14):c.moveTo(v[0],v[1]-14));pintar(null,'#0d446858',34);
+      c.beginPath();I.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));pintar(null,luz+'c0',5);
+      c.beginPath();for(let i=0;i<T.length;i+=2)i?c.lineTo(T[i],T[i+1]+3):c.moveTo(T[i],T[i+1]+3);pintar(null,grad(20,0,330,0,'#dcffe600','#dcffe6b0'),5);
+      c.restore();
+      // corais moles pendurados no teto do vão
+      for(let i=12;i<80;i+=2+floor(4*r())){const [x,y]=I[i],h=18+58*r()*sin(pi*i/90);for(let k=-1;k<=1;k++)folha(x+k*5,y-6,k*7+(r()-.5)*8,h*(1-.25*abs(k)),6,k?esc:d);if(r()<.4)bola(x,y+h*.9,3.4,luz)}
+    }),235+dx,470)
   }
   function raiosSol(t,forca=1){ // feixes macios que saem do sol e morrem na água
     const [sx,sy,R]=SOL;c.save();c.globalCompositeOperation='screen';
-    desfocado(13,()=>{for(let i=0;i<13;i++){
-      const a=.18+i*.232+.03*sin(t*.4+i*1.9),w=.020+.024*(1+sin(i*2.7+t*.3)),k=(.24+.20*(.5+.5*sin(t*.7+i*2.2)))*forca,q=1500;
-      op(k,()=>pol([...pc(sx,sy,a-w*.6,R*.8),...pc(sx,sy,a-w,q),...pc(sx,sy,a+w,q),...pc(sx,sy,a+w*.6,R*.8)],cores(c.createRadialGradient(sx,sy,R*.8,sx,sy,q),['#fff3c4','#bff6e0a0','#6fd6d830','#4fb0c000'])))
+    desfocado(13,()=>{for(let i=0;i<12;i++){
+      const a=.42+i*.21+.03*sin(t*.4+i*1.9),w=.016+.024*(1+sin(i*2.7+t*.3)),k=(.26+.24*(.5+.5*sin(t*.7+i*2.2)))*forca,q=1500,Y=sy-260;
+      op(k,()=>pol([...pc(sx,Y,a-w*.6,230),...pc(sx,Y,a-w,q),...pc(sx,Y,a+w,q),...pc(sx,Y,a+w*.6,230)],cores(c.createRadialGradient(sx,Y,230,sx,Y,q),['#f4ffe000','#ecffe4','#b4f6e6a0','#6fd6d838','#4fb0c000'])))
     }});c.restore()
   }
   // ---------- Corais: contorno, base, sombra e luz em passadas separadas ----------
@@ -138,9 +161,11 @@
         for(let x=0;x<2040;x+=passo*(.5+r())){const h=(12+(r()**2*.8+.16)*[88,130,190,280][i])*(1+.5*(r()<.06));mudinha(x,y(x)+8+r()*6,h,d,i>0?luz+(i>2?'c0':'90'):null,r)}
         for(let j=0;j<[110,80,70,60][i];j++){const x=r()*2030;mudinha(x,y(x)+50+r()*230,(16+30*r())*(1+i*.5),corMix(d,'#04122c',.18),luz+'70',r)}
       });
+      if(i===1)halo(830,1010,420,'#dcfff0d0','#a8f4e080','#6fd8d000');
+      if(i===1)arcoRecife(-1.5*(t%60));
       const dx=-520+(delta-9*(t%60))*(.18+.17*i),y=930+130*i+16*i*i;
       for(let q=-1;q<=1;q++){const x=dx%2000+q*2000;if(x<1200&&x+2006>-100)c.drawImage(k,x,y-420-200)}
-      if(i<3)box(-300,y+40,1700,420,vertical(y+40,y+460,['#ffe2a800','#a6ece000','#4eb8cb00'][i],['#ffe2a84a','#8fe0da45','#3f9fb83c'][i],'#1f6f9000'))
+      if(i<3)box(-300,y+40,1700,420,vertical(y+40,y+460,['#c9fbe600','#a6ece000','#4eb8cb00'][i],['#c9fbe64a','#8fe0da45','#3f9fb83c'][i],'#1f6f9000'))
     }
   }
   // ---------- Peixes ----------
@@ -151,9 +176,9 @@
   function cardume(t,n=64){ // fita de peixes que passa diante do sol, como a coruja diante da lua
     const r=aleatorio(6464);
     for(let i=0;i<n;i++){
-      const q=r(),z=r(),v=(t*.030+q)%1,x=1330-1700*v+60*(r()-.5),y=640+150*sin(v*5.2+t*.25)+(r()-.5)*(70+150*sin(pi*v))+90*v,s=.30+.42*z,a=-.12*cos(v*5.2+t*.25)*3;
-      const sol=hypot(x-SOL[0],y-SOL[1])<SOL[2]*.95;
-      grupo(x,y,()=>{c.scale(-1,1);peixinho(1,sol?'#1d4a6e':'#1a6f8e',sol?'#ffcf8a':'#8fe3da',z>.55?'#ffd58a':null,5*sin(t*10+i))},s,a)
+      const q=r(),z=r(),v=(t*.030+q)%1,x=1330-1700*v+60*(r()-.5),y=745+150*sin(v*5.2+t*.25)+(r()-.5)*(70+150*sin(pi*v))+90*v,s=.30+.42*z,a=-.12*cos(v*5.2+t*.25)*3;
+      const sol=1-E(SOL[2]*.8,SOL[2]*1.3,hypot(x-SOL[0],y-SOL[1]));
+      grupo(x,y,()=>{c.scale(-1,1);peixinho(1,corMix('#1a6f8e','#1d4a6e',sol),corMix('#8fe3da','#ffcf8a',sol),z>.55?'#ffd58a':null,5*sin(t*10+i))},s,a)
     }
   }
   function olhoPeixe(x,y,s,iris='#ffcf5a'){bola(x,y,s,'#fff7df','#160a1e',s*.22);bola(x+s*.08,y,s*.74,iris);bola(x+s*.12,y,s*.48,'#0c0716');bola(x-s*.14,y-s*.26,s*.22,'#ffffff')}
@@ -196,8 +221,12 @@
     olhoPeixe(62,-8,10,'#fff0b0');bola(-46,-34,13,'#24112a','#fffbe0',4)
   }
   function vizinhos(t,k=1){ // três moradores do recife, em profundidades diferentes
-    const nada=(x,y,s,d,f,fn)=>grupo(x+f*9*sin(t*.9+x),y+12*sin(t*1.3+x),()=>{c.scale(d,1);fn(t+x)},s,.05*sin(t*1.1+x));
-    nada(1180-((t*46+260)%1500),1010,.42*k,-1,1,peixeCirurgiao);nada(1330-((t*46+260)%1500),1062,.33*k,-1,1,peixeCirurgiao);nada(-220+((t*36+430)%1560),1120,.36*k,1,1,peixeBorboleta)
+    const nada=(x,y,s,d,f,fn)=>grupo(x+6*sin(t*.7+f),y+10*sin(t*.9+f),()=>{c.scale(d,1);fn(t+f)},s,.035*sin(t*.8+f)); // f: fase fixa de cada peixe; nunca usar x, que anda e faria tremer
+    nada(1180-((t*46+260)%1500),1010,.42*k,-1,.4,peixeCirurgiao);nada(1330-((t*46+260)%1500),1062,.33*k,-1,2.3,peixeCirurgiao);nada(-220+((t*36+430)%1560),1120,.36*k,1,4.1,peixeBorboleta)
+  }
+  function neveMar(t,n=46){ // partículas claras à deriva na água, sem brilho de vaga-lume
+    const r=aleatorio(4747);
+    for(let i=0;i<n;i++){const z=r(),x=((r()*1240+t*(5+9*z)+14*sin(t*.5+i))%1240)-80,y=((r()*1500+t*(8+14*z))%1500)+470;op((.18+.42*z)*(.7+.3*sin(t*.9+i*2)),()=>elipse(x,y,1+2.3*z,.8+1.5*z,i,'#eafff2'))}
   }
   function bolhas(t,n=30){
     const r=aleatorio(909);

@@ -219,8 +219,8 @@
       x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.fillStyle=cores(x.createLinearGradient(0,1240*fator/e,0,1920*fator/e),['#0000','#000','#0008','#0000']);x.fillRect(0,0,a.width,a.height);
       c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='overlay';c.globalAlpha=.55*brilho;c.imageSmoothingQuality='high';c.drawImage(a,0,0,tela.width,tela.height);c.restore();
       vizinhos(t);fn();jardimFrente();
-      op(.30*brilho,()=>halo(SOL[0]+60,SOL[1]+60,620,'#ffd08a90','#ffb65800'));
-      vaga(t,30,760);bolhas(t,24)
+      op(.30*brilho,()=>halo(SOL[0],SOL[1]+120,700,'#d8fff080','#8fead800'));
+      neveMar(t);bolhas(t,24)
     },z);
     moldura(t)
   }
