@@ -84,7 +84,7 @@ gravura aparece impressa na folha do caderno no início e no fim do conto, com o
 
 ### ABERTURA
 
-**K00a** `k00a_porta_ano_novo` · "Hoje a porta tem enfeite"
+**K00a** — NÃO GERAR (usuário, 22/12: a abertura aprovada usa a varanda com a chaleira do #3, que ele vai animar). Prompt antigo, só de referência: `k00a_porta_ano_novo` · "Hoje a porta tem enfeite"
 > [ESTILO] Night of the last day of the year. The entrance of an old Japanese wooden house seen from the snowy garden path: a thick braided straw shimenawa rope with white paper zigzags hung over the door, kadomatsu of pine and cut bamboo on both sides, a paper lantern glowing ochre, fine snow falling as round white dots, far away on a hill a temple roof with a big bronze bell. No people. Calm, festive, quiet.
 - Animação: neve caindo, lanterna tremendo.
 
