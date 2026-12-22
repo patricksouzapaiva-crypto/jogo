@@ -34,7 +34,7 @@
   // concha inteira com trincas e só algumas lascas saltando: dá para saber o que é
   function conchaRachada(x,y,e,k){
     grupo(x,y,()=>{c.scale(e,e);const m=imagens.meta.concha;c.drawImage(imagens.concha,-m.px,-m.py);const r=aleatorio(6);
-      op(k,()=>{for(let i=0;i<6;i++){let a=1.0+i*.42,X=62,Y=-118,P=[X,Y];for(let j=0;j<7;j++){a+=(r()-.5)*1.1;X+=cos(a)*27;Y+=sin(a)*27;P.push(X,Y)}ln(P,'#2a0f0a',9-i%2*3);ln(P.map((v,z)=>v+(z%2?3:2)),'#ffe9c080',2)}});
+      op(k,()=>{for(let i=0;i<6;i++){let a=.15+i*.56,X=62,Y=-118,P=[X,Y];for(let j=0;j<7;j++){a+=(r()-.5)*.9;X+=cos(a)*27;Y+=sin(a)*27;P.push(X,Y)}ln(P,'#2a0f0a',4.5-i%2*1.5);ln(P.map((v,z)=>v+(z%2?3:2)),'#ffe9c080',2)}});
     });
     const r=aleatorio(9);for(let i=0;i<9;i++){const a=-pi*(.04+.92*(i+.5*r())/9),d=k*(150+110*r()),R=15+15*r();grupo(x+54+cos(a)*d,y-108+sin(a)*d*.9,()=>{const q=[];for(let j=0;j<5;j++)q.push(cos(tau*j/5+r()*.8)*R*(.7+.5*r()),sin(tau*j/5+r()*.8)*R);pol(q,grad(-R,-R,R,R,'#ffe6b8','#d08a4a'),'#3a1a10',4)},1,r()*6+k)}
   }
