@@ -5,6 +5,12 @@
 **Ordem:** os Namahage prendem (o galo cantou antes da hora) · as raposas de Ōji são estranhas e bonitas · o fogo da última noite é o mais assustador (3º: o caixão no celeiro) · o hóspede sujo aquece · os Toshidon fecham com o ano virando e o bolinho de arroz que dá mais um ano de vida.
 **Notas:** o ambiente do episódio é a ÚLTIMA NOITE DO ANO (Ōmisoka): frio seco, neve fina, e os sinos dos templos ao longe (as 108 badaladas do joya no kane), sempre bem baixos e espaçados. No conto do caixão, nada de corpo: a tampa só se abre de manhã, e o que está lá dentro brilha. Nos Namahage e nos Toshidon, os demônios assustam, mas ninguém se machuca.
 
+**Peças que continuam (usuário, 22/12):** o CADERNO e a SALA DAS VELAS ficam iguais ao #2/#3.
+- Abertura: o livro abre e a primeira gravura do conto 1 aparece impressa na folha, com o título; a câmera dá zoom na folha e entra na cena (`contos-02/abertura/abertura.py`).
+- Entre um conto e outro: a última gravura volta para a folha do caderno, a página vira, o próximo conto aparece impresso com o título e a câmera dá zoom de novo (`transicao.py`). O início e o fim de cada história são sempre as folhas do caderno.
+- Fim: a última gravura volta para a folha, o caderno fecha e só a vela fica (`encerramento.py`).
+- Sala das velas: parada na abertura (85 acesas, 15 frias) e, no fecho, as 5 da noite se apagando até "Restam 80 velas" (`velas.py`, EP=4).
+
 ---
 
 ## ABERTURA — O VIGIA
