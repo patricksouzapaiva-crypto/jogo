@@ -5,6 +5,8 @@ Uso: python3 gerar_narracao.py PASTA [VOZ]   -> PASTA/linha_NN.wav
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kuchisake-narracao"))
 import gerar_narracao as G  # só leitura: reaproveita falar()/com_espera()
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+from voz_wav import pcm_limpo   # sem isto o selo C2PA do fim do arquivo vira chiado
 
 DIRECAO = """Leia em português do Brasil, com sotaque brasileiro neutro (nunca português de Portugal).
 Você é o narrador de um vídeo curto de curiosidades científicas: voz calorosa, clara e envolvente, com um leve tom de
@@ -51,7 +53,7 @@ def falar_tudo(voz, saida):
         data=json.dumps(corpo).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         d = json.load(r)
-    pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    pcm, _ = pcm_limpo(base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))
     with wave.open(saida, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
     return len(pcm) / 48000

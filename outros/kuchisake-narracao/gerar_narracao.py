@@ -4,6 +4,8 @@ A chave vem do proxy do ambiente (nenhuma chave no código). Sempre plano gratui
 A fala final dela ("Eu sou bonita?") sai numa voz feminina separada e entra depois de "Estava de máscara."
 """
 import base64, json, sys, time, urllib.error, urllib.request, wave, os
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+from voz_wav import pcm_limpo   # sem isto o selo C2PA do fim do arquivo vira chiado
 
 MODELO = os.environ.get("MODELO_TTS", "gemini-3.8-flash-tts")
 DIRECAO = """Leia em português do Brasil, com sotaque brasileiro neutro (nunca português de Portugal).
@@ -53,8 +55,7 @@ def falar(instrucao, texto, voz, saida, temperatura=0.6):
     with urllib.request.urlopen(req, timeout=300) as r:
         d = json.load(r)
     parte = d["candidates"][0]["content"]["parts"][0]["inlineData"]
-    pcm = base64.b64decode(parte["data"])
-    taxa = int(parte.get("mimeType", "rate=24000").split("rate=")[-1].split(";")[0]) if "rate=" in parte.get("mimeType", "") else 24000
+    pcm, taxa = pcm_limpo(base64.b64decode(parte["data"]), parte.get("mimeType", ""))
     with wave.open(saida, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(taxa); w.writeframes(pcm)
     return len(pcm) / 2 / taxa

@@ -53,3 +53,9 @@ corte seco para o silêncio.
 ## Hashtags — REGRA GERAL (14/12)
 - **Sempre somente 5 hashtags** em toda legenda/descrição (Instagram, Shorts, carrossel, qualquer canal).
 - Escolher as 5 mais certeiras: 1–2 amplas (#anime, #shorts) + 3 específicas do tema.
+
+## Chiado no fim da narração (causa encontrada em 22/12)
+
+- O áudio do Gemini 3.8 é um WAV com selo C2PA depois do som. Gravado como PCM cru, o selo toca como chiado de rádio no fim.
+- Sempre ler com `outros/voz_wav.py` (`pcm_limpo`). Antes de entregar, conferir o nível nos 0,3 s depois da última palavra: tem que cair direto para a música.
+- Vídeos antigos não precisam ser refeitos (decisão do usuário).

@@ -4,6 +4,8 @@ chamada só (frases separadas depois pelo Whisper). Plano gratuito, nenhuma chav
 Uso: python3 gerar_narracao.py PASTA [VOZ ...]   -> PASTA/narracao_VOZ.wav
 """
 import base64, json, os, sys, time, urllib.error, urllib.request, wave
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+from voz_wav import pcm_limpo   # sem isto o selo C2PA do fim do arquivo vira chiado
 
 MODELO = os.environ.get("MODELO_TTS", "gemini-3.8-flash-tts")   # o alternativo (2.5) soa robótico: não usar
 
@@ -37,7 +39,7 @@ def falar(voz, saida, temperatura=0.9):
                                  data=json.dumps(corpo).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         d = json.load(r)
-    pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    pcm, _ = pcm_limpo(base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))
     with wave.open(saida, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
     return len(pcm) / 48000

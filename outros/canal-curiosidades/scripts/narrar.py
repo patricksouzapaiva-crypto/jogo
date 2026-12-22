@@ -8,6 +8,8 @@ Uso:
 """
 import base64, io, json, os, re, sys, time, wave
 import requests
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", ".."))
+from voz_wav import pcm_limpo   # sem isto o selo C2PA do fim do arquivo vira chiado
 
 MODELO = os.environ.get("MODELO", "gemini-3.8-flash-tts")
 # direção no formato do TTS do Gemini: notas do diretor + transcrição (texto solto antes da fala era lido em voz
@@ -32,7 +34,7 @@ def falar(texto, voz, saida, tentativas=4):
             print("  sem áudio:", cand.get("finishReason"), flush=True)
         elif r.status_code == 200:
             p = cand["content"]["parts"][0]["inlineData"]
-            pcm = base64.b64decode(p["data"]); taxa = 24000
+            pcm, taxa = pcm_limpo(base64.b64decode(p["data"]), p.get("mimeType", ""))
             m = re.search(r"rate=(\d+)", p.get("mimeType", ""))
             if m:
                 taxa = int(m.group(1))
