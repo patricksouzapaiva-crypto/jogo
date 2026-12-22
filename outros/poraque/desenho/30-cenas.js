@@ -169,7 +169,7 @@
   }
   // ---------- 9. Radar ----------
   function radar(s,d,t,L0){
-    submerso(imagens.baixo,t,.36,1,1.03,.6);box(0,0,W,H,'#020c1890');halo(540,1010,760,'#0d5a6a50','#02101c00');
+    submerso(imagens.baixo,t,.505,1,1.02,1);box(0,0,W,H,'#020c1890');halo(540,1010,760,'#0d5a6a50','#02101c00');
     const R=espinha([[250,1010],[380,960],[540,945],[700,985],[800,1085],[730,1190],[570,1220],[400,1262],[380,1370],[520,1420],[700,1390]],t,q=>1.42-.86*q,9),[hx,hy]=noCorpo(R,.14,0);
     const T=1.45,W0=1150,G=[];for(let i=0;i<4;i++){const v=(s+1.1-i*T);if(v>0&&v<2.9)G.push(v/2.9*W0)}
     lighter(()=>{for(const r of G)op((1-r/W0)*.95,()=>{bola(hx,hy,r+40,null,'#8dffd0',4.5);op(.22,()=>bola(hx,hy,r+24,null,'#5fe8c0',34))})},'screen');
