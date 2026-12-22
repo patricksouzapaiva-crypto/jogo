@@ -10,3 +10,12 @@
 - **Capa:** `../farol-narracao/capa.py QUADRO BASE "Como o polvo some" "na sua frente?" polvo`.
 
 Fontes: ocean.si.edu, PMC6059360 (papilas, sépia), scientificamerican.com (visão), PMC4448664, eLife 110074 (músculos radiais).
+
+## Cenário refeito (v2)
+O usuário achou o fundo do mar mal acabado perto da coruja. O que a coruja tem e faltava aqui, agora em `desenho/55-recife.js`:
+- **uma luz que manda em tudo** (sol visto pela superfície, no papel da lua): halo, raios, brilho na areia e contorno claro dos bichos vêm dele;
+- **quatro planos com névoa entre eles**, silhueta miúda e densa (no papel dos pinheiros), laterais altas e moldura escura fora de foco;
+- **corais com contorno, sombra, base e luz em passadas separadas**; pedras facetadas; areia quente com ondas quebradas (ondas contínuas azuis viram "água");
+- animais com luz do cenário (`emCamada` + `iluminar`): tubarão-de-pontas-negras, peixe-palhaço, cirurgião, borboleta e cardume diante do sol;
+- chave de `textura()` e de `camada()` não pode ter o mesmo nome: uma apaga a outra.
+O render vai para `/dev/shm` (disco cheio); o som aprovado é copiado sem mexer.
