@@ -23,10 +23,10 @@
     c.save();c.beginPath();c.moveTo(...ex(X0,Y0));c.lineTo(...ex(X1,Y1));c.lineTo(...ex(X2,Y2));c.closePath();c.clip();
     c.transform(a,b,cc,dd,X0-a*x0-cc*y0,Y0-b*x0-dd*y0);const u=max(0,min(x0,x1,x2)-3),w=min(im.width-u,max(x0,x1,x2)-u+3),v=max(0,min(y0,y1,y2)-3),h=min(PH-v,max(y0,y1,y2)-v+3);c.drawImage(im,u,v,w,h,u,v,w,h);c.restore()
   }
-  function vestir(im,R,onda=null){ // malha: faixas ao longo e 6 fileiras de alto a baixo
+  function vestir(im0,R,onda=null){ // malha: faixas ao longo e 6 fileiras de alto a baixo
     const n=R.length-1,V=[0,.14,.32,.5,.68,.84,1].map(v=>v*PH);
     const pt=(r,x,y)=>{let h=(y-PCY)*r.e;if(h>0){h*=onda?onda(r.q):1;if(r.raio>0){const m=r.raio*(onda?.60:.86);if(h>m)h=m+r.raio*.08*(1-exp(-(h/m-1)*3))}}const g=(x-PX0-r.q*PL)*r.e;return [r.x-r.nx*h-r.ny*g,r.y-r.ny*h+r.nx*g]};
-    for(let i=n-1;i>=0;i--){const a=R[i],b=R[i+1],x0=i?PX0+a.q*PL:0,x1=i===n-1?im.width:PX0+b.q*PL;
+    for(let i=n-1;i>=0;i--){const a=R[i],b=R[i+1],im=typeof im0==='function'?im0(a.q):im0,x0=i?PX0+a.q*PL:0,x1=i===n-1?im.width:PX0+b.q*PL;
       for(let j=0;j<6;j++){const y0=V[j],y1=V[j+1],A=pt(a,x0,y0),B=pt(b,x1,y0),C2=pt(a,x0,y1),D2=pt(b,x1,y1);
         tri(im,[x0,y0,x1,y0,x0,y1],[...A,...B,...C2]);tri(im,[x1,y0,x1,y1,x0,y1],[...B,...D2,...C2])}}
   }

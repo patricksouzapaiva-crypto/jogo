@@ -1,0 +1,114 @@
+{
+ "tema": "Poraquê",
+ "destaque": "#ffce81",
+ "letra": "livro",
+ "som": false,
+ "ritmo": 1,
+ "camera": 1,
+ "vento": 1,
+ "luz": 1,
+ "rastro": 1,
+ "transicoes": true,
+ "cenas": [
+  {
+   "tipo": "abertura",
+   "duracao": 4.9,
+   "linhas": [
+    "Como um peixe",
+    "solta 860 volts?"
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "anatomia",
+   "duracao": 7.2,
+   "linhas": [
+    "Quase todo o corpo",
+    "é uma bateria."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "celula",
+   "duracao": 5.7,
+   "linhas": [
+    "Cada célula é uma",
+    "pilha fraquinha."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "fila",
+   "duracao": 6.4,
+   "linhas": [
+    "Em fila, elas",
+    "somam a força."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "comando",
+   "duracao": 4.9,
+   "linhas": [
+    "O cérebro dá a ordem.",
+    "Todas disparam."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "medidor",
+   "duracao": 8.6,
+   "linhas": [
+    "O maior choque",
+    "já medido."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "mira",
+   "duracao": 4.4,
+   "linhas": [
+    "Agora imagine",
+    "estar na água."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "caca",
+   "duracao": 6.2,
+   "linhas": [
+    "O choque trava",
+    "a presa."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "radar",
+   "duracao": 5.6,
+   "linhas": [
+    "No escuro, o choque",
+    "vira radar."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "respira",
+   "duracao": 5.5,
+   "linhas": [
+    "E esse peixe",
+    "respira ar."
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "fim",
+   "duracao": 5.8,
+   "linhas": [
+    "Qual animal a gente",
+    "investiga agora?",
+    "Conta nos comentários."
+   ],
+   "narracao": ""
+  }
+ ]
+}
