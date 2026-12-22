@@ -13,10 +13,10 @@ P=T.criar()
 K=lambda *c:list(c)
 corpo_x=K((0,2.55),(.15,2.42,'d'),(PARA-.1,.02,'l'),(PARA+.1,0,'f'),(ARMA,0),(SOCO-.42,.30,'s'),(SOCO-.04,.34,'l'),(BATE,-.30,'d'),(BATE+.17,-.30,'h'),(BATE+.75,.10,'f'),(8.2,0,'s'))
 corpo=lambda t:(float(E.curva(corpo_x,min(t,ARMA))),0,0)
-alto=K((0,.86),(PARA,.86),(PARA+.2,.82),(3.6,.90),(ARMA,.88),(SOCO-.42,.66,'s'),(SOCO-.04,.64,'l'),(BATE,.95,'d'),(BATE+.17,.95,'h'),(BATE+.6,.84),(7.3,.90),(FIMT,.90))
+alto=K((0,.86),(PARA,.86),(PARA+.2,.82),(3.6,.90),(ARMA,.88),(SOCO-.42,.66,'s'),(SOCO-.04,.66,'l'),(SOCO+.012,1.02,'f'),(BATE,.95,'s'),(BATE+.17,.95,'h'),(BATE+.6,.84),(7.3,.90),(FIMT,.90))
 inc=K((0,.17),(PARA,.17),(PARA+.2,.10),(3.6,.27),(ARMA,.25),(SOCO-.42,.36,'s'),(SOCO-.04,.38,'l'),(BATE,.10,'d'),(BATE+.17,.10,'h'),(BATE+.6,.26),(7.3,.32),(FIMT,.32))
 cab=K((0,(0,0,0)),(.7,(.12,-.05,.10)),(1.5,(-.10,.03,-.06)),(PARA,(0,.05,0)),(3.3,(.03,-.05,.16)),(4.3,(0,.06,0)),(ARMA,(0,.04,0)),(SOCO-.42,(.02,-.10,-.05)),(SOCO-.04,(.02,-.12,-.05),'l'),(BATE,(0,.17,0),'d'),(BATE+.17,(0,.17,0),'h'),(7.2,(0,0,0)),(7.9,(.30,-.04,.12)),(FIMT,(.30,-.04,.12)))
-mero=K((0,(-.28,.05)),(3.4,(-.28,.05)),(4.2,(-.16,.12)),(ARMA,(-.26,.06)),(SOCO-.42,(.10,.02),'s'),(SOCO-.04,(.13,.02),'l'),(BATE,(-.12,-.20),'d'),(BATE+.17,(-.12,-.20),'h'),(BATE+.62,(-.20,.05)),(7.4,(-.02,.14)),(FIMT,(-.02,.14)))
+mero=K((0,(.50,.05)),(3.4,(.50,.05)),(4.2,(.56,.12)),(ARMA,(.50,.06)),(SOCO-.42,(.52,.02),'s'),(SOCO-.04,(.58,.02),'l'),(SOCO+.012,(.50,-.02),'f'),(BATE,(-.12,-.20),'s'),(BATE+.17,(-.12,-.20),'h'),(BATE+.80,(.46,.05)),(7.4,(.50,.14)),(FIMT,(.50,.14)))
 prop=K((0,2.62),(SOCO-.42,2.62),(SOCO-.42,2.62),(SOCO-.04,2.86,'l'),(BATE,.36,'l'),(BATE+.17,.36,'h'),(BATE+.55,2.40),(FIMT,2.62))
 mart=K((0,.25),(SOCO-.04,.42),(BATE,-.10,'l'),(BATE+.17,-.10,'h'),(BATE+.6,.25))
 flex=K((0,-.055),(PARA,-.03),(3.6,-.06),(SOCO-.42,-.085),(SOCO-.04,-.09,'l'),(BATE,.0,'d'),(BATE+.17,.0,'h'),(BATE+.7,-.07),(FIMT,-.07))
@@ -30,7 +30,7 @@ def alvo_olho(l,t): # cada olho passeia sozinho, até os dois travarem na concha
     return CAMC
 # ---------- simulação quadro a quadro ----------
 import math
-dt=1/FPS;seg=len(E.SEG);sp=dict(corpo=E.Mola(3.2,.55,.3,[corpo_x[0][1],.86,.17]),cab=E.Mola(3.6,.50,.4,(0,0,0)),flex=E.Mola(2.2,.42,-.3,[-.055]*seg),lado=E.Mola(1.9,.45,0,[0]*seg),leque=E.Mola(2.6,.40,.2,.35),mero=E.Mola(4.2,.55,0,(-.28,.05)),oe=E.Mola(6.5,.85,.2,(-4,-3,1)),od=E.Mola(6.5,.85,.2,(-4,-3,1)),guin=E.Mola(2,.6,0,0.));est={};EX=[];POS=[];MART=[];tranco=0.
+dt=1/FPS;seg=len(E.SEG);sp=dict(corpo=E.Mola(3.2,.55,.3,[corpo_x[0][1],.86,.17]),cab=E.Mola(3.6,.50,.4,(0,0,0)),flex=E.Mola(2.2,.42,-.3,[-.055]*seg),lado=E.Mola(1.9,.45,0,[0]*seg),leque=E.Mola(2.6,.40,.2,.35),mero=E.Mola(3.4,.60,0,(.50,.05)),oe=E.Mola(6.5,.85,.2,(-4,-3,1)),od=E.Mola(6.5,.85,.2,(-4,-3,1)),guin=E.Mola(2,.6,0,0.));est={};EX=[];POS=[];MART=[];tranco=0.
 for q in range(1,N+1):
     t=(q-1)/FPS;anda=max(0,min(1,(float(E.curva(corpo_x,max(0,t-.06)))-float(E.curva(corpo_x,t)))/.06/1.05)) if t<PARA+.1 else 0
     duro=SOCO-.03<=t<BATE+.17 # golpe: sem mola, pose exata
@@ -44,11 +44,9 @@ for q in range(1,N+1):
     if duro:sp['mero'].y=np.array(me);sp['mero'].v*=0;m_=me
     pr=float(E.curva(prop,t));treme=(.012*math.sin(q*2.6) if SOCO-.36<t<SOCO-.03 else 0);oe=sp['oe'].passo(tuple(alvo_olho('e',t)),dt);od=sp['od'].passo(tuple(alvo_olho('d',t)),dt)
     ex=dict(pos=(b[0]+treme,treme*.6,b[1]),inc=b[2],guin=.03*math.sin(t*1.1),rola=.03*math.sin(tau*t/.46)*anda,cab=tuple(ch),flex=list(fx),lado=list(ld),leque=lq,mero=tuple(m_),prop=pr+.04*math.sin(t*2),mart=float(E.curva(mart,t)),pleo=t*8.5,olhar=(tuple(oe),tuple(od)),haste=(.05*math.sin(t*1.7),.05*math.sin(t*2.3)),pes=E.patas(corpo,t))
-    if SOCO-.6<t<BATE+1.4:ex['meroL']=(-.30+.05*math.sin(t*3),.10);ex['propL']=2.62 # o outro braço fica de guarda
-    # o braço que bate é o de cá (d): troca as funções
-    if 'meroL' in ex:ex['mero'],ex['meroL']=ex['meroL'],ex['mero'];ex['prop'],ex['propL']=ex['propL'],ex['prop']
-    M=E.montar(P,ex);EX.append(ex)
-    if 'meroL' in ex:M['marteloe']=M['propodoe']@E.Tr(.99,0,0)@E.Ry(.25+pi)
+    # braço de cá (d) bate; o de lá (e) fica em guarda, com passagem suave
+    w=float(suave(SOCO-.75,SOCO-.35,t)*(1-suave(BATE+.7,BATE+1.6,t)));g_=(.52+.04*math.sin(t*3),.10);ex['meroL']=tuple(m_);ex['propL']=ex['prop'];ex['mero']=tuple(float(a*(1-w)+c*w) for a,c in zip(m_,g_));ex['prop']=ex['prop']*(1-w)+2.62*w
+    M=E.nao_afundar(P,ex);EX.append(ex)
     E.aplicar(P,M,q);E.antenas(P,M,q,est,dt,t=t);MART.append(M['martelod']@Vector((-.10,0,-.02)))
     pc=max([0]+[1-abs(t-x)/.085 for x in PISCA if abs(t-x)<.085]);pv=float(E.curva(palp,t));pv=pv+(1.55-pv)*pc
     for l,sg in(('e',-1),('d',1)):o=P['olho'+l];o['palp']=pv;o['bravo']=float(E.curva(bravo,t))*sg*-1;o.keyframe_insert('["palp"]',frame=q);o.keyframe_insert('["bravo"]',frame=q)

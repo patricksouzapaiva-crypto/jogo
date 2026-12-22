@@ -37,6 +37,15 @@ def montar(P,p,pose=None):
         for i in range(3):
             a=M[f't{i+1}']@Vector((.10,s*.40,-.22));pe=Vector(p['pes'][(i,l)]) if p['pes'] else Vector((a.x+(i-1)*.24-.05,a.y+s*.42,0));j,pe=dois_ossos(a,pe,.50,.54,(0,s*.9,1.));M[f'coxa{i}{l}']=alinhar(a,j-a);M[f'tibia{i}{l}']=alinhar(j,pe-j)
     return M
+def nao_afundar(P,ex,folga=.03,voltas=30):
+    """Levanta o cotovelo até a luva não entrar no chão (cada braço por si) e devolve as matrizes finais."""
+    M=montar(P,ex)
+    for l,k in(('d','meroL' if ex.get('meroL') else 'mero'),('e','mero')):
+        for _ in range(voltas):
+            z=min((M['martelo'+l]@Vector(c)).z for c in((-.05,0,.25),(-.05,0,-.25),(.5,0,0),(-.25,0,0),(.08,0,.24),(.08,0,-.24)))
+            if z>=folga:break
+            ex[k]=(ex[k][0]+max(.006,(folga-z)*.55),ex[k][1]);M=montar(P,ex)
+    return M
 def aplicar(P,M,quadro=None,ant={}):
     for n,m in M.items():
         o=P[n];q=m.to_quaternion()
@@ -48,7 +57,7 @@ def antenas(P,M,quadro=None,est=None,dt=1/24,vento=0.,t=0.):
     cab=M['carapaca'];est=est if est is not None else {};an=est.setdefault('q',{});R=cab.to_3x3()
     for l,s in(('e',1),('d',-1)):
         for j in range(2):
-            k=f'ant{j}{l}';el=P[k];l_=P['antL'][j];o=cab@Vector((-1.76,s*(.055+.05*j),.07-.05*j));d=(R@Vector((-1.25,s*(.40+.45*j),.22-.30*j))).normalized();fim=(R@Vector((-.85,s*(.80+.5*j),.80-.75*j))).normalized()
+            k=f'ant{j}{l}';el=P[k];l_=P['antL'][j];o=cab@Vector((-1.76,s*(.055+.05*j),.07-.05*j));ab=1. if s>0 else .28;d=(R@Vector((-1.25,s*ab*(.40+.45*j),.22-.30*j))).normalized();fim=(R@Vector((-.95,s*ab*(.80+.5*j),.62-.72*j))).normalized()
             if k not in est:est[k]=[o.copy(),Mola(1.5+.25*j,.32,0.,(0,0,0))]
             v=(o-est[k][0])/dt;est[k][0]=o.copy();lag=Vector(est[k][1].passo(tuple(max(-1.1,min(1.1,-c*.30)) for c in v),dt));x=o.copy();n=len(el)
             for i,ob in enumerate(el):

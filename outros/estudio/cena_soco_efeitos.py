@@ -46,11 +46,11 @@ def mistura(a,b,u):
     return r
 for i in range(37):
     f=(qb-4)+3*i/36;j=int(min(f,qb-2));arco.append(E.montar(P,mistura(EX[j],EX[j+1],f-j))['martelod']@Vector((-.10,0,0)))
-for nome,cor,al,la,ini,dz in(('r1','#bff4ff',.55,.26,0,.03),('r2','#ffffff',.80,.17,9,0),('r3','#fff3a8',.95,.06,16,-.02)):
-    p=arco[ini:];V=[]
+for nome,cor,al,la,ini,fim_,dz,q0,q1 in(('r0','#c8f6ff',.55,.22,4,25,.03,qb-1,qb),('r1','#bff4ff',.55,.26,6,37,.03,qb,qb+2),('r2','#ffffff',.80,.17,15,37,0,qb,qb+2),('r3','#fff3a8',.95,.06,20,37,-.02,qb,qb+2)):
+    p=arco[ini:fim_];V=[]
     for i,x in enumerate(p):
-        tg=(p[min(i+1,len(p)-1)]-p[max(i-1,0)]);nn=tg.cross(nv_);nn=nn.normalized() if nn.length>1e-6 else Vector((0,0,1));w=la*(i/(len(p)-1))**.8;V+=[x+nn*w-nv_*(.30+dz),x-nn*w-nv_*(.30+dz)]
-    o=objeto(nome,V,grade(len(p),2,False),None,luzchapa(nome,cor,al));some(o,qb-1,qb+2)
+        tg=(p[min(i+1,len(p)-1)]-p[max(i-1,0)]);nn=tg.cross(nv_);nn=nn.normalized() if nn.length>1e-6 else Vector((0,0,1));w=la*(i/(len(p)-1))**.8;V+=[x+nn*w+nv_*(.34-dz),x-nn*w+nv_*(.34-dz)]
+    o=objeto(nome,V,grade(len(p),2,False),None,luzchapa(nome,cor,al));some(o,q0,q1)
 def estrela(nome,pt,R,r,cor,al,seed,dz,q0,q1,esc):
     rr=np.random.default_rng(seed);qx=nv_.to_track_quat('-Z','Y');V=[HIT-nv_*(.55+dz)];n=pt*2
     for i in range(n):a=tau*i/n+rr.uniform(-.05,.05);k=(R*rr.uniform(.6,1.15) if i%2==0 else r);V.append(V[0]+qx@Vector((k*math.cos(a),k*math.sin(a),0)))
@@ -75,8 +75,8 @@ def frente(q0,q1,cam_,alvo_,itens):
     for o,dist,la,esc,bal,ln in itens:
         n=len(REC);por(o,(cam_+d*dist+lt*la)*1.*Vector((1,1,0)) if False else (cam_.x+d.x*dist+lt.x*la,cam_.y+d.y*dist+lt.y*la,-.03),0,esc,bal,ln)
         for x in REC[n:]:some(x,q0,q1)
-c_,a_,_=olhar_cam(CORTE1-.01);frente(1,int(CORTE1*FPS)+1,c_,a_,((R.ramoso('f1',MR,31,.8,('#c0486a','#f07a90','#ffc8c0'),ang=.7),6.1,1.05,.80,0,LT),(R.cerebro('f2',MR,12,.5,('#3f8a9a','#7fd0b8','#e0f8d0')),6.3,.55,.62,0,LT),(R.alga('f3',MR,44,1.5),6.6,-1.35,.9,.5,LV),(R.rocha('f4',MR,'rock_09',1.1,(0,0,0),1.),6.9,-1.25,1.,0,LT)))
-c_,a_,_=olhar_cam(BATE);frente(int(CORTE2*FPS)+1,int((BATE+1.4)*FPS),c_,a_,((R.ramoso('f6',MR,33,.7,('#d8703a','#ffa060','#ffe0a8'),ang=.8),6.0,-1.05,.7,0,LT),(R.cerebro('f7',MR,15,.45,('#8a5ab0','#c890e0','#ffe0ff')),6.6,.62,.6,0,LT)))
+c_,a_,_=olhar_cam(CORTE1-.01);frente(1,int(CORTE1*FPS)+2,c_,a_,((R.ramoso('f1',MR,31,.8,('#c0486a','#f07a90','#ffc8c0'),ang=.7),6.1,1.05,.80,0,LT),(R.cerebro('f2',MR,12,.5,('#3f8a9a','#7fd0b8','#e0f8d0')),6.3,.55,.62,0,LT),(R.alga('f3',MR,44,1.5),6.6,-1.35,.9,.5,LV),(R.rocha('f4',MR,'rock_09',1.1,(0,0,0),1.),6.9,-1.25,1.,0,LT)))
+c_,a_,_=olhar_cam(BATE);frente(int(CORTE2*FPS)+1,N+9,c_,a_,((R.ramoso('f6',MR,33,.7,('#d8703a','#ffa060','#ffe0a8'),ang=.8),6.0,-1.05,.7,0,LT),(R.cerebro('f7',MR,15,.45,('#8a5ab0','#c890e0','#ffe0ff')),6.6,.62,.6,0,LT)))
 SR=sombras(REC,sombra_)
 print('cena pronta',round(time.time()-t0,1),'s, objetos',len(bpy.data.objects),flush=True);os.makedirs('/dev/shm/bl/q',exist_ok=True)
 for q in range(INI,min(FIM,N)+1,PASSO):
