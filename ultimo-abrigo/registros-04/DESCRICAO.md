@@ -63,3 +63,6 @@ Se você é dono de algum desses vídeos e não quer que ele apareça, entre em 
 
 ## Capas
 Aprovadas (20/12, v2): A quintal · B parede de câmeras · C vitrine de Mompox — gerar com publicacao/capas_ab.py.
+
+## Publicação
+Agendado pelo vidIQ em 22/12 para DOM 27/12 às 18h (público), capa B: https://www.youtube.com/watch?v=0opVEEHms7w
