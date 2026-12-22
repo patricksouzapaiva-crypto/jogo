@@ -1,0 +1,32 @@
+{
+ "tema": "Tamarutaca",
+ "destaque": "#ffce81",
+ "letra": "livro",
+ "som": false,
+ "ritmo": 1,
+ "camera": 1,
+ "vento": 1,
+ "luz": 1,
+ "rastro": 1,
+ "transicoes": true,
+ "cenas": [
+  {
+   "tipo": "abertura",
+   "duracao": 5,
+   "linhas": [
+    "Um camarão que quebra",
+    "vidro com um soco?"
+   ],
+   "narracao": ""
+  },
+  {
+   "tipo": "braco",
+   "duracao": 7,
+   "linhas": [
+    "O braço dele é",
+    "uma mola armada."
+   ],
+   "narracao": ""
+  }
+ ]
+}
