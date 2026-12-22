@@ -20,6 +20,15 @@
    "narracao": ""
   },
   {
+   "tipo": "corpo",
+   "duracao": 6,
+   "linhas": [
+    "Conheça o corpo",
+    "de um boxeador."
+   ],
+   "narracao": ""
+  },
+  {
    "tipo": "braco",
    "duracao": 7,
    "linhas": [

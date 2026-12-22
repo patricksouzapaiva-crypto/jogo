@@ -41,7 +41,7 @@ def peca(nome,w,h,P,cor,piv=(0,0),rel=1.,bump=0,seed=1,linha=4.5,esp=1.,relevo=N
     gx=cv2.Sobel(H,cv2.CV_32F,1,0,ksize=5)/128;gy=cv2.Sobel(H,cv2.CV_32F,0,1,ksize=5)/128;nz=1/np.sqrt(gx*gx+gy*gy+1);nx,ny=-gx*nz,-gy*nz
     B=cor(X,Y,D)
     if bump:
-        g=ruido(h,w,5,seed+90,2);B=B*(1+.16*(g-.5))[...,None];B=mist(B,B*.45,np.clip((ruido(h,w,9,seed+91,2)-.70)*7,0,1)*.55);B=mist(B,np.minimum(B*1.5+.08,1),np.clip((ruido(h,w,7,seed+92,2)-.72)*7,0,1)*.45)
+        g=ruido(h,w,5,seed+90,2);B=B*(1+.16*(g-.5))[...,None];B=mist(B,B*.45,np.clip((ruido(h,w,9,seed+91,2)-.74)*7,0,1)*.28);B=mist(B,np.minimum(B*1.5+.08,1),np.clip((ruido(h,w,7,seed+92,2)-.75)*7,0,1)*.22)
     dif=nx*LUZ[0]+ny*LUZ[1]+nz*LUZ[2];k=np.clip((dif+.30)/1.25,0,1);k=k*.62+.38*(1/(1+np.exp(-(k-.46)*17)))  # meia passada de desenho
     C=B*(np.array([.23,.25,.44],np.float32)*(1-k)[...,None]+np.array([1.16,1.10,1.0],np.float32)*k[...,None])
     C+=B**1.4*np.clip(1-abs(k-.42)*4,0,1)[...,None]*np.array([.22,.07,.02])                       # luz que atravessa a casca
@@ -85,36 +85,36 @@ def faz(nome):
 @faz('carapaca')
 def _():
     w,h=700,470;P=[(38,222),(70,168),(150,112),(270,70),(420,50),(560,54),(640,84),(672,150),(676,240),(664,330),(620,398),(530,428),(440,404),(360,352),(260,314),(150,290),(70,266)]
-    pt=espalha(26,(70,190,470,400),9,21,7,4);pt=[(x,y,R*(1.15-.5*x/470)) for x,y,R in pt]
+    pt=[(292,232,17),(372,214,15),(338,282,15),(430,272,17),(500,226,13),(408,330,12),(560,300,13),(486,318,12)]
     pp=pintas(h,w,pt,7)
     def cor(X,Y,D):
-        n=ruido(h,w,120,2);k=(Y-50)/360+.28*(n-.5);C=degr(k,'#2f6b3a','#5d8f3c','#a9a53f','#e0933a','#e2683a');C=mist(C,hexa('#1f5a4a'),(ruido(h,w,60,5)-.56)*5*np.clip(1.1-k*1.6,0,1)*.6)
-        C=mist(C,hexa('#e8743a'),np.clip((150-X)/140,0,1)*.6);C=pp(C);C=mist(C,hexa('#24b9b4'),np.clip((X-655)/12,0,1)*.9);return C
-    rel=lambda X,Y,D:-14*np.exp(-((Y-(212+.10*(X-300)+18*np.sin(X/130)))/7)**2)*np.clip(D/20,0,1)*np.clip((X-120)/120,0,1)-10*np.exp(-((X-(560+.10*(Y-200)))/8)**2)*np.clip(D/20,0,1)
-    peca('carapaca',w,h,P,cor,(610,235),1.0,5,1,relevo=rel)
+        n=ruido(h,w,120,2);k=(Y-50)/360+.28*(n-.5);C=degr(k,'#2f8a48','#4fa84a','#7cbf4c','#b9d060');C=mist(C,hexa('#1f5a4a'),(ruido(h,w,60,5)-.56)*5*np.clip(1.1-k*1.6,0,1)*.6)
+        C=mist(C,hexa('#ffb24a'),np.clip((205+18*np.sin(Y/26)-X)/10,0,1)*.95);C=mist(C,hexa('#1f5a34'),np.clip(1-abs(X-(208+18*np.sin(Y/26)))/7,0,1)*.8);C=pp(C);C=mist(C,hexa('#24b9b4'),np.clip((X-655)/12,0,1)*.9);return C
+    rel=lambda X,Y,D:-9*np.exp(-((X-(560+.10*(Y-200)))/8)**2)*np.clip(D/20,0,1)
+    peca('carapaca',w,h,P,cor,(610,235),1.0,1.6,1,relevo=rel,linha=7)
 def placa(nome,w,h,tons,seed,espinho=False,larg=1.):
     # segmento visto de lado: x cresce para o rabo; borda de trás com friso turquesa
     P=[(20,60),(60,28),(w*.5,16),(w-46,26),(w-18,62),(w-12,h*.40),(w-16,h*.70),(w-30,h-60),(w-(6 if espinho else 48),h-18),(w*.55,h-26),(48,h-52),(24,h*.62),(16,h*.35)]
     def cor(X,Y,D):
         n=ruido(h,w,90,seed);k=Y/h+.22*(n-.5);C=degr(k,*tons);C=mist(C,hexa('#143f3a'),(ruido(h,w,34,seed+3)-.60)*6*np.clip(1.2-k*1.5,0,1)*.55);fr=(X-(w-46))/10
-        C=mist(C,hexa('#0f3d3c'),np.clip(1-abs(X-(w-52))/9,0,1)*.7);C=mist(C,hexa('#38d3c0'),np.clip(1-abs(X-(w-33))/9,0,1)*np.clip(1.25-Y/h,0,1));return mist(C,hexa('#d8403a'),np.clip((Y-(h-70))/34,0,1)*.85)
+        C=mist(C,hexa('#0f3d3c'),np.clip(1-abs(X-(w-52))/9,0,1)*.7);C=mist(C,hexa('#38d3c0'),np.clip(1-abs(X-(w-33))/9,0,1)*np.clip(1.25-Y/h,0,1));return mist(C,hexa('#f0a04a'),np.clip((Y-(h-62))/20,0,1)*.9)
     rel=lambda X,Y,D:-11*np.exp(-((X-(w-52))/6)**2)*np.clip(D/14,0,1)+4*np.sin(Y/h*19)*np.exp(-((X-w*.45)/(w*.2))**2)*np.clip(D/24,0,1)
-    peca(nome,w,h,P,cor,(w*.5,h*.46),.92,4,seed,relevo=rel)
-VERDE=('#1f5f3c','#3f8a40','#8aa53e','#d59a3c','#dc5a38')
+    peca(nome,w,h,P,cor,(w*.5,h*.46),.92,1.2,seed,relevo=rel,linha=6)
+VERDE=('#2a8046','#46a04a','#74b84c','#b8cf62')
 for i in range(4):faz(f'torax{i}')(lambda i=i:placa(f'torax{i}',150,370+i*8,VERDE,20+i))
-for i in range(5):faz(f'abd{i}')(lambda i=i:placa(f'abd{i}',232,400-i*14,VERDE if i%2 else('#1b5a44','#37853f','#7d9f3f','#cf963c','#d85238'),30+i,i>2))
+for i in range(5):faz(f'abd{i}')(lambda i=i:placa(f'abd{i}',232,400-i*14,VERDE if i%2 else('#227444','#3c9448','#69ac48','#aac65c'),30+i,i>2))
 @faz('telson')
 def _():
     w,h=330,330;P=[(20,70),(70,38),(170,34),(250,58),(300,96),(318,112),(296,132),(322,168),(292,186),(306,226),(266,232),(200,262),(110,276),(40,250),(16,160)]
     def cor(X,Y,D):
-        n=ruido(h,w,70,61);C=degr(X/w+.3*(n-.5),'#2f7d42','#3c9a68','#2a7fb0','#c33b62','#e2503c');return mist(C,hexa('#0c2f55'),(ruido(h,w,40,63)-.58)*5*.7)
+        n=ruido(h,w,70,61);C=degr(X/w+.3*(n-.5),'#2f9a68','#23a0b4','#2a78d8','#3a56d0');return mist(C,hexa('#0c2f55'),(ruido(h,w,40,63)-.66)*5*.4)
     rel=lambda X,Y,D:sum(13*np.exp(-((Y-(y0+(X-20)*s))/9)**2) for y0,s in((95,.03),(150,.04),(205,-.02)))*np.clip(D/16,0,1)*np.clip((X-30)/50,0,1)
     peca('telson',w,h,P,cor,(40,150),.9,3,60,relevo=rel)
 @faz('uropode')
 def _():
     w,h=360,240;P=[(20,110),(80,70),(170,56),(250,72),(300,110),(296,150),(240,178),(150,176),(70,150)]
     pts=curva(P)
-    def cor(X,Y,D):return mist(degr(X/300+.25*(ruido(h,w,60,71)-.5),'#2c8a66','#1d9fc4','#2657c9','#5a2fb0'),hexa('#ff7a4a'),np.clip((12-D)/8,0,1)*np.clip((X-60)/60,0,1))
+    def cor(X,Y,D):return mist(degr(X/300+.25*(ruido(h,w,60,71)-.5),'#23a0b4','#2a8ae0','#2f5fe0','#3a48c8'),hexa('#ff7a4a'),np.clip((12-D)/8,0,1)*np.clip((X-60)/60,0,1))
     peca('uropode',w,h,pts,cor,(28,112),.8,2,70,franja=lambda L,p:fios(L,p,24*2,24*8,46,'#f0503a',5,2,2))
 @faz('pleopode')
 def _():
@@ -123,42 +123,39 @@ def _():
 # ---- cabeça ----
 @faz('escama')
 def _():
-    w,h=460,280;P=[(430,142),(370,98),(270,72),(160,74),(80,108),(56,150),(90,192),(180,212),(290,200),(380,172)]
-    pts=curva(P)
-    def cor(X,Y,D):C=degr(1-(X-56)/380+.2*(ruido(h,w,80,91)-.5),'#ffb03c','#ff9136','#f2633a','#b52f5a','#3a2f9a');return mist(C,hexa('#ffd98a'),np.exp(-((Y-(140+.02*X))/5)**2)*.6*np.clip((X-110)/80,0,1))
-    peca('escama',w,h,pts,cor,(424,142),.55,2,90,franja=lambda L,p:fios(L,p,24*1,24*9,48,'#ff5a3c',9,2,2))
+    w,h=460,220;P=[(430,112),(370,82),(270,60),(160,58),(76,84),(48,116),(84,144),(180,164),(290,160),(380,140)]
+    pts=curva(P);peca('escama',w,h,pts,lambda X,Y,D:mist(degr(1-(X-56)/380,'#ffc85a','#ffab3e','#f58a34'),hexa('#fff0b8'),np.exp(-((Y-110)/6)**2)*.6*np.clip((X-90)/80,0,1)),(424,112),.5,0,90,linha=6,franja=lambda L,p:fios(L,p,24*1,24*9,30,'#ff8a3c',9,3,3))
 @faz('haste')
 def _():
-    w,h=130,170;peca('haste',w,h,[(66,158),(34,140),(36,96),(30,52),(52,22),(88,24),(102,56),(92,100),(96,142)],lambda X,Y,D:degr(1-Y/h,'#d86a4a','#d85c8c','#5a6fd8','#35b8d8'),(66,146),1.,2,100)
+    w,h=130,170;peca('haste',w,h,[(66,160),(30,146),(28,96),(34,40),(60,18),(92,30),(102,90),(102,146)],lambda X,Y,D:degr(1-Y/h,'#f0a04a','#f08a6a','#f29ab0'),(66,150),1.,0,100,linha=6)
 @faz('olho')
-def _():
-    w,h=230,190;a=np.linspace(0,6.283,96,endpoint=False);pts=np.c_[115+92*np.cos(a)*(1+.05*np.cos(2*a)),95+68*np.sin(a)].astype(np.float32)
+def _(): # globo claro, faixa no meio e pupila grande: lê como olho na hora
+    w,h=240,260;a=np.linspace(0,6.283,120,endpoint=False);pts=np.c_[120+94*np.cos(a),130+108*np.sin(a)].astype(np.float32)
     def cor(X,Y,D):
-        u,v=(X-115)/92,(Y-95)/68;C=degr((v+1)/2,'#7fe9ff','#2f9fe6','#2a57c8','#6a3fc0','#b05ac8');cel=.5+.5*np.sin(X*1.15+np.floor(Y/4.2)%2*3.14)*np.sin(Y*1.5);C*=(.80+.28*cel)[...,None]
-        fx=np.exp(-(np.abs(v-.02)/.135)**6);tr=.5+.5*np.cos((v-.02)*78);C=mist(C,mist(np.broadcast_to(hexa('#ffb45a'),C.shape),np.broadcast_to(hexa('#7a2a5a'),C.shape),tr*.8),fx*.95)
-        for x0,y0,rx,ry in((-.30,-.50,.10,.20),(-.34,.02,.17,.075),(-.30,.52,.10,.19)):C=mist(C,hexa('#070b1c'),np.clip((1-np.sqrt(((u-x0)/rx)**2+((v-y0)/ry)**2))*5,0,1))
-        return C
-    peca('olho',w,h,pts,cor,(140,150),1.15,0,110,esp=1.35)
+        u,v=(X-120)/94,(Y-130)/108;C=degr((v+1)/2,'#d8fff4','#8fe6e4','#4fb8dc','#4a78d0');cel=.5+.5*np.sin(X*.9+np.floor(Y/5)%2*3.14)*np.sin(Y*1.2);C*=(.93+.09*cel)[...,None]
+        b=v+.10*u;C=mist(C,hexa('#7a4fc0'),np.exp(-(np.abs(b)/.15)**8)*.9);C=mist(C,hexa('#d9b8ff'),np.exp(-(np.abs(b)/.03)**4)*.8)
+        r=np.sqrt(((u+.34)/.30)**2+((v+.02)/.40)**2);C=mist(C,hexa('#0a1024'),np.clip((1-r)*14,0,1));return C
+    def sobre(F,M,D,X,Y):
+        for x,y,R,k in((76,104,13,1.),(98,154,6,.6)):F[...,:3]=mist(F[...,:3],np.float32([1,1,1]),np.clip((R-np.hypot(X-x,Y-y))/2+.5,0,1)*k)
+        return F
+    peca('olho',w,h,pts,cor,(130,214),.75,0,110,esp=.75,linha=7,sobre=sobre,contra=.5)
 # ---- braço que soca ----
 @faz('mero')
 def _():
     w,h=520,230;P=[(24,120),(50,72),(140,40),(270,30),(400,42),(478,74),(500,112),(478,152),(380,182),(240,196),(110,186),(44,160)]
-    pp=pintas(h,w,espalha(17,(70,60,450,170),8,15,8,12),13,'#fff6df','#7a2c1c')
-    def cor(X,Y,D):
-        C=degr(X/w+.2*(ruido(h,w,80,121)-.5),'#d8743c','#c7a044','#7fa348','#3d9a72','#2aa7b0');C=mist(C,hexa('#f6ead0'),np.clip((Y-120)/70,0,1)*.65);return pp(C)
-    peca('mero',w,h,P,cor,(40,118),1.0,3,120)
+    peca('mero',w,h,P,lambda X,Y,D:mist(degr(X/w,'#e8862e','#f5a83c','#ffc65a'),hexa('#fff0cc'),np.clip((Y-125)/70,0,1)*.55),(40,118),.9,0,120,linha=7)
 @faz('carpo')
-def _():peca('carpo',170,160,[(20,84),(36,40),(86,20),(134,36),(152,80),(130,126),(78,142),(34,122)],lambda X,Y,D:degr(Y/160,'#2fb0a8','#4b9a5a','#d89a40'),(34,82),1.,2,130)
+def _():peca('carpo',170,160,[(20,84),(36,40),(86,20),(134,36),(152,80),(130,126),(78,142),(34,122)],lambda X,Y,D:degr(Y/160,'#ffb24a','#f08a34'),(34,82),1.,0,130,linha=7)
 @faz('propodo')
 def _():
     w,h=470,170;P=[(20,84),(50,46),(150,28),(290,30),(400,46),(446,78),(430,112),(320,126),(170,138),(60,122)]
-    peca('propodo',w,h,P,lambda X,Y,D:mist(degr(X/w+.2*(ruido(h,w,80,141)-.5),'#3b9a7a','#2f9f6a','#5fa84a','#c98f3c','#e0603a'),hexa('#f8efd2'),np.clip((Y-88)/50,0,1)*.6),(36,84),1.,2,140)
+    peca('propodo',w,h,P,lambda X,Y,D:mist(degr(X/w,'#ffc65a','#ffa63e','#f47a30','#e8502c'),hexa('#fff0cc'),np.clip((Y-92)/50,0,1)*.5),(36,84),.9,0,140,linha=7)
 @faz('martelo')
 def _(): # dátilo: base bojuda (o martelo) e ponta fina
-    w,h=330,240;P=[(30,96),(54,50),(112,28),(176,40),(214,78),(262,104),(312,138),(258,140),(206,150),(170,184),(112,200),(56,176),(30,138)]
+    w,h=330,240;P=[(30,96),(54,50),(112,28),(176,40),(218,62),(272,86),(318,128),(266,160),(210,166),(170,184),(112,200),(56,176),(30,138)]
     def cor(X,Y,D):
-        r=np.hypot(X-112,(Y-114)*1.05)/90;C=degr(r*.9+.2*(ruido(h,w,50,151)-.5),'#ffd27a','#ff9a3e','#f0522e','#b8202c','#7a1030');return C
-    peca('martelo',w,h,P,cor,(60,112),1.1,2,150,esp=1.25)
+        r=np.hypot(X-112,(Y-114)*1.05)/90;C=degr(r*.9,'#ff7a5a','#f2382e','#d81e2c','#a01028');return C
+    peca('martelo',w,h,P,cor,(60,112),1.1,0,150,esp=1.1,linha=7)
 @faz('perna_a')
 def _():peca('perna_a',260,80,[(14,40),(40,20),(130,22),(230,28),(248,42),(228,56),(120,60),(36,60)],lambda X,Y,D:degr(X/260,'#e8853c','#f0603a','#d83a3a'),(24,40),1.,1,160,linha=4)
 @faz('perna_b')
@@ -171,7 +168,7 @@ def _():
     w,h=520,230;P=curva([(24,120),(50,72),(140,40),(270,30),(400,42),(478,74),(500,112),(478,152),(380,182),(240,196),(110,186),(44,160)]);J=curva([(58,118),(84,84),(160,62),(280,54),(396,64),(456,90),(470,114),(448,140),(370,160),(240,172),(120,164),(74,146)])
     def sobre(F,M,D,X,Y):
         m=mascara(h,w,J);d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5);C=degr(Y/h,'#071a30','#0d3350','#0a2440');C*=(.45+.55*np.clip(d/16,0,1))[...,None];b=np.clip(1-abs(d-3)/3.4,0,1)*m;C=mist(C,hexa('#ffe2a6'),b);return np.dstack([F[...,:3]*(1-m[...,None])+C*m[...,None],np.maximum(F[...,3],m)])
-    peca('mero_corte',w,h,P,lambda X,Y,D:mist(degr(X/w,'#d8743c','#c7a044','#7fa348','#3d9a72','#2aa7b0'),hexa('#f6ead0'),np.clip((Y-120)/70,0,1)*.65),(40,118),1.,3,120,sobre=sobre)
+    peca('mero_corte',w,h,P,lambda X,Y,D:mist(degr(X/w,'#e8862e','#f5a83c','#ffc65a'),hexa('#fff0cc'),np.clip((Y-125)/70,0,1)*.55),(40,118),.9,0,120,linha=7,sobre=sobre)
 @faz('musculo')
 def _():
     w,h=420,130;P=[(8,66),(60,32),(150,14),(250,16),(340,40),(412,62),(412,72),(340,92),(250,114),(150,116),(60,100)]

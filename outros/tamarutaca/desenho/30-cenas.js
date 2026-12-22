@@ -26,18 +26,37 @@
     lighter(()=>{halo(x,y,460*k,'#fff4c8b0','#ffb45a50','#ff7a3a18','#ff7a3a00');halo(x,y,165*k,'#ffffff','#fff2cce0','#ffe0a000')},'screen');
     const r=aleatorio(33);for(let i=0;i<18;i++){const a=tau*(i+.7*r())/18,R=(r()<.4?390:250)*k*(.75+.5*r()),z=.05;lighter(()=>pol([x+cos(a-1.57)*13,y+sin(a-1.57)*13,x+cos(a)*R,y+sin(a)*R,x+cos(a+1.57)*13,y+sin(a+1.57)*13],gradR(x,y,R,'#ffffff','#ffe9b0a0','#ffc06a00')))}
   }
-  function impacto(x,y,t,k){const r=aleatorio(33);for(let i=0;i<30;i++){const a=tau*r(),d=(125+230*r()**1.3)*k,R=(6+30*r()**2.6);bolha(x+cos(a)*d,y+sin(a)*d*.9,R,.85)}lighter(()=>{arco(x,y,150*k,pi*.55,pi*1.45,'#ffffffb0',5);arco(x,y,190*k,pi*.62,pi*1.38,'#bff2ff70',3)})}
+  function impacto(x,y,t,k){const r=aleatorio(33);for(let i=0;i<13;i++){const a=-pi*r(),d=(190+230*r())*k,R=(6+30*r()**2.6);bolha(x+cos(a)*d,y+sin(a)*d*.9,R,.85)}}
   function poeira(x,y,w,t,f=1){desfocado(16,()=>{const r=aleatorio(12);for(let i=0;i<14;i++)op(.16*f,()=>bola(x+(r()-.5)*w,y-r()*60+6*sin(t+i),70+80*r(),'#e8cf9c',null,0,34+34*r()))})}
   const sombra=(x,y,w,h,a=.55)=>desfocado(20,()=>op(a,()=>bola(x,y,w,'#04121f',null,0,h)));
-  const POSE={P:[[265,850],[490,770],[675,830],[790,985],[868,1130],[950,1225],[1060,1262]],e0:.65,e1:.37};
+  const POSE={P:[[215,800],[450,742],[645,790],[780,915],[870,1050],[940,1140],[1010,1190]],e0:.76,e1:.28};
+  function mar(t){desfocado(7,()=>fundo(imagens.recife,t,1.05,0,-60));box(0,0,W,H,vertical(0,H,'#03141eb0','#04202c30','#0a3a4010','#0a3a4000','#04182a80'));c.drawImage(imagens.areia,-110,1150,1300,790);lighter(()=>halo(540,900,640,'#3fc8d850','#1d8fb020','#0a4a6000'),'screen')}
+  // concha inteira com trincas e só algumas lascas saltando: dá para saber o que é
+  function conchaRachada(x,y,e,k){
+    grupo(x,y,()=>{c.scale(e,e);const m=imagens.meta.concha;c.drawImage(imagens.concha,-m.px,-m.py);const r=aleatorio(6);
+      op(k,()=>{for(let i=0;i<6;i++){let a=1.0+i*.42,X=62,Y=-118,P=[X,Y];for(let j=0;j<7;j++){a+=(r()-.5)*1.1;X+=cos(a)*27;Y+=sin(a)*27;P.push(X,Y)}ln(P,'#2a0f0a',9-i%2*3);ln(P.map((v,z)=>v+(z%2?3:2)),'#ffe9c080',2)}});
+    });
+    const r=aleatorio(9);for(let i=0;i<9;i++){const a=-pi*(.04+.92*(i+.5*r())/9),d=k*(150+110*r()),R=15+15*r();grupo(x+54+cos(a)*d,y-108+sin(a)*d*.9,()=>{const q=[];for(let j=0;j<5;j++)q.push(cos(tau*j/5+r()*.8)*R*(.7+.5*r()),sin(tau*j/5+r()*.8)*R);pol(q,grad(-R,-R,R,R,'#ffe6b8','#d08a4a'),'#3a1a10',4)},1,r()*6+k)}
+  }
   function abertura(s,d,t,L0){
-    fundo(imagens.recife,t,1.05,0,-60);box(0,0,W,H,vertical(0,H,'#03141eb0','#04202c10','#0a3a4000','#0a3a4000','#04182a80'));
-    c.drawImage(imagens.areia,-110,1150,1300,790);sombra(610,1262,190,22,.7);sombra(925,1352,170,26,.75);sombra(215,1500,230,40,.75);
-    const X=212,Y=1262,k=.9;
-    conchaQuebrada(X-6,Y+92,.94,-.15,20,-98,k*.75);poeira(215,1540,520,t,.9);
-    clarao(X-18,Y+14,t,.95);const r=tamarutaca({...POSE,t,aM:pi*.755,aP:pi*.665,bM:pi*.96,bP:pi*.30,passo:0});
-    impacto(r.punho[0]-6,r.punho[1]+10,t,.95);
-    particulas(t);claroEscuro();acabamento(t,1.0);cabeca('SUPERPODERES REAIS','02',L0,s,d,false,true);rodape('Tamarutaca','O camarão que luta boxe',s,d,.5,.85,1690)
+    mar(t);sombra(640,1300,200,22,.7);sombra(925,1262,130,20,.75);sombra(200,1562,220,34,.8);
+    const Y=1418;conchaRachada(190,Y,.92,1);
+    const r0={...POSE,t,aM:pi*.77,aP:pi*.60,bM:pi*.80,bP:pi*.50,passo:0};clarao(236,1262,t,.66);
+    const r=tamarutaca(r0);impacto(r.punho[0],r.punho[1]+10,t,.72);
+    particulas(t,30);claroEscuro();acabamento(t,.8);cabeca('SUPERPODERES REAIS','02',L0,s,d,false,true);rodape('Tamarutaca','O camarão que luta boxe',s,d,.5,.85,1690)
+  }
+  function corpo(s,d,t,L0){
+    planta(t);const k=a=>E(a,a+.45,s)*(1-E(d-.4,d-.1,s));lighter(()=>halo(540,1000,620,'#3fb0d060','#1d6a9020','#0a2a4000'),'screen');
+    const r=tamarutaca({P:[[205,930],[380,880],[580,890],[770,950],[915,1040],[1000,1120]],e0:.59,e1:.33,t,aM:pi*.80,aP:pi*.10,passo:0});
+    const tag=(l,n,x,y,al,q,cl)=>{if(q<=0)return;op(min(1,q*3),()=>bola(l[0],l[1],13,'#04142a',cl,4.5));guia(l,cl,q,false);op(min(1,q*3),()=>bola(l[0],l[1],5.5,'#fff'));op(E(.5,1,q),()=>texto(n,x,y,46,'FarolSans',cl,al,420))};
+    const o=r.cl(214,-60),q=r.Q(1060),u=local(r.Q(1760),40,20),b=r.punho,an=r.cl(-120,190),pe=local(r.Q(809),-10,440);
+    tag([o[0],o[1]-52,o[0]+70,556,o[0]+300,556],'Olhos',o[0]+82,538,'left',k(.6),'#bff4ff');
+    tag([an[0],an[1],an[0]-10,1180,70,1180],'Antenas',70,1236,'left',k(1.0),'#ffd98a');
+    tag([b[0]+6,b[1]+30,b[0]-30,1420,b[0]-330,1420],'Braço-martelo',b[0]-330,1476,'left',k(1.4),'#ff9a8a');
+    tag([pe[0],pe[1]-40,pe[0]+50,1420,pe[0]+250,1420],'Patas',pe[0]+62,1476,'left',k(1.8),'#ffb88a');
+    tag([q.x,q.y-50,q.x+50,700,q.x+250,700],'Casca',q.x+62,682,'left',k(2.2),'#b8f08a');
+    tag([u[0],u[1]+16,u[0]-20,1330,u[0]-200,1330],'Cauda',u[0]-196,1312,'left',k(2.6),'#8ac4ff');
+    acabamento(t,.6);cabeca('ANATOMIA REAL','01',L0,s,d);rodape('Do tamanho da sua mão','E com um soco de boxeador',s,d,3,3.4,1660)
   }
   function planta(t){
     box(0,0,W,H,vertical(0,H,'#071a33','#0f3a58','#0c2f4c','#061427'));halo(540,1080,820,'#1d6a8a66','#1d6a8a00');
@@ -47,7 +66,7 @@
   function braco_(s,d,t,L0){
     planta(t);const k=a=>E(a,a+.45,s)*(1-E(d-.4,d-.1,s));
     // animal inteiro, pequeno, com o braço marcado
-    grupo(0,0,()=>{c.translate(258,478);c.scale(.50,.50);tamarutaca({P:[[250,330],[480,262],[720,262],[960,300],[1180,336],[1390,330]],e0:.72,e1:.60,t,aM:pi*.88,aP:pi*.18,bM:pi*.92,bP:pi*.22,passo:0})});
+    grupo(0,0,()=>{c.translate(258,478);c.scale(.50,.50);tamarutaca({P:[[250,360],[480,300],[720,300],[960,330],[1180,366],[1390,380]],e0:.72,e1:.55,t,aM:pi*.88,aP:pi*.18,bM:pi*.92,bP:pi*.22,passo:0})});
     const bx=420,by=706;arco(bx,by,96,0,tau,cor,4);arco(bx,by,110,t*.4,t*.4+1,cor,5);tracejado([bx-88,by+40,72,868],cor,3,[10,9]);tracejado([bx+92,by+30,1008,868],cor,3,[10,9]);
     c.beginPath();c.roundRect(52,868,976,718,36);pintar(vertical(868,1586,'#061a30','#0b3350','#071d34'),cor,4);
     lighter(()=>halo(560,1130,460,'#2f9fc050','#2f9fc000'),'screen');
@@ -60,13 +79,13 @@
     sombraPeca=true;por('martelo',cx,cy,aP+pi+.10,e*1.10);por('propodo',ex-cos(aP)*14*e,ey-sin(aP)*14*e,aP,e);por('carpo',ex-cos(aM)*46*e,ey-sin(aM)*46*e,aM,e*.9);
     // rótulos
     const tag=(l,n1,x,y,al,q,cl)=>{if(q<=0)return;op(min(1,q*3),()=>{bola(l[0],l[1],12,'#04142a',cl,4)});guia(l,cl,q,false);op(min(1,q*3),()=>bola(l[0],l[1],5,'#fff'));op(E(.5,1,q),()=>texto(n1,x,y,39,'FarolSans',cl,al,430))};
-    const m=dentro(230,124),g=dentro(352,70),v=dentro(318,146);
-    tag([m[0],m[1],m[0]+46,962,984,962],'Músculo aperta',984,946,'right',k(.8),'#ffb0a0');tag([g[0],g[1]-6,g[0]-56,962,96,962],'Mola em forma de sela',96,946,'left',k(1.5),'#ffe08a');tag([v[0],v[1],v[0]-150,v[1]+122,96,v[1]+122],'Trava',96,v[1]+106,'left',k(2.2),'#9df6ff');
+    const m=dentro(190,124),g=dentro(352,70),v=dentro(318,146);
+    tag([m[0],m[1],m[0]+46,962,984,962],'1. Músculo aperta',984,946,'right',k(.8),'#ffb0a0');tag([g[0],g[1]-6,g[0]-56,962,96,962],'2. Mola dobra',96,946,'left',k(1.5),'#ffe08a');tag([v[0],v[1],v[0]-150,v[1]+122,96,v[1]+122],'3. Trava segura',96,v[1]+106,'left',k(2.2),'#9df6ff');
     const kk=k(2.8),lx=236,ly=1452,R=104;op(kk,()=>{tracejado([cx-118,cy+18,lx+R*.75,ly-R*.72],'#ff9a7a',3,[9,9]);grupo(lx,ly,()=>{c.save();c.beginPath();c.arc(0,0,R,0,tau);c.clip();c.scale(.62,.62);c.drawImage(imagens.martelo_corte,-200,-200);c.restore();bola(0,0,R,null,'#ff9a7a',4);arco(0,0,R+13,t*.4,t*.4+1,'#ffd9b0',4)},.85+.15*kk);
-      texto('Martelo',lx+R+30,ly+44,39,'FarolSans','#ffb59a','left',300);texto('em camadas',lx+R+30,ly+86,34,'FarolLivro','#ffd9c8','left',300)});
-    acabamento(t,.7);cabeca('ANATOMIA REAL','01',L0,s,d);rodape('Arma, trava e dispara','Até 80 km/h dentro d’água',s,d,3.2,3.7,1684)
+      texto('4. Martelo bate',lx+R+30,ly+44,39,'FarolSans','#ffb59a','left',300);texto('por dentro: camadas',lx+R+30,ly+86,34,'FarolLivro','#ffd9c8','left',300)});
+    acabamento(t,.7);cabeca('ANATOMIA REAL','02',L0,s,d);rodape('Solta a trava: POW!','Até 80 km/h dentro d’água',s,d,3.2,3.7,1684)
   }
-  const CENAS={abertura,braco:braco_};
+  const CENAS={abertura,corpo,braco:braco_};
   function desenhar(info,u,j,item,plano){
     metricas={textos:[],pontos:{},transicao:false};movimento=1;brilho=j.luz??1;agitacao=1;letra='livro';cor=j.destaque||'#ffce81';
     c.save();c.scale(fator,fator);c.lineJoin='round';c.lineCap='round';const s=u*(item.total-1)/60,t=item.inicio/60+s;CENAS[item.info.tipo](s,item.seg,t,item.info.linhas);c.restore();return metricas

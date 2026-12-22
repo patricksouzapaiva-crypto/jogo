@@ -18,26 +18,25 @@
     por('mero'+(corte?'_corte':''),x,y,aM,e,longe);por('martelo',X2,Y2,aP+pi-(cos(aP)<0?-1:1)*solto,e*1.12,longe);por('propodo',X-cos(aP)*14*e,Y-sin(aP)*14*e,aP,e,longe);por('carpo',X-cos(aM)*46*e,Y-sin(aM)*46*e,aM,e*.86,longe);return [X2,Y2,X,Y]
   }
   function perna(x,y,a,b,e,longe=0){por('perna_a',x,y,a,e,longe);const X=x+cos(a)*212*e,Y=y+sin(a)*212*e;por('perna_b',X,Y,b,e,longe);return [X+cos(b)*225*e,Y+sin(b)*225*e]}
-  /* o = {P,e0,e1, t, aM,aP (braço de perto), bM,bP (braço de longe), passo, olho} */
+  /* o = {P,e0,e1, t, aM,aP (braço de perto), bM,bP (braço de longe), passo, olho}
+   * Leitura primeiro: rosto claro com dois olhos grandes, corpo verde, braço quente com luva vermelha, cauda azul. */
   function tamarutaca(o){
     const t=o.t,Q=coluna(o.P,o.e0,o.e1),cb=Q(330),cl=(x,y)=>local(cb,x-350,y-215),A=cb.a,e=cb.e;
-    // lado de longe
-    {const [x,y]=cl(118,262);por('escama',x+34*e,y-26*e,A-.34+.04*sin(t*1.7),e*.86,.40)}
-    {const [x,y]=cl(120,196);const h=A+.30+.05*sin(t*1.3);por('haste',x,y,h,e*.95,.35);por('olho',x+sin(h)*125*e,y-cos(h)*125*e,h-.45+.25*sin(t*.9+1),e*.92,.22)}
-    if(o.bM!=null){const [x,y]=cl(420,360);braco(x,y,A+o.bM,A+o.bP,e*.92,.45)}
-    for(let i=0;i<3;i++){const q=Q(735+i*74),[x,y]=local(q,6,140),g=sin(t*o.passo+i*2.1+1.5)*.22*(o.passo?1:0);perna(x,y,pi*(.70-.07*i)+q.a*.25+g,pi*(.50-.03*i)+g*.4,q.e*1.04,.48)}
-    // cauda
-    {const q=Q(1650),[x,y]=local(q,30,46),ab=o.leque??1;por('uropode',x,y-34*q.e,q.a-.34*ab,q.e*1.02,.30);por('telson',...local(q,-14,-6),q.a,q.e*1.06);por('uropode',x-8*q.e,y+18*q.e,q.a+.44*ab+.05*sin(t*1.5),q.e*1.12)}
-    for(let i=4;i>=0;i--){const q=Q(985+i*146),[x,y]=local(q,-6,128),g=.45*sin(t*3.4-i*.75);por('pleopode',x+16*q.e,y,q.a+.18+g*.8,q.e*.82,.42);por('pleopode',x-10*q.e,y,q.a+g,q.e*.92)}
+    const olho=(x,y,k,lg)=>{const [X,Y]=cl(x,y),h=.10*sin(t*1.2+x)-.04;por('haste',X,Y,h,e*.9*k,lg);por('olho',X+sin(h)*96*e*k,Y-cos(h)*96*e*k,.10*sin(t*.8+x)+(o.olho||0),e*k,lg)};
+    // lado de longe: tudo mais escuro, para não disputar com o de perto
+    if(o.bM!=null){const [x,y]=cl(400,350);braco(x,y,A+o.bM,A+o.bP,e*.88,.62)}
+    for(let i=0;i<3;i++){const q=Q(735+i*74),[x,y]=local(q,6,140),g=sin(t*o.passo+i*2.1+1.5)*.22*(o.passo?1:0);perna(x,y,pi*(.70-.07*i)+q.a*.25+g,pi*(.50-.03*i)+g*.4,q.e*1.04,.62)}
+    {const q=Q(1650),[x,y]=local(q,30,46),ab=o.leque??1;por('uropode',x,y-34*q.e,q.a-.34*ab,q.e*1.02,.35);por('telson',...local(q,-14,-6),q.a,q.e*1.06);por('uropode',x-8*q.e,y+18*q.e,q.a+.44*ab+.05*sin(t*1.5),q.e*1.12)}
+    for(let i=4;i>=0;i--){const q=Q(985+i*146),[x,y]=local(q,-6,110);por('pleopode',x-10*q.e,y,q.a+.42*sin(t*3.4-i*.75),q.e*.78,.18)}
     for(let i=4;i>=0;i--){const q=Q(985+i*146);por('abd'+i,q.x,q.y,q.a,q.e*(1-.025*i))}
     for(let i=2;i>=0;i--){const q=Q(735+i*74),[x,y]=local(q,-8,146),g=sin(t*o.passo+i*2.1)*.22*(o.passo?1:0);perna(x,y,pi*(.66-.08*i)+q.a*.25+g,pi*(.47-.03*i)+g*.4,q.e*1.12)}
     for(let i=3;i>=0;i--){const q=Q(660+i*76);por('torax'+i,q.x,q.y,q.a,q.e*1.03)}
-    // cabeça
-    for(let i=0;i<3;i++){const [x,y]=cl(66,226);fio(x,y,A+pi+.55-i*.30,(330+i*46)*e,.75-i*.25,t+i*1.7,10*e,'#ff8a4a','#ffe0b0')}
-    for(let i=0;i<3;i++){const [x,y]=cl(210+i*52,300+i*17);por('maxilipede',x,y,A+pi-.62-i*.16+.07*sin(t*2.2+i*1.9),e*(.80-i*.03),i*.10)}
-    {const [x,y]=cl(112,268);por('escama',x,y,A-.10+.05*sin(t*1.5+2),e)}
-    {const [x,y]=cl(168,176),h=A-.16+.05*sin(t*1.1+2);por('haste',x,y,h,e*1.08);o._olho=[x+sin(h)*138*e,y-cos(h)*138*e];}
-    let punho=null;const bra=()=>{const [x,y]=cl(400,372);punho=braco(x,y,A+o.aM,A+o.aP,e*1.04)};
-    if(!o.frente)bra();por('carapaca',cl(610,235)[0],cl(610,235)[1],A,e);if(o.frente)bra();
-    por('olho',...o._olho,A-.30+.22*sin(t*.8)+(o.olho||0),e*1.12);return {punho,cl,Q}
+    // rosto
+    olho(84,176,.80,.14);
+    {const [x,y]=cl(96,250);por('escama',x,y,A+.10+.05*sin(t*1.5+2),e*.62)}
+    for(let i=0;i<2;i++){const [x,y]=cl(56,222);fio(x,y,A+pi+.40-i*.42,(330+i*50)*e,.9-i*.3,t+i*1.7,13*e,'#ff9a3c','#ffd98a')}
+    let punho=null;const [bx,by]=cl(400,372);punho=braco(bx,by,A+o.aM,A+o.aP,e*1.06);
+    por('carapaca',cl(610,235)[0],cl(610,235)[1],A,e);
+    {const [x,y]=cl(74,246),[x1,y1]=cl(116,268),[x2,y2]=cl(168,254);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x1,y1,x2,y2);pintar(null,'#5a2410',8*e)} // boca
+    olho(206,118,.94,0);return {punho,cl,Q,e}
   }
