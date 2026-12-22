@@ -73,10 +73,10 @@ def apara(x, sr, lim=-45):
 
 
 def ff(x, filtro, nome):
-    sf.write(f"{B}/_{nome}_in.wav", x, SR, subtype="FLOAT")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{B}/_{nome}_in.wav", "-af", filtro, "-c:a", "pcm_f32le",
-                    f"{B}/_{nome}_out.wav"], check=True)
-    return sf.read(f"{B}/_{nome}_out.wav", dtype="float32")[0]
+    sf.write(f"/dev/shm/squirtle_{nome}_in.wav", x, SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/dev/shm/squirtle_{nome}_in.wav", "-af", filtro, "-c:a", "pcm_f32le",
+                    f"/dev/shm/squirtle_{nome}_out.wav"], check=True)
+    return sf.read(f"/dev/shm/squirtle_{nome}_out.wav", dtype="float32")[0]
 
 
 def main(video, narr, musica, saida):
@@ -124,11 +124,11 @@ def main(video, narr, musica, saida):
     fx *= 1 - 0.35 * np.clip(uniform_filter1d(masc, int(0.4 * SR)) * 1.6, 0, 1)
     fx[-f:] *= np.linspace(1, 0, f)
     mix = mus + (tv + fx)[:, None]
-    sf.write(f"{B}/mix.wav", mix, SR, subtype="FLOAT")
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{B}/mix.wav", "-af", "ebur128", "-f", "null", "-"],
+    sf.write(f"/dev/shm/squirtle_mix.wav", mix, SR, subtype="FLOAT")
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"/dev/shm/squirtle_mix.wav", "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     lufs = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", f"{B}/mix.wav", "-map", "0:v", "-map", "1:a",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", f"/dev/shm/squirtle_mix.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-af", f"highpass=f=30,volume={-14 - lufs:.2f}dB,alimiter=limit=0.80:level=false",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", saida], check=True)
     print("ok", saida, f"{dur:.1f} s, {lufs:.1f} LUFS -> -14")
