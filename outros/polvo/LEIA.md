@@ -1,6 +1,6 @@
 # Polvo: "Tem um polvo aqui. Você já achou?" (~48 s, motor Farol 0.6)
 
-Código em /tmp/claude-0/outros/motor-polvo (cena em src/desenho/60-polvo.js); cópia em previas/outros/polvo/motor_polvo.zip. Teste: Polvo_TESTE_7s.mp4 (sem som).
+Código em /tmp/claude-0/outros/motor-polvo (cena em src/desenho/60-polvo.js); cópia em previas/outros/polvo/motor_polvo.zip. Teste atual: Polvo_TESTE_v2_8s.mp4 (sem som). v2: personagem redesenhado (olhos, pele, braços, membrana, luz na silhueta, movimento).
 
 Roteiro proposto (aguarda aprovação):
 1. Tem um polvo aqui. Você já achou?
