@@ -52,7 +52,8 @@ def capa(quadro, saida, l1, l2, orn, alt, y0, ty, k, zoom=1.0, cx=W // 2):
 # posição do título por vídeo: (ty 9:16, ornamento 9:16, recorte y0 3:4, ty 3:4, ornamento 3:4)
 # + (zoom, centro x do título). Título do 9:16 sempre abaixo de y≈300: a grade do perfil corta o alto da capa do Reel.
 LAYOUT = {"farol": (330, False, 0, 330, False, 1.0, W // 2),   # o quadro já tem o ornamento do vídeo; farol inteiro
-          "falcao": (400, True, 0, 300, True, 1.12, 655)}      # falcão vai p/ a esquerda, título à direita dele
+          "falcao": (400, True, 0, 300, True, 1.12, 655),      # falcão vai p/ a esquerda, título à direita dele
+          "polvo": (430, True, 230, 215, True, 1.0, W // 2)}      # recorte 3:4 desce para mostrar os braços
 
 if __name__ == "__main__":
     q, base, l1, l2, nome = sys.argv[1:6]
