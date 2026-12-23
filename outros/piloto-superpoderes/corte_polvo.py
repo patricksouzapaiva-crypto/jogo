@@ -18,7 +18,7 @@ def planos(pal):
     pl(em,g('tq',em,fu-em+.1,0),at('pvidro',(0,2),(1.4,34)),z=(1.0,1.25),f=(.5,.52),treme=[em+.20]);ev('espreme',em+.16,0);ev('bolhas',em,-9,dur=.8)
     na=a('napier')-.12;pl(fu,cl('adv',243.6),cr(fu,CH),z=(1.02,1.30),f=(.45,.62));ev('grade',fu+.45,-3)
     # ---- Napier ----
-    aq=a('no aquario')-.10;wi=a('wink')-.10;pl(na,g('mapa2',na,aq-na+.1,0,de=[-47,-15],para=[176.4,-39.6],va=.02,vb=.95,e0=430,e1=3300,dx=-120,rota=[[-46.6,-23.5],[176.9,-39.5]],pinos=[dict(em=[176.9,-39.5],t=.95,pino=1,s='NAPIER, NOVA ZELÂNDIA',dx=-120,dy=-250,tam=72,cor=AZ)]),z=(1.,1.03),soco=False);ev('papel',na,-3);ev('pop',na+1.0,-3)
+    aq=a('no aquario')-.10;wi=a('wink')-.10;pl(na,g('mapa2',na,aq-na+.1,0,de=[-47,-15],para=[176.4,-39.6],va=.0,vb=.80,e0=430,e1=3300,dx=-120,rota=[[-46.6,-23.5],[176.9,-39.5]],pinos=[dict(em=[176.9,-39.5],t=.72,pino=1,s='NAPIER, NOVA ZELÂNDIA',dx=-120,dy=-250,tam=72,cor=AZ)]),z=(1.,1.03),soco=False);ev('papel',na,-3);ev('pop',na+.78,-3)
     pl(aq,g('predio',aq,wi-aq+.1,0),z=(1.0,1.16),f=(.5,.50));ev('agua',aq,-14,dur=1.2)
     um=a('um povo');re_=a('resgatado')-.10
     pl(wi,g('tq',wi,re_-wi+.1,0),at('ptanque',(0,30),(re_-wi,30+24*(re_-wi))),pop(wi+.05,'INKY',1.4,tam=250,y=920,cor=OURO),z=(1.10,1.22),f=(.48,.45));ev('pop',wi+.07,-1);ev('bolhas',wi,-8,dur=1.)
@@ -89,6 +89,6 @@ def planos(pal):
     pl(al,g('cartaz',al,vc-al+.1,0,x=np_-al+.35),at('ptanque',(0,90),(9,90),mov=[(0,262,-800,.40),(.05,262,-640,.40),(.22,262,-64,.40),(9,262,-64,.40)]),g('cola',al,vc-al+.1,x=np_-al+.35),pop(fg,'FORAGIDO',1.6,placa=VER,tam=120,x=1230,y=690,r=-.14),z=(1.,1.08),f=(.55,.5));ev('papel',al,0);ev('carimbo',al+.22,-2);ev('rasgo',np_+.35,-6);ev('carimbo',fg+.04,1)
     ap=a('aproveita')-.10;pl(vc,g('fundo_sol',vc,ap-vc+.1,0,cor='#d9483a',cor2='rgba(255,220,180,.22)',cx=620,cy=560),g('voce',vc,ap-vc+.1,b=.18),z=(1.,1.06));ev('boing',vc+.20,-9);ev('clique',vc+.70,2);ev('pop',vc+.75,-3)
     pe=a('perigoso')-.12;FIM=round(pal[-1][2]+1.7,2)
-    pl(ap,cl('eel',58.6),z=(1.15,1.02),f=(.5,.5));ev('grave',ap,-2);ev('fundo',ap,-4,dur=pe-ap)
-    pl(pe,cl('eel',32.7),pop(pe,'PERIGOSO',1.9,tam=230,y=880,cor=VER),z=(1.05,1.30),f=(.5,.45),treme=[pe+.05]);ev('trovao',pe,-3);ev('timpano',pe+.03,0)
+    pl(ap,cl('eel',58.6),z=(1.15,1.02),f=(.5,.5));ev('grave',ap,-2);ev('bolhas',ap,-6,dur=pe-ap)
+    pl(pe,cl('eel',32.7),pop(pe,'PERIGOSO',1.9,tam=230,y=880,cor=VER),z=(1.05,1.30),f=(.5,.45),treme=[pe+.05]);ev('timpano',pe+.03,-1)
     return P,G,S,FIM
