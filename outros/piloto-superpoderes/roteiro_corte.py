@@ -79,8 +79,8 @@ def planos(pal):
     ov=a('860') if any(q[0]=='860' for q in a.p[a.i:a.i+8]) else a('oitocentos');ov-=.10;pl(ov,cl('eel',60.2),g('pop',ov+.05,2.4,s='860 VOLTS',placa=VER,tam=110,y=880),z=(1.05,1.2));ev('trovao',ov,-3)
     eq=a('e quem fica')-.05;pl(eq,cl('champion',1825.6),z=(1.1,1.2),f=(.5,.4));ev('plateia',eq,-6,dur=2.2)
     ct=a('cinturao')-.10;cb=a('cabe na sua')-.60;pl(ct,g('fundo_sol',ct,3.,0,cor='#1d6f7d',cor2='rgba(255,220,120,.30)',cx=880,cy=560),('ator','campeao',[(0,6),(3,78)]),g('cinturao',ct,3.),z=(1.0,1.06));ev('gongo',ct+.1,-3)
-    sn=a('so nao coloca')-.10;fm=a('mao',True);fg=max(sn+.9,fm-.10);pl(cb,g('fundo_sol',cb,8.,0,cor='#f7b84b',cx=700,cy=560),g('mao',cb,8.,fuga=fg-cb),('mini','campeao',[(0,8),(2.,56),(2.1,30),(9.,96)],620,770,.42,fg),z=(1.0,1.06),treme=[fg]);ev('soco',fg-.03,2)
-    ff=fg+.75;pl(ff,g('fundo_sol',ff,3.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=640),('traca','fuga',(0,48),900,600,1.),z=(1.,1.04));ev('asas',ff+.35,-4,dur=1.2)
+    sn=a('so nao coloca')-.10;fm=a('mao',True);fg=max(sn+.9,fm-.10);pl(cb,g('fundo_sol',cb,8.,0,cor='#f7b84b',cx=700,cy=560),g('mao',cb,8.,fuga=fg-cb),('mini','campeao',[(0,8),(2.,56),(2.1,30),(9.,96)],620,770,.42,fg),g('pop',fg,1.5,s='AI!',tam=330,x=1290,y=430,cor=VER,cor2=CR,r=.12),z=(1.0,1.06),treme=[fg]);ev('soco',fg-.03,2)
+    ff=fg+.85;pl(ff,g('fundo_sol',ff,3.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=640),('traca','fuga',(0,48),900,600,1.),z=(1.,1.04));ev('asas',ff+.35,-4,dur=1.2)
     return P,G,S,ff+1.75
 def a_mola(pal,de):
     for w,x,y in pal:

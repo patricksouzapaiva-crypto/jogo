@@ -64,7 +64,7 @@ def quadro(i):
             q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));q=q if c[1]=='vidro' else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1)
             if c[0]=='mini':
                 e=c[5];y=c[4]+700*(1-min(1,u/.35))**3+8*math.sin(u*2.6);dt=t-c[6]
-                if dt>0:continue
+                if dt>0:y+=-60*math.sin(min(1,dt/.22)*math.pi)+2600*max(0,dt-.2)**2 # fica no ar um instante e cai
                 im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);sobre(b,im,int(c[3]-im.shape[1]*.5),int(y-im.shape[0]*.93));continue
             sobre(b,im)
         elif c[0]=='traca':
@@ -105,7 +105,7 @@ if __name__=='__main__':
             for j,f in enumerate(F[k:k+50]):y,x=j//5*216,j%5*384;o[y:y+216,x:x+384]=f;cv2.putText(o,f'{Q[k+j]:.1f}',(x+6,y+22),0,.6,(0,255,255),2)
             cv2.imwrite(f'{D}folha{k//50}.jpg',o)
         print(len(P),'planos, fim',round(FIM,1),round(time.time()-t));sys.exit()
-    L=(960,540) if RASC else (W,H);e=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{L[0]}x{L[1]}','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','23' if RASC else '17','-preset','veryfast' if RASC else 'medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[2]],stdin=sp.PIPE)
+    DE=int(sys.argv[sys.argv.index('--de')+1]) if '--de' in sys.argv else 0;L=(960,540) if RASC else (W,H);e=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{L[0]}x{L[1]}','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','23' if RASC else '17','-preset','veryfast' if RASC else 'medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[2]],stdin=sp.PIPE)
     with Pool(4) as pool:
-        for b in pool.imap(um,range(NQ),12):e.stdin.write(b)
+        for b in pool.imap(um,range(DE,NQ),12):e.stdin.write(b)
     e.stdin.close();print(NQ,'quadros',e.wait(),round(time.time()-t))
