@@ -80,7 +80,7 @@ Piloto horizontal (16:9). Cinco casos reais, do mais discreto ao mais absurdo.
 >
 > Ninguém viu a fuga. Mas o Inky deixou uma pista: um rastro molhado. Ele saía do tanque, cruzava o chão e terminava num ralo. O cano tinha quinze centímetros de largura e cinquenta metros de comprimento. E dava direto no mar.
 >
-> Como ele coube ali? O corpo do polvo é praticamente só músculo. A única parte dura é o bico. E ele tem uns quinhentos milhões de neurônios, mais ou menos como um cachorro. Só que a maior parte fica nos braços. Cada braço explora, sente e decide um pouco por conta própria. É como fugir da prisão com oito cúmplices.
+> Como ele coube ali? O corpo do polvo é praticamente só músculo. A única parte dura é o bico. E ele tem uns quinhentos milhões de neurônios, mais ou menos como um coelho. Só que a maior parte fica nos braços. Cada braço explora, sente e decide um pouco por conta própria. É como fugir da prisão com oito cúmplices.
 >
 > Os funcionários procuraram nos canos. Nada. O gerente disse que ele nem deixou uma mensagem. E o Blotchy? Ficou. Viu tudo... e não contou para ninguém.
 >
@@ -174,8 +174,8 @@ Piloto horizontal (16:9). Cinco casos reais, do mais discreto ao mais absurdo.
 
 - **Coruja:** lenda e nome (portalamazonia.com/meio-ambiente/coruja-rasga-mortalha-canto) · voo e teste da BBC (audubon.org/news/how-do-owls-fly-so-silently) · papel na sala escura (Payne e Drury, 1958) · trem-bala, entrevista com Nakatsu (japanfs.org/en/news/archives/news_id027795.html) · 300 km/h em março de 1997 (en.wikipedia.org/wiki/500_Series_Shinkansen)
 - **Falcão:** guinnessworldrecords.com/world-records/70929-fastest-bird-diving · freezer e iscas (spectrum.ieee.org/fastest-natural-flier-peregrine-falcon). Algumas fontes dizem 2005; ficamos com 1999, do Guinness.
-- **Polvo:** cbc.ca/news/trending/finding-inky-1.3534784 · neurônios (pbs.org/wnet/nature/group/octopus)
+- **Polvo:** cbc.ca/news/trending/finding-inky-1.3534784 · neurônios (nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html) · coelho (en.wikipedia.org/wiki/List_of_animals_by_number_of_neurons)
 - **Poraquê:** news.vanderbilt.edu/2016/06/electric-eels-make-leaping-attacks · doi.org/10.1073/pnas.1604009113 · recorde no Tapajós (guinnessworldrecords.com/world-records/70715-most-electric-fish)
-- **Tamarutaca:** Daily Mirror, 10/04/1998, reproduzido em keyapa.com/mantis/sighting/report1.htm · nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch · força e mola (pateklab.biology.duke.edu) · martelo (nature.com/articles/s41563-020-0768-7)
+- **Tamarutaca:** Daily Mirror, 10/04/1998, reproduzido em keyapa.com/mantis/sighting/report1.htm · nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch · força e mola (pateklab.biology.duke.edu) · martelo em camadas (doi.org/10.1126/science.1218764)
 
 **Licença poética, só para dar graça:** o que o camundongo, o Blotchy e os tubarões "pensaram", os funcionários contando os polvos e o Tyson encarando o vidro. Ninguém filmou essas cenas; por isso elas são animadas.
