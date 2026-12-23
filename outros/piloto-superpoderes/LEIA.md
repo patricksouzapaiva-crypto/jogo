@@ -1,0 +1,14 @@
+# Piloto "Animais Com Superpoderes Que Parecem Mentira" — abertura + tamarutaca
+
+Ordem para refazer (tudo sai em `/dev/shm/pil/`, nada de mídia no git):
+
+1. `gerar_narracao.py voz.wav` (Sadaltager, uma chamada) → `tempos.py` gera `voz.json` com o tempo de cada palavra.
+2. Animação: `recife169.py placas`, `ator.py CENA`, `recife169.py soco 105 199 1`, `traca.py CENA`.
+3. `sons_piloto.py` (gravações Sonniss) e música local ACE-Step (`capMusica.txt`, `letraMusica.txt`).
+4. `montar_video.py voz.json video.mp4` — a decupagem está em `roteiro_corte.py`: cada plano começa numa **palavra** da narração, então trocar a voz reposiciona tudo. `--planos` gera folhas de conferência.
+5. `mixar.py voz.wav musica.wav trilha.wav`.
+
+## Créditos
+- Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho).
+- Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950).
+- Mapa: Natural Earth (domínio público). Fontes OFL: Erica One, Bricolage Grotesque, Big Shoulders. Sons: Sonniss GDC.

@@ -1,0 +1,107 @@
+"""montar_video.py palavras.json saida.mp4 [--rasc]  — recorta os clipes, desenha os gráficos e junta tudo a 24 quadros."""
+import sys,os,json,subprocess as sp,hashlib,glob,math,time,numpy as np;from PIL import Image;from multiprocessing import Pool;import cv2
+AQ=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,AQ);import roteiro_corte as RC
+D='/dev/shm/pil/';FPS=24;W,H=1920,1080;pal=json.load(open(sys.argv[1]));OFF=pal[0][1] if '--guia' not in sys.argv else 50.8;pal=[(w,a-OFF,b-OFF) for w,a,b in pal if a>=OFF-.02]
+P,G,S,FIM=RC.planos(pal);P.sort(key=lambda p:p['t']);P[0]['t']=0.
+for i,p in enumerate(P):p['fim']=P[i+1]['t'] if i+1<len(P) else FIM
+for i,p in enumerate(P):
+    if p['fim']-p['t']<.2:print('plano curto',i,p['t'],p['fim'],[c[:2] for c in p['cam']])
+json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
+FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.12:contrast=1.06','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
+EXT={'champion':'cin/champion.mp4','nosferatu':'cin/nosferatu.mp4','steamboat':'cin/steamboat.mp4','safety':'cin/safety.mp4','eel':'cin/eel.mp4','lua':'cin/lua.mp4'}
+def clipe(a):
+    n,t0,v,dur=a;i=hashlib.md5(f'{n}{t0:.3f}{v}{dur:.2f}{FILME.get(n)}'.encode()).hexdigest()[:10];d=f'{D}c/{n}_{i}/'
+    if not os.path.exists(d+'ok'):
+        os.makedirs(d,exist_ok=True);src='/dev/shm/'+EXT.get(n,f'real/{n}.mp4');vf=f"setpts=PTS/{v},fps=24,{FILME.get(n,'null')},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+        r=sp.run(['ffmpeg','-v','error','-y','-ss',f'{max(0,t0):.3f}','-i',src,'-t',f'{dur+.2:.2f}','-an','-vf',vf,'-q:v','2',d+'%04d.jpg'],capture_output=True,text=True);assert glob.glob(d+'*.jpg'),(a,r.stderr[-300:]);open(d+'ok','w')
+    return d
+def prep():
+    f=[]
+    for p in P:
+        for c in p['cam']:
+            if c[0]=='clip' and c[1]!='soco':f.append((c[1],c[2],c[3],p['fim']-p['t']+.1))
+    with Pool(4) as pool:r=pool.map(clipe,f,1)
+    return dict(zip([(a[0],a[1]) for a in f],r))
+def graf():
+    H_=hashlib.md5(open(AQ+'/graficos/cenas.js','rb').read()).hexdigest();ped=[]
+    for g in G:
+        h=hashlib.md5((json.dumps(g,sort_keys=True)+H_).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
+        if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
+    if ped:
+        json.dump([q for q,_ in ped],open(D+'ped.json','w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+'ped.json',D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
+        for q in ps:
+            o,_=q.communicate();assert q.returncode==0 and 'ERRO' not in o,o[:400]
+        for _,a in ped:open(a,'w')
+CA={}
+def ler(a,alfa=False,cache=6):
+    if a in CA:return CA[a]
+    im=cv2.imread(a,cv2.IMREAD_UNCHANGED if alfa else cv2.IMREAD_COLOR);assert im is not None,a
+    if len(CA)>cache:CA.pop(next(iter(CA)))
+    CA[a]=im;return im
+def sobre(b,im,x=0,y=0):
+    h,w=im.shape[:2];x0,y0,x1,y1=max(0,x),max(0,y),min(W,x+w),min(H,y+h)
+    if x1<=x0 or y1<=y0:return
+    q=im[y0-y:y1-y,x0-x:x1-x];al=q[...,3];l=np.where(al.any(1))[0]
+    if not len(l):return
+    a,c=l[0],l[-1]+1;q=q[a:c];r=b[y0+a:y0+c,x0:x1];k=q[...,3:4].astype(np.float32)/255;r[:]=(r*(1-k)+q[...,:3]*k+.5).astype(np.uint8)
+def perto(d,q,passo=1):
+    while q>0 and not os.path.exists(f'{d}{q:05d}.png'):q-=1
+    if q<1:q=1
+    return f'{d}{q:05d}.png'
+def quadro(i):
+    t=i/FPS;p=next(p for p in reversed(P) if p['t']<=t+1e-6);u=t-p['t'];dur=p['fim']-p['t'];b=None
+    for c in p['cam']:
+        if c[0]=='clip' and c[1]=='soco':b=ler(perto(D+'r/soco/',int(min(231,c[2]+u*24*c[3])))).copy()
+        elif c[0]=='clip':
+            d=CLI[(c[1],c[2])];k=int(u*FPS)+1
+            while k>1 and not os.path.exists(f'{d}{k:04d}.jpg'):k-=1
+            b=ler(f'{d}{k:04d}.jpg').copy()
+        elif c[0]=='placa':b=ler(f'{D}r/placa_{c[1]}.png').copy()
+        elif c[0] in('ator','mini'):
+            q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));q=q if c[1]=='vidro' else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1)
+            if c[0]=='mini':
+                e=c[5];y=c[4]+700*(1-min(1,u/.35))**3+8*math.sin(u*2.6);dt=t-c[6]
+                if dt>0:continue
+                im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);sobre(b,im,int(c[3]-im.shape[1]*.5),int(y-im.shape[0]*.93));continue
+            sobre(b,im)
+        elif c[0]=='traca':
+            q=int(c[2][0]*2+1+u*FPS);q=min(q,{'susto':65,'lupa':71,'fuga':47,'espia':71}[c[1]]);q=(q-1)//2*2+1;im=ler(perto(f'{D}t/{c[1]}/',q),1);e=c[5];im=im if e==1 else cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_LINEAR);sobre(b,im,int(c[3]-im.shape[1]/2),int(c[4]-im.shape[0]/2))
+        elif c[0]=='g':
+            k=int((t-c[2])*FPS+1e-4);g=GG[c[1]]
+            if k<0:continue
+            k=min(k,math.ceil(g['dur']*24)-1);im=ler(f"{D}g/{c[1]}/{k:04d}.{'webp' if g['alfa'] else 'jpg'}",g['alfa'])
+            if not g['alfa']:b=im.copy()
+            else:FRENTE.append(im) if g['cena'] in('pop','credito','km','proibido','shh') else sobre(b,im)
+    # câmera: aproximação lenta, empurrãozinho no corte e tremor no impacto
+    v=min(1,u/max(dur,.01));z=p['z'][0]+(p['z'][1]-p['z'][0])*v;z*=1+(.045*math.exp(-u*14) if p['soco'] else 0);sx=sy=0.
+    for h in p['treme']:
+        d=t-h
+        if 0<=d<.6:k=math.exp(-d*8)*26;sx+=k*math.sin(d*92+1);sy+=k*math.cos(d*77);z*=1+.05*math.exp(-d*7)
+    mx=30/W if sx or sy else 0;z=max(z,1+2*mx*abs(1 if mx else 0)*.6);fx,fy=p['f'];w,h_=W/z,H/z;x0=min(max(fx*W-w*fx+sx,0),W-w);y0=min(max(fy*H-h_*fy+sy,0),H-h_)
+    if abs(z-1)>1e-3 or sx or sy:b=cv2.warpAffine(b,np.array([[z,0,-x0*z],[0,z,-y0*z]],np.float32),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    for im in FRENTE:sobre(b,im)
+    FRENTE.clear();return b
+FRENTE=[];GG={g['id']:g for g in G}
+def um(i):
+    b=quadro(i)
+    if RASC:b=cv2.resize(b,(960,540),interpolation=cv2.INTER_AREA)
+    return b.tobytes()
+if __name__=='__main__':
+    RASC='--rasc' in sys.argv;t=time.time();CLI=prep();print('clipes',round(time.time()-t),flush=True);graf();print('gráficos',round(time.time()-t),flush=True)
+    if '--so' in sys.argv:
+        os.makedirs(D+'qs',exist_ok=True)
+        for s in sys.argv[sys.argv.index('--so')+1].split(','):cv2.imwrite(f'{D}qs/{float(s):07.2f}.jpg',cv2.resize(quadro(int(float(s)*24)),(960,540),interpolation=cv2.INTER_AREA))
+        sys.exit()
+    if '--planos' in sys.argv: # uma folha com dois instantes de cada plano
+        Q=[(p['t']+(p['fim']-p['t'])*k) for p in P for k in(.3,.85)]
+        def mini(t):return cv2.resize(quadro(int(t*24)),(384,216),interpolation=cv2.INTER_AREA)
+        with Pool(4) as pool:F=pool.map(mini,Q,4)
+        for k in range(0,len(F),50):
+            o=np.zeros((216*10,384*5,3),np.uint8)
+            for j,f in enumerate(F[k:k+50]):y,x=j//5*216,j%5*384;o[y:y+216,x:x+384]=f;cv2.putText(o,f'{Q[k+j]:.1f}',(x+6,y+22),0,.6,(0,255,255),2)
+            cv2.imwrite(f'{D}folha{k//50}.jpg',o)
+        print(len(P),'planos, fim',round(FIM,1),round(time.time()-t));sys.exit()
+    L=(960,540) if RASC else (W,H);e=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{L[0]}x{L[1]}','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','23' if RASC else '17','-preset','veryfast' if RASC else 'medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[2]],stdin=sp.PIPE)
+    with Pool(4) as pool:
+        for b in pool.imap(um,range(NQ),12):e.stdin.write(b)
+    e.stdin.close();print(NQ,'quadros',e.wait(),round(time.time()-t))

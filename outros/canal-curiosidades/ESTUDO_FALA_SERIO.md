@@ -98,3 +98,20 @@ e isso vale mesmo com autorização do dono.
 Roteiro completo em `roteiros/piloto_superpoderes.md`.
 
 **Falta conferir:** vídeo real livre de cada animal (só o falcão está confirmado, no Wikimedia Commons).
+
+## Os "memes" do Fala Sério: o que são e o que podemos usar
+
+Vistos quadro a quadro: *Homem-Aranha: Longe de Casa*, Willem Dafoe olhando para cima, *Sex Education*, hipopótamo de *Jumanji*, *Tubarão* (1975), *Frankenstein* (1931), lobisomem de *Harry Potter*, urso de *O Regresso*, Salsicha (*Scooby-Doo*). Duram 1 a 2 s (4 s no máximo), cerca de 2,5 por minuto.
+
+**Quase todos têm dono** (estúdios). Usá-los pode render reivindicação de receita, bloqueio ou aviso no canal. O que copiamos é a **função** de cada corte:
+
+| Função | Ele usa | Nós usamos (livre) |
+|---|---|---|
+| exagero do golpe | cena de herói | Chaplin, *The Champion* (1915) |
+| "que perigo!" | Tubarão, Frankenstein | *Nosferatu* (1922) |
+| "não acredito" | reação famosa | casal olhando para cima, *Safety Last!* (1923) |
+| desastre | filme de ação | casa caindo, *Steamboat Bill, Jr.* (1928) |
+| choque | montagem | foguete no olho, *Viagem à Lua* (1902) |
+| quebrar a tensão | olhos de desenho no bicho | orelhas e bigode de gato no tubarão real |
+
+Regra: filme publicado antes de 1931 está em domínio público nos EUA; no Brasil, obra audiovisual conta 70 anos da publicação. Usar só a imagem, nunca a trilha (restauros têm música nova com dono). Etiqueta pequena no canto com nome e ano.
