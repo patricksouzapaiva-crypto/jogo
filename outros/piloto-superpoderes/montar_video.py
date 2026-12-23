@@ -6,12 +6,14 @@ P,G,S,FIM=RC.planos(pal);P.sort(key=lambda p:p['t']);P[0]['t']=0.
 for i,p in enumerate(P):p['fim']=P[i+1]['t'] if i+1<len(P) else FIM
 for i,p in enumerate(P):
     if p['fim']-p['t']<.2:print('plano curto',i,p['t'],p['fim'],[c[:2] for c in p['cam']])
-json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
+json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+f"eventos{os.environ.get('CORTE','')}.json",'w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
 FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.15:contrast=1.12:saturation=1.1','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
 FILME.update({'exc':'yadif=deint=all,crop=iw*.95:ih*.80:iw*.025:ih*.08,eq=contrast=1.12:gamma=1.22:saturation=1.15','gen':'crop=iw*.985:ih*.70:iw*.01:ih*.14,eq=contrast=1.06','7018':'eq=gamma=1.2:contrast=1.1:saturation=1.15','39988':'eq=saturation=1.1','146879':'eq=saturation=1.05','134791':'eq=contrast=1.05'})
 FILME.update({'adv':'crop=iw*.97:ih*.80:iw*.015:ih*.12,eq=contrast=1.08','8662':'eq=gamma=1.15:contrast=1.08','152482':'crop=iw*.552:ih*.552:iw*.224:ih*.19','142888':'crop=iw:ih*.94','283395':'eq=contrast=1.1:saturation=1.1'})
 FILME.update({'hh':'crop=iw*.96:ih*.94,eq=contrast=1.12:gamma=1.35','134476':'eq=gamma=1.7:contrast=1.08:saturation=1.1','66410':'eq=contrast=1.08:saturation=1.15','4431':'eq=contrast=1.06:saturation=1.15','144680':'eq=saturation=1.1','65809':'eq=gamma=1.1','223666':'crop=iw*.86:ih*.86,eq=contrast=1.06:saturation=1.12','223667':'eq=contrast=1.05:saturation=1.1','83830':'crop=iw*.8:ih*.8:iw*.1:ih*.16,eq=contrast=1.08:saturation=1.15','28067':'eq=contrast=1.1:brightness=.02','215919':'eq=saturation=.72:contrast=.92:gamma=1.04','386858':'eq=contrast=1.05:saturation=1.1'})
-EXT={'safety':'cin/safety.mp4','hh':'cin/hh/hh.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
+for _n,_s,_f in[('jatoA','900','crop=iw*.80:ih*.80:iw*.12:ih*.14,eq=gamma=1.35:contrast=1.08:saturation=1.2'),('jatoB','900','crop=iw*.52:ih*.52:iw*.32:ih*.22,eq=gamma=1.4:contrast=1.08:saturation=1.2'),('jatoC','900','crop=iw*.66:ih*.66:iw*.30:ih*.24,eq=gamma=1.4:contrast=1.08:saturation=1.2'),('sapoA','915','eq=contrast=1.08:saturation=1.2'),('sapoB','915','crop=iw*.60:ih*.60:iw*.40:ih*.22,eq=contrast=1.1:saturation=1.2'),('vomA','915','crop=iw*.80:ih*.80:iw*.12:ih*.20,eq=contrast=1.15:saturation=1.3:gamma=.92'),('vomB','915','crop=iw*.34:ih*.34:iw*.52:ih*.655,eq=contrast=1.15:saturation=1.3:gamma=.92')]: # vídeo real de Sugiura e Sato, 2018 (CC BY 4.0)
+    FILME[_n]='scale=873:486:flags=lanczos,'+_f+',unsharp=5:5:.7'
+EXT={**{n:'bes/s2.mov' for n in('jatoA','jatoB','jatoC')},**{n:'bes/s3.mov' for n in('sapoA','sapoB','vomA','vomB')},'safety':'cin/safety.mp4','hh':'cin/hh/hh.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
 def clipe(a):
     n,t0,v,dur=a;i=hashlib.md5(f'{n}{t0:.3f}{v}{dur:.2f}{FILME.get(n)}'.encode()).hexdigest()[:10];d=f'{D}c/{n}_{i}/'
     if not os.path.exists(d+'ok'):
@@ -31,16 +33,16 @@ def graf():
     import re;src='\n'.join(open(f).read() for f in sorted(glob.glob(AQ+'/graficos/cenas*.js'),key=len));ped=[]
     FALC=open(AQ+'/graficos/cenas_falcao.js').read()
     def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);c=src[i:j if j>0 else None];return c+(src[src.index('// ---------- mascote'):src.index('CENAS.ideia=')] if 'boneco(' in c else '')
-    FE=re.split(r'\n(?=\S)',open(AQ+'/graficos/cenas_falcao.js').read());nb=lambda T:{(re.match(r'(?:const|let|function)\s+(\w+)',b) or [0,''])[1]:b for b in T if not b.startswith('CENAS.')};FE=nb(FE);POL=open(AQ+'/graficos/cenas_polvo.js').read();FP={**FE,**nb(re.split(r'\n(?=\S)',POL))};POR=open(AQ+'/graficos/cenas_poraque.js').read();FR={**FP,**nb(re.split(r'\n(?=\S)',POR))};ENC=open(AQ+'/graficos/cenas_encerramento.js').read();FN={**FR,**nb(re.split(r'\n(?=\S)',ENC))}
+    FE=re.split(r'\n(?=\S)',open(AQ+'/graficos/cenas_falcao.js').read());nb=lambda T:{(re.match(r'(?:const|let|function)\s+(\w+)',b) or [0,''])[1]:b for b in T if not b.startswith('CENAS.')};FE=nb(FE);POL=open(AQ+'/graficos/cenas_polvo.js').read();FP={**FE,**nb(re.split(r'\n(?=\S)',POL))};POR=open(AQ+'/graficos/cenas_poraque.js').read();FR={**FP,**nb(re.split(r'\n(?=\S)',POR))};ENC=open(AQ+'/graficos/cenas_encerramento.js').read();FN={**FR,**nb(re.split(r'\n(?=\S)',ENC))};BES=open(AQ+'/graficos/cenas_besouro.js').read();FB={**FN,**nb(re.split(r'\n(?=\S)',BES))}
     def dep(c,v,FE=FE): # blocos de ferramentas citados, um puxa o outro
         for n,b in FE.items():
             if n and n not in v and re.search(r'\b'+re.escape(n)+r'\(',c):v.add(n);c+=dep(b,v,FE)
         return c
     for g in {q['id']:q for q in G}.values():
-        h=hashlib.md5((json.dumps(g,sort_keys=True)+(dep(cod(g['cena']),set()) if 'CENAS.'+g['cena']+'=' in FALC else dep(cod(g['cena']),set(),FP) if 'CENAS.'+g['cena']+'=' in POL else dep(cod(g['cena']),set(),FR) if 'CENAS.'+g['cena']+'=' in POR else dep(cod(g['cena']),set(),FN) if 'CENAS.'+g['cena']+'=' in ENC else cod(g['cena']))).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
+        h=hashlib.md5((json.dumps(g,sort_keys=True)+(dep(cod(g['cena']),set()) if 'CENAS.'+g['cena']+'=' in FALC else dep(cod(g['cena']),set(),FP) if 'CENAS.'+g['cena']+'=' in POL else dep(cod(g['cena']),set(),FR) if 'CENAS.'+g['cena']+'=' in POR else dep(cod(g['cena']),set(),FN) if 'CENAS.'+g['cena']+'=' in ENC else dep(cod(g['cena']),set(),FB) if 'CENAS.'+g['cena']+'=' in BES else cod(g['cena']))).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
         if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
     if ped:
-        json.dump([q for q,_ in ped],open(D+'ped.json','w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+'ped.json',D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
+        json.dump([q for q,_ in ped],open(D+f"ped{os.environ.get('CORTE','')}.json",'w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+f"ped{os.environ.get('CORTE','')}.json",D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
         for q in ps:
             o,_=q.communicate();assert q.returncode==0 and 'ERRO' not in o,o[:400]
         for _,a in ped:open(a,'w')

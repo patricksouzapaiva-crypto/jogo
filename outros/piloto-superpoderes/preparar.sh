@@ -7,4 +7,5 @@ mkdir -p /dev/shm/{pil/{geo,s,vz,sfx,a,r,c,g,qs},cin,real,bl/pint}
 (python3 $P/sons_piloto.py >/dev/null;python3 $P/sons_poraque.py;echo sons ok) &
 (cd /dev/shm/real;printf '%s\n' 216290 334008 93235 146879 165947 1198 205346 386858 30968 151031 6681 278893 91698 3127 169027 144680 134476 139660 65809 4431 66410 80290 138891 126669 7018 39988 134791 113228 429 148288 142647 283395 310715 152482 142888 29983 271 8662 200439 223666 223667 83830 28067 215919 | xargs -P5 -I{} curl -sS --fail --retry 3 -m 200 -o {}.mp4 https://storage.orshot.com/stock/pixabay/video/{}.mp4;echo videos ok) &
 if [ -f $G/guardado.ok ];then cp $G/cin/*.mp4 /dev/shm/cin/;python3 $P/guardar.py restaurar;bash $P/filmes.sh;else bash $P/filmes.sh;fi &
-wait;[ -f $G/voz.json ] && cp $G/voz.json /dev/shm/pil/;cp $G/v[2345F].json $G/voz-c*.wav /dev/shm/pil/vz/;echo "pronto (se faltar animação: refazer.sh)"
+bash $P/baixar_besouro.sh &
+wait;[ -f $G/voz.json ] && cp $G/voz.json /dev/shm/pil/;cp $G/v[2345BF].json $G/voz-c*.wav /dev/shm/pil/vz/;echo "pronto (se faltar animação: refazer.sh)"

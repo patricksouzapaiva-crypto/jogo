@@ -31,3 +31,9 @@ Montar: `CORTE=corte_falcao python3 montar_video.py v4.json saida.mp4`; som: `tr
 - Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950), *A General* (1926), *High Altitude Balloon / Projeto Excelsior* (Força Aérea dos EUA, 1960).
 - Caso do poraquê (Pixabay): vídeos 386858, 83830, 223666, 223667 (cavalos), 28067 (raios), 215919 (rio no Amapá). Gravura de 1843: *The Naturalist's Library*, vol. XL, R. H. Schomburgk (domínio público, archive.org `fishesofbritishg02scho`).
 - Mapa: Natural Earth (domínio público). Fontes OFL: Erica One, Bricolage Grotesque, Big Shoulders. Sons: Sonniss GDC.
+
+## Bônus: besouro-bombardeiro (para passar de 10 minutos) e capa nova
+`corte_besouro.py` + `graficos/cenas_besouro.js` (besouro por dentro, Darwin, sapo, relógio de 88 min, dez sapos) + `trilha/besouro.json`, voz `voz-cB.wav`. Entra entre o poraquê (nº 2) e a tamarutaca (nº 1). Material real: `baixar_besouro.sh`.
+- Vídeo real do sapo e do jato: Sugiura e Sato, 2018, Biology Letters (CC BY 4.0), figshare 5844900 e 5844915.
+- Fotos iNaturalist: 346377772 e 346377773 (CC0); 73267799, Robert Taylor (CC BY); 293180200, Justin Williams (CC BY).
+- Capa: `capa_foto.py a saida.png`: rã de Jack Hamilton (Unsplash) com a boca aberta por deformação da foto + besouro de Justin Williams.

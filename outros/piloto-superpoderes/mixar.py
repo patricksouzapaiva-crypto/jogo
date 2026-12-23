@@ -1,7 +1,7 @@
 """mixar.py voz.wav musica.wav saida.wav [--guia]  — voz na frente, música em nível constante, sons gravados nos eventos."""
 import sys,json,subprocess as sp,numpy as np,os
 from scipy.signal import butter,sosfilt
-SR=48000;D='/dev/shm/pil/';E=json.load(open(D+'eventos.json'));FIM=E['fim'];N=int(FIM*SR);G='--guia' in sys.argv
+SR=48000;D='/dev/shm/pil/';E=json.load(open(D+f"eventos{os.environ.get('CORTE','')}.json"));FIM=E['fim'];N=int(FIM*SR);G='--guia' in sys.argv
 def le(a,ch=2,ss=0):
     r=sp.run(['ffmpeg','-v','error','-ss',str(ss),'-i',a,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,ch).astype(np.float64)
 db=lambda x:10**(x/20)

@@ -116,6 +116,32 @@ Piloto horizontal (16:9). Cinco casos reais, do mais discreto ao mais absurdo.
 
 ---
 
+## B. Bônus (entra entre o poraquê e a tamarutaca): o besouro-bombardeiro
+
+> Calma. Antes do número um, tem um caso bônus. Um bicho que foi engolido vivo... e saiu por onde entrou.
+>
+> Este é o besouro-bombardeiro. Dois centímetros de comprimento e um péssimo temperamento. Quando alguém incomoda, ele aponta o traseiro... e dispara. Um jato químico a cem graus. Quente como água fervendo. Saindo de um besouro.
+>
+> E como é que ele não se cozinha? Lá dentro, os ingredientes ficam em bolsas separadas. Na hora do aperto, eles se misturam numa câmara reforçada e explodem. Em alguns desses besouros, são até quinhentas explosões por segundo. Isso não é um inseto. É uma metralhadora com patas.
+>
+> O jovem Charles Darwin aprendeu do jeito difícil. Ele achou dois besouros raros e pegou um em cada mão. Aí apareceu o terceiro. Sem mão livre, o futuro pai da teoria da evolução... colocou um besouro na boca. Levou um jato ardido na língua e cuspiu na hora. A espécie, ninguém sabe. A lição, todo mundo aprendeu.
+>
+> Menos os sapos. No Japão, dois cientistas de Kobe ofereceram besouros-bombardeiros para eles. Esta filmagem é real. O sapo olha... e engole. Fim da história?
+>
+> Logo depois, deu para ouvir a explosão. Dentro do sapo.
+>
+> E ele lá, com cara de quem não comeu nada. Até que, oitenta e oito minutos depois...
+>
+> Olha quem voltou. Vivo. Inteiro. E andando.
+>
+> De cada dez sapos, uns quatro devolveram o jantar. E todos os besouros devolvidos saíram vivos. Um deles ainda viveu mais de um ano.
+>
+> Agora, sim. Ele. O número um.
+
+**Tela:** [REAL] besouro disparando em câmera lenta (Sugiura e Sato, 2018, CC BY 4.0) · [ANIM] por dentro do besouro: duas bolsas, válvula, câmara, pulsos · [ANIM] Darwin com um besouro em cada mão e o terceiro aparecendo · [INFO] mapa de Kobe · [REAL] sapo engolindo · [ANIM] sapo por dentro, estrondo na barriga · [INFO] relógio correndo até 88 minutos · [REAL] sapo devolvendo o besouro vivo · [INFO] dez sapos, quatro devolvem.
+
+---
+
 ## 1. Tamarutaca: o soco
 
 > Chegou a hora de tirar o pano.
@@ -176,6 +202,7 @@ Piloto horizontal (16:9). Cinco casos reais, do mais discreto ao mais absurdo.
 - **Falcão:** guinnessworldrecords.com/world-records/70929-fastest-bird-diving · freezer e iscas (spectrum.ieee.org/fastest-natural-flier-peregrine-falcon). Algumas fontes dizem 2005; ficamos com 1999, do Guinness.
 - **Polvo:** cbc.ca/news/trending/finding-inky-1.3534784 · neurônios (nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html) · coelho (en.wikipedia.org/wiki/List_of_animals_by_number_of_neurons)
 - **Poraquê:** news.vanderbilt.edu/2016/06/electric-eels-make-leaping-attacks · doi.org/10.1073/pnas.1604009113 · recorde no Tapajós (guinnessworldrecords.com/world-records/70715-most-electric-fish)
+- **Besouro-bombardeiro:** Sugiura e Sato, Biology Letters, 2018 (doi.org/10.1098/rsbl.2017.0647; vídeos CC BY 4.0 em rs.figshare.com/articles/media/5844900 e 5844915) · 500 pulsos (nbcnews.com/science/weird-science/x-rays-reveal-secrets-bombardier-beetles-machine-gun-bum-n351341) · Darwin (gutenberg.org/ebooks/2010, autobiografia; ele não diz a espécie)
 - **Tamarutaca:** Daily Mirror, 10/04/1998, reproduzido em keyapa.com/mantis/sighting/report1.htm · nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch · força e mola (pateklab.biology.duke.edu) · martelo em camadas (doi.org/10.1126/science.1218764)
 
 **Licença poética, só para dar graça:** o que o camundongo, o Blotchy e os tubarões "pensaram", os funcionários contando os polvos e o Tyson encarando o vidro. Ninguém filmou essas cenas; por isso elas são animadas.
