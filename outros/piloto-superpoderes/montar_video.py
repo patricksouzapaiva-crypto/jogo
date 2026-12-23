@@ -26,8 +26,8 @@ def prep():
     return dict(zip([(a[0],a[1]) for a in f],r))
 def graf():
     import re;src=open(AQ+'/graficos/cenas.js').read();ped=[]
-    def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);return src[i:j if j>0 else None]
-    for g in G:
+    def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);c=src[i:j if j>0 else None];return c+(src[src.index('// ---------- mascote'):src.index('CENAS.ideia=')] if 'boneco(' in c else '')
+    for g in {q['id']:q for q in G}.values():
         h=hashlib.md5((json.dumps(g,sort_keys=True)+cod(g['cena'])).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
         if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
     if ped:
@@ -67,9 +67,6 @@ def quadro(i):
                 if dt>0:y+=-60*math.sin(min(1,dt/.22)*math.pi)+2600*max(0,dt-.2)**2 # fica no ar um instante e cai
                 im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);sobre(b,im,int(c[3]-im.shape[1]*.5),int(y-im.shape[0]*.93));continue
             sobre(b,im)
-        elif c[0]=='traca':
-            if not os.path.exists(f'{D}t/{c[1]}/00001.png'):continue
-            q=int(c[2][0]*2+1+u*FPS);q=min(q,{'susto':65,'lupa':71,'fuga':47,'espia':71}[c[1]]);q=(q-1)//2*2+1;im=ler(perto(f'{D}t/{c[1]}/',q),1);e=c[5];c=(c[0],c[1],c[2],c[3]+(480 if e==1 else 420)*min(1,u/.65)**2 if c[1]=='fuga' else c[3],c[4],e);im=im if e==1 else cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_LINEAR);sobre(b,im,int(c[3]-im.shape[1]/2),int(c[4]-im.shape[0]/2))
         elif c[0]=='g':
             k=int((t-c[2])*FPS+1e-4);g=GG[c[1]]
             if k<0:continue

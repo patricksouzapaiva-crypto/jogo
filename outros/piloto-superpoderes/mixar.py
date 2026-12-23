@@ -41,12 +41,12 @@ e=q**2;fa=(np.convolve(np.abs(q)[::48],np.ones(200)/200,'same').repeat(48)[:len(
 at=np.abs(q[:m])>db(-40);v[:m]=(q[:m]*db(-18)/rms(q[:m][at]))[:,None]
 # compressão leve da voz
 b=np.sqrt(sosfilt(butter(1,12/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));g=np.where(b>db(-17),(b/db(-17))**-.35,1.);v*=g[:,None]
-mu=le(sys.argv[2]);mu=mu[int(np.argmax(np.abs(mu).max(1)>.02)):];assert len(mu)>=N-SR*2,('música curta',len(mu)/SR,FIM);mu=np.vstack([mu,np.zeros((max(0,N-len(mu)),2))])[:N]
+mu=le(sys.argv[2],2,float(os.environ.get('INICIO_MUSICA','0')));mu=mu[int(np.argmax(np.abs(mu).max(1)>.02)):];assert len(mu)>=N-SR*2,('música curta',len(mu)/SR,FIM);mu=np.vstack([mu,np.zeros((max(0,N-len(mu)),2))])[:N]
 # nivela a música em trechos longos para nunca subir/descer sozinha e abre espaço no médio para a voz
-w=np.sqrt(sosfilt(butter(1,.25/(SR/2),output='sos'),np.r_[(mu**2).mean(1)[::-1],(mu**2).mean(1)])[N:].clip(1e-9));mu*=(np.median(w)/w).clip(.6,1.7)[:,None]
+w=np.sqrt(sosfilt(butter(1,.25/(SR/2),output='sos'),np.r_[(mu**2).mean(1)[::-1],(mu**2).mean(1)])[N:].clip(1e-9));mu*=(np.median(w)/w).clip(.5,3.5)[:,None]
 med=corta(mu,900,3800);mu=mu-.45*med;mu*=db(-30.5)/rms(mu);f=int(1.6*SR);mu[-f:]*=np.linspace(1,0,f)[:,None]**1.3;mu[:int(.02*SR)]*=np.linspace(0,1,int(.02*SR))[:,None]
 np.save(D+'mu.npy',mu.astype(np.float32));np.save(D+'fx.npy',fx.astype(np.float32))
 # os sons cedem um pouco sob a voz
-s=np.sqrt(sosfilt(butter(1,5/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));fx*=(1-.38*(s/db(-22)).clip(0,1))[:,None]
+s=np.sqrt(sosfilt(butter(1,5/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));fx*=(1-.62*(s/db(-22)).clip(0,1))[:,None]
 o=v+mu+fx;o=np.tanh(o*1.05)/1.05
 p=sp.Popen(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14.5:TP=-2:LRA=11:linear=true,aresample=192000,alimiter=limit=.78:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_s16le',sys.argv[3]],stdin=sp.PIPE);p.communicate(o.astype(np.float32).tobytes());print('ok',FIM)
