@@ -68,7 +68,7 @@ def planos(pal):
     ob=a('observava')-.12;hv=a('nas horas')-.10;ep=a('ele pegou')-.08
     pl(ud,cl('66410',2.),g('pop',ud+.55,3.,s='EIJI NAKATSU',tam=170,y=900,cor=OURO),z=(1.1,1.2));ev('pop',ud+.55,-4)
     pl(ob,cl('138891',2.),g('binoculo',ob,3.),z=(1.0,1.06));ev('trinco',ob+.05,-6);pl(hv,cl('80290',5.),g('binoculo',ob,5.),z=(1.0,1.10),f=(.5,.45));ev('boing',hv+.15,-8)
-    em=a('emprestada')-.12;cc=a('e colocou')-.10;pl(ep,g('fundo_sol',ep,5.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=560),at('tunel',(0,1),(9,1)),z=(1.0,1.06),f=(.5,.45));pl(em,g('fundo_sol',ep,5.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=560),at('tunel',(0,1),(9,1)),g('etiqueta',em,2.6,x=1500,y=300),z=(1.0,1.05),f=(.55,.45));ev('carimbo',em+.1,-3)
+    em=a('emprestada')-.12;cc=a('e colocou')-.10;pl(ep,g('fundo_sol',ep,5.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=560),at('tunel',(0,1),(9,1)),z=(1.0,1.06),f=(.5,.45));pl(em,g('fundo_sol',ep,5.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=560),at('tunel',(0,1),(9,1)),g('etiqueta',em,2.6,x=1500,y=560),z=(1.0,1.05),f=(.55,.45));ev('carimbo',em+.1,-3)
     tn=cc;ar=a('a resposta')-.08;pl(tn,g('tunelv',tn,ar-tn+.2,0),at('tunel',(0,1),(1.40,35),(1.45,1),(2.85,35)),z=(1.05,1.18),f=(.5,.45));ev('sopro',tn,3,dur=ar-tn)
     ns=a('nas serrinhas')-.10;se=a('serrinhas');ec=a('eles copiaram')-.08;pl(ar,g('fundo_sol',ar,2.,0,cy=760),g('ideia',ar,2.,acende=.18),z=(1.05,1.12));ev('boing',ar+.18,-7);ev('pop',ar+.18,-4)
     pl(ns,g('serra',ns,ec-ns+.2,0,d=se-ns),z=(1.0,1.05));ev('pop',se,-3)
