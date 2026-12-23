@@ -318,10 +318,10 @@ E coloca nas costas dela um bolinho de arroz grande e redondo. O toshimochi.
 Quem recebe o bolinho, ganha mais um ano.
 Mais um ano de vida. Mais um ano para crescer.
 *(pausa)*
+`[K37: o Toshidon indo embora pela rua de neve com a lanterna, uma criança correndo atrás e o pai segurando (imagem do usuário, 23/12)]`
 Eles vão embora de costas, sem virar, pela porta.
 E as crianças correm para a janela para ver o cavalo sem cabeça subindo.
 Nunca ninguém viu.
-`[K37: as crianças dormindo juntas debaixo do mesmo cobertor, o bolinho de arroz na mesa ao lado, a mãe olhando da porta, as estrelas na janela]`
 Depois, elas dormem cedo. Cansadas de tanto medo e de tanta promessa.
 E eu fico olhando para elas.
 Eu também recebi o meu bolinho, quando era pequena.
