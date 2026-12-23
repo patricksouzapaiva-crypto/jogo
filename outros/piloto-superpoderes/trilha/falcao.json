@@ -1,0 +1,53 @@
+{
+"fim": 104.46,
+"troca": 1.4,
+"musicas": [
+{
+"arq": "/tmp/claude-0/outros/piloto-superpoderes/kml/Twisting.mp3",
+"de": 0,
+"ate": 30.9,
+"inicio": 60
+},
+{
+"arq": "/tmp/claude-0/outros/piloto-superpoderes/kml/Rising Tide.mp3",
+"de": 30.9,
+"ate": 78.4,
+"inicio": 40,
+"db": 3.4
+},
+{
+"arq": "/tmp/claude-0/outros/piloto-superpoderes/kml/Industrial Cinematic.mp3",
+"de": 78.4,
+"ate": 104.46,
+"inicio": 60,
+"db": 2.2
+}
+],
+"quedas": [
+[
+5.6,
+6.3,
+-16
+],
+[
+27.3,
+28.6,
+-20
+],
+[
+46.6,
+47.5,
+-24
+],
+[
+68.0,
+68.7,
+-18
+],
+[
+98.6,
+101.0,
+-26
+]
+]
+}

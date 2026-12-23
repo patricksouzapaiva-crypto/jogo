@@ -8,6 +8,7 @@ for i,p in enumerate(P):
     if p['fim']-p['t']<.2:print('plano curto',i,p['t'],p['fim'],[c[:2] for c in p['cam']])
 json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
 FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.15:contrast=1.12:saturation=1.1','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
+FILME.update({'exc':'crop=iw*.95:ih*.80:iw*.025:ih*.08,eq=contrast=1.12:gamma=1.22:saturation=1.15','gen':'crop=iw*.985:ih*.70:iw*.01:ih*.14,eq=contrast=1.06','7018':'eq=gamma=1.2:contrast=1.1:saturation=1.15','39988':'eq=saturation=1.1','146879':'eq=saturation=1.05','134791':'eq=contrast=1.05'})
 FILME.update({'hh':'crop=iw*.96:ih*.94,eq=contrast=1.12:gamma=1.35','134476':'eq=gamma=1.7:contrast=1.08:saturation=1.1','66410':'eq=contrast=1.08:saturation=1.15','4431':'eq=contrast=1.06:saturation=1.15','144680':'eq=saturation=1.1','65809':'eq=gamma=1.1'})
 EXT={'safety':'cin/safety.mp4','hh':'cin/hh/hh.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
 def clipe(a):
@@ -27,9 +28,15 @@ def prep():
     return dict(zip([(a[0],a[1]) for a in f],r))
 def graf():
     import re;src='\n'.join(open(f).read() for f in sorted(glob.glob(AQ+'/graficos/cenas*.js'),key=len));ped=[]
+    FALC=open(AQ+'/graficos/cenas_falcao.js').read()
     def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);c=src[i:j if j>0 else None];return c+(src[src.index('// ---------- mascote'):src.index('CENAS.ideia=')] if 'boneco(' in c else '')
+    FE=re.split(r'\n(?=\S)',open(AQ+'/graficos/cenas_falcao.js').read());FE={(re.match(r'(?:const|let|function)\s+(\w+)',b) or [0,''])[1]:b for b in FE if not b.startswith('CENAS.')} if os.path.exists(AQ+'/graficos/cenas_falcao.js') else {}
+    def dep(c,v): # blocos de ferramentas citados, um puxa o outro
+        for n,b in FE.items():
+            if n and n not in v and re.search(r'\b'+re.escape(n)+r'\(',c):v.add(n);c+=dep(b,v)
+        return c
     for g in {q['id']:q for q in G}.values():
-        h=hashlib.md5((json.dumps(g,sort_keys=True)+cod(g['cena'])).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
+        h=hashlib.md5((json.dumps(g,sort_keys=True)+(dep(cod(g['cena']),set()) if 'CENAS.'+g['cena']+'=' in FALC else cod(g['cena']))).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
         if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
     if ped:
         json.dump([q for q,_ in ped],open(D+'ped.json','w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+'ped.json',D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
@@ -52,6 +59,16 @@ def perto(d,q,passo=1):
     while q>0 and not os.path.exists(f'{d}{q:05d}.png'):q-=1
     if q<1:q=1
     return f'{d}{q:05d}.png'
+def passo1(n,M={}): # ator_falcao.py anota se a cena foi desenhada quadro a quadro
+    if n not in M:a=f'{D}a/{n}.json';M[n]=(json.load(open(a))['passo']==1) if os.path.exists(a) else n in('vidro','grito','chega','bote')
+    return M[n]
+def poe(im,o,u): # ator em outro lugar/tamanho: e=escala, x/y=deslocamento, esp=espelhado, r=giro, mov=[(t,x,y,e)...]
+    e,x,y=o.get('e',1.),o.get('x',0),o.get('y',0)
+    if 'mov' in o:M=o['mov'];x,y,e=[float(np.interp(u,[m[0] for m in M],[m[k] for m in M])) for k in(1,2,3)]
+    if o.get('esp'):im=im[:,::-1]
+    pm=im.astype(np.float32);pm[...,:3]*=pm[...,3:]/255;c,z=math.cos(math.radians(o.get('r',0)))*e,math.sin(math.radians(o.get('r',0)))*e;A=np.array([[c,z,960+x-c*960-z*540],[-z,c,540+y+z*960-c*540]],np.float32)
+    if e<.7:k=.7/e;pm=cv2.GaussianBlur(pm,(0,0),.45*k)
+    q=cv2.warpAffine(pm,A,(W,H),flags=cv2.INTER_LINEAR);al=np.maximum(q[...,3:],1e-3);q[...,:3]*=255/al;return np.clip(q,0,255).astype(np.uint8)
 def quadro(i):
     t=i/FPS;p=next(p for p in reversed(P) if p['t']<=t+1e-6);u=t-p['t'];dur=p['fim']-p['t'];b=None
     for c in p['cam']:
@@ -62,7 +79,7 @@ def quadro(i):
             b=ler(f'{d}{k:04d}.jpg').copy()
         elif c[0]=='placa':b=ler(f'{D}r/placa_{c[1]}.png').copy()
         elif c[0] in('ator','mini'):
-            q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));q=q if c[1] in('vidro','grito','chega','bote') else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1)
+            q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));o=c[3] if c[0]=='ator' and len(c)>3 else {};q=(q-1)%o['ciclo']+1 if 'ciclo' in o else q;q=q if passo1(c[1]) else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1);im=poe(im,o,u) if set(o)-{'ciclo'} else im
             if c[0]=='mini':
                 e=c[5];y=c[4]+700*(1-min(1,u/.35))**3+8*math.sin(u*2.6);dt=t-c[6]
                 if dt>0:y+=-60*math.sin(min(1,dt/.22)*math.pi)+2600*max(0,dt-.2)**2 # fica no ar um instante e cai
@@ -73,7 +90,7 @@ def quadro(i):
             if k<0:continue
             k=min(k,math.ceil(g['dur']*24)-1);im=ler(f"{D}g/{c[1]}/{k:04d}.{'webp' if g['alfa'] else 'jpg'}",g['alfa'])
             if not g['alfa']:b=im.copy()
-            else:FRENTE.append(im) if g['cena'] in('pop','credito','km','km2','proibido','shh','medidor','binoculo','balao') else sobre(b,im)
+            else:FRENTE.append(im) if g['cena'] in('pop','credito','km','km2','proibido','shh','medidor','binoculo','balao','km4','altura','anos') else sobre(b,im)
     # câmera: aproximação lenta, empurrãozinho no corte e tremor no impacto
     v=min(1,u/max(dur,.01));z=p['z'][0]+(p['z'][1]-p['z'][0])*v;z*=1+(.045*math.exp(-u*14) if p['soco'] else 0);sx=sy=0.
     for h in p['treme']:

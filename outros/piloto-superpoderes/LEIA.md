@@ -16,7 +16,11 @@ Ordem para refazer (tudo sai em `/dev/shm/pil/`, nada de mídia no git):
 Montar: `CORTE=corte_coruja python3 montar_video.py voz-c5.json saida.mp4`; som: `trilha.py trilha/coruja.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py`.
 Filme: House on Haunted Hill, 1959 (domínio público nos EUA, archive.org `house_on_haunted_hill_ipod`), em `/dev/shm/cin/hh/hh.mp4`; trechos em `cin/t_hh_*.mp4`.
 
+## Caso 4: falcoa
+`corte_falcao.py` (decupagem) + `graficos/cenas_falcao.js` (cabine, queda, chão do alto, sala, janela, freezer) + `ator_falcao.py` (13 cenas da falcoa; `montar_video.py` agora move, escala, gira e espelha o ator pelo 4º item de `at()`).
+Montar: `CORTE=corte_falcao python3 montar_video.py v4.json saida.mp4`; som: `trilha.py trilha/falcao.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py voz-c4.wav`.
+
 ## Créditos
-- Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho). Caso da coruja: NickyPe (pombos e suindara no escuro), Dx21 (pombo), federicomaderno e danydory (camundongos), mhardy62 e 魔理沙のズボラ飯 (trem-bala), mda621326 (coruja do binóculo), vídeo 138891 (bando).
-- Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950).
+- Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho). Caso da coruja: NickyPe (pombos e suindara no escuro), Dx21 (pombo), federicomaderno e danydory (camundongos), mhardy62 e 魔理沙のズボラ飯 (trem-bala), mda621326 (coruja do binóculo), vídeo 138891 (bando). Caso da falcoa: scualomundo (peregrino), BeautifulHD (falcão peneirando), RoyBuri (aviãozinho), Trek_Jason (asa e nuvem), ucuzucuyorum (criança com avião de brinquedo), Lolame (pintinhos), Nova2000 (morangos).
+- Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950), *A General* (1926), *High Altitude Balloon / Projeto Excelsior* (Força Aérea dos EUA, 1960).
 - Mapa: Natural Earth (domínio público). Fontes OFL: Erica One, Bricolage Grotesque, Big Shoulders. Sons: Sonniss GDC.
