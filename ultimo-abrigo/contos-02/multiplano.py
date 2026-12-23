@@ -345,8 +345,13 @@ class Cena:
     """png, mov (MOVS), foco (x%,y%), efeitos: lista de 'neve','folhas','chuva','vagalumes','poeira','nevoa',
     luzes: [(x%,y%)] lanternas/velas que tremulam, cor_nevoa BGR"""
     def __init__(s, png, mov="orbita", foco=(50, 50), efeitos=("poeira", "nevoa"), luzes=(), cor_nevoa=(215, 205, 195),
-                 forca=1.0, dur=10.0, seed=7, rigidos=None, fundo="organico"):
-        if rigidos:
+                 forca=1.0, dur=10.0, seed=7, rigidos=None, fundo="organico", plana=False):
+        # plana=True (Contos #4, 23/12: o usuário viu "sombras e erros" nos recortes): a gravura inteira é UM plano;
+        # a câmera passeia por ela (pan + aproximação), névoa, luzes e partículas por cima. Sem recorte, sem fantasma.
+        if plana:
+            im0 = cv2.imread(str(png)); h0, w0 = im0.shape[:2]
+            c = dict(rgb=[im0], alpha=[np.ones((h0, w0), np.float16)], D=[1.0], prof=[np.ones((h0, w0), np.float16)])
+        elif rigidos:
             import hashlib
             k = json.dumps(rigidos, sort_keys=True) + ("" if fundo == "organico" else fundo)
             c = camadas_rigidas(png, rigidos, chave=hashlib.md5(k.encode()).hexdigest()[:8], fundo=fundo)
@@ -369,6 +374,8 @@ class Cena:
         dep = profundidade(png); fx, fy = int(foco[0] / 100 * w), int(foco[1] / 100 * h)
         dfoco = float(np.median(dep[max(0, fy - 15):fy + 15, max(0, fx - 15):fx + 15]))
         s.Dt = 1.0 / (0.25 + 0.75 * dfoco)                                     # o plano que fica parado (pivô)
+        s.plana = plana
+        if plana: s.Dt = 3.0                                                   # pivô atrás da gravura: ela desliza e cresce
         def prof_topo(x, y):
             px, py = int(x / 100 * w), int(y / 100 * h)
             for a, p in zip(c["alpha"][::-1], c["prof"][::-1]):
@@ -436,10 +443,10 @@ class Cena:
         for i, (tex, Di) in enumerate(zip(s.tex, s.D)):
             cam = s.desenha(i, m)
             sig = 3.2 * abs(1 / Di - 1 / Df) * (1.0 if Di < Df else 0.6)
-            if sig > 0.35: cam = cv2.GaussianBlur(cam, (0, 0), sig)
+            if sig > 0.35 and not s.plana: cam = cv2.GaussianBlur(cam, (0, 0), sig)
             a = cam[..., 3:].astype(np.float32) / 255
             fr = fr * (1 - a) + cam[..., :3].astype(np.float32) * a
-            if i == 0 and "nevoa" in s.efeitos and s.n > 1: fr = s.nevoa(fr, t, m, (Di + s.D[1]) / 2, 0.22)
+            if i == 0 and "nevoa" in s.efeitos and (s.n > 1 or s.plana): fr = s.nevoa(fr, t, m, ((Di + s.D[1]) / 2 if s.n > 1 else Di * 0.9), 0.22 if s.n > 1 else 0.12)
             if i == 1 and "nevoa" in s.efeitos and s.n > 2: fr = s.nevoa(fr, t, m, (Di + s.D[2]) / 2, 0.12)
         fr = s.luz(fr, t, m)
         fr = s.particulas(fr, t, m)

@@ -14,6 +14,8 @@ from multiplano import P, Q, QV  # noqa: E402,F401
 K = str(C3 / "k") + "/"
 NATURAL = 0.65   # usuário (16/12): "faça de forma bem natural" — câmera lenta e contida, como quem olha a gravura
 FRIA, QUENTE, NOITE = (215, 210, 205), (200, 185, 165), (205, 195, 185)
+PLANA = True                       # a gravura inteira como um plano (sem recorte de pessoas → sem sombra fantasma)
+PLANA_FORCA = {"atravessa": 0.45, "revela": 0.8, "grua": 0.8, "orbita": 0.8, "orbita_inv": 0.8}
 INTERIOR = {"K00a", "K04", "K09", "K17", "K18", "K19", "K22", "K23", "K24", "K25", "K27", "K28", "K29", "K30", "K34", "K35", "K36"}
 
 
@@ -23,6 +25,8 @@ def C(k, mov, foco, efeitos, luzes=(), rig=(), **kw):
     if k in INTERIOR: kw.setdefault("fundo", "plano")
     kw.setdefault("cor_nevoa", QUENTE if k in INTERIOR else FRIA)
     kw["forca"] = kw.get("forca", 1.0) * NATURAL
+    if PLANA:                                                   # usuário (23/12): "sombras e erros" nos recortes 2.5D
+        kw["plana"] = True; kw["forca"] = NATURAL * PLANA_FORCA.get(mov, 1.0); rig = []
     return dict(png=K + k + ".png", mov=mov, foco=foco, efeitos=tuple(efeitos), luzes=list(luzes), rigidos=list(rig), **kw)
 
 
