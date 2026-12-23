@@ -5,7 +5,7 @@ set -e
 AB=/home/user/jogo/ultimo-abrigo/contos-02/abertura; O=/tmp/claude-0/contos4/pecas; AQUI=$(cd "$(dirname "$0")" && pwd)
 export CONTOS_K=/tmp/claude-0/contos4/k CONTOS_EP=4 CONTOS_CONTO1="K01|Os Namahage e os 999 Degraus"
 cd $AB
-[ -s $O/Contos04_abertura.mp4.ok ] || { python3 abertura.py $O/Contos04_abertura.mp4; touch $O/Contos04_abertura.mp4.ok; }
+[ -e $O/Contos04_abertura.mp4.ok ] || { python3 abertura.py $O/Contos04_abertura.mp4; touch $O/Contos04_abertura.mp4.ok; }
 p() { [ -s $O/$5 ] || python3 transicao.py $1 $2 $3 "$4" $O/$5; }
 p K09 K10 1 "As Raposas de Oji" Contos04_transicao_conto1_2.mp4
 p K15 K16 2 "O Fogo da Última Noite" Contos04_transicao_conto2_3.mp4
