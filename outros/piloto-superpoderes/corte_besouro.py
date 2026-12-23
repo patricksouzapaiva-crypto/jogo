@@ -24,7 +24,7 @@ def planos(pal):
     # ---- apresentação ----
     be=a('besouro')-.12;do=a('dois centimetros')-.10;pt=a('um pessimo')-.12
     pl(es,('placa','fb4'),pop(be,'BESOURO-BOMBARDEIRO',1.7,placa=AZ,tam=100,y=945),z=(1.02,1.20),f=(.55,.38));ev('grave',es+.02,-4);ev('patinhas',es+.2,-3,dur=.9);ev('pop',be+.02,-3)
-    pl(do,g('reguab',do,pt-do+.1,0),foto('fb5',e=1.28,x=89,y=-40),g('reguaf',do,pt-do+.1,q=.42),z=(1.,1.04),f=(.5,.5));ev('trinco',do+.05,-5);ev('contagem',do+.1,-4,dur=.4);ev('pop',do+.44,-4)
+    pl(do,g('reguab',do,pt-do+.1,0),foto('fb5',e=1.28,x=89,y=10),g('reguaf',do,pt-do+.1,q=.42),z=(1.,1.04),f=(.5,.5));ev('trinco',do+.05,-5);ev('contagem',do+.1,-4,dur=.4);ev('pop',do+.44,-4)
     qd=a('quando')-.10
     pl(pt,('placa','fb3'),pop(pt+.42,'PÉSSIMO TEMPERAMENTO',1.4,tam=112,y=930,cor=CR),z=(1.05,1.36),f=(.58,.50),treme=[pt+.45]);ev('tambor',pt+.42,-4);ev('pop',pt+.44,-5)
     # ---- dispara ----
@@ -34,16 +34,16 @@ def planos(pal):
     pl(di,cl('jatoC',21.72,.80),cr(di,SS,1.6),z=(1.02,1.18),f=(.50,.45),treme=[di+.12]);ev('impacto',di+.08,-4);ev('sopro',di+.1,3,dur=1.2)
     cg=a('100 graus')-.12;ag=a('quente como')-.12;sb=a('saindo de')-.12;bz=a('besouro')-.10
     pl(ja,g('besjato',ja,ag-ja+.1,0,termo=1,d=.10,sobe=cg-ja+.1),z=(1.,1.07),f=(.42,.5),treme=[ja+.12,cg+.22]);ev('sopro',ja+.1,2,dur=1.6);ev('contagem',ja+.12,-3,dur=1.2);ev('gongo',cg+.2,-8)
-    pl(ag,cl('105688',39.5),pop(ag+.5,'100 °C',1.6,tam=190,x=1480,y=330,cor=VER),z=(1.05,1.22),f=(.36,.46));ev('bolhas',ag,3,dur=2.);ev('pop',ag+.52,-3)
+    pl(ag,cl('105688',39.5),pop(ag+.5,'100 °C',1.6,tam=160,x=1560,y=250,cor=VER),z=(1.05,1.22),f=(.36,.46));ev('bolhas',ag,3,dur=2.);ev('pop',ag+.52,-3)
     como=a('e como')-.12
     pl(sb,g('fundo_sol',sb,como-sb+.1,0,cor='#1d6f7d',cor2='rgba(255,240,190,.20)'),foto('fb42',mov=[(0,-1500,-160,1.25),(.24,60,0,1.32),(9,75,0,1.36)]),pop(bz,'DE UM BESOURO!',1.4,tam=150,y=930,cor=OURO),z=(1.,1.06));ev('boing',sb+.10,-3);ev('pop',bz+.02,-4)
     # ---- como não se cozinha ----
     la=a('la dentro')-.12;bo=a('em bolsas')-.12;na=a('na hora')-.12
     pl(como,cl('nosferatu',2228.6),cr(como,NO),z=(1.04,1.20),f=(.5,.34));ev('grilos',como+.3,1,dur=1.8);ev('susto',como+.05,-5)
     ETA=[1000-230,470,560,130,'BOLSA A','#3f9ad8'];ETB=[770,700,560,980,'BOLSA B','#d8487c'];ETC=[1318,470,1420,130,'CÂMARA REFORÇADA','#5d6470']
-    pl(la,g('besraio',la,na-la+.1,0,r=.12,et=[ETA+[bo-la],ETB+[bo-la+.28]]),z=(1.,1.09),f=(.42,.5));ev('vidrinho',la+.15,-2);ev('fundo',la,0,dur=2.4);ev('pop',bo+.02,-3);ev('pop',bo+.30,-3);ev('bolhas',la+.4,-6,dur=2.)
+    pl(la,g('besraio',la,na-la+.1,0,r=.12,et=[ETA+[bo-la],ETB+[bo-la+.28]]),z=(1.,1.05),f=(.42,.5));ev('vidrinho',la+.15,-2);ev('fundo',la,0,dur=2.4);ev('pop',bo+.02,-3);ev('pop',bo+.30,-3);ev('bolhas',la+.4,-6,dur=2.)
     mi=a('se misturam')-.12;ca=a('camara')-.12;ex=a('explodem')-.14;em=a('em alguns')-.12
-    pl(na,g('besraio',na,ex-na+.1,0,r=-1,ap=.25,mist=mi-na,et=[ETA+[-1],ETB+[-1],ETC+[ca-na]]),z=(1.12,1.30),f=(.62,.52));ev('espreme',na+.3,-1);ev('gosma',mi,-2);ev('bolhas',mi+.1,1,dur=1.6);ev('pop',ca+.02,-3);ev('trinco',ca+.1,-3)
+    pl(na,g('besraio',na,ex-na+.1,0,r=-1,ap=.25,mist=mi-na,et=[ETA+[-1],ETB+[-1],ETC+[ca-na]]),z=(1.0,1.07),f=(.62,.52));ev('espreme',na+.3,-1);ev('gosma',mi,-2);ev('bolhas',mi+.1,1,dur=1.6);ev('pop',ca+.02,-3);ev('trinco',ca+.1,-3)
     pl(ex,g('besraio',ex,em-ex+.1,0,r=-1,ap=0,mist=0,boom=.10,et=[]),z=(1.02,1.16),f=(.62,.52),treme=[ex+.12,ex+.65]);ev('impacto',ex+.09,-2);ev('trem',ex+.1,-2,dur=1.2);ev('sopro',ex+.12,2,dur=1.2)
     # ---- 500 por segundo ----
     q5=a('500')-.12;ps=a('por segundo')-.10;nn=a('isso nao')-.12;me=a('metralhadora')-.14;jo=a('o jovem')-.12
@@ -56,19 +56,19 @@ def planos(pal):
     pl(jo,g('darwin',jo,el_-jo+.1,0,a=99,b=99,fala=0,s=2.25,y=600),pop(dw,'CHARLES DARWIN, JOVEM',1.7,placa=AZ,tam=100,y=950),z=(1.,1.10),f=(.47,.45));ev('grilos',jo,0,dur=2.);ev('pop',dw+.02,-3)
     pl(el_,('placa','fb4'),foto('fb42',mov=[(0,1500,120,1.0),(.9,1500,120,1.0),(1.12,470,120,1.02),(9,460,120,1.04)]),pop(el_+.6,'2 BESOUROS RAROS',1.5,tam=120,y=930,cor=OURO),z=(1.02,1.10),f=(.4,.45));ev('passos',el_+.1,-3,dur=.8);ev('boing',el_+1.0,-6);ev('pop',el_+.62,-4)
     pl(pg,g('darwin',pg,ai-pg+.1,0,a=.06,b=cm-pg),z=(1.02,1.12),f=(.47,.42));ev('pop2',pg+.08,0);ev('pop2',cm+.02,0);ev('patinhas',pg+.2,-3,dur=1.)
-    pl(ai,g('darwin',ai,se-ai+.1,0,c=.20),z=(1.0,1.12),f=(.62,.62));ev('patinhas',ai+.2,2,dur=.6);ev('boing',ai+.70,-1)
+    pl(ai,g('darwin',ai,se-ai+.1,0,c=.20,cx=1600),z=(1.0,1.08),f=(.72,.62));ev('patinhas',ai+.2,2,dur=.6);ev('boing',ai+.70,-1)
     fp=a('futuro pai')-.12;co=a('colocou')-.12;um_=a('um besouro')-.10;bc=a('na boca')-.12;lv=a('levou')-.12
-    pl(se,g('darwin',se,fp-se+.1,0,c=-9,s=2.6,x=800,y=640,cx=1720),z=(1.0,1.10),f=(.42,.42));ev('grilos',se,1,dur=1.2);ev('contagem',se+.1,-2,dur=1.)
+    pl(se,g('darwin',se,fp-se+.1,0,c=-9,s=2.6,x=800,y=640,cx=1640),z=(1.0,1.08),f=(.60,.50));ev('grilos',se,1,dur=1.2);ev('contagem',se+.1,-2,dur=1.)
     pl(fp,g('diario2',fp,co-fp+.1,0),z=(1.,1.12),f=(.5,.46));ev('folha',fp,-1);ev('carimbo',fp+.75,-3)
     pl(co,g('darwin',co,lv-co+.1,0,boca=um_-co,oy=.3),z=(1.05,1.24),f=(.48,.44));ev('boing',um_+.12,-3);ev('gosma',bc+.12,0);ev('plateia',bc+.25,-1,dur=1.2)
     cs=a('cuspiu')-.12;ep=a('a especie')-.12;ns=a('ninguem sabe')-.12;li_=a('a licao')-.12;mn=a('menos')-.12
     pl(lv,g('darwin',lv,ep-lv+.1,0,boca=-9,arde=.18,cospe=cs-lv+.02),z=(1.12,1.0),f=(.47,.42),treme=[lv+.2,lv+.9,cs+.04]);ev('impacto',lv+.18,-5);ev('sopro',lv+.2,3,dur=1.7);ev('agua',cs+.05,-1,dur=.7);ev('boing',cs+.25,-4)
     pl(ep,g('especie',ep,li_-ep+.1,0),z=(1.,1.06));ev('papel',ep,-3);ev('carimbo',ep+.66,-1)
-    pl(li_,g('fundo_sol',li_,mn-li_+.1,0,cor='#2f8a6a',cor2='rgba(255,230,140,.30)'),g('feliz',li_,mn-li_+.1,x=960,y=1000,s=.86),pop(li_+.5,'LIÇÃO APRENDIDA',1.7,tam=128,y=150,cor=OURO),g('confete',li_,mn-li_+.1),z=(1.,1.06));ev('plateia',li_+.1,0,dur=1.6);ev('pop',li_+.52,-3)
+    pl(li_,g('fundo_sol',li_,mn-li_+.1,0,cor='#2f8a6a',cor2='rgba(255,230,140,.30)'),g('feliz',li_,mn-li_+.1,x=960,y=1010,s=.74),pop(li_+.5,'LIÇÃO APRENDIDA',1.7,tam=128,y=150,cor=OURO),g('confete',li_,mn-li_+.1),z=(1.,1.06));ev('plateia',li_+.1,0,dur=1.6);ev('pop',li_+.52,-3)
     # ---- os sapos ----
     ja_=a('no japao')-.12;ds=a('dois cientistas')-.12;ob=a('kobe')-.12;of=a('ofereceram')-.12;ft=a('esta filmagem')-.12
     pl(mn,cl('46680',2.0),pop(mn+.45,'MENOS OS SAPOS',1.4,tam=140,y=930,cor=CR),z=(1.35,1.75),f=(.13,.38));ev('grilos',mn,3,dur=1.8);ev('timpano',mn+.42,-3)
-    pl(ja_,g('mapa2',ja_,of-ja_+.1,0,de=[60,20],para=[137.2,36.2],va=.0,vb=.95,e0=500,e1=2350,dx=-160,paises=[['jp','rgba(223,63,48,.85)',.35]],pinos=[dict(em=[135.2,34.7],t=max(1.0,ob-ja_),pino=1,s='KOBE, JAPÃO',dx=-420,dy=170,tam=76,cor=AZ)]),z=(1.,1.05),soco=False);ev('papel',ja_,-3);ev('pop',max(ja_+1.02,ob+.02),-2)
+    pl(ja_,g('mapa2',ja_,of-ja_+.1,0,de=[60,20],para=[137.2,36.2],va=.0,vb=.75,e0=500,e1=2350,dx=-160,paises=[['jp','rgba(223,63,48,.85)',.35]],pinos=[dict(em=[135.2,34.7],t=.85,pino=1,s='KOBE, JAPÃO',dx=-420,dy=170,tam=76,cor=AZ)]),z=(1.,1.05),soco=False);ev('papel',ja_,-3);ev('pop',ja_+.87,-2)
     pl(of,g('kobe',of,ft-of+.1,0),z=(1.,1.10),f=(.5,.62));ev('talher',of+.32,-2);ev('patinhas',of+.5,-3,dur=.8)
     os_=a('o sapo olha')-.12;eg=a('engole')-.12;fi=a('fim da')-.12;lg=a('logo depois')-.12
     pl(ft,cl('sapoA',2.95,.75),g('selo',ft+.5,3.,s='FILMAGEM REAL',x=1450,y=130,tam=78),cr(ft,SS),z=(1.02,1.10),f=(.6,.5));ev('camera',ft+.5,-2);ev('fundo',ft,-2,dur=1.6)
