@@ -17,10 +17,10 @@ def som(n):
 def rms(x):return np.sqrt((x**2).mean()+1e-12)
 # evento -> [(som, ganho dB de pico ou de rms se dur, atraso, duração, grave, agudo)]
 M={'pop':[('pop2',-15,0,.4,None,None)],'carta':[('carta',-14,0,.7,None,9000),('folha',-14,.02,.5,None,None)],'impacto':[('impacto',-4,0,1.6,None,None),('baque',-7,0,2.2,None,900)],'vidro':[('estalo',-6,0,.8,None,None),('vidro',-7,.02,2.,None,None),('cacos',-11,.12,1.5,None,None)],
-'jato':[('jato',-14,0,'d',120,7000)],'soco':[('soco',-6,0,.6,None,None),('soco2',-11,.01,.6,None,None)],'boing':[('boing',-13,0,1.,None,None)],'trem':[('trem',-15,0,'d',60,None)],'falcao':[('falcao',-15,0,1.5,300,None)],'bolhas':[('bolhas',-13,0,'d',None,5000)],'trovao':[('trovao',-9,0,2.4,None,None)],'cavalos':[('cavalos',-13,0,'d',None,None)],
-'tambor':[('timpano',-12,0,1.8,None,None)],'pano':[('pano',-9,0,1.2,None,None),('cortina',-13,.08,1.2,None,None)],'papel':[('papel',-13,0,1.2,None,None)],'alfinete':[('pop',-13,0,.4,None,None),('carimbo',-13,0,.5,None,None)],'carimbo':[('carimbo',-7,0,.8,None,None)],'samba':[('apito',-15,0,1.3,None,6000),('plateia',-20,0,'d',None,None)],'vidrinho':[('estalo',-20,0,.5,None,5000)],
+'jato':[('agua',-13,0,'d',120,3200),('bolhas',-16,.1,'d',200,3000)],'soco':[('soco',-6,0,.6,None,None),('soco2',-11,.01,.6,None,None)],'boing':[('boing',-13,0,1.,None,None)],'trem':[('trem',-15,0,'d',60,None)],'falcao':[('falcao',-15,0,1.5,300,None)],'bolhas':[('bolhas',-13,0,'d',180,4000)],'trovao':[('trovao',-9,0,2.4,None,None)],'cavalos':[('cavalos',-13,0,'d',None,None)],
+'tambor':[('timpano',-12,0,1.8,None,None)],'pano':[('pano',-9,0,1.2,None,None),('cortina',-15,.08,.9,None,3800)],'papel':[('papel',-14,0,1.0,None,5500)],'alfinete':[('pop',-13,0,.4,None,None),('carimbo',-13,0,.5,None,None)],'carimbo':[('carimbo',-7,0,.8,None,None)],'samba':[('apito',-15,0,1.3,None,6000),('plateia',-20,0,'d',None,None)],'vidrinho':[('estalo',-20,0,.5,None,5000)],
 'couro':[('couro',-15,0,'d',None,None)],'grade':[('grade',-7,0,1.4,None,None)],'gongo':[('gongo',-9,0,2.4,None,None)],'grave':[('timpano',-8,0,2.,None,500)],'miau':[('miau',-12,0,1.2,None,None)],'buzina':[('buzina',-16,0,.8,None,6000)],'trinco':[('trinco',-8,0,.6,None,None)],'contagem':[('contagem',-20,0,'d',None,7000)],'desaba':[('desaba',-7,0,2.4,None,None)],
-'racha':[('racha',-10,0,.8,None,None)],'plateia':[('plateia',-15,0,'d',None,None)],'asas':[('asas',-20,0,'d',None,5000)]}
+'racha':[('racha',-10,0,.8,None,None)],'plateia':[('plateia',-15,0,'d',None,None)],'asas':[('asas',-21,0,'d',120,2600)]}
 fx=np.zeros((N+SR*4,2))
 for e in E['eventos']:
     for n,g,at,du,lo,hi in M[e['n']]:

@@ -31,7 +31,7 @@ def planos(pal):
     fa=a('falcoa')-.28;pl(fa,cl('146879',5.2),g('pop',fa+.08,1.6,s='4',placa=VER,tam=120,x=190,y=170),z=(1.55,1.75),f=(.52,.12));ev('falcao',fa+.1,-4)
     pa=a('paraquedista')-.20;pl(pa,cl('safety',64.2),cr(pa,'Safety Last!, 1923 (domínio público)'),z=(1.0,1.10),f=(.4,.4))
     po=a('polvo')-.28;pl(po,cl('1198',31.),g('pop',po+.05,1.6,s='3',placa=VER,tam=120,x=190,y=170),z=(1.75,1.55),f=(.46,.5));ev('bolhas',po,-6,dur=1.2)
-    pe=a('peixe')-.20;ca=a('cavalos')-.35;pl(pe,cl('eel',31.4),g('pop',pe+.05,1.6,s='2',placa=VER,tam=120,x=190,y=170),z=(1.05,1.15));pl(ca-.24,cl('3127',4.35),z=(1.4,1.5),f=(.8,.4));ev('trovao',ca-.26,-2);pl(ca,cl('386858',3.2),z=(1.05,1.15));ev('cavalos',ca,-6,dur=1.4)
+    pe=a('peixe')-.20;ca=a('cavalos')-.35;pl(pe,cl('eel',58.7),g('pop',pe+.05,1.6,s='2',placa=VER,tam=120,x=190,y=170),z=(1.05,1.15));pl(ca-.24,cl('3127',4.35),z=(1.4,1.5),f=(.8,.4));ev('trovao',ca-.26,-2);pl(ca,cl('386858',3.2),z=(1.05,1.15));ev('cavalos',ca,-6,dur=1.4)
     pm=a('parece')-.12;pl(pm,cl('safety',186.6),z=(1.12,1.25),f=(.45,.3))
     ma=a('mas aconteceu')-.12;pl(ma,g('fundo_sol',ma,2.,0,cy=760),('traca','susto',(0,9),960,560,1.02),z=(1.0,1.05),treme=[ma+.5]);ev('boing',ma+.36,-5)
     # ---- O CASO ----
@@ -47,7 +47,7 @@ def planos(pal):
     en=a('encara')-.15;le=a('levanta')-.10;pl(ud,cl('216290',8.4),z=(2.0,2.15),f=(.80,.18));pl(en,('placa','close'),('ator','encara',[(0,24),(le-en,24+24*(le-en))]),z=(1.02,1.14),f=(.42,.35))
     br=a('bracos',True);bu=a('um buraco',olha=6)-.10;hit=bu-.06;pl(le,('placa','lado'),('ator','vidro',[(0,8),(br-le,30),(hit-le-.10,38),(hit-le,42),(hit-le+.16,45),(hit-le+2.3,92)]),g('tanque',le,7.,bate=hit-le),z=(1.0,1.07),f=(.38,.55),treme=[hit]);ev('couro',le+.2,-3,dur=max(.6,hit-le-.4));ev('impacto',hit,3);ev('vidro',hit,2);ev('jato',hit+.1,2,dur=3.)
     nv=a('no vidro')-.10;fu=a('os funcionarios')-.10;pl(nv,g('fundo_sol',nv,3.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=640),('traca','susto',(0,14),960,580,1.05),z=(1.0,1.08));
-    pl(fu,cl('eel',319.05),cr(fu,'The Electric Eel, anos 1950 (domínio público)'),z=(1.05,1.12),f=(.6,.4));
+    pl(fu,cl('eel',316.1),cr(fu,'The Electric Eel, anos 1950 (domínio público)'),z=(1.05,1.12),f=(.6,.4));
     sg=a('segundo')-.10;pl(sg,cl('eel',650.3),z=(1.08,1.15),f=(.5,.35));ng_=a('ninguem')-.10;pl(ng_,cl('nosferatu',2226.),cr(ng_,'Nosferatu, 1922 (domínio público)'),z=(1.1,1.25),f=(.62,.3))
     ob=a('o bicho')-.10;re=a('reforcado')-.15;pl(ob,('placa','tres'),('ator','guarda',[(0,46),(1.2,70),(4,108)]),g('aquario',ob,4.5),g('grade',re,3.5),z=(1.0,1.05),treme=[re+.2]);ev('grade',re+.16,0)
     ty=a('tyson')-.08;pl(ty,g('fundo_sol',ty,3.,0,cor='#d8434a',cor2='rgba(255,220,120,.35)',cx=880,cy=600),('ator','campeao',[(0,8),(3,80)]),g('pop',ty+.05,3.,s='TYSON',tam=330,y=880,cor=OURO),z=(1.0,1.07),treme=[ty+.1]);ev('gongo',ty+.05,0)
@@ -60,8 +60,8 @@ def planos(pal):
     dd=a.p[a.i-1][1]-.08;pl(min(dd,di-.55),cl('soco',138.5-(di-min(dd,di-.55)-.02)*24+7.5,1.),z=(1.15,1.25),f=(.45,.62),treme=[di]);ev('impacto',di,1)
     de=a('dentro do')-.10;se=a('sela')-.25;mu=a('musculo')-.05;tv=a('trava')-.10;sv=a('solta')+.12;oi=a('80') if any(q[0]=='80' for q in a.p[a.i:a.i+14]) else a('oitenta')
     pl(de,g('braco',de,oi-de+1.,0,sela=max(.6,a_mola(pal,de)-de),musculo=mu-de,trava=tv-de,solta=sv-de),z=(1.0,1.0),treme=[sv+.02],soco=False);ev('pop',de+max(.6,a_mola(pal,de)-de),-5);ev('pop',mu,-5);ev('couro',mu+.3,-3,dur=max(.8,tv-mu));ev('trinco',tv+.1,-2);ev('impacto',sv,0)
-    gt=a('o golpe')-.10;pl(oi-.12,cl('soco',150,.45),g('km',oi-.05,4.,n=.6),z=(1.12,1.18),f=(.35,.6));ev('pop',oi,-3)
-    tm=a('milesimos')-.40;qv=a('quando voce')-.08;pl(gt,g('ms',gt,qv-gt+.2,0,n=max(.4,tm-gt),pisca=max(1.,tm-gt+.55)),z=(1.0,1.04));ev('pop',tm,-4)
+    gt=a('o golpe')-.10;pl(oi-.12,cl('soco',148,.45),g('km',oi-.05,4.,n=.6),z=(1.12,1.18),f=(.35,.6));ev('pop',oi,-3)
+    tm=a('milesimos')-.40;gt=max(gt,tm-1.0);qv=a('quando voce')-.08;pl(gt,g('ms',gt,qv-gt+.2,0,n=max(.4,tm-gt),pisca=max(1.,tm-gt+.55)),z=(1.0,1.04));ev('pop',tm,-4)
     pi_=a('pisca')-.25;pl(qv,cl('91698',7.1-(pi_-qv)),z=(1.0,1.08));jb=a('ja bateu')-.15;pl(jb,cl('soco',160,.9),z=(1.1,1.0),f=(.35,.6));ol=a('olhando')-.10;pl(ol,('placa','frente'),('ator','inocente',[(0,40),(3.,98)]),z=(1.0,1.45),f=(.42,.22));ev('boing',ol+.3,-9)
     ne=a('numa especie')-.10;fo=a('2',olha=14) if any(q[0].startswith('2') for q in a.p[a.i:a.i+12]) else a('duas mil');sb=a('se voce batesse')-.10
     pl(ne,g('forca',ne,sb-ne+.2,0,n=fo-ne+.5),z=(1.0,1.03));ev('contagem',ne+.1,-6,dur=fo-ne+.35);ev('pop',fo+.5,0)
@@ -76,7 +76,7 @@ def planos(pal):
     pl(ut,cl('205346',7.6,1.2),g('pop',ut+.05,2.,s='TREM SILENCIOSO',placa=AZ,tam=84,y=900),z=(1.75,1.9),f=(.12,.42));ev('trem',ut,-6,dur=1.2)
     uq=a('queda')-.25;pl(uq,cl('146879',1.6),g('pop',uq+.05,2.,s='QUEDA RECORDE',placa=AZ,tam=84,y=900),z=(1.6,1.8),f=(.42,.12));ev('falcao',uq,-6)
     uf=a('fuga')-.25;pl(uf,cl('1198',41.),g('pop',uf+.05,2.,s='FUGA PERFEITA',placa=AZ,tam=84,y=900),z=(1.7,1.5),f=(.46,.5));ev('bolhas',uf,-8,dur=1.)
-    ov=a('860') if any(q[0]=='860' for q in a.p[a.i:a.i+8]) else a('oitocentos');ov-=.10;pl(ov,cl('eel',33.),g('pop',ov+.05,2.4,s='860 VOLTS',placa=VER,tam=110,y=880),z=(1.05,1.2));ev('trovao',ov,-3)
+    ov=a('860') if any(q[0]=='860' for q in a.p[a.i:a.i+8]) else a('oitocentos');ov-=.10;pl(ov,cl('eel',60.2),g('pop',ov+.05,2.4,s='860 VOLTS',placa=VER,tam=110,y=880),z=(1.05,1.2));ev('trovao',ov,-3)
     eq=a('e quem fica')-.05;pl(eq,cl('champion',1825.6),z=(1.1,1.2),f=(.5,.4));ev('plateia',eq,-6,dur=2.2)
     ct=a('cinturao')-.10;cb=a('cabe na sua')-.60;pl(ct,g('fundo_sol',ct,3.,0,cor='#1d6f7d',cor2='rgba(255,220,120,.30)',cx=880,cy=560),('ator','campeao',[(0,6),(3,78)]),g('cinturao',ct,3.),z=(1.0,1.06));ev('gongo',ct+.1,-3)
     sn=a('so nao coloca')-.10;fm=a('mao',True);fg=max(sn+.9,fm-.10);pl(cb,g('fundo_sol',cb,8.,0,cor='#f7b84b',cx=700,cy=560),g('mao',cb,8.,fuga=fg-cb),('mini','campeao',[(0,8),(2.,56),(2.1,30),(9.,96)],620,770,.42,fg),z=(1.0,1.06),treme=[fg]);ev('soco',fg-.03,2)

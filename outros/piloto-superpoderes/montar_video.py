@@ -7,12 +7,14 @@ for i,p in enumerate(P):p['fim']=P[i+1]['t'] if i+1<len(P) else FIM
 for i,p in enumerate(P):
     if p['fim']-p['t']<.2:print('plano curto',i,p['t'],p['fim'],[c[:2] for c in p['cam']])
 json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
-FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.12:contrast=1.06','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
-EXT={'champion':'cin/champion.mp4','nosferatu':'cin/nosferatu.mp4','steamboat':'cin/steamboat.mp4','safety':'cin/safety.mp4','eel':'cin/eel.mp4','lua':'cin/lua.mp4'}
+FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.15:contrast=1.12:saturation=1.1','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
+EXT={'safety':'cin/safety.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
 def clipe(a):
     n,t0,v,dur=a;i=hashlib.md5(f'{n}{t0:.3f}{v}{dur:.2f}{FILME.get(n)}'.encode()).hexdigest()[:10];d=f'{D}c/{n}_{i}/'
     if not os.path.exists(d+'ok'):
-        os.makedirs(d,exist_ok=True);src='/dev/shm/'+EXT.get(n,f'real/{n}.mp4');vf=f"setpts=PTS/{v},fps=24,{FILME.get(n,'null')},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+        os.makedirs(d,exist_ok=True);src='/dev/shm/'+EXT.get(n,f'real/{n}.mp4');T=sorted((int(f.rsplit('_',1)[1][:-4]),f) for f in glob.glob(f'/dev/shm/cin/t_{n}_*.mp4') if int(f.rsplit('_',1)[1][:-4])<=t0)
+        if T:t0-=T[-1][0];src=T[-1][1]
+        vf=f"setpts=PTS/{v},fps=24,{FILME.get(n,'null')},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
         r=sp.run(['ffmpeg','-v','error','-y','-ss',f'{max(0,t0):.3f}','-i',src,'-t',f'{dur+.2:.2f}','-an','-vf',vf,'-q:v','2',d+'%04d.jpg'],capture_output=True,text=True);assert glob.glob(d+'*.jpg'),(a,r.stderr[-300:]);open(d+'ok','w')
     return d
 def prep():
@@ -23,9 +25,10 @@ def prep():
     with Pool(4) as pool:r=pool.map(clipe,f,1)
     return dict(zip([(a[0],a[1]) for a in f],r))
 def graf():
-    H_=hashlib.md5(open(AQ+'/graficos/cenas.js','rb').read()).hexdigest();ped=[]
+    import re;src=open(AQ+'/graficos/cenas.js').read();ped=[]
+    def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);return src[i:j if j>0 else None]
     for g in G:
-        h=hashlib.md5((json.dumps(g,sort_keys=True)+H_).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
+        h=hashlib.md5((json.dumps(g,sort_keys=True)+cod(g['cena'])).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
         if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
     if ped:
         json.dump([q for q,_ in ped],open(D+'ped.json','w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+'ped.json',D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
@@ -65,6 +68,7 @@ def quadro(i):
                 im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);sobre(b,im,int(c[3]-im.shape[1]*.5),int(y-im.shape[0]*.93));continue
             sobre(b,im)
         elif c[0]=='traca':
+            if not os.path.exists(f'{D}t/{c[1]}/00001.png'):continue
             q=int(c[2][0]*2+1+u*FPS);q=min(q,{'susto':65,'lupa':71,'fuga':47,'espia':71}[c[1]]);q=(q-1)//2*2+1;im=ler(perto(f'{D}t/{c[1]}/',q),1);e=c[5];im=im if e==1 else cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_LINEAR);sobre(b,im,int(c[3]-im.shape[1]/2),int(c[4]-im.shape[0]/2))
         elif c[0]=='g':
             k=int((t-c[2])*FPS+1e-4);g=GG[c[1]]
