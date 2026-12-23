@@ -28,7 +28,7 @@ def planos(pal):
     pi=a('um piloto')-.08;el=a('ela podia')-.08;pl(ke,g('kenaviao',ke,pi-ke+.1,0),pop(ke+.18,'KEN FRANKLIN',2.,placa=VER,tam=96,x=1200,y=250),z=(1.02,1.08),f=(.4,.5));ev('pop',ke+.2,-3)
     pl(pi,cl('39988',2.5),z=(1.55,1.75),f=(.62,.32));ev('aviao',pi,0,dur=el-pi)
     ms=a('mas sempre')-.08;pa=a('para ela')-.08
-    pl(el,g('campo',el,ms-el+.1,0,tarde=1,v=60,sx=620,sy=600),at('fplana',(0,1),(3,72),mov=[(0,420,40,1.0),(1.75,-330,60,.16)]),z=(1.,1.05),f=(.4,.55),soco=False);ev('falcao',el+.35,-6)
+    pl(el,g('campo',el,ms-el+.1,0,tarde=1,v=60,sx=620,sy=600),at('fplana',(0,1),(3,72),mov=[(0,640,-20,.95),(1.75,-1300,-240,.60)]),z=(1.,1.05),f=(.4,.55),soco=False);ev('falcao',el+.35,-6)
     pl(ms,g('campo',ms,pa-ms+.1,0,tarde=1),at('fchega',(0,6),(.98,32),(pa-ms,46)),z=(1.,1.10),f=(.50,.55));ev('asas',ms+.1,3,dur=1.0);ev('pano',ms+.98,-4)
     # ---- a família ----
     qm=a('da familia')-.10;ks=a('quem sabia')-.10;rf=ks-.05
@@ -88,10 +88,10 @@ def planos(pal):
     ju=dict(e=.42,x=30,y=112);pl(su,g('sala',su,vi-su+.1,0,tv=.8),at('fsobe',(0,3),(1.0,27),(2.,36),e=.80,x=57,y=52),g('salaluz',su,vi-su+.1,tv=.8),z=(1.40,1.5),f=(.5,.66));ev('asas',su+.22,2,dur=.5);ev('pano',su+.80,-4)
     fa=a('do lado')-.08;f4=a('foram')-.10
     pl(vi,g('tv',vi,fa-vi+.1,0,pula=1),z=(1.,1.08),f=(.5,.45));ev('plateia',vi+.05,-3,dur=fa-vi);ev('apito',vi+.12,-6,dur=.5)
-    S3=lambda t,d,**m:(g('sala',t,d,0,ken=1,esp=1,**m));sen=dict(e=.40,x=20,y=-2)
+    S3=lambda t,d,**m:(g('sala',t,d,0,ken=1,esp=1,**m));sen=dict(e=.40,x=20,y=14)
     pl(fa,S3(fa,f4-fa+.1,tv=.9,oy=.35),at('fpousa',(0,1),(.3,1),(.7,26),(1.3,44),**sen),g('salaluz',fa,f4-fa+.1,tv=.9),z=(1.08,1.18),f=(.5,.62),soco=False)
     qd=a('quando')-.12;n4=f4+.38
-    pl(f4,S3(f4,qd-f4+.1,tv=.9,oy=.35),at('fpousa',(0,44),(.5,58),(1.2,82),(2.2,112),**sen),g('salaluz',f4,qd-f4+.1,tv=.9),g('anos',f4+.05,3.,d=1.05,x=1610,y=300),z=(1.0,1.05),f=(.5,.6),soco=False);[ev('folha',f4+.12+.12*i,-6) for i in range(8)]
+    pl(f4,S3(f4,qd-f4+.1,tv=.9,oy=.35),at('fpousa',(0,44),(.5,58),(1.2,82),(2.2,112),**sen),g('salaluz',f4,qd-f4+.1,tv=.9),g('anos',f4+.05,3.,d=1.05,x=1715,y=250,s=.82),z=(1.0,1.05),f=(.5,.6),soco=False);[ev('folha',f4+.12+.12*i,-6) for i in range(8)]
     ep=a('a esposa')-.10
     pl(qd,S3(qd,ep-qd+.1,tv=0,vazio=1,olho=1,oy=.7),g('salaluz',qd,ep-qd+.1,escuro=.42),z=(1.02,1.10),f=(.5,.64),soco=False)
     e2=a('em 2012')-.10
@@ -103,5 +103,5 @@ def planos(pal):
     pl(dl,cl('148288',4.),z=(1.1,1.2),soco=False)
     pl(es,g('freezer',es,cd-es+.1,0,perto=1,fx=.515),z=(1.,1.10),f=(.62,.5),soco=False)
     FIM=round(pal[-1][2]+1.9,2)
-    pl(cd,g('campo',cd,FIM-cd+.2,0,tarde=1,v=40,sx=700,sy=560),at('fplana',(0,1),(4,95),mov=[(0,330,70,.80),(FIM-cd,-255,20,.10)]),z=(1.,1.10),f=(.38,.52),soco=False)
+    pl(cd,g('campo',cd,FIM-cd+.2,0,tarde=1,v=40,sx=700,sy=560),at('fplana',(0,1),(4,95),mov=[(0,640,-40,.50),(FIM-cd,-380,-190,.32)]),z=(1.,1.10),f=(.38,.52),soco=False)
     return P,G,S,FIM

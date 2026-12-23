@@ -6,6 +6,9 @@ L="$A/le-voyage-dans-la-lune-1902-georges-melies/Le%20Voyage%20Dans%20La%20Lune%
 C="$A/charlie-chaplin-.-the-champion-1915-classic-silent-film-noir-dramady/Charlie%20Chaplin%20.%20The%20Champion%20%281915%20Classic%2C%20Silent%2C%20Film%20noir%2C%20Dramady%29.mp4"
 N="$A/Nosferatu1922_58/Nosferatu-mid-3.mp4";B="$A/STEAMBOATBILLJR.1928BusterKeaton/STEAMBOAT%20BILL%2C%20JR.%20%281928%29%20--%20Buster%20Keaton.mp4";E="$A/TheElectricEel/TheElectricEel.mp4"
 X="$A/342USAF33041HighAltitudeBaloon/342_USAF_33041_HighAltitudeBaloon.mp4";G="$A/the-general-keaton-and-bruckman-1926-high-quality-1080p-t-o-p-swu-fc/The_General_Keaton_and_Bruckman_1926_High_Quality_1080p-T_O-pSwu-fc.mp4"
+V="$A/the-adventurer-1917-tmdb31819/The%20Adventurer%20%281917%29.mp4"
+(c adv "$V" 40 38;c adv "$V" 234 14)&
+(c adv "$V" 268 28)&
 (c exc "$X" 640 28;c exc "$X" 1788 40)&
 (c gen "$G" 1722 16;c gen "$G" 3155 12)&
 (c lua "$L" 440 16;c steamboat "$B" 3482 18)&
