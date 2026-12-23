@@ -42,13 +42,13 @@ def planos(pal):
     av=a('num aviao')-.12;pj=a('e pulou')-.05;pr=a('primeiro ele')-.10
     pl(lv,g('cabine',lv,av-lv+.1,0,f=.6),at('fpousa',(0,8),(.55,24),(1.4,40),e=.66,x=95,y=-46),z=(1.02,1.10),f=(.52,.5));ev('aviao',lv,-2,dur=av-lv+.3)
     pl(av,g('cabine',lv,av-lv+.9,0,f=.6),at('fpousa',(0,40),(.9,56),e=.66,x=95,y=-46),z=(1.55,1.70),f=(.62,.42)) if pj-av>.75 else None
-    pl(pj,cl('exc',645.2),cr(pj,EX),z=(1.05,1.15),f=(.5,.55));ev('sopro',pj,2,dur=pr-pj);ev('grave',pj+.45,-5)
+    pl(pj,cl('exc',646.2),cr(pj,EX),z=(1.08,1.45),f=(.56,.45));ev('sopro',pj,2,dur=pr-pj);ev('grave',pj+.45,-5)
     # ---- a isca ----
     so=a('soltava');ps=a('pesada')-.05;ca=a('ela caia')-.10;pl(pr,g('solta',pr,ca-pr+.1,0,h=ps-pr+.52,p=ps-pr),z=(1.,1.06),f=(.5,.45));ev('aviao',pr,-7,dur=1.6);ev('pop',ps,-3);ev('trinco',ps+.52,-4)
     v2=a('240')-.10;ef=a('e frightful')-.06;pg=a('pegava');sm=a('sem esforco')-.08
     pl(ca,g('iscacai',ca,ef-ca+.1,0,x=640),g('km4',v2-.25,2.4,v=240,n=.7),z=(1.,1.05),treme=[v2+.45]);ev('sopro',ca,3,dur=ef-ca);ev('pop',v2-.22,-4)
     h0=1.05;t0=pg+.12-h0;pl(ef,g('cai',ef,sm-ef+.1,0,v=900),at('fpega',(0,1+24*max(0,ef-t0)),(sm-ef,1+24*(sm-t0))),z=(1.05,1.22),f=(.42,.60),soco=False,treme=[pg+.12]);ev('impacto',pg+.12,-9);ev('pano',pg+.12,-2);ev('falcao',pg+.45,-3)
-    e2=a('ele fez')-.08;pl(sm,cl('gen',1734.9),cr(sm,GE),z=(1.2,1.3),f=(.55,.62));ev('trem',sm,-8,dur=e2-sm)
+    e2=a('ele fez')-.08;pl(sm,cl('gen',1732.7),cr(sm,GE),z=(1.25,1.38),f=(.68,.30));ev('trem',sm,-8,dur=e2-sm)
     rp=a('mais rapida');ep=a('ela pegou')-.06;mp=a('mas pesada')-.10;pl(e2,g('projeto',e2,ep-e2+.1,0,r=rp-e2-.1),z=(1.,1.08));ev('papel',e2,-3);ev('pop',rp-.05,-4)
     t0=ep+.36-h0;pl(ep,g('cai',ep,mp-ep+.1,0,v=2600,c0='#123f86'),at('fpega',(0,1+24*(ep-t0)),(mp-ep,1+24*(mp-t0))),z=(1.25,1.5),f=(.42,.60),soco=False,treme=[ep+.36]);ev('impacto',ep+.36,-7);ev('pano',ep+.36,0);ev('falcao',ep+.75,-3)
     pd=a('podia')-.10;av=a('a ave')-.05;sb=a('so sobrou')-.08
@@ -62,7 +62,7 @@ def planos(pal):
     # ---- a queda ----
     uh=a('um homem')-.08;dc=a('de cabeca')-.12;cm=a('mais de')-.10;ep=a('e um passarinho')-.06
     pl(im,g('recusa',im,uh-im+.1,0,p=.42),z=(1.,1.06));ev('buzina',im+.42,-5);ev('pop',im+.42,-3)
-    pl(uh,cl('exc',1805.35),cr(uh,EX),z=(1.1,1.2),f=(.45,.4));ev('sopro',uh,3,dur=dc-uh)
+    pl(uh,cl('exc',1805.75),cr(uh,EX),z=(1.02,1.12),f=(.55,.45));ev('sopro',uh,3,dur=dc-uh)
     pl(dc,g('cai',dc,ep-dc+.1,0,v=2300,tilt=.12),g('kenq',dc,ep-dc+.1,x=760,y=600,s=1.25,r=-1.45,grito=1,medo=1),g('altura',cm,3.,x=1490,y=330),z=(1.,1.08),soco=False);ev('sopro',dc,3,dur=ep-dc);ev('pop',cm+.05,-3)
     kv=a('vindo atras')-.12;ch=a('com um chip')-.10
     pl(ep,g('cai',ep,kv-ep+.1,0,v=2000,tilt=.35),at('fatras',(0,1),(4,97),ciclo=24,e=1.55,x=60,y=20),z=(1.,1.08),f=(.4,.5));ev('sopro',ep,3,dur=kv-ep)
@@ -101,7 +101,7 @@ def planos(pal):
     ab=a('freezer')-.35;dl=a('e do lado')-.08;es=a('estava ela')-.08;cd=a('cada')-.12
     pl(kn,g('freezer',kn,dl-kn+.1,0,a=ab-kn),z=(1.,1.10),f=(.6,.5),soco=False);ev('geladeira',ab,2)
     pl(dl,cl('148288',4.),z=(1.1,1.2),soco=False)
-    pl(es,g('freezer',es,cd-es+.1,0,perto=1,fx=.58),z=(1.,1.10),f=(.62,.5),soco=False)
+    pl(es,g('freezer',es,cd-es+.1,0,perto=1,fx=.515),z=(1.,1.10),f=(.62,.5),soco=False)
     FIM=round(pal[-1][2]+1.9,2)
     pl(cd,g('campo',cd,FIM-cd+.2,0,tarde=1,v=40,sx=700,sy=560),at('fplana',(0,1),(4,95),mov=[(0,330,70,.80),(FIM-cd,-255,20,.10)]),z=(1.,1.10),f=(.38,.52),soco=False)
     return P,G,S,FIM
