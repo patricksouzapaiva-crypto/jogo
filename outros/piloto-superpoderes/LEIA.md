@@ -9,7 +9,7 @@ Ordem para refazer (tudo sai em `/dev/shm/pil/`, nada de mídia no git):
 5. `mixar.py voz.wav musica.wav trilha.wav`.
 
 ## Se a máquina reiniciou
-`bash preparar.sh` (baixa tudo e devolve a animação guardada em `/tmp/claude-0/outros/piloto-superpoderes/`). Se faltar animação: `refazer.sh`; depois `guardar.py guardar`. Música atual: `/tmp/claude-0/outros/piloto-superpoderes/musica-calma.flac` (`capMusicaA.txt`, semente 7, 84 BPM, Fá maior; grave aliviado e agudo levemente aberto). A primeira, animada e cheia de batidinhas agudas (`capMusica.txt`), foi recusada: irritava. Narrações dos outros casos: `narrar_caso.py`, brutas em `bruto-c{5,4,3,2,F}.flac` na mesma pasta (cortar a instrução lida antes de cada texto; no caso 2, conferir a última frase, que sai repetida).
+`bash preparar.sh` (baixa tudo e devolve a animação guardada em `/tmp/claude-0/outros/piloto-superpoderes/`). Se faltar animação: `refazer.sh`; depois `guardar.py guardar`. Música atual: uma por capítulo, `trilha.py trilha/tamarutaca.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py` (estudo e crédito obrigatório em `../canal-curiosidades/ESTUDO_TRILHA.md`; faixas em `/tmp/claude-0/outros/piloto-superpoderes/kml/`). Recusadas: `capMusica.txt` (batidinhas agudas) e `capMusicaA.txt` (lo-fi). Narrações dos outros casos: `narrar_caso.py`, brutas em `bruto-c{5,4,3,2,F}.flac` na mesma pasta (cortar a instrução lida antes de cada texto; no caso 2, conferir a última frase, que sai repetida).
 
 ## Créditos
 - Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho).
