@@ -38,12 +38,23 @@ EFEITOS = [
     ("abertura", "Tem chá quente. E, nesta", "contos/chaleira_ferro_fogo", -11),
     ("abertura", "Lá longe, um sino.", "SINO", -13),                 # o sino do templo, longe
     ("abertura", "Escuta o sino mais uma", "SINO", -15),
+    ("conto1", "Arrancavam pedras do mar.", "contos/pedra_arrastando_leve", -11),
+    ("conto1", "Batem na porta e entram", "casa/tres_batidas_porta", -15),
+    ("conto1", "quando escuto os passos deles", "contos/passos_neve_lentos", -10),
+    ("conto3", "Lá fora, o sino do", "SINO", -15),
+    ("conto3", "Uma tocha.", "contos/passos_neve_lentos", -11),
+    ("conto4", "Era quase meia-noite, quando bateram", "casa/tres_batidas_porta", -15),
+    ("conto4", "Eu abri a porta.", "contos/porta_shoji_deslizando", -10),
+    ("conto5", "Passos. Um sino. O", "contos/passos_neve_lentos", -11),
+    ("conto5", "Um sino. O chiado", "SINO", -16),
+    ("conto5", "Eles entram. De joelhos,", "contos/porta_shoji_deslizando", -10),
 ]
 # (peça, segundos dentro dela, som, dB)
 EFEITOS_PECA = [("abertura", 25.0, "objetos/pagina_livro_antigo", -6)] + \
     [(f"t{a}{a + 1}", 6.7, "objetos/pagina_livro_antigo", -6) for a in range(1, 5)] + \
     [("encerramento", 8.8, "objetos/livro_antigo_fechando", -7)] + \
-    [("fecho", 5.0 + 3.2 * n - 0.25, "objetos/vela_apagando_sopro", -6 - 1.5 * (n % 2)) for n in range(5)]
+    [("fecho", 5.0 + 3.2 * n - 0.25, "objetos/vela_apagando_sopro", -6 - 1.5 * (n % 2)) for n in range(5)] + \
+    [("fecho", 62.2, "SINO", -15), ("fecho", 107.5, "SINO", -18)]   # "o sino do templo está terminando" e o último, longe
 
 
 def ancoras():
