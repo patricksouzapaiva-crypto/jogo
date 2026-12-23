@@ -104,5 +104,5 @@ if __name__=='__main__':
         print(len(P),'planos, fim',round(FIM,1),round(time.time()-t));sys.exit()
     DE=int(sys.argv[sys.argv.index('--de')+1]) if '--de' in sys.argv else 0;L=(960,540) if RASC else (W,H);e=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{L[0]}x{L[1]}','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','23' if RASC else '17','-preset','veryfast' if RASC else 'medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[2]],stdin=sp.PIPE)
     with Pool(4) as pool:
-        for b in pool.imap(um,range(DE,NQ),12):e.stdin.write(b)
+        for b in pool.imap(um,range(DE,int(sys.argv[sys.argv.index('--ate')+1]) if '--ate' in sys.argv else NQ),12):e.stdin.write(b)
     e.stdin.close();print(NQ,'quadros',e.wait(),round(time.time()-t))

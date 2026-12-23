@@ -2,7 +2,7 @@
 
 Ordem para refazer (tudo sai em `/dev/shm/pil/`, nada de mídia no git):
 
-1. `gerar_narracao.py voz.wav` (uma chamada; provisória: `narracao_provisoria.py`) → `tempos.py` gera `voz.json` com o tempo de cada palavra.
+1. `gerar_narracao.py voz.wav Achird` (uma chamada). O modelo costuma ler a instrução em voz alta antes do texto: cortar no silêncio antes de "Em abril". Voz definitiva guardada em `/tmp/claude-0/outros/piloto-superpoderes/voz-definitiva.wav`. `tempos.py` gera `voz.json` com o tempo de cada palavra.
 2. Animação: `recife169.py placas`, `ator.py CENA`, `recife169.py soco 105 199 1`. O mascote (boneco de palito de bigodão com a lâmpada flutuando numa cavidade em forma de lâmpada, na diagonal da cabeça) é desenhado em `graficos/cenas.js`: `ideia`, `susto`, `corre`, `feliz`.
 3. `sons_piloto.py` (gravações Sonniss) e música local ACE-Step (`capMusica.txt`, `letraMusica.txt`).
 4. `montar_video.py voz.json video.mp4` — a decupagem está em `roteiro_corte.py`: cada plano começa numa **palavra** da narração, então trocar a voz reposiciona tudo. `--planos` gera folhas de conferência.
