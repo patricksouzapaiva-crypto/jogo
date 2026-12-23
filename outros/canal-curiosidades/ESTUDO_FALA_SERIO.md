@@ -3,8 +3,8 @@
 Base: lista completa dos 1.682 vídeos (título, duração, visualizações), 4 roteiros inteiros,
 comentários do vídeo "Os Devoradores De Humanos" e 15 capas. Dados de dezembro de 2026.
 
-**Limite do estudo:** li os roteiros e vi as capas, mas não assisti aos vídeos. O que está aqui
-sobre edição vem do texto e das capas; o ritmo de cortes não foi medido.
+**Limite do estudo:** o ritmo (seção 4) vem de 5 trechos de cerca de 2 minutos, de 4 vídeos, assistidos por uma IA
+que anotou cada plano. Os tempos são aproximados.
 
 ## 1. O canal
 - 3,01 milhões de inscritos, 1,34 bilhão de visualizações, criado em outubro de 2019.
@@ -46,7 +46,32 @@ sobre edição vem do texto e das capas; o ritmo de cortes não foi medido.
 10. **Pedido de inscrição no meio e como piada**, nunca no começo.
 11. **Final com pergunta fácil:** "Qual desses mais te assustou?"
 
-## 4. Capa e título
+## 4. Ritmo e estilo de edição (5 trechos, 147 planos)
+| Trecho | Planos | Média por plano |
+|---|---|---|
+| Devoradores, abertura e 1º caso | 39 | 3,8 s |
+| Devoradores, caso do urso | 29 | 4,2 s |
+| Pessoas sortudas, abertura | 27 | 4,0 s |
+| Inimigo errado, abertura | 25 | 5,2 s |
+| Predadores com medo, abertura | 27 | 4,5 s |
+
+- O plano típico dura **3 a 4 s**. Só passa de 10 s quando o vídeo real é a própria atração ou numa cena animada.
+- **Abertura em 3 tempos:** 8 a 13 s de imagens fortes, uma por frase > painel com 10 quadros numerados em
+  contagem regressiva (3 a 6 s) > primeiro caso.
+- **Mascote desenhado** aparece por cima do vídeo real: foge do peixe, faz careta, entra num portal.
+- **O que ninguém filmou vira animação.** No caso do urso, a animação ocupa cerca de metade do tempo.
+- **Todo caso abre igual:** mapa com zoom > data na tela > lugar real > animal real > comparação de tamanho com uma pessoa.
+- **Número na tela** sempre que a voz diz (data, peso, altura, vítimas).
+- **Graça visual:** olhos de desenho em bicho real, luvas de boxe no golfinho, memes e trechos de filme.
+- **Suspense:** o próximo animal aparece primeiro como silhueta.
+- **Entrada quase sempre em corte seco;** a transição colorida fica só entre um caso e outro.
+- **Som:** música de clima o tempo todo, com respiro curto antes do impacto.
+- Os vídeos reais têm crédito de agências (Storyful, ViralHog): ao menos parte é licenciada.
+
+**O que modelamos:** ritmo, abertura, ficha de cada caso, mascote reagindo, animação do que ninguém filmou.
+**O que não copiamos:** textos, casos, mascote, arte, vinheta, memes e trechos de filme (têm dono).
+
+## 4b. Capa e título
 - Uma ideia só, lida em 1 segundo. Seta ou círculo vermelho no detalhe estranho.
 - Metade foto e metade desenho, ou antes e depois. Texto de 0 a 4 palavras, amarelo ou branco.
 - Título no plural com extremo: "Os ... Mais ... Da História". Séries com "Parte 2" quando o tema prova que rende.
@@ -69,24 +94,7 @@ e isso vale mesmo com autorização do dono.
 - Regras: https://support.google.com/youtube/answer/1311392?hl=en
 - NOAA (fundo do mar, domínio público com crédito; conferir a legenda de cada vídeo): https://oceanexplorer.noaa.gov/news/media-kit.html
 
-## 7. Piloto: "Animais Com Superpoderes Que Parecem Mentira"
-Horizontal, 8 a 10 min, cerca de 1.500 palavras. Cinco casos, do mais discreto ao mais absurdo.
-
-| # | Animal | História real |
-|---|---|---|
-| 1 | Coruja | O voo que ninguém ouve e a lenda da rasga-mortalha (falta conferir) |
-| 2 | Falcão | O mergulho do animal mais rápido do mundo (falta escolher o caso) |
-| 3 | Polvo | Inky, que fugiu do aquário da Nova Zelândia por um cano de 50 m |
-| 4 | Poraquê | Humboldt e os cavalos em 1800; em 2016 um cientista mostrou que o peixe salta para dar choque |
-| 5 | Tamarutaca | Tyson, de 10 cm, que quebrou o vidro do aquário na Inglaterra em 1998 |
-
-Fontes: Inky https://npr.org/2016/04/16/474412283/inky-the-octopuss-great-escape ·
-Poraquê https://pmc.ncbi.nlm.nih.gov/articles/PMC4922196 (apoia o relato de Humboldt, não prova) ·
-Tyson https://www.nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch
-
-**Gancho (rascunho):**
-> Em 1998, um bicho de dez centímetros quebrou o vidro de um aquário na Inglaterra... no soco.
-> Ele é o último da nossa lista, e você vai entender por quê. Antes dele, tem um que solta choque, um que foge da prisão
-> e um que voa sem fazer barulho nenhum. Todos existem. E todos têm uma história de verdade.
+## 7. Piloto
+Roteiro completo em `roteiros/piloto_superpoderes.md`.
 
 **Falta conferir:** vídeo real livre de cada animal (só o falcão está confirmado, no Wikimedia Commons).
