@@ -72,7 +72,7 @@ def planos(pal):
     pl(ae,g('bolhas',ae,os_-ae+.3,0,bate=.32,fecha=es-ae+.12),z=(1.0,1.05),treme=[ae+.34,es+.14],soco=False);ev('soco',ae+.32,-2);ev('bolhas',ae+.45,0,dur=max(.8,es-ae-.4));ev('impacto',es+.12,0)
     sx=a('um soco')-.12;ag=a('a agua da')-.18;pl(os_,cl('soco',139,.8),z=(1.2,1.25),f=(.40,.62));pl(sx-.25,cl('champion',1483.75),z=(1.15,1.25),f=(.45,.4),treme=[sx+.25]);ev('soco',sx+.22);ou=a('outro');pl(ag,cl('lua',447.78-(ou-ag)),cr(ag,'Viagem à Lua, 1902 (domínio público)'),z=(1.25,1.4),f=(.5,.45),treme=[ou+.02]);ev('soco',ou+.02,-1)
     pq=a('e por que')-.05;fe=a('o martelo e feito')-.10;pl(pq,('placa','tres'),('ator','campeao',[(0,56),(3,92)]) if False else ('ator','guarda',[(0,60),(3,108)]),z=(1.25,1.5),f=(.28,.55))
-    to=a('camadas')-.05;ra=a('pancada')-.05;ut=a('um trem')-.10;pl(fe,g('camadas',fe,ut-fe+.2,0,abre=max(.3,to-fe),racha=ra-fe),z=(1.0,1.04),treme=[ra]);ev('soco',ra,-3);ev('racha',ra+.15,-4)
+    to=a('camadas')-.05;ra=a('pancada')-.05;ut=a('trem silencioso')-.10;pl(fe,g('camadas',fe,ut-fe+.2,0,abre=max(.3,to-fe),racha=ra-fe),z=(1.0,1.04),treme=[ra]);ev('soco',ra,-3);ev('racha',ra+.15,-4)
     # ---- RESUMO E CINTURÃO ----
     pl(ut,cl('205346',7.6,1.2),g('pop',ut+.05,2.,s='TREM SILENCIOSO',placa=AZ,tam=84,y=900),z=(1.75,1.9),f=(.12,.42));ev('trem',ut,-6,dur=1.2)
     uq=a('queda')-.25;pl(uq,cl('146879',1.6),g('pop',uq+.05,2.,s='QUEDA RECORDE',placa=AZ,tam=84,y=900),z=(1.6,1.8),f=(.42,.12));ev('falcao',uq,-6)
