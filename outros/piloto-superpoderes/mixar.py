@@ -31,7 +31,10 @@ for e in E['eventos']:
         i=max(0,int((e['t']+at)*SR));m=min(len(x),len(fx)-i)
         if m>0:fx[i:i+m]+=x[:m]*db(g+e['db'])
 fx=fx[:N]
-v=np.zeros((N,2));q=le(sys.argv[1],1,E['off'])[:,0];q=corta(q[:,None],75)[:,0];m=min(N,len(q));at=np.abs(q[:m])>db(-40);v[:m]=(q[:m]*db(-18)/rms(q[:m][at]))[:,None]
+v=np.zeros((N,2));q=le(sys.argv[1],1,E['off'])[:,0];q=corta(q[:,None],75)[:,0];m=min(N,len(q))
+# nível da voz igual do começo ao fim: ganho lento medido só onde há fala
+e=q**2;fa=(np.convolve(np.abs(q)[::48],np.ones(200)/200,'same').repeat(48)[:len(q)]>db(-42));fa=np.r_[fa,np.zeros(len(q)-len(fa),bool)];J=int(5*SR);cs=lambda z:np.r_[0,np.cumsum(z)];a_=np.clip(np.arange(len(q))-J//2,0,None);b_=np.clip(np.arange(len(q))+J//2,None,len(q));E1,F1=cs(e*fa),cs(fa*1.);nv=np.sqrt((E1[b_]-E1[a_])/(F1[b_]-F1[a_]).clip(SR*.3)+1e-9);q=q*(db(-20)/nv).clip(.4,3.2)**.85
+at=np.abs(q[:m])>db(-40);v[:m]=(q[:m]*db(-18)/rms(q[:m][at]))[:,None]
 # compressão leve da voz
 b=np.sqrt(sosfilt(butter(1,12/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));g=np.where(b>db(-17),(b/db(-17))**-.35,1.);v*=g[:,None]
 mu=le(sys.argv[2]);mu=mu[int(np.argmax(np.abs(mu).max(1)>.02)):];assert len(mu)>=N-SR*2,('música curta',len(mu)/SR,FIM);mu=np.vstack([mu,np.zeros((max(0,N-len(mu)),2))])[:N]

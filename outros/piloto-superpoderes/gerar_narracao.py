@@ -1,5 +1,5 @@
 """Narração da abertura e do caso da tamarutaca (piloto do canal), numa chamada só. Voz Sadaltager, plano gratuito.
-Uso: python3 gerar_narracao.py SAIDA.wav"""
+Uso: python3 gerar_narracao.py SAIDA.wav [VOZ] [MODELO]"""
 import base64, json, sys, os, wave, urllib.request, urllib.error
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from voz_wav import pcm_limpo
@@ -25,8 +25,8 @@ LINHAS = [
 "Um trem silencioso, uma queda recorde, uma fuga perfeita, oitocentos e sessenta volts. E quem fica com o cinturão é um bicho que cabe na sua mão. Só não coloca ele na sua mão.",
 ]
 if __name__ == "__main__":
-    c = {"contents": [{"parts": [{"text": DIRECAO + "\n\nTexto:\n" + "\n\n".join(LINHAS)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "temperature": .9, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Sadaltager"}}}}}
-    r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent", json.dumps(c).encode(), {"Content-Type": "application/json"})
+    c = {"contents": [{"parts": [{"text": DIRECAO + "\n\nTexto:\n" + "\n\n".join(LINHAS)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "temperature": .9, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": sys.argv[2] if len(sys.argv) > 2 else "Sadaltager"}}}}}
+    r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{sys.argv[3] if len(sys.argv) > 3 else 'gemini-3.8-flash-tts'}:generateContent", json.dumps(c).encode(), {"Content-Type": "application/json"})
     try: d = json.load(urllib.request.urlopen(r, timeout=500))
     except urllib.error.HTTPError as e: sys.exit(f"{e.code} {e.read().decode()[:900]}")
     pcm, tx = pcm_limpo(base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))

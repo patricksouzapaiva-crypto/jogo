@@ -69,7 +69,7 @@ def quadro(i):
             sobre(b,im)
         elif c[0]=='traca':
             if not os.path.exists(f'{D}t/{c[1]}/00001.png'):continue
-            q=int(c[2][0]*2+1+u*FPS);q=min(q,{'susto':65,'lupa':71,'fuga':47,'espia':71}[c[1]]);q=(q-1)//2*2+1;im=ler(perto(f'{D}t/{c[1]}/',q),1);e=c[5];im=im if e==1 else cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_LINEAR);sobre(b,im,int(c[3]-im.shape[1]/2),int(c[4]-im.shape[0]/2))
+            q=int(c[2][0]*2+1+u*FPS);q=min(q,{'susto':65,'lupa':71,'fuga':47,'espia':71}[c[1]]);q=(q-1)//2*2+1;im=ler(perto(f'{D}t/{c[1]}/',q),1);e=c[5];c=(c[0],c[1],c[2],c[3]+(480 if e==1 else 420)*min(1,u/.65)**2 if c[1]=='fuga' else c[3],c[4],e);im=im if e==1 else cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_LINEAR);sobre(b,im,int(c[3]-im.shape[1]/2),int(c[4]-im.shape[0]/2))
         elif c[0]=='g':
             k=int((t-c[2])*FPS+1e-4);g=GG[c[1]]
             if k<0:continue
