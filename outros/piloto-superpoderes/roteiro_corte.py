@@ -23,7 +23,7 @@ def planos(pal):
     # ---- ABERTURA ----
     t0=0.;bi=a('bicho')-.12;pl(t0,cl('216290',1.0),g('pop',.35,3.5,s='ABRIL DE 1998',placa=VER,tam=96,y=880),z=(1.25,1.42),f=(.72,.35))
     dez=a('centimetros',olha=6)-.55;ab=a('abriu')-.10;pl(bi,('placa','tres'),('ator','guarda',[(0,38),(3.5,108)]),g('regua',dez,3.,x=330,y=940),z=(1.0,1.04));ev('pop',dez,-4)
-    bu=a('buraco');pl(ab,('placa','lado'),('ator','vidro',[(0,30),(bu-ab-.02,41),(bu-ab+.10,45),(bu-ab+2.6,90)]),g('tanque',ab,4.5,bate=bu-ab),z=(1.10,1.02),f=(.35,.6),treme=[bu]);ev('impacto',bu);ev('vidro',bu);ev('jato',bu+.1,dur=1.5)
+    bu=a('buraco');pl(ab,('placa','lado'),('ator','vidro',[(0,30),(bu-ab-.02,41),(bu-ab+.10,45),(bu-ab+2.6,90)]),g('tanque',ab,4.5,bate=bu-ab),z=(1.10,1.02),f=(.35,.6),treme=[bu]);ev('impacto',bu);ev('vidro',bu,-1);ev('jato',bu+.1,-3,dur=1.5)
     aq=a('aquario',True);so=a('soco');pl(max(aq+.12,so-.75),cl('champion',464.95-(so+.12-max(aq+.12,so-.75))),g('pop',so+.12,2.,s='NO SOCO.',tam=230,y=860,cor=OURO),cr(so-.6,'The Champion, 1915 (domínio público)'),z=(1.12,1.2),f=(.55,.35),treme=[so+.14]);ev('soco',so+.12)
     el=a('ele')-.10;pl(el,g('painel',el,4.,0));ev('carta',el,-6);
     an=a('antes')-.05;co=a('coruja')-.25;pl(min(an,co),cl('93235',4.),g('pop',co+.05,1.6,s='5',placa=VER,tam=120,x=190,y=170),z=(1.5,1.72),f=(.5,.25))
@@ -45,7 +45,7 @@ def planos(pal):
     ot=a('o tanque dele')-.08;vd=a('vidro');n6=a('milimetros')-.42;ud=a('um dia')-.10
     pl(ot,('placa','tres'),('ator','guarda',[(0,2),(3,40)]),g('aquario',ot,3.),z=(1.02,1.08));pl(vd-.10,g('vidro6',vd-.1,5.,0,n=n6-vd+.1),z=(1.0,1.03));ev('vidrinho',vd+.12,-5);ev('pop',n6,-4)
     en=a('encara')-.15;le=a('levanta')-.10;pl(ud,cl('216290',8.4),z=(2.0,2.15),f=(.80,.18));pl(en,('placa','close'),('ator','encara',[(0,24),(le-en,24+24*(le-en))]),z=(1.02,1.14),f=(.42,.35))
-    br=a('bracos',True);bu=a('um buraco',olha=6)-.10;hit=bu-.06;pl(le,('placa','lado'),('ator','vidro',[(0,8),(br-le,30),(hit-le-.10,38),(hit-le,42),(hit-le+.16,45),(hit-le+2.3,92)]),g('tanque',le,7.,bate=hit-le),z=(1.0,1.07),f=(.38,.55),treme=[hit]);ev('couro',le+.2,-3,dur=max(.6,hit-le-.4));ev('impacto',hit,3);ev('vidro',hit,2);ev('jato',hit+.1,2,dur=3.)
+    br=a('bracos',True);bu=a('um buraco',olha=6)-.10;hit=bu-.06;pl(le,('placa','lado'),('ator','vidro',[(0,8),(br-le,30),(hit-le-.10,38),(hit-le,42),(hit-le+.16,45),(hit-le+2.3,92)]),g('tanque',le,7.,bate=hit-le),z=(1.0,1.07),f=(.38,.55),treme=[hit]);ev('couro',le+.2,-3,dur=max(.6,hit-le-.4));ev('impacto',hit,1);ev('vidro',hit,0);ev('jato',hit+.1,-3,dur=3.)
     nv=a('no vidro')-.10;fu=a('os funcionarios')-.10;pl(nv,g('fundo_sol',nv,3.,0,cor='#5cc3c6',cor2='rgba(255,255,255,.28)',cy=640),('traca','susto',(0,14),960,580,1.05),z=(1.0,1.08));
     pl(fu,cl('eel',316.1),cr(fu,'The Electric Eel, anos 1950 (domínio público)'),z=(1.05,1.12),f=(.6,.4));
     sg=a('segundo')-.10;pl(sg,cl('eel',650.3),z=(1.08,1.15),f=(.5,.35));ng_=a('ninguem')-.10;pl(ng_,cl('nosferatu',2226.),cr(ng_,'Nosferatu, 1922 (domínio público)'),z=(1.1,1.25),f=(.62,.3))

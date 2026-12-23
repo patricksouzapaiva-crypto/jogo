@@ -12,7 +12,7 @@ def corta(x,lo=None,hi=None):
 C={}
 def som(n):
     if n not in C:
-        x=le(f'{D}sfx/{n}.flac');p=np.abs(x).max(1);j=int(.004*SR);i=int(np.argmax(p>p.max()*db(-26)));C[n]=x[max(0,i-j):]/p.max()
+        x=le(f'{D}sfx/{n}.flac');p=np.abs(x).max(1);j=int(.008*SR);i=int(np.argmax(p>p.max()*db(-15)));C[n]=x[max(0,i-j):]/p.max()
     return C[n].copy()
 def rms(x):return np.sqrt((x**2).mean()+1e-12)
 # evento -> [(som, ganho dB de pico ou de rms se dur, atraso, duração, grave, agudo)]
@@ -21,15 +21,19 @@ M={'pop':[('pop2',-15,0,.4,None,None)],'carta':[('carta',-14,0,.7,None,9000),('f
 'tambor':[('timpano',-12,0,1.8,None,None)],'pano':[('pano',-9,0,1.2,None,None),('cortina',-15,.08,.9,None,3800)],'papel':[('papel',-14,0,1.0,None,5500)],'alfinete':[('pop',-13,0,.4,None,None),('carimbo',-13,0,.5,None,None)],'carimbo':[('carimbo',-7,0,.8,None,None)],'samba':[('apito',-15,0,1.3,None,6000),('plateia',-20,0,'d',None,None)],'vidrinho':[('estalo',-20,0,.5,None,5000)],
 'couro':[('couro',-15,0,'d',None,None)],'grade':[('grade',-7,0,1.4,None,None)],'gongo':[('gongo',-9,0,2.4,None,None)],'grave':[('timpano',-8,0,2.,None,500)],'miau':[('miau',-12,0,1.2,None,None)],'buzina':[('buzina',-16,0,.8,None,6000)],'trinco':[('trinco',-8,0,.6,None,None)],'contagem':[('contagem',-20,0,'d',None,7000)],'desaba':[('desaba',-7,0,2.4,None,None)],
 'racha':[('racha',-10,0,.8,None,None)],'plateia':[('plateia',-15,0,'d',None,None)],'asas':[('asas',-21,0,'d',120,2600)]}
+ALVO={'pop':-31,'carta':-31,'boing':-27,'papel':-31,'couro':-30,'contagem':-34,'plateia':-28,'vidrinho':-33,'gongo':-24,'asas':-33,'buzina':-29,'falcao':-28,'trem':-29,'bolhas':-29,'samba':-27,'miau':-25,'trinco':-27,'alfinete':-27,'tambor':-26,'racha':-27}
 fx=np.zeros((N+SR*4,2))
 for e in E['eventos']:
+    z=np.zeros((SR*5,2));t0=max(0,int(e['t']*SR))
     for n,g,at,du,lo,hi in M[e['n']]:
         x=som(n);L=int((e.get('dur',1.) if du=='d' else du)*SR);x=x[:L] if len(x)>=L else x
         x=corta(x,lo,hi);x/=np.abs(x).max()+1e-9;f=min(len(x)//2,int((.25 if du=='d' else .12)*SR));x[-f:]*=np.linspace(1,0,f)[:,None]**1.5
         a=int(.006*SR);x[:a]*=np.linspace(0,1,a)[:,None]
         if du=='d':a=min(int(.06*SR),len(x)//3);x[:a]*=np.linspace(0,1,a)[:,None]
-        i=max(0,int((e['t']+at)*SR));m=min(len(x),len(fx)-i)
-        if m>0:fx[i:i+m]+=x[:m]*db(g+e['db'])
+        i=int(at*SR);m=min(len(x),len(z)-i);z[i:i+m]+=x[:m]*db(g+e['db'])
+    if e['n'] in ALVO:
+        w=int(.4*SR);r=max(rms(z[k:k+w]) for k in range(0,SR,SR//10));z*=min(db(ALVO[e['n']]+.4*e['db'])/r,db(-7)/np.abs(z).max())
+    m=min(len(z),len(fx)-t0);fx[t0:t0+m]+=z[:m]
 fx=fx[:N]
 v=np.zeros((N,2));q=le(sys.argv[1],1,E['off'])[:,0];q=corta(q[:,None],75)[:,0];m=min(N,len(q))
 # nível da voz igual do começo ao fim: ganho lento medido só onde há fala
