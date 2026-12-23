@@ -59,7 +59,7 @@ def planos(pal):
     # 'Ele dispara': canhão de 1902 e, na palavra, o nosso golpe
     dd=a.p[a.i-1][1]-.08;pl(min(dd,di-.55),cl('soco',138.5-(di-min(dd,di-.55)-.02)*24+7.5,1.),z=(1.15,1.25),f=(.45,.62),treme=[di]);ev('impacto',di,1)
     de=a('dentro do')-.10;se=a('sela')-.25;mu=a('musculo')-.05;tv=a('trava')-.10;sv=a('solta')+.12;oi=a('80') if any(q[0]=='80' for q in a.p[a.i:a.i+14]) else a('oitenta')
-    pl(de,g('braco',de,oi-de+1.,0,sela=max(.6,a_mola(pal,de)-de),musculo=mu-de,trava=tv-de,solta=sv-de),z=(1.0,1.0),treme=[sv+.02],soco=False);ev('pop',de+max(.6,a_mola(pal,de)-de),-5);ev('pop',mu,-5);ev('couro',mu+.3,-3,dur=max(.8,tv-mu));ev('trinco',tv+.1,-2);ev('impacto',sv,0)
+    pl(de,g('braco',de,oi-de+1.,0,sela=max(.6,a_mola(pal,de)-de),musculo=mu-de,trava=tv-de,solta=sv-de),z=(1.10,1.0),f=(.38,.45),treme=[sv+.02],soco=False);ev('pop',de+max(.6,a_mola(pal,de)-de),-5);ev('pop',mu,-5);ev('couro',mu+.3,-3,dur=max(.8,tv-mu));ev('trinco',tv+.1,-2);ev('impacto',sv,0)
     gt=a('o golpe')-.10;pl(oi-.12,cl('soco',148,.45),g('km',oi-.05,4.,n=.6),z=(1.12,1.18),f=(.35,.6));ev('pop',oi,-3)
     tm=a('milesimos')-.40;gt=max(gt,tm-.55);qv=a('quando voce')-.08;pl(gt,g('ms',gt,qv-gt+.2,0,n=max(.4,tm-gt),pisca=max(1.,tm-gt+.55)),z=(1.0,1.04));ev('pop',tm,-4)
     pi_=a('pisca')-.25;pl(qv,cl('91698',7.1-(pi_-qv)),z=(1.0,1.08));jb=a('ja bateu')-.15;pl(jb,cl('soco',160,.9),z=(1.1,1.0),f=(.35,.6));ol=a('olhando')-.10;pl(ol,('placa','frente'),('ator','inocente',[(0,40),(3.,98)]),z=(1.0,1.45),f=(.42,.22));ev('boing',ol+.3,-9)
