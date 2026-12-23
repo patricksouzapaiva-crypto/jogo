@@ -97,7 +97,7 @@ def planos(pal):
     pl(ep,g('lanterna',ep,rc-ep+.1,0,on=on),z=(1.,1.05),f=(.55,.5));[ev('trinco',ep+.22+.26*i,-6) for i in range(4)];ev('clique',ep+on,3);ev('zumbe',ep+on,-8,dur=.8)
     # ---- o recorde é daqui ----
     aq=a('aqui')-.10;nl=a('num lago')-.10;tp=a('tapajos')-.12;v8=a('860')-.10;qt=a('quase')-.10
-    pl(rc,g('fundo_sol',rc,aq-rc+.1,0,cor='#2f8a6a',cor2='rgba(255,230,140,.30)'),g('ideia',rc,aq-rc+.1,x=620,y=1020,s=.86,acende=.15),pop(rc+.15,'RECORDE',1.3,tam=190,x=1330,y=480,cor=OURO),g('confete',rc,aq-rc+.1),z=(1.,1.06));ev('plateia',rc,-3,dur=1.1);ev('gongo',rc+.12,-10);ev('pop',rc+.17,-4)
+    pl(rc,g('fundo_sol',rc,aq-rc+.1,0,cor='#2f8a6a',cor2='rgba(255,230,140,.30)'),g('ideia',rc,aq-rc+.1,x=620,y=1020,s=.86,acende=.15),pop(rc+.15,'RECORDE',1.3,tam=150,x=1360,y=480,cor=OURO),g('confete',rc,aq-rc+.1),z=(1.,1.06));ev('plateia',rc,-3,dur=1.1);ev('gongo',rc+.12,-10);ev('pop',rc+.17,-4)
     pl(aq,cl('215919',10.5),z=(1.0,1.14),f=(.5,.55));ev('fundo',aq,-3,dur=1.3);ev('agua',aq,-9,dur=1.3)
     pl(nl,g('mapa2',nl,v8-nl+.1,0,de=[-52,-14],para=[-55.2,-5.2],va=.10,vb=1.15,e0=820,e1=2500,dx=-120,dy=60,paises=[['br','rgba(70,150,90,.9)',.0]],pinos=[dict(em=[-55.0,-2.9],t=max(.9,tp-nl-.1),pino=1,s='RIO TAPAJÓS, PARÁ',dx=430,dy=-120,tam=74,cor=AZ)]),z=(1.,1.05),soco=False);ev('papel',nl,-3);ev('pop',max(nl+.96,tp-.04),-2)
     pl(v8,g('noitinha',v8,qt-v8+.1,0),at('ecara',(0,62),(qt-v8,96),x=-330,y=10,e=1.05),g('faiscas',v8,qt-v8+.1,a=.05,P=[[480,420,200,220],[470,700,180,900],[1010,300,1180,80],[960,690,1130,900],[660,310,700,40]],c=[660,520,560]),g('volts',v8,qt-v8+.1,a=.02,d=.95,x=1400,y=430),z=(1.,1.10),f=(.5,.5),treme=[v8+.95]);ev('choque',v8+.05,2,dur=1.6);ev('contagem',v8,-3,dur=.95);ev('impacto',v8+.96,-8)
@@ -107,7 +107,7 @@ def planos(pal):
     pl(ef,cl('28067',6.9),z=(1.02,1.12),f=(.5,.5),treme=[ef+.05]);ev('trovao',ef+.02,-1)
     pl(ef+1.35,g('rio',ef+1.35,q4-ef-1.25,0),lado(e=.96,x=20,y=60),pop(rg_-.45,'O CHOQUE MAIS FORTE',2.2,tam=130,y=215,cor=OURO,s2='JÁ REGISTRADO NUM ANIMAL',cor2=CR),z=(1.,1.08),f=(.4,.5));ev('bolhas',ef+1.4,-7,dur=1.5);ev('pop',rg_-.43,-3)
     dd=a('dentro de')-.12;ee=a('e ele')-.12;D4=dd-q4
-    pl(q4,g('tomadas',q4,dd-q4+.1,0,q=[-2,-2,-2,-2]),z=(1.02,1.16),f=(.5,.36));ev('carimbo',q4+.03,-4)
+    pl(q4,g('tomadas',q4,dd-q4+.1,0,q=[-2,-2,-2,-2]),z=(1.0,1.05),f=(.5,.5));ev('carimbo',q4+.03,-4)
     pl(dd,g('noitinha',dd,ee-dd+.1,0),at('elado',(0,1),(ee-dd,5)),g('dentrof',dd,ee-dd+.1,q=[.02,.12,.22,.32],arc=.55),z=(1.02,1.16),f=(.5,.48));[ev('boing' if i==3 else 'pop',dd+.04+.10*i,-7) for i in range(4)];ev('choque',dd+.55,-4,dur=.8)
     n1=a('numero')-.10;FIM=round(pal[-1][2]+1.7,2)
     pl(ee,g('rio',ee,FIM-ee+.1,0),at('ecara',(0,50),(FIM-ee,96)),g('raiof',ee+.12,FIM-ee,s='Nº 2',x=1530,y=300),z=(1.02,1.26),f=(.52,.44),treme=[n1+.05]);ev('pop',ee+.14,-2);ev('grave',n1+.05,-3);ev('fundo',ee,-4,dur=1.3)

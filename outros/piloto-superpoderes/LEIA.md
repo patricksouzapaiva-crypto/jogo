@@ -20,7 +20,14 @@ Filme: House on Haunted Hill, 1959 (domínio público nos EUA, archive.org `hous
 `corte_falcao.py` (decupagem) + `graficos/cenas_falcao.js` (cabine, queda, chão do alto, sala, janela, freezer) + `ator_falcao.py` (13 cenas da falcoa; `montar_video.py` agora move, escala, gira e espelha o ator pelo 4º item de `at()`).
 Montar: `CORTE=corte_falcao python3 montar_video.py v4.json saida.mp4`; som: `trilha.py trilha/falcao.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py voz-c4.wav`.
 
+## Caso 2: poraquê
+`corte_poraque.py` + `graficos/cenas_poraque.js` (lagoa de 1800, rio barrento, barriga do cavalo, laboratório, salto, medição, bateria, tomadas) + `ator_poraque.py` (7 cenas) + `sons_poraque.py` (choque e zumbido graves, sem chiado). Gravura: `gravura.sh`. Som: `trilha/poraque.json`, voz `voz-c2.wav`.
+
+## Encerramento e vídeo inteiro
+`corte_encerramento.py` + `graficos/cenas_encerramento.js`; `trilha/encerramento.json`, voz `voz-cF.wav`. `juntar.py saida.mp4` monta o episódio completo na ordem 5, 4, 3, 2, 1.
+
 ## Créditos
 - Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho). Caso da coruja: NickyPe (pombos e suindara no escuro), Dx21 (pombo), federicomaderno e danydory (camundongos), mhardy62 e 魔理沙のズボラ飯 (trem-bala), mda621326 (coruja do binóculo), vídeo 138891 (bando). Caso da falcoa: scualomundo (peregrino), BeautifulHD (falcão peneirando), RoyBuri (aviãozinho), Trek_Jason (asa e nuvem), ucuzucuyorum (criança com avião de brinquedo), Lolame (pintinhos), Nova2000 (morangos).
 - Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950), *A General* (1926), *High Altitude Balloon / Projeto Excelsior* (Força Aérea dos EUA, 1960).
+- Caso do poraquê (Pixabay): vídeos 386858, 83830, 223666, 223667 (cavalos), 28067 (raios), 215919 (rio no Amapá). Gravura de 1843: *The Naturalist's Library*, vol. XL, R. H. Schomburgk (domínio público, archive.org `fishesofbritishg02scho`).
 - Mapa: Natural Earth (domínio público). Fontes OFL: Erica One, Bricolage Grotesque, Big Shoulders. Sons: Sonniss GDC.

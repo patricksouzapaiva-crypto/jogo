@@ -1,0 +1,25 @@
+{
+"fim": 19.78,
+"troca": 1.4,
+"musicas": [
+{
+"arq": "/tmp/claude-0/outros/piloto-superpoderes/kml/Rising Tide.mp3",
+"de": 0,
+"ate": 19.78,
+"inicio": 60,
+"db": 3.4
+}
+],
+"quedas": [
+[
+4.4,
+4.95,
+-12
+],
+[
+17.2,
+19.78,
+-8
+]
+]
+}

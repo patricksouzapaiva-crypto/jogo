@@ -31,13 +31,13 @@ def graf():
     import re;src='\n'.join(open(f).read() for f in sorted(glob.glob(AQ+'/graficos/cenas*.js'),key=len));ped=[]
     FALC=open(AQ+'/graficos/cenas_falcao.js').read()
     def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);c=src[i:j if j>0 else None];return c+(src[src.index('// ---------- mascote'):src.index('CENAS.ideia=')] if 'boneco(' in c else '')
-    FE=re.split(r'\n(?=\S)',open(AQ+'/graficos/cenas_falcao.js').read());nb=lambda T:{(re.match(r'(?:const|let|function)\s+(\w+)',b) or [0,''])[1]:b for b in T if not b.startswith('CENAS.')};FE=nb(FE);POL=open(AQ+'/graficos/cenas_polvo.js').read();FP={**FE,**nb(re.split(r'\n(?=\S)',POL))};POR=open(AQ+'/graficos/cenas_poraque.js').read();FR={**FP,**nb(re.split(r'\n(?=\S)',POR))}
+    FE=re.split(r'\n(?=\S)',open(AQ+'/graficos/cenas_falcao.js').read());nb=lambda T:{(re.match(r'(?:const|let|function)\s+(\w+)',b) or [0,''])[1]:b for b in T if not b.startswith('CENAS.')};FE=nb(FE);POL=open(AQ+'/graficos/cenas_polvo.js').read();FP={**FE,**nb(re.split(r'\n(?=\S)',POL))};POR=open(AQ+'/graficos/cenas_poraque.js').read();FR={**FP,**nb(re.split(r'\n(?=\S)',POR))};ENC=open(AQ+'/graficos/cenas_encerramento.js').read();FN={**FR,**nb(re.split(r'\n(?=\S)',ENC))}
     def dep(c,v,FE=FE): # blocos de ferramentas citados, um puxa o outro
         for n,b in FE.items():
             if n and n not in v and re.search(r'\b'+re.escape(n)+r'\(',c):v.add(n);c+=dep(b,v,FE)
         return c
     for g in {q['id']:q for q in G}.values():
-        h=hashlib.md5((json.dumps(g,sort_keys=True)+(dep(cod(g['cena']),set()) if 'CENAS.'+g['cena']+'=' in FALC else dep(cod(g['cena']),set(),FP) if 'CENAS.'+g['cena']+'=' in POL else dep(cod(g['cena']),set(),FR) if 'CENAS.'+g['cena']+'=' in POR else cod(g['cena']))).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
+        h=hashlib.md5((json.dumps(g,sort_keys=True)+(dep(cod(g['cena']),set()) if 'CENAS.'+g['cena']+'=' in FALC else dep(cod(g['cena']),set(),FP) if 'CENAS.'+g['cena']+'=' in POL else dep(cod(g['cena']),set(),FR) if 'CENAS.'+g['cena']+'=' in POR else dep(cod(g['cena']),set(),FN) if 'CENAS.'+g['cena']+'=' in ENC else cod(g['cena']))).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
         if not os.path.exists(a):sp.run(['rm','-rf',f"{D}g/{g['id']}"]);ped.append((g,a))
     if ped:
         json.dump([q for q,_ in ped],open(D+'ped.json','w'));ps=[sp.Popen(['node',AQ+'/graficos/render.cjs',D+'ped.json',D+'g',str(k),'4'],stdout=sp.PIPE,text=True) for k in range(4)]
