@@ -2,7 +2,7 @@
 import sys,glob,subprocess,numpy as np;from PIL import Image;from scipy import ndimage as nd;from multiprocessing import Pool
 E,S,FPS,LF=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);CL={int(a.split(':')[0]):float(a.split(':')[1]) for a in sys.argv[5].split(',')} if len(sys.argv)>5 else {}
 f=sorted(glob.glob(E+'/*.png'));HF=LF*16//9;y,x=np.mgrid[0:HF,0:LF].astype(np.float32);x/=LF;y/=HF
-vin=1-np.array([.34,.20,.12],np.float32)*(np.clip(np.hypot((x-.5)*.9,np.clip(y-.45,0,1)*1.15)-.40,0,1)[...,None]*1.5);gr=np.random.default_rng(1).normal(0,1,(HF+64,LF+64)).astype(np.float32);gr=nd.gaussian_filter(gr,(.7,.7));gr/=gr.std();fibra=nd.gaussian_filter(np.random.default_rng(2).normal(0,1,(HF,LF)).astype(np.float32),(1.2,3.5));fibra/=fibra.std()
+vin=1-np.array([.24,.17,.12],np.float32)*(np.clip(np.hypot((x-.5)*.9,np.clip(y-.45,0,1)*1.15)-.40,0,1)[...,None]*1.5);gr=np.random.default_rng(1).normal(0,1,(HF+64,LF+64)).astype(np.float32);gr=nd.gaussian_filter(gr,(.7,.7));gr/=gr.std();fibra=nd.gaussian_filter(np.random.default_rng(2).normal(0,1,(HF,LF)).astype(np.float32),(1.2,3.5));fibra/=fibra.std()
 def um(i):
     im=Image.open(f[i]).convert('RGB').resize((LF,HF),Image.LANCZOS);a=np.asarray(im,np.float32)/255;t=i/FPS;q=int(f[i][-9:-4])
     L=a.mean(-1,keepdims=True);a=L+(a-L)*1.20;a=np.clip(a,0,1);a=a+(a*a*(3-2*a)-a)*.42;a=a*np.array([1.0,.985,.965],np.float32)+np.array([.0,.004,.018],np.float32) # cor mais rica, sombra levemente azul
