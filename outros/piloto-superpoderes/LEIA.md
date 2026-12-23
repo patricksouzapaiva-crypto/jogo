@@ -37,3 +37,4 @@ Montar: `CORTE=corte_falcao python3 montar_video.py v4.json saida.mp4`; som: `tr
 - Vídeo real do sapo e do jato: Sugiura e Sato, 2018, Biology Letters (CC BY 4.0), figshare 5844900 e 5844915.
 - Fotos iNaturalist: 346377772 e 346377773 (CC0); 73267799, Robert Taylor (CC BY); 293180200, Justin Williams (CC BY).
 - Capa: `capa_foto.py a saida.png`: rã de Jack Hamilton (Unsplash) com a boca aberta por deformação da foto + besouro de Justin Williams.
+- Capa da tamarutaca boxeadora: `capa_soco.py saida.png` (recortes: `recorta_soco.py`). Fotos em `/dev/shm/capa3`: `o/091.jpg` tamarutaca, Borja Fierro-Leva, iNaturalist 568120403 (CC BY); `luva.jpg` e `luva2.jpg`, Stefan Vibes (Unsplash photo-1792775786712-75c722cb073b e photo-1792775786684-ba48bdca7387), só as luvas; `trinca.jpg`, Leftfield Corn (Unsplash photo-1767044202331-c3a0a7cbdf43); `furo.jpg`, Pierre Bamin (Unsplash photo-1759153024412-3a8bbbc7a446); `cacos.jpg`, 412designs (Pixabay 3061610).
