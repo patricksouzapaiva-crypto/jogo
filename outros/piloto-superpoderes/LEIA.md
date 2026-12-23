@@ -11,7 +11,12 @@ Ordem para refazer (tudo sai em `/dev/shm/pil/`, nada de mídia no git):
 ## Se a máquina reiniciou
 `bash preparar.sh` (baixa tudo e devolve a animação guardada em `/tmp/claude-0/outros/piloto-superpoderes/`). Se faltar animação: `refazer.sh`; depois `guardar.py guardar`. Música atual: uma por capítulo, `trilha.py trilha/tamarutaca.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py` (estudo e crédito obrigatório em `../canal-curiosidades/ESTUDO_TRILHA.md`; faixas em `/tmp/claude-0/outros/piloto-superpoderes/kml/`). Recusadas: `capMusica.txt` (batidinhas agudas) e `capMusicaA.txt` (lo-fi). Narrações dos outros casos: `narrar_caso.py`, brutas em `bruto-c{5,4,3,2,F}.flac` na mesma pasta (cortar a instrução lida antes de cada texto; no caso 2, conferir a última frase, que sai repetida).
 
+## Caso 5: coruja
+`corte_coruja.py` (decupagem) + `graficos/cenas_coruja.js` (sítio, jantar, mapas, asa, pantógrafo, túnel) + `ator_coruja.py` (10 cenas da suindara e do camundongo) + `cenario_sala.py`.
+Montar: `CORTE=corte_coruja python3 montar_video.py voz-c5.json saida.mp4`; som: `trilha.py trilha/coruja.json` + `TRILHA=1 NIVEL_MUSICA=-29.5 mixar.py`.
+Filme: House on Haunted Hill, 1959 (domínio público nos EUA, archive.org `house_on_haunted_hill_ipod`), em `/dev/shm/cin/hh/hh.mp4`; trechos em `cin/t_hh_*.mp4`.
+
 ## Créditos
-- Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho).
+- Vídeos reais (Pixabay): Jackdrafahl (tamarutaca), NickyPe (coruja), scualomundo (falcão), Vimeo-Free-Videos (polvo, raio), Kanenori (trem), Turkuphoto (cavalos), caelan (aquário), aerofotografialincoln (carnaval), oadtz (tubarão), fspikcat (gatinhos), castellinicola (olho). Caso da coruja: NickyPe (pombos e suindara no escuro), Dx21 (pombo), federicomaderno e danydory (camundongos), mhardy62 e 魔理沙のズボラ飯 (trem-bala), mda621326 (coruja do binóculo), vídeo 138891 (bando).
 - Filmes em domínio público, só imagem: *Viagem à Lua* (1902), *The Champion* (1915), *Nosferatu* (1922), *Safety Last!* (1923), *Steamboat Bill, Jr.* (1928), *The Electric Eel* (anos 1950).
 - Mapa: Natural Earth (domínio público). Fontes OFL: Erica One, Bricolage Grotesque, Big Shoulders. Sons: Sonniss GDC.
