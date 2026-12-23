@@ -18,7 +18,7 @@ def planos(pal):
     pl(em,g('tq',em,fu-em+.1,0),at('pvidro',(0,2),(1.4,34)),z=(1.0,1.25),f=(.5,.52),treme=[em+.20]);ev('espreme',em+.16,0);ev('bolhas',em,-9,dur=.8)
     na=a('napier')-.12;pl(fu,cl('adv',243.6),cr(fu,CH),z=(1.02,1.30),f=(.45,.62));ev('grade',fu+.45,-3)
     # ---- Napier ----
-    aq=a('no aquario')-.10;wi=a('wink')-.10;pl(na,g('mapa2',na,aq-na+.1,0,de=[-47,-15],para=[176.4,-39.6],va=.02,vb=.95,e0=430,e1=3300,dx=-120,rota=[[-46.6,-23.5],[176.9,-39.5]],pinos=[dict(em=[176.9,-39.5],t=.95,pino=1,s='NAPIER, NOVA ZELÂNDIA',dx=-330,dy=-250,tam=78,cor=AZ)]),z=(1.,1.03),soco=False);ev('papel',na,-3);ev('pop',na+1.0,-3)
+    aq=a('no aquario')-.10;wi=a('wink')-.10;pl(na,g('mapa2',na,aq-na+.1,0,de=[-47,-15],para=[176.4,-39.6],va=.02,vb=.95,e0=430,e1=3300,dx=-120,rota=[[-46.6,-23.5],[176.9,-39.5]],pinos=[dict(em=[176.9,-39.5],t=.95,pino=1,s='NAPIER, NOVA ZELÂNDIA',dx=-120,dy=-250,tam=72,cor=AZ)]),z=(1.,1.03),soco=False);ev('papel',na,-3);ev('pop',na+1.0,-3)
     pl(aq,g('predio',aq,wi-aq+.1,0),z=(1.0,1.16),f=(.5,.50));ev('agua',aq,-14,dur=1.2)
     um=a('um povo');re_=a('resgatado')-.10
     pl(wi,g('tq',wi,re_-wi+.1,0),at('ptanque',(0,30),(re_-wi,30+24*(re_-wi))),pop(wi+.05,'INKY',1.4,tam=250,y=920,cor=OURO),z=(1.10,1.22),f=(.48,.45));ev('pop',wi+.07,-1);ev('bolhas',wi,-8,dur=1.)
@@ -26,7 +26,7 @@ def planos(pal):
     sub=lambda t:640*(1-(1-(1-min(1,t/1.5))**3))+10*__import__('math').sin(t*2.4)
     pl(re_,g('resgate',re_,D+.1,0,d=1.5),at('ptanque',(0,1),(D,1+24*D),mov=[(i*D/30,14,54+sub(i*D/30),.60) for i in range(31)]),g('resgatef',re_,D+.1,d=1.5),z=(1.,1.10),f=(.5,.55),soco=False);ev('corrente',re_,-6,dur=D);ev('bolhas',re_,-4,dur=D)
     cu=a('cuidado')-.10;ed=a('e em dois')-.10
-    pl(el,g('enferm',el,ed-el+.1,0),at('pmach',(0,1),(ed-el,1+24*(ed-el)),e=.70,x=20,y=152),g('enfermf',el,ed-el+.1,c=cu-el),z=(1.04,1.20),f=(.5,.68));ev('bolhas',el,-10,dur=1.6);ev('pop',cu+.03,-3)
+    pl(el,g('enferm',el,ed-el+.1,0),at('pmach',(0,1),(ed-el,1+24*(ed-el)),e=.70,x=20,y=152),g('enfermf',el,ed-el+.1,c=cu-el),z=(1.0,1.10),f=(.5,.5));ev('bolhas',el,-10,dur=1.6);ev('pop',cu+.03,-3)
     si=a('simpatico')-.10;pl(ed,g('palco',ed,si-ed+.1,0),at('ptanque',(0,40),(si-ed,40+24*(si-ed)),e=.72,x=30,y=6),g('palcof',ed,si-ed+.1),z=(1.,1.10),f=(.5,.55));ev('plateia',ed+.15,1,dur=si-ed);ev('camera',ed+.7,-6);ev('camera',ed+1.35,-7)
     # ---- simpático, curioso, adorado ----
     cs=a('curioso')-.10;ad=a('adorado')-.10;vi=a('visitantes')-.05;di=a('dividia')-.10
@@ -55,17 +55,17 @@ def planos(pal):
     pl(te,g('ralo',te,oc-te+.1,0),at('pralo',(0,14),(oc-te,14+24*(oc-te)*1.35)),z=(1.05,1.22),f=(.5,.56));ev('gosma',te+.25,2);ev('espreme',te+.85,2);ev('esgoto',te+.5,-6,dur=1.3)
     # ---- o cano ----
     q15=a('15')-.12;ci=a('e 50')-.12;dv=a('e dava')-.08;cc=a('como ele')-.10
-    pl(oc,g('corte',oc,ci-oc+.1,0),at('pcorte',(0,8),(ci-oc,112)),g('cortef',oc,ci-oc+.1,r=q15-oc),z=(1.,1.07),f=(.45,.6),soco=False);ev('esgoto',oc,-5,dur=ci-oc);ev('gosma',oc+.5,0);ev('pop',q15+.03,-3)
+    pl(oc,g('corte',oc,ci-oc+.1,0),at('pcorte',(0,8),(ci-oc,112)),g('cortef',oc,ci-oc+.1,r=q15-oc),z=(1.42,1.55),f=(.50,.60),soco=False);ev('esgoto',oc,-5,dur=ci-oc);ev('gosma',oc+.5,0);ev('pop',q15+.03,-3)
     pl(ci,g('longo',ci,dv-ci+.1,0),at('pcano',(0,1),(6,145),ciclo=36,mov=[(0,470,260,.115),(dv-ci,-330,260,.115)]),g('longof',ci,dv-ci+.1,r=.15),z=(1.,1.05),f=(.5,.8));ev('esgoto',ci,-7,dur=dv-ci);ev('pop',ci+.32,-3)
     pl(dv,g('marf',dv,cc-dv+.1,0),at('pnada',(0,1),(6,145),ciclo=36,mov=[(0,640,10,.62),(.35,470,0,.80),(cc-dv,-560,-60,1.05)]),z=(1.,1.05),soco=False);ev('mergulho',dv+.12,-3);ev('bolhas',dv+.3,-3,dur=1.6)
     # ---- como coube ----
     co=a('o corpo')-.10;mu=a('musculo')-.14;ap=a('a unica')-.10;bi=a('bico')-.12;en=a('e ele tem')-.10
     pl(cc,g('tubo',cc,co-cc+.1,0),at('pcano',(0,1),(6,145),ciclo=36,e=1.12),g('tubof',cc,co-cc+.1),pop(cc+.25,'COMO?!',1.5,tam=190,y=170,cor=OURO),z=(1.,1.10),f=(.5,.5));ev('gosma',cc+.1,2);ev('boing',cc+.27,-9)
-    pl(co,cl('152482',6.),pop(mu,'SÓ MÚSCULO',1.6,tam=190,y=910,cor=OURO),z=(1.05,1.2),f=(.5,.5));ev('pop',mu,-2)
-    pl(ap,g('bico',ap,en-ap+.1,0,r=bi-ap),z=(1.0,1.16),f=(.44,.52));ev('casca',ap+.35,-7);ev('pop',bi+.12,-2)
+    pl(co,cl('152482',9.8),pop(mu,'SÓ MÚSCULO',1.6,tam=190,y=910,cor=OURO),z=(1.0,1.08),f=(.5,.5));ev('pop',mu,-2)
+    pl(ap,g('bico',ap,en-ap+.1,0,r=bi-ap),z=(1.0,1.08),f=(.48,.50));ev('casca',ap+.35,-7);ev('pop',bi+.12,-2)
     # ---- neurônios ----
     n5=a('500')-.14;ms=a('mais ou')-.10;cl_=a('coelho')-.10;sq=a('so que')-.10;ab=a('braços')-.10;cb=a('cada')-.10
-    pl(en,g('escuro',en,ms-en+.1,0),at('pluz',(0,4),(ms-en,4+24*(ms-en)),e=.92,x=-260,y=20),g('neuro',n5,2.6,x=1440,y=360,n=.8),z=(1.,1.06),f=(.35,.5));ev('contagem',n5,-3,dur=.9);ev('pop',n5+.02,-4)
+    pl(en,g('escuro',en,ms-en+.1,0),at('pluz',(0,4),(ms-en,4+24*(ms-en)),e=.92,x=-260,y=20),g('neuro',n5,2.6,x=1500,y=360,n=.8),z=(1.,1.06),f=(.35,.5));ev('contagem',n5,-3,dur=.9);ev('pop',n5+.02,-4)
     pl(ms,cl('142888',11.2),pop(cl_,'≈ COELHO',1.6,placa=AZ,tam=120,x=560,y=900),z=(1.02,1.14),f=(.6,.35));ev('pop',cl_,-3)
     pl(sq,g('escuro',sq,cb-sq+.1,0),at('pluz',(0,40),(cb-sq,40+24*(cb-sq)),e=1.0,x=0,y=20),pop(ab,'NOS BRAÇOS!',1.4,tam=170,y=950,cor=OURO),z=(1.15,1.0),f=(.5,.45));ev('timpano',ab,-5);ev('pop',ab,-4)
     xp=a('explora')-.08;st=a('sente')-.08;dc=a('decide')-.08;pr=a('propria')-.08;ec=a('e como')-.12
@@ -73,9 +73,9 @@ def planos(pal):
     # ---- oito cúmplices ----
     cp=a('com oito')-.10;of=a('os funcionarios')-.10
     pl(ec,cl('adv',276.7),cr(ec,CH),z=(1.03,1.18),f=(.6,.55));ev('mergulho',ec+.3,-10)
-    pl(cp,g('policia',cp,of-cp+.1,0),at('pespia',(0,48),(of-cp,48+24*min(1.4,of-cp)),e=1.0,x=0,y=60),g('policiaf',cp,of-cp+.1,f=.12,c=.55),pop(cp+.35,'8 CÚMPLICES',1.6,tam=150,y=150,cor=VER),z=(1.,1.08));ev('camera',cp+.12,0);[ev('pop2',cp+.57+.055*i,-9) for i in range(8)]
+    pl(cp,g('policia',cp,of-cp+.1,0),at('pespia',(0,48),(of-cp,48+24*min(1.4,of-cp)),e=.96,x=0,y=110),g('policiaf',cp,of-cp+.1,f=.12,c=.55),pop(cp+.35,'8 CÚMPLICES',1.6,tam=130,y=100,cor=VER),z=(1.,1.04));ev('camera',cp+.12,0);[ev('pop2',cp+.57+.055*i,-9) for i in range(8)]
     nd=a('nada')-.10;og=a('o gerente')-.10
-    pl(of,cl('adv',245.0),cr(of,CH),z=(1.05,1.25),f=(.45,.6));ev('patinhas',of+.3,-4,dur=1.2)
+    pl(of,cl('adv',234.2),cr(of,CH),z=(1.05,1.25),f=(.45,.6));ev('patinhas',of+.3,-4,dur=1.2)
     pl(nd,g('vazio',nd,og-nd+.1,0,n=.6),pop(nd+.08,'NADA.',.9,tam=230,y=880,cor=CR),z=(1.,1.15));ev('esgoto',nd,-8,dur=.9);ev('timpano',nd+.05,-4)
     dx=a('deixou')-.05;eb=a('e o')-.10
     pl(og,g('gerente',og,eb-og+.1,0,v=dx-og),z=(1.,1.10),f=(.55,.5));ev('folha',dx+.1,0);ev('buzina',dx+.40,-7)

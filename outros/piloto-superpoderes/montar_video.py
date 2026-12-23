@@ -9,7 +9,7 @@ for i,p in enumerate(P):
 json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
 FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.15:contrast=1.12:saturation=1.1','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
 FILME.update({'exc':'yadif=deint=all,crop=iw*.95:ih*.80:iw*.025:ih*.08,eq=contrast=1.12:gamma=1.22:saturation=1.15','gen':'crop=iw*.985:ih*.70:iw*.01:ih*.14,eq=contrast=1.06','7018':'eq=gamma=1.2:contrast=1.1:saturation=1.15','39988':'eq=saturation=1.1','146879':'eq=saturation=1.05','134791':'eq=contrast=1.05'})
-FILME.update({'adv':'crop=iw*.97:ih*.80:iw*.015:ih*.12,eq=contrast=1.08','8662':'eq=gamma=1.15:contrast=1.08','142888':'crop=iw:ih*.94','283395':'eq=contrast=1.1:saturation=1.1'})
+FILME.update({'adv':'crop=iw*.97:ih*.80:iw*.015:ih*.12,eq=contrast=1.08','8662':'eq=gamma=1.15:contrast=1.08','152482':'crop=iw*.552:ih*.552:iw*.224:ih*.19','142888':'crop=iw:ih*.94','283395':'eq=contrast=1.1:saturation=1.1'})
 FILME.update({'hh':'crop=iw*.96:ih*.94,eq=contrast=1.12:gamma=1.35','134476':'eq=gamma=1.7:contrast=1.08:saturation=1.1','66410':'eq=contrast=1.08:saturation=1.15','4431':'eq=contrast=1.06:saturation=1.15','144680':'eq=saturation=1.1','65809':'eq=gamma=1.1'})
 EXT={'safety':'cin/safety.mp4','hh':'cin/hh/hh.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
 def clipe(a):
