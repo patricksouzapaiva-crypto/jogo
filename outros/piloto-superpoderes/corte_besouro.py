@@ -26,7 +26,7 @@ def planos(pal):
     pl(es,('placa','fb4'),pop(be,'BESOURO-BOMBARDEIRO',1.7,placa=AZ,tam=100,y=945),z=(1.02,1.20),f=(.55,.38));ev('grave',es+.02,-4);ev('patinhas',es+.2,-3,dur=.9);ev('pop',be+.02,-3)
     pl(do,g('reguab',do,pt-do+.1,0),foto('fb5',e=1.28,x=89,y=10),g('reguaf',do,pt-do+.1,q=.42),z=(1.,1.04),f=(.5,.5));ev('trinco',do+.05,-5);ev('contagem',do+.1,-4,dur=.4);ev('pop',do+.44,-4)
     qd=a('quando')-.10
-    pl(pt,('placa','fb3'),pop(pt+.42,'PÉSSIMO TEMPERAMENTO',1.4,tam=112,y=930,cor=CR),z=(1.05,1.36),f=(.58,.50),treme=[pt+.45]);ev('tambor',pt+.42,-4);ev('pop',pt+.44,-5)
+    pl(pt,('placa','fb3'),pop(pt+.42,'PÉSSIMO TEMPERAMENTO',1.4,tam=84,y=930,cor=CR),z=(1.04,1.24),f=(.52,.55),treme=[pt+.45]);ev('tambor',pt+.42,-4);ev('pop',pt+.44,-5)
     # ---- dispara ----
     ap=a('aponta')-.12;tr=a('traseiro')-.10;di=a('dispara')-.12;ja=a('um jato')-.10
     pl(qd,cl('jatoA',4.55),cr(qd,SS),z=(1.02,1.14),f=(.42,.55));ev('fundo',qd,1,dur=ap-qd);ev('passos',qd+.1,-8,dur=.8)
@@ -68,7 +68,7 @@ def planos(pal):
     # ---- os sapos ----
     ja_=a('no japao')-.12;ds=a('dois cientistas')-.12;ob=a('kobe')-.12;of=a('ofereceram')-.12;ft=a('esta filmagem')-.12
     pl(mn,cl('46680',2.0),pop(mn+.45,'MENOS OS SAPOS',1.4,tam=140,y=930,cor=CR),z=(1.35,1.75),f=(.13,.38));ev('grilos',mn,3,dur=1.8);ev('timpano',mn+.42,-3)
-    pl(ja_,g('mapa2',ja_,of-ja_+.1,0,de=[60,20],para=[137.2,36.2],va=.0,vb=.75,e0=500,e1=2350,dx=-160,paises=[['jp','rgba(223,63,48,.85)',.35]],pinos=[dict(em=[135.2,34.7],t=.85,pino=1,s='KOBE, JAPÃO',dx=-420,dy=170,tam=76,cor=AZ)]),z=(1.,1.05),soco=False);ev('papel',ja_,-3);ev('pop',ja_+.87,-2)
+    pl(ja_,g('mapa2',ja_,of-ja_+.1,0,de=[60,20],para=[137.2,36.2],va=.0,vb=.75,e0=500,e1=2350,dx=-160,paises=[['jp','rgba(223,63,48,.85)',.35]],pinos=[dict(em=[135.2,34.7],t=.85,pino=1,s='KOBE, JAPÃO',dx=330,dy=210,tam=76,cor=AZ)]),z=(1.,1.05),soco=False);ev('papel',ja_,-3);ev('pop',ja_+.87,-2)
     pl(of,g('kobe',of,ft-of+.1,0),z=(1.,1.10),f=(.5,.62));ev('talher',of+.32,-2);ev('patinhas',of+.5,-3,dur=.8)
     os_=a('o sapo olha')-.12;eg=a('engole')-.12;fi=a('fim da')-.12;lg=a('logo depois')-.12
     pl(ft,cl('sapoA',2.95,.75),g('selo',ft+.5,3.,s='FILMAGEM REAL',x=1450,y=130,tam=78),cr(ft,SS),z=(1.02,1.10),f=(.6,.5));ev('camera',ft+.5,-2);ev('fundo',ft,-2,dur=1.6)
@@ -78,7 +78,7 @@ def planos(pal):
     pl(fi,cl('sapoB',7.0,.8),pop(fi+.35,'FIM?',1.2,tam=230,x=430,y=300,cor=CR),z=(1.05,1.30),f=(.55,.35));ev('grilos',fi,3,dur=1.8);ev('pop',fi+.37,-4)
     exp=a('explosao')-.14;dn=a('dentro do')-.12;eu=a('e ele la')-.12
     pl(lg,cl('120232',2.),g('medidor',lg,exp-lg+.1,n=.10,s='SILÊNCIO...',tam=54),z=(1.05,1.16),f=(.42,.5));ev('fundo',lg,0,dur=exp-lg)
-    pl(exp,g('sapobum',exp,eu-exp+.1,0,b=.10,bd=dn-exp+1.1,barr=1),z=(1.02,1.22),f=(.5,.66),treme=[exp+.12,exp+.6,dn+.05]);ev('impacto',exp+.09,0);ev('baque',exp+.12,2);ev('trem',exp+.2,-1,dur=1.6);ev('baque',dn+.05,0)
+    pl(exp,g('sapobum',exp,eu-exp+.1,0,b=.10,bd=dn-exp+1.1,barr=1),z=(1.0,1.10),f=(.55,.60),treme=[exp+.12,exp+.6,dn+.05]);ev('impacto',exp+.09,0);ev('baque',exp+.12,2);ev('trem',exp+.2,-1,dur=1.6);ev('baque',dn+.05,0)
     # ---- 88 minutos ----
     cq=a('de quem')-.12;at_=a('ate que')-.12;oi=a('88')-.12;dp=a('depois')+.55;ol=a('olha quem')-.12
     pl(eu,cl('397',2.6,.8),pop(cq,'NÃO FUI EU.',1.5,tam=140,y=920,cor=OURO),z=(1.02,1.12),f=(.5,.55),soco=False);ev('grilos',eu,5,dur=2.3);ev('pop',cq+.02,-7)
