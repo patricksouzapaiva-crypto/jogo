@@ -1,6 +1,6 @@
 """montar_video.py palavras.json saida.mp4 [--rasc]  — recorta os clipes, desenha os gráficos e junta tudo a 24 quadros."""
 import sys,os,json,subprocess as sp,hashlib,glob,math,time,numpy as np;from PIL import Image;from multiprocessing import Pool;import cv2
-AQ=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,AQ);import roteiro_corte as RC
+AQ=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,AQ);import importlib;RC=importlib.import_module(os.environ.get('CORTE','roteiro_corte')) # CORTE=corte_coruja para o caso 5
 D='/dev/shm/pil/';FPS=24;W,H=1920,1080;pal=json.load(open(sys.argv[1]));OFF=pal[0][1] if '--guia' not in sys.argv else 50.8;pal=[(w,a-OFF,b-OFF) for w,a,b in pal if a>=OFF-.02]
 P,G,S,FIM=RC.planos(pal);P.sort(key=lambda p:p['t']);P[0]['t']=0.
 for i,p in enumerate(P):p['fim']=P[i+1]['t'] if i+1<len(P) else FIM
@@ -8,7 +8,8 @@ for i,p in enumerate(P):
     if p['fim']-p['t']<.2:print('plano curto',i,p['t'],p['fim'],[c[:2] for c in p['cam']])
 json.dump(dict(eventos=S,fim=FIM,off=OFF),open(D+'eventos.json','w'));NQ=int(FIM*FPS);cv2.setNumThreads(1)
 FILME={'champion':'eq=contrast=1.12:gamma=1.05','nosferatu':'crop=iw*.94:ih*.96,eq=contrast=1.1:gamma=1.15','steamboat':'crop=iw*.97:ih*.97,eq=saturation=.75:gamma=1.1','safety':'crop=ih*1.32:ih,eq=contrast=1.08','eel':'crop=iw*.96:ih*.96,eq=gamma=1.15:contrast=1.12:saturation=1.1','lua':'crop=iw*.95:ih*.95,eq=contrast=1.05','6681':'eq=gamma=1.9:saturation=1.25:contrast=1.08','165947':'null','93235':'eq=gamma=1.25','3127':'eq=gamma=1.2:contrast=1.2','30968':'eq=gamma=1.1'}
-EXT={'safety':'cin/safety.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
+FILME.update({'hh':'crop=iw*.96:ih*.94,eq=contrast=1.12:gamma=1.35','134476':'eq=gamma=1.7:contrast=1.08:saturation=1.1','66410':'eq=contrast=1.08:saturation=1.15','4431':'eq=contrast=1.06:saturation=1.15','144680':'eq=saturation=1.1','65809':'eq=gamma=1.1'})
+EXT={'safety':'cin/safety.mp4','hh':'cin/hh/hh.mp4'} # os outros filmes ficam em trechos t_NOME_SEGUNDO.mp4 (cin/corta.sh)
 def clipe(a):
     n,t0,v,dur=a;i=hashlib.md5(f'{n}{t0:.3f}{v}{dur:.2f}{FILME.get(n)}'.encode()).hexdigest()[:10];d=f'{D}c/{n}_{i}/'
     if not os.path.exists(d+'ok'):
@@ -25,7 +26,7 @@ def prep():
     with Pool(4) as pool:r=pool.map(clipe,f,1)
     return dict(zip([(a[0],a[1]) for a in f],r))
 def graf():
-    import re;src=open(AQ+'/graficos/cenas.js').read();ped=[]
+    import re;src='\n'.join(open(f).read() for f in sorted(glob.glob(AQ+'/graficos/cenas*.js'),key=len));ped=[]
     def cod(n):i=src.index('CENAS.'+n+'=');j=src.find('\nCENAS.',i);c=src[i:j if j>0 else None];return c+(src[src.index('// ---------- mascote'):src.index('CENAS.ideia=')] if 'boneco(' in c else '')
     for g in {q['id']:q for q in G}.values():
         h=hashlib.md5((json.dumps(g,sort_keys=True)+cod(g['cena'])).encode()).hexdigest();a=f"{D}g/{g['id']}/{h}"
@@ -61,7 +62,7 @@ def quadro(i):
             b=ler(f'{d}{k:04d}.jpg').copy()
         elif c[0]=='placa':b=ler(f'{D}r/placa_{c[1]}.png').copy()
         elif c[0] in('ator','mini'):
-            q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));q=q if c[1]=='vidro' else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1)
+            q=int(round(np.interp(u,[a for a,_ in c[2]],[z for _,z in c[2]])));q=q if c[1] in('vidro','grito','chega','bote') else (q-1)//2*2+1;im=ler(perto(f'{D}a/{c[1]}/',q),1)
             if c[0]=='mini':
                 e=c[5];y=c[4]+700*(1-min(1,u/.35))**3+8*math.sin(u*2.6);dt=t-c[6]
                 if dt>0:y+=-60*math.sin(min(1,dt/.22)*math.pi)+2600*max(0,dt-.2)**2 # fica no ar um instante e cai
@@ -72,7 +73,7 @@ def quadro(i):
             if k<0:continue
             k=min(k,math.ceil(g['dur']*24)-1);im=ler(f"{D}g/{c[1]}/{k:04d}.{'webp' if g['alfa'] else 'jpg'}",g['alfa'])
             if not g['alfa']:b=im.copy()
-            else:FRENTE.append(im) if g['cena'] in('pop','credito','km','proibido','shh') else sobre(b,im)
+            else:FRENTE.append(im) if g['cena'] in('pop','credito','km','km2','proibido','shh','medidor','binoculo','balao') else sobre(b,im)
     # câmera: aproximação lenta, empurrãozinho no corte e tremor no impacto
     v=min(1,u/max(dur,.01));z=p['z'][0]+(p['z'][1]-p['z'][0])*v;z*=1+(.045*math.exp(-u*14) if p['soco'] else 0);sx=sy=0.
     for h in p['treme']:

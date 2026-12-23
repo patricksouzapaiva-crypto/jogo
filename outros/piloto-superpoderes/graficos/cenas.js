@@ -1,5 +1,5 @@
 // Gráficos do piloto, desenhados quadro a quadro. desenha(nome, t, marcas) -> canvas 1920x1080
-const W=1920,H=1080,cv=document.getElementById('c'),x=cv.getContext('2d');
+const W=1920,H=1080,cv=document.getElementById('c');let x=cv.getContext('2d');
 const PAPEL='#f3e6c8',TINTA='#22303f',MAR='#a9d3cf',TERRA='#e9c98a',LAR='#f0792b',VER='#df3f30',OURO='#f6b93b',AZ='#1d6f7d',CR='#fff8e6';
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,rg=(t,a,b)=>cl((t-a)/(b-a)),sm=u=>u*u*(3-2*u),out=u=>1-(1-u)**3,back=u=>{const c=1.9;return 1+(c+1)*(u-1)**3+c*(u-1)**2},mola=(t,f=3.2,d=5)=>t<=0?0:1-Math.exp(-d*t)*Math.cos(t*f*6.283);
 let semente=1;const rnd=()=>{semente=(semente*16807)%2147483647;return semente/2147483647};
