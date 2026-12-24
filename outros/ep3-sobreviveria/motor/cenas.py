@@ -18,7 +18,7 @@ DCN='DCN Diving, resgate de 2013'
 def c_mao(T,t,g):# 0 -> 3.3
     s=3.42+t*.30;m=resgate(T,s,1.10+.05*t/3);c=T.c;capacete(c,t+.4,g);bolhas(c,g,9,3,120,a=.35,rmax=11)
     if t<2.0:
-        k=sai(r(t,.12,.5));pts=[(3.42,345,45),(3.62,345,75),(3.8,350,120),(4.1,340,135),(4.42,350,150)];ts=[p[0] for p in pts];x,y=m(np.interp(s,ts,[p[1] for p in pts]),np.interp(s,ts,[p[2] for p in pts]))
+        k=sai(r(t,.12,.5));pts=[(3.42,345,45),(3.62,345,75),(3.8,355,140),(4.1,350,155),(4.42,355,165)];ts=[p[0] for p in pts];x,y=m(np.interp(s,ts,[p[1] for p in pts]),np.interp(s,ts,[p[2] for p in pts]))
         x,y=max(260,min(W-260,x)),max(235,y);c.save();c.translate(x,y);c.rotate(-10)
         for w,co in((26,ESC),(13,AMAR)):
             p=skia.Path();p.addArc(skia.Rect.MakeLTRB(-330,-190,330,190),-70,359.8*k);c.drawPath(p,tin(co,1-r(t,1.7,2.0),w))
@@ -125,7 +125,7 @@ def c_ab(T,t,g):# 25.7 -> 29.3
     P=ator('ab',4.2,[(0,dict(NEUTRO,vira=0)),(.62,dict(te='aberta',mex=-205,mey=-40,mer=-10,mez=1.35,cote=.5,crot=6,abe=.8,abd=.8,se=6,sd=6)),(1.28,dict(APONTA,vira=0,pisca=0,mez=1,te='punho',mex=-60,mey=130,mer=188,luz=.4,abe=1,abd=1,se=-6,sd=-6,boca=.35)),(ta-.05,dict(ox=-1,vira=-.6,crot=-8,boca=0,te='aberta',mex=-140,mey=0,mer=-60,cote=.4)),(tb-.05,dict(ox=1,vira=.6,crot=9,td='aberta',mdx=140,mdy=0,mdr=60,cotd=-.4))],[(.62,'y',-250),(1.28,'cy',-200)],semente=8)
     if .62<t<1.6:
         kk=1-r(t,1.3,1.6);letreiro(c,'EU PARO',W/2,190,170,BRA,t=t-.66,rot=-3,some=1-kk)
-    if t>1.30:letreiro(c,'E PERGUNTO',W/2,190,170,AMAR,t=t-1.34,rot=-3)
+    if t>1.30:letreiro(c,'E PERGUNTO',W/2,140,150,AMAR,t=t-1.34,rot=-3)
     carta(c,'A',None,370,600,1.12,t-ta,CA,rot=-6);carta(c,'B',None,1550,600,1.12,t-tb,CB,rot=6)
     if t>ta:letreiro(c,'OU',W/2,0,10,BRA) if False else None
     desenha(c,P(t),960,1030,.92);vinheta(T.a,.4);abala(T.a,1,*(treme(t,tb,12,.25) if t>tb else treme(t,ta,12,.25)));corte(T,t,0,60,.1)
@@ -475,7 +475,7 @@ def c_urso(T,t,g):# 113.45 -> 116.7 : chicote para o lado, urso de verdade, e os
     if u<1.75:V['930'](T,URS+u,1,1.03,1.03+.03*u,nit=.5,cor=.2);credito(c,'Pixabay',u);corte(T,u,0,150,.14);vinheta(T.a,.5);return
     v=u-1.75;m=camera(T,'urso',.5,.5,1.03+.02*v)
     c=T.c
-    for x in(.36,.62):X,Y=m(x,.2);letreiro(c,'!' ,X,max(170,Y),190,VERM if x>.5 else AMAR,t=v-.10,rot=8 if x>.5 else -8)
+    for x in(.42,.56):X,Y=m(x,.22);letreiro(c,'!' ,X,max(170,Y),190,VERM if x>.5 else AMAR,t=v-.10,rot=8 if x>.5 else -8)
     vinheta(T.a,.4);pisca_(T,v,.7)
 URS=3.
 try:from pontos import URS
@@ -500,20 +500,20 @@ def c_livro(T,t,g):# 119.85 -> 121.8
         for i in range(9):c.drawLine(-500,-150+i*48,-70-(i*53)%130,-150+i*48,tin((150,140,130),.7,9))
         texto(c,'RECORDES',-285,-215,84,ESC,'Bangers')
     raiozinho(c,190,-120,1.35);letreiro(c,'7',385,-20,330,VERM,cor2=(170,10,40),rot=0,t=t-.35,fundo=None);letreiro(c,'RAIOS',280,150,150,ESC,cor2=ESC,borda=(252,246,226),rot=0,t=9,fundo=None);texto(c,'o homem mais atingido',280,225,42,(70,56,60));texto(c,'por raios no mundo',280,272,42,(70,56,60));c.restore();vinheta(T.a,.4);corte(T,t,0,60,.1)
-    if t>.75:carimbo(c,'RECORDE MUNDIAL',1360,190,t-.8,7,tam=92)
+    if t>.75:carimbo(c,'RECORDE MUNDIAL',670,770,t-.8,-8,tam=84)
 som(119.95,'papel',0);som(120.68,'carimbo',1)
 _CH=[123.30-121.8+i*.265 for i in range(7)]
 def c_chefe(T,t,g):# 121.8 -> 126.35
     j=[x for x in _CH if t>=x];u=t-j[-1] if j else 9;camera(T,'chefe',.5,.5,1.03+.05*t/4.5+.02*math.exp(-u*9),dx=10*math.sin(t*.7),dz=.05*t/4);c=T.c;n=len(j)
     for i in range(n):
         x,y=330+i*210,mix(930,930,1);v=t-_CH[i];k=1+.9*(1-sai(r(v,0,.10)));c.save();c.translate(x,y);c.scale(k,k);c.rotate((-9,6,-4,10,-7,4,-10)[i]);c.drawCircle(6,9,92,tin(ESC,.5));c.drawCircle(0,0,92,tin((250,246,236)));c.drawCircle(0,0,82,tin(VERM,1,10));raiozinho(c,0,2,.62,cor=VERM);c.restore()
-    if t>3.55:placa(c,'VIU COM OS PRÓPRIOS OLHOS: ZERO',W/2,190,120,t-3.6,cor=VERM,letra=BRA,rot=-2,sem=10)
+    if t>3.55:placa(c,'E ELE VIU? ZERO',470,300,130,t-3.6,cor=VERM,letra=BRA,rot=-4,sem=10)
     vinheta(T.a,.4);corte(T,t,0,60,.1);abala(T.a,1,*(treme(u,0,7,.14)))
 for x in _CH:som(121.8+x,'carimbo_leve',0)
 som(125.4,'erro',0)
 def c_acredita(T,t,g):# 126.35 -> 129.4
-    palco(T,g,'azul');c=T.c;P=ator('acredita',4,[(0,dict(PENSA,pisca=0,luz=.35,lampy=0,vira=0,ox=0,oy=0,se=8,sd=-14,abd=1.15,abe=.7)),(1.2,dict(ox=-1,vira=-.4)),(1.9,dict(ox=1,vira=.4)),(2.55,dict(ox=0,vira=0,crot=12))],[(0,'y',-300)],semente=17,pisca=False);desenha(c,P(t),960,1030,1.02)
-    letreiro(c,'VOCÊ ACREDITA?',W/2,185,180,t=t-.12,rot=-2);botao(c,'SIM',370,600,440,220,(40,180,90),t-.62,.5+.5*math.sin(max(0,t-1.4)*5) if 1.4<t<2 else 0,rot=-5);botao(c,'NÃO',1550,600,440,220,(230,50,60),t-.85,.5+.5*math.sin(max(0,t-2.0)*5) if 2<t<2.6 else 0,rot=5)
+    palco(T,g,'azul');c=T.c;P=ator('acredita',4,[(0,dict(PENSA,pisca=0,luz=.35,lampy=0,vira=0,ox=0,oy=0,se=8,sd=-14,abd=1.15,abe=.7)),(1.2,dict(ox=-1,vira=-.4)),(1.9,dict(ox=1,vira=.4)),(2.55,dict(ox=0,vira=0,crot=12))],[(0,'y',-300)],semente=17,pisca=False);desenha(c,P(t),960,985,.84)
+    letreiro(c,'VOCÊ ACREDITA?',W/2,155,160,t=t-.12,rot=-2);botao(c,'SIM',370,600,440,220,(40,180,90),t-.62,.5+.5*math.sin(max(0,t-1.4)*5) if 1.4<t<2 else 0,rot=-5);botao(c,'NÃO',1550,600,440,220,(230,50,60),t-.85,.5+.5*math.sin(max(0,t-2.0)*5) if 2<t<2.6 else 0,rot=5)
     if t>1.55:faixa(c,'CONTA NOS COMENTÁRIOS',1035,t-1.55,36)
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(126.95,'pop',0);som(127.2,'pop2',0)
@@ -537,7 +537,7 @@ som(134.4,'pop',1);som(133.0,'passos_',1)
 def c_fim(T,t,g):# 135.85 -> 138.93 : o guarda-chuva com ponta de metal; o clarão fecha num ponto e vira o feixe
     tj=1.62;tr=2.02;c=T.c
     if t<tr+.18:
-        ceu(T,14+t,1,.55);c=T.c;chuva(c,t,150)
+        ceu(T,8.5+t,1,.55);c=T.c;chuva(c,t,150)
         P=ator('fim',3.2,[(0,dict(NEUTRO,te='segura',mex=-110,mey=30,mer=-4,cote=.4,vira=-.1,luz=.5,crot=4)),(.62,dict(ox=-.4,oy=-1,crot=-6,abe=1.1,abd=1.1)),(1.02,dict(abe=1.45,abd=1.45,se=-24,sd=-24,boca=.7,ox=-.3)),(tj-.14,dict(mex=-60,mey=-10)),(tj,dict(te='aberta',td='aberta',mex=-190,mey=-110,mer=-60,mdx=120,mdy=-60,mdr=30,cotd=-.4,crot=8,tomba=8))],[(1.02,'cy',-220),(tj,'x',500)],semente=18,pisca=False);q=P(t);o=desenha(c,q,960,1030,.92)
         x,y=o['mao0'];u=t-tj
         if u<0:guardachuva(c,x,y+10,.80,-6+3*math.sin(g*3),elast(t+.03,2.6,6) if t<1 else 1,ponta=max(0,t-.70) if t>.70 else 0)
