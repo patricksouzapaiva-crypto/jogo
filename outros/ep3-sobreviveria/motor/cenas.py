@@ -254,7 +254,7 @@ def c_opcoes(T,t,g):# 55.45 -> 67.35
         x=(1500,360,1240,640,960)[i];raio_t(c,q,x+120,-50,x,(300,330,420,520,430)[i],70+i,12+5*i,.4,ramos=3)
     selo(c,'A',230,mix(360,330,r(u,0,.3)),9,CA);selo(c,'B',1690 if False else 1130+0,330,u-.12,CB) if False else selo(c,'B',1700,330,u-.12,CB)
     placa(c,'CARRO FECHADO',470,950,118,9 if u>.4 else u+.2,cor=CA,letra=BRA,rot=-3,sem=5)
-    if u>1.55:placa(c,'DEBAIXO DA ÁRVORE',1400,800,104,u-1.58,cor=CB,letra=BRA,rot=3,sem=9)
+    if u>1.55:placa(c,'DEBAIXO DA ÁRVORE',1410,850,104,u-1.58,cor=CB,letra=BRA,rot=3,sem=9)
     if n>-.35:pauseai(c,n+.35,960,118)
     if n>=0:contagem(c,960,560,205,max(0,5-n),5,n+.05,baixo=2)
     vinheta(T.a,.5);vidas(c,t,g,entra_=9);i6=.5+.5*math.sin(g*9)
@@ -339,7 +339,7 @@ som(77.9,'placa',-2);som(79.98,'vidro_desce',0);som(80.0,'erro',-3)
 def c_entrou(T,t,g):# 81.0 -> 83.5 : o raio entra; os olhos dele fecham
     tr=.45;tq=1.42
     if t>tq+.32:T.fundo((0,0,0));return
-    m=camera(T,'janela',JAN[0],JAN[1],1.36+.12*sai(r(t,tr,tr+.3)),dx=10*math.sin(t),brilho=.8);c=T.c;chuva(c,t,130,20);x,y=m(JAN[0]+.02,JAN[1]+.06)
+    m=camera(T,'janela',JAN[0],JAN[1],1.36+.12*sai(r(t,tr,tr+.3)),dx=10*math.sin(t),brilho=.8);c=T.c;chuva(c,t,130,20);x,y=m(.68,.30)
     raio_t(c,t-tr,1980,-80,x,y,91,60,.7,ramos=7,nit=5);clarao(T,t-tr,1.,.5)
     vinheta(T.a,.6);abala(T.a,1,*treme(t,tr,40,.5))
     if t>tq:# pálpebras
@@ -349,7 +349,7 @@ som(81.45,'trovao_perto',4);som(82.55,'abafado',0)
 def c_sobr(T,t,g):# 83.5 -> 85.4
     m=camera(T,'sobrancelha',.5,.46,1.05+.10*suave(t/2),dx=8*math.sin(t),dz=.06*t);c=T.c
     if t>.35:placa(c,'CADÊ?',1580,330,170,t-.4,cor=AMAR,rot=6,sem=9,alvo=m(*SOB[1]));placa(c,'AS SOBRANCELHAS!',1370,930,120,t-.85,cor=VERM,letra=BRA,rot=-3,sem=4)
-    x,y=m(*SOB[2]);fumaca(c,x,y,x+60,y-420,t+.6,.8,1.2);vinheta(T.a,.5)
+    vinheta(T.a,.5)
     if t<.18:escurece(T,1-t/.18)
 SOB=((.42,.40),(.58,.40),(.62,.16))
 try:from pontos import SOB
