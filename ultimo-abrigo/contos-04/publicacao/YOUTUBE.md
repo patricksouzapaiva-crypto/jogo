@@ -4,7 +4,7 @@ Vídeo: 26:30, 1080p (`/tmp/claude-0/contos4/ep/ContosDoAbrigo04.mp4`; partes + 
 Horário: o #1–#3 saíram às 21h; o Registros #4 já ocupa 27/12 às 18h.
 
 ## Título (fórmula do #2/#3)
-1. **Histórias de Terror Para Dormir na Última Noite do Ano | Os Demônios de Palha e Outros Contos do Japão** ← escolhido
+1. **Histórias de Terror Para Dormir na Última Noite do Ano | Os Demônios de Palha e Contos do Japão** ← escolhido (sem "Outros": o YouTube aceita até 100 caracteres)
 2. 5 Histórias de Terror Japonesas Para Dormir: Os Namahage Batem na Porta na Noite de Ano-Novo
 3. Histórias de Terror Para Dormir com Som de Neve: A Última Noite do Ano no Japão Antigo
 
@@ -46,3 +46,4 @@ histórias de terror para dormir, histórias de terror japonesas, terror japonê
 - Idioma: Português (Brasil). Legenda: subir `ContosDoAbrigo04.srt`. "Conteúdo alterado ou sintético": Sim.
 - Playlist "Contos do Abrigo", depois do #3. Tela final: o #3 + o vídeo mais visto.
 - Comentário fixado: "Oitenta e cinco velas no começo, oitenta no fim… e o ano acabou. Qual delas apagou pra você? Feliz Ano-Novo do Abrigo."
+- Rascunho vidIQ: postId 5c49d2a8-f2ce-486f-940c-9b74bf05ddd6 (rev fa78e9e2), DOM 27/12 21h, público, capa B. Aguardando aprovação do rascunho.
