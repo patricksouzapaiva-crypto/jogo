@@ -96,3 +96,23 @@ figma.com/blog/principles-in-motion · studiobinder.com/blog/walter-murch-rule-o
 soundonsound.com/techniques/sound-design-visual-media-radio · descript.com/blog/article/how-to-sound-design-a-youtube-video ·
 overseeros.com/blog/youtube-sound-design · mediastrategylab.com/blog/long-form-youtube-video-editing-that-retains ·
 air.io (análise própria de 100 canais, não verificada).
+
+## Trechos de documentário e reportagem (pedido de 24/12)
+
+Usar imagens reais do próprio caso, tiradas de documentários e reportagens: **curtas, sem o som original e com o crédito na tela** (`credito()` no alto à direita) e na descrição.
+
+- Cada trecho com 1 a 2 s (no máximo uns 4 s seguidos da mesma obra), sempre com a nossa narração explicando por cima. Nunca o trecho decisivo inteiro nem a sequência na ordem original.
+- Alternar: imagem real prova, ilustração explica. Real → ilustração → real.
+- Enquadrar mais perto (`R`: z 1,32), escolher pedaço sem legenda queimada, dar um pouco de nitidez e cor.
+- Pessoa real aparece como está no documentário: nada de alterar rosto ou contexto.
+- O crédito não impede uma reivindicação de direitos do dono da obra. Trecho curto, mudo e comentado diminui o risco, mas não zera.
+
+Fontes já localizadas para o episódio 2 (Internet Archive):
+
+| Caso | Obra | Item | Trechos |
+|---|---|---|---|
+| Fôlego | Superhumans, "Bajau: Living Under Water" (Movistar+ / RTHK) | `just-chill-superhumans` | 78 s peixe na lança; 827 s dois caçadores; 1305 s óculos de perto; 1309 s andando no fundo; 233 s Melissa Ilardo; 2745 s descida; 2959 s lança |
+| Fôlego | Aerial Malaysia, "Bajau Laut" (CNA Insider) | `youtube-XxbKM6cokI4` | 24 s e 30 s, casas sobre a água |
+| Som | TED, Daniel Kish | `DanielKish_2015` | 534 a 537 s, pedalando na rua |
+| Som | Human Echolocation, The Blind Samurai (Hidgi Chuan) | `humanecholocationtheblindsamurai` | basquete, pingue-pongue, bastão |
+| Cheiro | The Woman Who Can Smell Parkinson's (BBC) | `BBCNEWS_20180114_163000_The_Woman_Who_Can_Smell_Parkinsons` | a verificar |

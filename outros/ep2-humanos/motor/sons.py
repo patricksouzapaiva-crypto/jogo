@@ -1,0 +1,11 @@
+"""Baixa os sons gravados (Sonniss GDC, uso livre) do episódio 2. Nada de whoosh, chiado, rádio, falha ou sinos de vento."""
+import json,subprocess,urllib.parse;from pathlib import Path;from concurrent.futures import ThreadPoolExecutor as T
+I=json.load(open(Path(__file__).resolve().parents[3]/'video/painel/sons/sonniss/indice.json'));D=Path('/dev/shm/ep2/sfx');D.mkdir(exist_ok=True,parents=True)
+L={'tique':'InspectorJ - Essentials 02 Clocks/CLOCKTick_InsJ_Clock-07_Ticking_Single-01','broca':'Digital Rain Lab - Woodwork/drill drilling woodblock','metal':'Pole Position - The Metal Hit Sweeteners Library/Oil Barrel - HIT - Hammer - Take 2','inspira':'Articulated Sounds - Human Male Breathe/HUMAN BREATH Male_Deep Mouth Inhale and Powerful Strong Exhale with Acceleration_A','susto_ar':'UberDuo - Inhale','luz':'InMotionAudio - USA Hotel/MECHClik_USALightSwitch_On05','estalo_boca':'Sounds Visual - 50 Flat Design Sound Effects/10 FX3352 Mouth Pop 2','moeda':'Hzandbits - Money/Money,Coins,Handle','caneta':'Eiravaein Sound - Parched/Parched,drawing,crisp,paper,notebook,pen,stroke,scribble,short,steady','gaveta':'3maze -  Doors, Locks and Drawers/draw_close_005','gaveta2':'Antisample - Shakes and Rattles/DRAWER_RUNNER_SLIDES','coracao':'ShapingWaves -  STETHOSCOPE/SW002_Stethoscope_Chest_Heart_Heartbeat_Blood_Flow_A','splash':'Soundopolis - Water 01/Splash_Dive_Fienup_002','bolhas1':'Soundopolis - Underwater/Underwater_Bubbles_Fienup_026','bolhas2':'Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016','sub':'Soundrangers - Hydrology Underwater/underwater_object_movement_quick_deep_15','abismo':'Spectravelers - Submersion/Underwater_Designed_Ambience_Abyss','corda':'Rogue Waves - Yacht & Marina/AMBNaut_Atmos, EXT Marina, boats, rope creaking','tranca':'Epic Stock Media - HD Lock And Mechanism','relogio':'Justsoundeffects - Clocks and Mechanics/CLOCKTick_Antique Pocket Watch Ticking 01'}
+def um(k):
+    f=next((x for x in I if x['arq'].startswith(L[k])),None)
+    if not f:return k,'NÃO ACHADO'
+    d=D/f'{k}.flac'
+    if not d.exists():subprocess.run(['curl','-sL','--fail','--retry','3','-m','100','-o',str(d),f"https://archive.org/download/{f['id']}/"+urllib.parse.quote(f['arq'])])
+    return k,round(d.stat().st_size/1e6,2) if d.exists() else 'FALHOU'
+with T(8) as t:print(*t.map(um,L))
