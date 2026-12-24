@@ -7,7 +7,7 @@ câmera 2.5D calma (molde: `contos-02/`). Sai aos domingos, junto com o Registro
 1. O Futon de Tottori · 2. A Mulher do Pingente de Gelo (Tsurara-onna) · 3. A Cascata do Fantasma (Yūrei-daki)
 · 4. Os Seis Jizō de Chapéu de Palha (Kasa-jizō) · 5. A Mãe que Comprava Doces (Kosodate-yūrei / Ame-kai yūrei)
 
-## #4 — A Última Noite do Ano · DOM 27/12 → EM PRODUÇÃO (`contos-04/`, roteiro aguardando aprovação)
+## #4 — A Última Noite do Ano · DOM 27/12 21h → AGENDADO (https://www.youtube.com/watch?v=SQ3uJpo370M; `contos-04/`)
 1. Os Namahage e os 999 degraus (Oga, Akita) — os demônios que tinham uma noite para construir a escadaria
 2. As raposas de Ōji — os fogos de raposa na noite de Ōmisoka (gravura de Hiroshige, *Cem Vistas de Edo*, 1857)
 3. O hóspede da última noite (Ōmisoka no kyaku) — o casal pobre que abre a porta para um viajante sujo

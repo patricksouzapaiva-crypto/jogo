@@ -46,4 +46,4 @@ histórias de terror para dormir, histórias de terror japonesas, terror japonê
 - Idioma: Português (Brasil). Legenda: subir `ContosDoAbrigo04.srt`. "Conteúdo alterado ou sintético": Sim.
 - Playlist "Contos do Abrigo", depois do #3. Tela final: o #3 + o vídeo mais visto.
 - Comentário fixado: "Oitenta e cinco velas no começo, oitenta no fim… e o ano acabou. Qual delas apagou pra você? Feliz Ano-Novo do Abrigo."
-- Rascunho vidIQ: postId 5c49d2a8-f2ce-486f-940c-9b74bf05ddd6 (rev fa78e9e2), DOM 27/12 21h, público, capa B. Aguardando aprovação do rascunho.
+- AGENDADO no YouTube (24/12, aprovado pelo usuário): DOM 27/12 21h, público, capa B — https://www.youtube.com/watch?v=SQ3uJpo370M. Usuário: subir o .srt, fixar o comentário, e se quiser marcar "Estreia" no Studio.
