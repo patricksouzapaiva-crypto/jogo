@@ -1,0 +1,7 @@
+acestep_src/
+venv/
+__pycache__/
+brutas/
+saida/
+*.log
+lista.txt
