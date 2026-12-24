@@ -13,5 +13,5 @@ for x,(i,a,b,g) in zip(L[1:],cortes()):
 print('amostra',nq(L[0]),'+',tot,'quadros =',(nq(L[0])+tot)/24,'s')
 open(P+'lista.txt','w').write(''.join(f"file '{x}'\n" for x in L))
 co=['-c:v','libx264','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart']
-co+=['-vf','scale=960:-2','-preset','veryfast','-crf','25','-c:a','aac','-b:a','160k'] if 'baixa' in av else ['-preset','medium','-crf','18','-maxrate','16M','-bufsize','32M','-c:a','aac','-b:a','320k']
+co+=['-vf','scale=960:-2','-preset','veryfast','-crf','25','-c:a','aac','-b:a','160k'] if 'baixa' in av else ['-preset','medium','-crf','19','-maxrate','16M','-bufsize','32M','-c:a','aac','-b:a','320k']
 sp.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',P+'lista.txt','-i',av[0],'-map','0:v','-map','1:a']+co+['-shortest',av[1]],check=True);print('pronto',os.path.getsize(av[1])//2**20,'MiB')
