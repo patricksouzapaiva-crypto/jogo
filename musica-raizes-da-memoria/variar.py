@@ -13,7 +13,7 @@ from acestep.inference import GenerationParams,GenerationConfig,generate_music
 dit=AceStepHandler(); print(dit.initialize_service(project_root=root,config_path='acestep-v15-turbo',device='cpu')[1]); llm=LLMHandler()
 for k in ids:
     base,bpm,tom,cap=VARIACOES[k]; src=f'{D}/_src/{k}.wav'; v=bpm/BPM_BASE[base]
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'{D}/{base}.flac','-t','194','-af',f'atempo={v}','-ar','48000',src],check=True); dur=sf.info(src).duration
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f'{D}/{base}.flac','-t','194','-af',f'atempo={v}'+(',lowshelf=f=160:g=-12,dynaudnorm=f=500:g=31:m=4' if 'caverna' in k else ''),'-ar','48000',src],check=True); dur=sf.info(src).duration
     for f in fs:
         for s in seeds:
             dst=f'{D}/{k}_f{f}_s{s}.flac'

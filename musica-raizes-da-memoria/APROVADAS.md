@@ -8,3 +8,6 @@
 - **Vila dos Cururitos – Pequeno Refúgio** (24/12/2026): seed 1, `LOOP=1 BRILHO=4 GRAVE=-6`.
 - **Caverna dos Cristais, andar 1 – Ecos da Terra** (24/12/2026): seed 1, `LOOP=1 SUAVE=10 BRILHO=4 GRAVE=-6`. Base dos andares 2–5.
 - **Ilha das Brumas, chegada** (24/12/2026): seed 1, `LOOP=1 BRILHO=4 GRAVE=-6`. Base das seis memórias.
+- **Ilha: Maré de Vidro** (24/12/2026): `variar.py 0.5 1` (versão livre), `LOOP=1 SUAVE=10 BRILHO=4 GRAVE=-8`.
+
+Intensidade escolhida para as variações: Caverna 0.8 (fiel), Ilha 0.5 (livre). Andar 3 do teste foi refeito (grave demais e crescente).
