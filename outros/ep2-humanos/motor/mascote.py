@@ -60,6 +60,8 @@ MAOS={k:mao(k) for k in('aponta','aberta','punho','segura','joia','voce')}
 class Pose:
     x:float=0;y:float=0;rot:float=0;escx:float=1;escy:float=1      # corpo inteiro
     agacha:float=0       # 0 em pé, 1 bem agachado
+    senta:float=0        # 1 = sentado: (X,Y) passa a ser o ponto do assento; quadril apoiado, joelhos na beirada, pernas penduradas
+    bal:float=0          # balanço das pernas sentado (graus)
     tomba:float=0        # tronco para o lado (graus)
     peito:float=0        # peito cheio de ar 0..1
     cx:float=0;cy:float=0;crot:float=6   # cabeça
@@ -86,22 +88,27 @@ def _mix(a,b,t):return tuple(a[i]+(b[i]-a[i])*t for i in range(3))
 def desenha(c,P,X,Y,S=1.,espelha=False,sombra=True,entre=None):
     """entre: função(canvas) chamada depois do corpo e antes da cabeça (objetos no colo etc.)"""
     base=_mix(_mix((255,255,255),(176,120,214),P.tom),(255,120,110),P.verm);som=_mix((150,146,172),(92,40,140),P.tom)
-    c.save();c.translate(X,Y);c.scale(-S if espelha else S,S)
-    if sombra:
+    sen=P.senta>.5;c.save();c.translate(X,Y);c.scale(-S if espelha else S,S)
+    if sen:# sombra de contato no assento e das pernas na frente dele
+        for o_,a_,b_ in((oval(0,-4,150,20),.55,10),(une(grosso(seg((-52,20),(-50,120)),74),grosso(seg((76,20),(78,120)),74)),.34,12)):p=tinta(cor(0,0,0,a_));p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,b_));c.drawPath(o_,p)
+    elif sombra:
         p=tinta(cor(0,0,0,.38*max(.25,1-max(0,-P.y)/500)));p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9));c.drawPath(oval(P.x,6,150-min(70,max(0,-P.y)*.2),20),p)
     c.translate(P.x,P.y);c.rotate(P.rot);c.scale(P.escx,P.escy)
-    qy=-165+P.agacha*95;t=math.radians(P.tomba);comp=196-P.agacha*18
+    qy=-20 if sen else -165+P.agacha*95;t=math.radians(P.tomba);comp=196-P.agacha*18
     nx,ny=math.sin(t)*comp,qy-math.cos(t)*comp      # pescoço
     pe=[(P.pex,P.pey,P.per,-1),(P.pdx,P.pdy,P.pdr,1)];pernas=[]
-    for fx,fy,fr,l in pe:
+    for fx,fy,fr,l in pe if sen else():
+        jx,jy=l*62,2;a_=math.radians(P.bal*(1 if l<0 else -.8));ex,ey=jx+l*4+math.sin(a_)*112,jy+math.cos(a_)*112
+        pernas.append(une(oval(jx,jy-6,39,35),grosso(seg((jx,jy),((jx+ex)/2+l*3,(jy+ey)/2),(ex,ey)),58),oval(ex+l*10,ey+20,44,25,math.degrees(-a_)*.7+l*5)))
+    for fx,fy,fr,l in() if sen else pe:
         q=(l*40,qy-8);jo=(q[0]*.4+fx*.6+l*(14+70*P.agacha),(q[1]+fy)/2-10*P.agacha)
         pernas.append(une(grosso(seg(q,jo,(fx-l*4,fy-30)),58),oval(fx+l*8,fy-24,46,25,fr)))
     # tronco: gota larga embaixo
     lg=1+.22*P.peito;ux,uy=math.cos(t),math.sin(t)
     def T(a,b):# a: lado, b: 0 quadril..1 pescoço
         return (a*ux+nx*b,a*uy*(-1 if False else 1)*0+qy+(ny-qy)*b+a*uy*b*.2)
-    tr=skia.Path();tr.moveTo(*T(-70,-.10));tr.cubicTo(*T(-88*lg,.25),*T(-98*lg,.72),*T(-76*lg,.98));tr.lineTo(*T(76*lg,.98));tr.cubicTo(*T(98*lg,.72),*T(88*lg,.25),*T(70,-.10));tr.cubicTo(*T(50,-.2),*T(-50,-.2),*T(-70,-.10));tr.close()
-    corpo=une(tr,*pernas);virilha=None
+    tr=skia.Path();tr.moveTo(*T(-70,-.10));tr.cubicTo(*T(-88*lg,.25),*T(-98*lg,.72),*T(-76*lg,.98));tr.cubicTo(*T(-60,1.12),*T(-52,1.30),*T(-40,1.34));tr.lineTo(*T(40,1.34));tr.cubicTo(*T(52,1.30),*T(60,1.12),*T(76*lg,.98));tr.cubicTo(*T(98*lg,.72),*T(88*lg,.25),*T(70,-.10));tr.cubicTo(*T(50,-.2),*T(-50,-.2),*T(-70,-.10));tr.close()
+    corpo=une(tr) if sen else une(tr,*pernas);frente=pernas if sen else[]
     ombros=[(nx-66*lg,ny+30),(nx+66*lg,ny+30)];br=[]
     for (sx,sy),hx,hy,hr,ct,tp,hz in((ombros[0],P.mex,P.mey,P.mer,P.cote,P.te,P.mez),(ombros[1],P.mdx,P.mdy,P.mdr,P.cotd,P.td,P.mdz)):
         hx,hy=sx+hx,sy+hy;d=math.hypot(hx-sx,hy-sy)+1e-6;L=188.;alt=math.sqrt(max(0,(L/2)**2-(d/2)**2))
@@ -120,7 +127,7 @@ def desenha(c,P,X,Y,S=1.,espelha=False,sombra=True,entre=None):
     vidro=skia.Path();vidro.moveTo(-34,-34);vidro.cubicTo(-38,-74,-78,-90,-78,-146);vidro.cubicTo(-78,-250,78,-250,78,-146);vidro.cubicTo(78,-90,38,-74,34,-34);vidro.close()
     rosca=skia.Path();rosca.addRoundRect(skia.Rect.MakeLTRB(-36,-36,36,14),10,10);ponta=oval(0,18,17,10);lamp=une(vidro,rosca,ponta);LF=skia.Path(lamp);LF.transform(bulbo)
     if P.adesivo>0:
-        tudo=une(corpo,fora,LF,*[une(a,h) for a,h,_ in br]);c.drawPath(tudo,tinta(cor(255,255,255,P.adesivo),CONT+20))
+        tudo=une(corpo,*frente,fora,LF,*[une(a,h) for a,h,_ in br]);c.drawPath(tudo,tinta(cor(255,255,255,P.adesivo),CONT+20))
         c.drawPath(tudo,tinta(PRETO,CONT+6))
     def braco(i):
         a,h,li=br[i];volume(c,a,base,som,dx=-8,dy=-8,blur=9);
@@ -130,11 +137,14 @@ def desenha(c,P,X,Y,S=1.,espelha=False,sombra=True,entre=None):
     for a,h,li in br:c.drawPath(a,tinta(PRETO,CONT))
     volume(c,corpo,base,som)
     for (a,h,li),(ox_,oy_) in zip(br,ombros):
-        c.drawPath(a,tinta(cor(*base)));c.save();c.clipPath(oval(ox_,oy_,46,46),skia.ClipOp.kDifference,True);volume(c,a,base,som,dx=-8,dy=-8,blur=9,contorno=False);c.restore()
+        c.drawPath(a,tinta(cor(*base)));c.save();omb=skia.Op(corpo,oval(ox_,oy_,42,42),skia.PathOp.kIntersect_PathOp);c.clipPath(omb,skia.ClipOp.kDifference,True);volume(c,a,base,som,dx=-8,dy=-8,blur=9,contorno=False);c.restore()
         # contorno do braço só fora do ombro
-        c.save();c.clipPath(oval(ox_,oy_,30,30),skia.ClipOp.kDifference,True);c.drawPath(a,tinta(PRETO,CONT));c.restore()
-    c.drawPath(seg((-26,qy+22),(2,qy+36),(26,qy+20)),tinta(PRETO,6))
-    p=tinta(cor(*som,.5));p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,10));c.save();c.clipPath(une(corpo,*[b_[0] for b_ in br]),True);c.drawPath(oval(nx,ny+14,96,24),p);c.restore()
+        c.save();c.clipPath(omb,skia.ClipOp.kDifference,True);c.drawPath(a,tinta(PRETO,CONT));c.restore()
+    for q in frente:volume(c,q,base,som,dx=-9,dy=-12,blur=12)
+    if sen:
+        for l in(-1,1):c.drawPath(seg((l*62-20,-14),(l*62,-22),(l*62+20,-13)),tinta(cor(*som,.55),5))
+    else:c.drawPath(seg((-26,qy+22),(2,qy+36),(26,qy+20)),tinta(PRETO,6))
+    p=tinta(cor(*som,.5));p.setBlendMode(skia.BlendMode.kMultiply);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,10));c.save();c.clipPath(une(corpo,*[b_[0] for b_ in br]),True);c.drawPath(oval(nx,ny+14,96,24),p);c.restore()
     if entre:entre(c)
     def maoz(i):
         a,h,li=br[i];volume(c,h,base,som,dx=-7,dy=-7,blur=7)
@@ -219,7 +229,7 @@ class Ator:
                     if k=='pisca':continue
                     f,z=F.get(k,(3.4,.62));w=2*math.pi*f;vel[k]+=(w*w*(alvo[k]-val[k])-2*z*w*vel[k])*dt
                 # arrasto: cabeça puxa bigode e lâmpada; o corpo puxa a cabeça
-                hx=val['x']+val['cx'];hy=val['y']+val['cy']+val['agacha']*95;hr=val['crot']+val['rot']
+                hx=val['x']+val['cx'];hy=val['y']+val['cy']+(145 if val['senta']>.5 else val['agacha']*95);hr=val['crot']+val['rot']
                 if i or _:
                     ax,ay,ar=[(b-a)/dt for a,b in zip(ant,(hx,hy,hr))];vel['bigrot']-=ar*.9*dt*6;vel['bigx']-=ax*dt*3;vel['bigy']-=ay*dt*3;vel['lampy']-=ay*dt*5;vel['lampx']-=ax*dt*5;vel['lamprot']-=ar*dt*4
                 ant=(hx,hy,hr)
@@ -236,7 +246,7 @@ class Ator:
         s.fps=fps
     def __call__(s,t):return s.q[max(0,min(len(s.q)-1,int(round(t*s.fps))))]
 APONTA=dict(te='aponta',mex=-120,mey=-150,mer=-6,cote=.4,td='punho',mdx=26,mdy=108,mdr=215,cotd=-.4,crot=8,vira=-.4,pisca=1,luz=1,lampy=-46,enrola=.5)
-PENSA=dict(te='segura',mex=64,mey=-22,mer=20,cote=-.4,td='aponta',mdx=120,mdy=-60,mdr=24,cotd=.4,crot=7,vira=-.2,ox=.5,oy=-.5,luz=1,lampy=-60)
+PENSA=dict(te='segura',mex=72,mey=10,mer=12,cote=-.4,td='punho',mdx=-34,mdy=92,mdr=262,cotd=-.4,crot=7,vira=-.2,ox=.5,oy=-.5,luz=1,lampy=-60)
 NEUTRO=dict(te='punho',td='punho',mex=-60,mey=130,mer=188,mdx=60,mdy=130,mdr=172,crot=3,vira=0,pisca=0,luz=.15,lampy=0,enrola=0)
 if __name__=='__main__':
     import sys

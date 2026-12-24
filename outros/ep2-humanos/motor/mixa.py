@@ -20,17 +20,17 @@ def som(n,ss=None):
     return C[n,ss].copy()
 rms=lambda x:np.sqrt((x**2).mean()+1e-12)
 # evento: (nível-alvo em dB, [(arquivo, ganho, atraso, duração, corta-grave, corta-agudo, começo)])
-M={'tique':(-31,[('tique',0,0,.4,200,7000,None)]),'placa':(-30,[('papel',-3,0,.5,None,5200,None),('carimbo',0,.03,.5,None,5000,None)]),'camera':(-27,[('camera',0,0,.7,None,9000,None)]),
+M={'tique':(-30,[('tique',0,0,.4,200,4500,None)]),'placa':(-30,[('papel',-3,0,.5,None,5200,None),('carimbo',0,.03,.5,None,5000,None)]),'camera':(-32,[('camera',0,0,.7,None,4500,None)]),
 'papel':(-30,[('papel',0,0,1.,None,5500,None)]),'gaveta':(-26,[('gaveta',0,0,.9,80,6000,0.)]),'baque':(-23,[('baque',0,0,2.2,None,1400,None),('impacto',-9,0,1.2,None,3000,None)]),
 'trinco':(-26,[('trinco',0,0,.6,None,None,None)]),'pop':(-31,[('pop2',0,0,.4,None,None,None)]),'pop2':(-32,[('pop2',0,0,.4,None,6000,None)]),'estampa':(-26,[('carimbo',0,0,.8,None,None,None),('timpano',-9,0,.9,None,500,None)]),
-'clique':(-32,[('clique',0,0,.3,None,8000,None)]),'boing':(-27,[('boing',0,0,1.,None,None,None)]),'mergulho':(-26,[('splash',0,0,1.9,60,4200,.55)]),'broca':(-28,[('broca',0,0,1.95,120,4200,1.2)]),
+'clique':(-34,[('clique',0,0,.3,None,2800,None)]),'boing':(-27,[('boing',0,0,1.,None,None,None)]),'mergulho':(-26,[('splash',0,0,1.9,60,4200,.55)]),'broca':(-28,[('broca',0,0,1.95,120,4200,1.2)]),
 'metal':(-23,[('metal',0,0,1.6,None,6500,0.),('impacto',-4,0,1.,None,1600,None)]),'fritura':(-33,[('fundo',-2,0,.1,None,900,None)]),'estalo':(-26,[('estalo_boca',0,0,.4,None,None,0.),('estalo_boca',-13,.14,.4,None,2600,0.),('estalo_boca',-20,.29,.4,None,1700,0.)]),
 'impacto':(-23,[('impacto',0,0,1.6,None,None,None),('baque',-3,0,2.,None,900,None)]),'corda':(-29,[('carta',0,0,.5,None,7000,None),('pop2',-6,.05,.4,None,None,None)]),'lampada':(-29,[('luz',0,0,.3,None,8000,0.),('pop',-8,.05,.4,None,None,None)]),
 'mergulhograve':(-24,[('splash',0,0,2.4,40,2200,.55),('baque',-2,.05,2.6,None,500,None)]),'bolhas':(-28,[('bolhas2',0,0,2.6,120,3800,0.)]),'carimbo':(-25,[('carimbo',0,0,.8,None,None,None)]),'proibido':(-26,[('carimbo',0,0,.7,None,4000,None),('grade',-8,0,.9,None,2600,None)]),
 'inspira':(-24,[('inspira',0,0,.85,120,7500,.2)]),'valendo':(-22,[('gongo',0,0,2.6,None,5000,None),('timpano',-3,0,1.8,None,700,None)]),'desliza':(-33,[('couro',0,0,.35,None,3500,None)]),'metalzinho':(-27,[('corrente',0,0,.9,200,7000,None),('trinco',-3,.12,.5,None,None,None)]),
 'susto':(-25,[('susto_ar',0,0,.6,None,8000,None)]),'submerso':(-25,[('sub',0,0,2.9,None,1500,0.)]),'coracao':(-26,[('coracao',0,0,1.3,None,900,None)]),'raiox':(-28,[('luz',0,0,.3,None,6000,0.),('timpano',-7,.02,1.5,None,300,None)]),'sangue':(-29,[('bolhas1',0,0,1.1,90,1800,0.)]),
 'espreme':(-27,[('espreme',0,0,.7,None,4500,None)]),'solta':(-24,[('impacto',0,0,1.,None,1800,None),('espreme',-7,.03,.5,None,4000,None)]),'tanque':(-24,[('metal',0,0,1.5,None,3200,0.)]),'rede':(-28,[('carta',0,0,.6,None,5000,None)]),'risca':(-31,[('caneta',0,0,.45,150,6500,0.),('caneta',0,.3,.45,150,6500,0.),('caneta',0,.6,.45,150,6500,0.)]),
-'expira':(-22,[('inspira',0,0,1.3,120,6500,1.13)]),'moeda':(-29,[('moeda',0,0,.9,300,7500,.1)]),'enche':(-31,[('bolhas1',0,0,1.9,120,2400,1.75)])}
+'expira':(-22,[('inspira',0,0,1.3,120,6500,1.13)]),'moeda':(-30,[('moeda',0,0,.9,300,5000,.1)]),'enche':(-31,[('bolhas1',0,0,1.9,120,2400,1.75)])}
 fx=np.zeros((N+SR*6,2));ult={}
 for t,n,v,k in sorted(E,key=lambda e:e[0]):
     alvo,L=M[n];z=np.zeros((SR*5,2));ult[n]=ult.get(n,0)+1

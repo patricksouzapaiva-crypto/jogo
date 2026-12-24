@@ -164,7 +164,7 @@ def dna(c,x,y,alt,larg_,t,cor1=AMAR,cor2=CIANO,k=1.):
                 if u>k:break
                 a=u*math.pi*4.4+t*2.2;(p.moveTo if i==0 else p.lineTo)(x+l*math.sin(a)*larg_,y-alt/2+alt*u)
             c.drawPath(p,tin(cc,1,w))
-def parafuso(c,x,y,comp,giro,dobra=0.,larg_=78):
+def parafuso(c,x,y,comp,giro,dobra=0.,larg_=104):
     """parafuso com a ponta em x,y, vindo de cima; dobra: quanto entorta (px)"""
     def pt(u):return x+dobra*math.sin(u*2.4)*(u*.9+.1)*1.0,y-comp*u*(1-.10*abs(dobra)/260)
     p=skia.Path();p.moveTo(*pt(0));[p.lineTo(*pt(i/30)) for i in range(1,31)]
@@ -172,9 +172,9 @@ def parafuso(c,x,y,comp,giro,dobra=0.,larg_=78):
     for i in range(41):
         u=i/40;a,b=pt(u),pt(min(1.02,u+.02));an=math.atan2(b[1]-a[1],b[0]-a[0]);n=(-math.sin(an),math.cos(an));w=larg_/2*min(1,.06+u*5.5);E.append(P2(a[0]+n[0]*w,a[1]+n[1]*w));D.append(P2(a[0]-n[0]*w,a[1]-n[1]*w))
     corpo.addPoly(E+D[::-1],True);c.drawPath(corpo,tin(ESC,1,16));c.drawPath(corpo,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(x-larg_/2,0),P2(x+larg_/2,0)],[skia.Color(110,112,140),skia.Color(244,246,255),skia.Color(150,152,184),skia.Color(76,76,108)],[0,.35,.65,1])))
-    k=13
+    k=8
     for i in range(k+1):
-        u=((i+giro)%(k+1))/(k+1)*.86+.03;a,b=pt(u),pt(u+.02);an=math.atan2(b[1]-a[1],b[0]-a[0]);n=(-math.sin(an),math.cos(an));w=larg_*.64*min(1,.10+u*5.5);d=(math.cos(an)*11,math.sin(an)*11);q=(a[0]+n[0]*w+d[0],a[1]+n[1]*w+d[1]),(a[0]-n[0]*w-d[0],a[1]-n[1]*w-d[1]);c.drawLine(*q[0],*q[1],tin(ESC,1,21));c.drawLine(*q[0],*q[1],tin((214,216,236),1,11))
+        u=((i+giro)%(k+1))/(k+1)*.86+.03;a,b=pt(u),pt(u+.02);an=math.atan2(b[1]-a[1],b[0]-a[0]);n=(-math.sin(an),math.cos(an));w=larg_*.60*min(1,.10+u*5.5);d=(math.cos(an)*13,math.sin(an)*13);q=(a[0]+n[0]*w+d[0],a[1]+n[1]*w+d[1]),(a[0]-n[0]*w-d[0],a[1]-n[1]*w-d[1]);c.drawLine(*q[0],*q[1],tin(ESC,1,24));c.drawLine(*q[0],*q[1],tin((226,228,246),1,13))
     a,b=pt(.99),pt(1.);an=math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))+90;c.save();c.translate(*b);c.rotate(an);metal(c,skia.Rect.MakeLTRB(-82,-62,82,8),(236,238,252),(120,122,156),16)
     f=(giro*3.0)%1;c.drawLine(-60+120*f,-62,-60+120*f,-28,tin(ESC,1,11));metal(c,skia.Rect.MakeLTRB(-26,-420,26,-60),(92,92,120),(60,58,84),8);c.restore()
 def faiscas(c,x,y,t,sem=1,n=22,cor=AMAR,R=420,ang0=-math.pi,ang1=0.):

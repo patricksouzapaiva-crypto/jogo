@@ -116,3 +116,15 @@ Fontes já localizadas para o episódio 2 (Internet Archive):
 | Som | TED, Daniel Kish | `DanielKish_2015` | 534 a 537 s, pedalando na rua |
 | Som | Human Echolocation, The Blind Samurai (Hidgi Chuan) | `humanecholocationtheblindsamurai` | basquete, pingue-pongue, bastão |
 | Cheiro | The Woman Who Can Smell Parkinson's (BBC) | `BBCNEWS_20180114_163000_The_Woman_Who_Can_Smell_Parkinsons` | a verificar |
+
+## Revisão obrigatória de cada imagem (pedido do dono do canal)
+Nenhuma ilustração entra no vídeo sem ser aberta em tamanho grande e passar por esta lista. Folha de miniaturas não serve para isso. Uma falha = refazer a imagem.
+1. **Contagem:** rodas, dedos, braços, pernas, olhos, janelas de carro, número de pessoas citado na narração.
+2. **Apoio:** pés no chão, panela na boca do fogão, objeto em cima da mesa, ninguém flutuando.
+3. **Contato:** a mão segura mesmo o objeto; o aparelho encosta na pele; ninguém toca no fogo.
+4. **Fogo, fumaça e luz** saem do lugar certo (chama só embaixo da panela).
+5. **Anatomia e idade** coerentes (barriga, pescoço, ombros, proporção das mãos).
+6. **Sentido:** a cena mostra o que a narração diz, sem nada que a contradiga.
+7. **Remendos:** borda rasgada, mancha de retoque, letra falsa, moldura sobrando.
+8. **Personagem:** sentado usa a pose `senta` (o ponto dado é a beirada do assento); mão no joelho ou no objeto; pegar objeto = mão chega antes do objeto sair do lugar.
+Depois de animar, conferir de novo em tamanho grande um quadro do começo, um do meio e um do fim de cada cena.
