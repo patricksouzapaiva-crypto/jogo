@@ -11,3 +11,8 @@
 - **Ilha: Maré de Vidro** (24/12/2026): `variar.py 0.5 1` (versão livre), `LOOP=1 SUAVE=10 BRILHO=4 GRAVE=-8`.
 
 Intensidade escolhida para as variações: Caverna 0.8 (fiel), Ilha 0.5 (livre). Andar 3 do teste foi refeito (grave demais e crescente).
+- **Caverna, andar 2**: `variar.py 0.8`, seed 1, `LOOP=1 SUAVE=10 BRILHO=4 GRAVE=-10`.
+- **Caverna, andar 3**: seed 2, `GRAVE=-16` (demais iguais). **Andar 4**: seed 1, `GRAVE=-16`. **Andar 5**: seed 2, `GRAVE=-16`.
+- **Ilha: Cerejeiras de Lua, Bosque Submerso, Costão dos Ecos, Ilha do Lume, Primeira Raiz**: `variar.py 0.5`, seed 1, `LOOP=1 SUAVE=10 BRILHO=4 GRAVE=-8`.
+
+As 19 faixas do briefing estão aprovadas (24/12/2026).
