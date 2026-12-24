@@ -28,10 +28,10 @@ for n in sys.argv[1:]:
         g=cv2.resize(g,None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA);h,w=g.shape[:2];q=g.copy();fx_=True;FIX=cv2.FLOODFILL_MASK_ONLY|(255<<8)|(cv2.FLOODFILL_FIXED_RANGE if fx_ else 0);TO=60 if n=='camiseta' else 26 if fx_ else 9;mk=np.zeros((h+2,w+2),np.uint8)
         for x in range(0,w,8):
             for y in(0,h-1):
-                if mk[y+1,x+1]==0:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
+                if mk[y+1,x+1]==0 and g[y,x].min()>200:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
         for y in range(0,h,8):
             for x in(0,w-1):
-                if mk[y+1,x+1]==0:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
+                if mk[y+1,x+1]==0 and g[y,x].min()>200:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
         al=255-mk[1:-1,1:-1];nn,lb,st,_=cv2.connectedComponentsWithStats((al>0).astype(np.uint8));al[~np.isin(lb,[i for i in range(1,nn) if st[i,4]>.004*h*w])]=0
         al=cv2.erode(al,np.ones((3,3)),iterations=2);al=cv2.GaussianBlur(al,(0,0),1.3);
         if n=='camiseta':g=g.copy();g[...,1]=np.minimum(g[...,1],np.maximum(g[...,0],g[...,2]))# tira o reflexo verde

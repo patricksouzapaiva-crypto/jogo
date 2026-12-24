@@ -40,7 +40,7 @@ def _braco(T,t,g,av):
     x=mix(-620,330,av)+6*math.sin(t*2.1);y=720+9*math.sin(t*1.6)-20*av;cola(T,a,x,y,e,-9+2*math.sin(t*1.4),mancha=26)
     bolhas(c,g,12,10,130,a=.45,rmax=12)
 def c_alcanca(T,t,g):# 9.2 -> 11.72 : a luva chega perto, para, e tudo some
-    _braco(T,t,g,.80*suave(r(t,.02,1.0))+.12*suave(r(t,1.0,2.4)));vinheta(T.a,1.1);escurece(T,.62*suave(r(t,1.0,2.3)))
+    _braco(T,t,g,.80*suave(r(t,.02,1.0))+.12*suave(r(t,1.0,2.4)));vinheta(T.a,.98);escurece(T,.62*suave(r(t,1.0,2.3)))
 som(9.35,'regulador',-2);som(10.45,'coracao',1);som(11.15,'coracao',2)
 def c_aperto(T,t,g):# 11.72 -> 13.4
     u=t-.16
