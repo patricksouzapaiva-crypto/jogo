@@ -199,7 +199,7 @@ def c_estrada(T,t,g):# 45.5 -> 51.3
     if t<tv:
         m=camera(T,'estrada',.44+.05*t/3.5,.5,1.10+.05*t/3.5,dx=60-34*t,dy=4*math.sin(t*15)*(.6+.4*math.sin(t*4)),dz=.05,brilho=.9);chuva(c,t,190,22)
         if t<2.15:
-            a=int(round(mix(1942,1969,suave(r(t,.28,1.30)))));s=soco(t,1.32,.12,.4);c.save();c.translate(W/2,300);c.scale(s,s);letreiro(c,str(a),0,70,330,AMAR if t>1.3 else BRA,rot=-3,t=9 if t>.1 else t+.02,some=r(t,1.95,2.15),treme=3 if .28<t<1.3 else 0);c.restore()
+            a=int(round(mix(1942,1969,suave(r(t,.28,1.30)))));s=soco(t,1.32,.12,.4);c.save();c.translate(620,300);c.scale(s,s);letreiro(c,str(a),0,70,330,AMAR if t>1.3 else BRA,rot=-3,t=9 if t>.1 else t+.02,some=r(t,1.95,2.15),treme=3 if .28<t<1.3 else 0);c.restore()
         for tt,x,sm in((2.35,1500,31),(3.0,520,32)):raio_t(c,t-tt,x,-40,x-90,H*.42,sm,16,.5);clarao(T,t-tt,.45,.35)
     else:
         u=t-tv;V['222308'](T,1.05+u*.62,1,1.,1.04+.04*u,nit=.35,cor=.18);clarao(T,u-.16,.4,.3)
@@ -408,6 +408,19 @@ def _fundo_fuga(c,t,vel):
     for i in range(9):x=((i*270-t*vel)%(270*9))-150;c.drawRoundRect(skia.Rect.MakeXYWH(x,945,150,22),6,6,tin(AMAR))
     for i in range(14):x=((i*170-t*vel)%(170*14))-150;c.drawRect(skia.Rect.MakeXYWH(x,770,22,76),tin(ESC));c.drawRect(skia.Rect.MakeXYWH(x+5,775,12,70),tin((226,228,238)))
     c.drawRect(skia.Rect.MakeLTRB(-10,784,W+10,812),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-10,789,W+10,807),tin((200,204,220)))
+@functools.lru_cache(1)
+def _camio():
+    """a caminhonete recortada, com vidro escuro e o Roy ao volante"""
+    b=rec('camc').copy();h,w=b.shape[:2];s=skia.Surface(w,h);c=s.getCanvas();f=lambda x,y:((x-49)*w/928,(y-85)*h/382)# medidas da ilustração de 1024x576
+    vid=(b[...,:3].min(2)>205)&(b[...,3]>200);jan=np.zeros((h,w),bool);(x0,y0),(x1,y1)=f(474,120),f(626,206);jan[int(y0):int(y1),int(x0):int(x1)]=True;vid&=jan;vid=cv2.dilate(vid.astype(np.uint8),np.ones((5,5)))>0
+    k=w/928;c.scale(k,k);c.translate(-49,-85);o=skia.Paint(Color=skia.Color(38,34,66),AntiAlias=True);c.drawRect(skia.Rect.MakeLTRB(470,115,630,210),o)
+    def P(co,st=0):return skia.Paint(Color=skia.Color(*co),AntiAlias=True,Style=skia.Paint.kStroke_Style if st else skia.Paint.kFill_Style,StrokeWidth=st or 0)
+    for d,co in((4,ESC),(0,(128,132,140))):c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(518-d,180-d,572+d,230),16,16),P(co))
+    for d,co in((3.5,ESC),(0,(236,176,134))):c.drawOval(skia.Rect.MakeLTRB(530-d,150-d,562+d,190+d),P(co))
+    c.drawOval(skia.Rect.MakeLTRB(551,163,555,168),P(ESC));c.drawOval(skia.Rect.MakeLTRB(552,178,560,183),P(ESC));c.drawLine(547,158,557,156,P((90,90,96),2.5))
+    for d,co in((3.5,ESC),(0,(206,164,100))):c.drawOval(skia.Rect.MakeLTRB(518-d,146-d,574+d,157+d),P(co));c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(530-d,133-d,562+d,152),8,8),P(co))
+    c.drawRect(skia.Rect.MakeLTRB(530,146,562,151),P((70,52,36)))
+    im=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType);b[vid,:3]=im[vid,:3];return b
 def c_nuvem(T,t,g):# 97.6 -> 101.05 : a nuvem espia e depois persegue
     tv=2.42;c=T.c
     if t<tv:
@@ -415,7 +428,7 @@ def c_nuvem(T,t,g):# 97.6 -> 101.05 : a nuvem espia e depois persegue
         if t<1.0:letreiro(c,'1 ANO DEPOIS',W/2,250,190,BRA,t=t-.18,rot=-3,some=r(t,.85,1.0))
         if t>1.95:letreiro(c,'ELA VIU ELE.',W/2,960,170,t=t-1.95,rot=-2) if False else None
         vinheta(T.a,.4);corte(T,t,0,60,.1);return
-    u=t-tv;_fundo_fuga(c,g,1900);a=rec('nuvemc');b=rec('camc');e=900/b.shape[1];x=mix(1050,1290,suave(u))
+    u=t-tv;_fundo_fuga(c,g,1900);a=rec('nuvemc');b=_camio();e=900/b.shape[1];x=mix(1050,1290,suave(u))
     cola(T,a,mix(-420,560,volta(r(u,.05,.85)))+22*math.sin(g*2.2),mix(300,330,u)+20*math.sin(g*3.1),760/a.shape[1],5*math.sin(g*2.4),flip=NUVF)
     c.drawOval(skia.Rect.MakeLTRB(x-430,905,x+430,955),tin(ESC,.45));cola(T,b,x,930-b.shape[0]*e/2+7*abs(math.sin(g*14)),e,1.6*math.sin(g*14.5)-1)
     for i in range(5):

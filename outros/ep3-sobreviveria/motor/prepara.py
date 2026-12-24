@@ -25,7 +25,7 @@ for n in sys.argv[1:]:
     elif not os.path.exists(C+n+'.4.png'):subprocess.run([sys.executable,AMP,C+n+'.0.png',C+n+'.4.png'],check=True,stdout=subprocess.DEVNULL)
     g=cv2.imread(C+n+('.r.png' if RAP else '.4.png'))[:,:,::-1]
     if n in REC:
-        g=cv2.resize(g,None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA);h,w=g.shape[:2];q=g.copy();fx_=n in('tanque','afunda','pimenta','camiseta');FIX=cv2.FLOODFILL_MASK_ONLY|(255<<8)|(cv2.FLOODFILL_FIXED_RANGE if fx_ else 0);TO=60 if n=='camiseta' else 26 if fx_ else 9;mk=np.zeros((h+2,w+2),np.uint8)
+        g=cv2.resize(g,None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA);h,w=g.shape[:2];q=g.copy();fx_=True;FIX=cv2.FLOODFILL_MASK_ONLY|(255<<8)|(cv2.FLOODFILL_FIXED_RANGE if fx_ else 0);TO=60 if n=='camiseta' else 26 if fx_ else 9;mk=np.zeros((h+2,w+2),np.uint8)
         for x in range(0,w,8):
             for y in(0,h-1):
                 if mk[y+1,x+1]==0:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
