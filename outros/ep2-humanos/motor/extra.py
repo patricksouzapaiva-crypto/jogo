@@ -7,7 +7,7 @@ def escurece(T,k,cor=(0,0,0)):vaza(T.a,cor,lim(k))
 def corte(T,t,ang=0,px=80,d=.14):
     if t<d:borrao(T.a,px*(1-t/d),ang)
 def pisca_(T,t,k=.8,d=.11,cor=BRA):
-    if t<d:flash(T.a,k*(1-t/d),cor)
+    if 0<=t<d:flash(T.a,k*(1-t/d),cor)
 def grad(c,a,b,rad=False):c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H*.46),1200,[skia.Color(*a),skia.Color(*b)]) if rad else skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(*a),skia.Color(*b)])))
 def titulo(T,t,num,nome,cor=AMAR,cn=VERM,cn2=(170,10,40),tam=260,x=W/2,teste=None):
     """estouro com o número do caso e o nome embaixo"""
