@@ -1,4 +1,16 @@
-# Registros do Abrigo #5 — roteiro (v1, 24/12) · sai DOM 03/01
+# Registros do Abrigo #5 — roteiro (v1 aprovado em 24/12) · sai DOM 03/01
+
+> **Conferência depois da aprovação** (o texto narrado de verdade está em `previa/falas.py`):
+> - Wichita foi em **8 de maio de 2020**, 2h30; a Aniyah tinha **15** anos; o invasor era um **menino de 14 anos**, preso
+>   dias depois (entrou por porta destrancada, levou uma ferramenta).
+> - San Bernardino: fevereiro de 2022; entrou tirando o ar-condicionado do quarto do filho (que dormia na sala); preso
+>   pelo DNA, depois ligado a um ataque a uma mulher dormindo. Nome do preso não é citado.
+> - Lars: a frase citada é a do relato do médico, "eu não quero morrer aqui, eu preciso sair daqui", depois que um homem
+>   vestido de operário entrou no consultório. "Campo de girassóis" saiu (não confirmado): "some no mato".
+> - Shaffer: a câmera não tem relógio na tela, então não se aponta qual pessoa é o Brian; a passada é o vídeo inteiro
+>   acelerado 60x, e a fala diz "perto de 1h55 o Brian aparece aqui em cima, perto da entrada".
+> - Ring: a menina é a Alyssa, 8 anos (NBC). Fim: "a família arrancou a câmera da parede" (sem afirmar se acharam o autor).
+> - Anneliese: "os padres gravaram dezenas" de sessões (o número exato varia nas fontes).
 
 Usuário (24/12): "quero vídeos realmente assustadores de verdade, estou achando muito fraco" → aprovou a nova linha
 (PAUTA.md): **gravações reais e documentadas**. Nada de fantasma de câmera. São pessoas de verdade, casos de polícia e
