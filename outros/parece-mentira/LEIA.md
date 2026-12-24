@@ -19,3 +19,4 @@ Preto no fundo, amarelo e roxo em pinceladas, meio-tom de pontinhos, raios, inte
 
 ## Capa e foto de perfil do canal
 `capa-canal-oficial.webp` e `perfil-oficial.webp`, decisão do dono (24/12/2026). A capa enviada antes no mesmo dia foi trocada por esta.
+`encaixa_capa.py` monta `capa-canal-encaixada.jpg`: a mesma arte com letreiro e personagem inteiros na faixa central (1546x423) que o YouTube mostra no computador e no celular. Na original, "PARECE" e a lâmpada saem cortados. O dono ainda não escolheu entre as duas.
