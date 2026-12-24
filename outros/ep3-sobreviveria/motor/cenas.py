@@ -233,7 +233,7 @@ def _masc(div):
 T5=62.30
 def _dilema(T,t,g,div=960.,certo=0.):
     sh=(div-960)/2;a=_meia(T,'opa',0,t,div,.5,1.0,0,1.05);b=_meia(T,'opb',1,t,div,.5,1.0,certo)
-    dxa,dxb=int(-470+sh*1.0),int(480+sh);R=lambda o,d:cv2.warpAffine(o.astype(np.float32),np.float32([[1,0,d],[0,1,0]]),(W,H),borderMode=cv2.BORDER_REFLECT)
+    dxa,dxb=min(-8,int(-470+sh*1.0)),int(480+sh);R=lambda o,d:cv2.warpAffine(o.astype(np.float32),np.float32([[1,0,d],[0,1,0]]),(W,H),borderMode=cv2.BORDER_REFLECT)
     k=_masc(int(div));T.a[...,:3]=(R(a,dxa)*(1-k)+R(b,dxb)*k).clip(0,255).astype(np.uint8);c=T.c
     for w,co in((34,ESC),(16,BRA)):c.drawLine(div+100,-60,div-100,H+60,tin(co,1,w))
 def selo(c,L,x,y,t,cor,e=1.):
@@ -366,15 +366,16 @@ def c_quintal(T,t,g):# 88.6 -> 90.9
 som(88.88,'contador',0);som(89.3,'raio_seco',2)
 def chamas(c,x,y,e,t,n=5,sem=2):
     """foguinho de desenho que dança"""
-    rg=np.random.default_rng(sem)
+    y+=34*e;c.saveLayer(None,None)
     for cam,(co,es) in enumerate((((ESC),1.22),((255,96,20),1.),((255,190,20),.66),((255,246,180),.34))):
         p=skia.Path()
         for i in range(n):
             u=(i+.5)/n;X=x+(u-.5)*230*e;h=(150+60*math.sin(math.pi*u))*e*es*(.82+.24*math.sin(t*13+i*2.1)+.14*math.sin(t*21+i*3.7));w=58*e*es*(1.05);o=22*e*math.sin(t*9+i*1.7);q=skia.Path();q.moveTo(X-w,y);q.cubicTo(X-w*1.15,y-h*.45,X-w*.1+o*.4,y-h*.55,X+o,y-h);q.cubicTo(X+w*.25+o*.3,y-h*.6,X+w*1.15,y-h*.4,X+w,y);q.cubicTo(X+w*.6,y+22*e*es,X-w*.6,y+22*e*es,X-w,y);p=q if i==0 else une(p,q)
         c.drawPath(p,tin(co)) if cam else (c.drawPath(p,tin(ESC)),)
+    p=skia.Paint(BlendMode=skia.BlendMode.kDstIn);p.setShader(skia.GradientShader.MakeLinear([(0,y-62*e),(0,y-6*e)],[skia.ColorWHITE,skia.Color(255,255,255,0)]));c.drawPaint(p);c.restore()
 def c_posto(T,t,g):# 90.9 -> 94.6
     m=camera(T,'posto',.5,mix(.5,.42,suave(r(t,1.9,2.8))),1.03+.16*suave(r(t,1.9,2.8))+.02*t,dx=12*math.sin(t*.8),dz=.06);c=T.c;contador(c,4,t-.28,300,900) if t<2.3 else None
-    if POSTO and t>.44:chamas(c,*m(*POSTO),1.*elast(t-.44,3,7),t)
+    if POSTO and t>2.3:chamas(c,*m(*POSTO),1.05*elast(t-2.3,3,7),t)
     if t>2.45:letreiro(c,'FOGO NO CABELO!',W/2,960,170,t=t-2.5,rot=-2,cor=(255,150,30))
     vinheta(T.a,.45);corte(T,t,0,60,.1)
 POSTO=None
@@ -425,7 +426,7 @@ def c_nuvem(T,t,g):# 97.6 -> 101.05 : a nuvem espia e depois persegue
     tv=2.42;c=T.c
     if t<tv:
         k=suave(r(t,.75,1.9));camera(T,'nuvem',.5,mix(.62,.42,k),mix(1.35,1.06,k),dx=12*math.sin(t),dy=mix(-60,0,k),dz=.07*k)
-        if t<1.0:letreiro(c,'1 ANO DEPOIS',W/2,250,190,BRA,t=t-.18,rot=-3,some=r(t,.85,1.0))
+        if t<1.0:letreiro(c,'1 ANO DEPOIS',W/2,960,190,BRA,t=t-.18,rot=-3,some=r(t,.85,1.0))
         if t>1.95:letreiro(c,'ELA VIU ELE.',W/2,960,170,t=t-1.95,rot=-2) if False else None
         vinheta(T.a,.4);corte(T,t,0,60,.1);return
     u=t-tv;_fundo_fuga(c,g,1900);a=rec('nuvemc');b=_camio();e=900/b.shape[1];x=mix(1050,1290,suave(u))
@@ -440,7 +441,7 @@ try:from pontos import NUVF
 except ImportError:pass
 som(97.85,'estampa',-3);som(98.9,'nuvem_',0);som(100.02,'motor_',1);som(100.6,'trovao_medio',-1)
 def c_escapou(T,t,g):# 101.05 -> 103.8
-    k=suave(r(t,1.35,2.4));camera(T,'escapou',mix(.5,ESCA[0],k),mix(.5,ESCA[1],k),mix(1.04,1.32,k),dx=12*math.sin(t),dz=.05*t);c=T.c
+    k=suave(r(t,1.35,2.4));camera(T,'escapou',mix(.5,max(ESCA[0],.40),k),mix(.5,max(ESCA[1],.40),k),mix(1.04,1.32,k),dx=12*math.sin(t),dz=.05*t);c=T.c
     if t<1.5:placa(c,'UFA!',1500 if ESCA[0]<.5 else 420,300,190,t-.45,cor=(90,220,120),rot=5,sem=7)
     vinheta(T.a,.35);corte(T,t,0,60,.1)
 ESCA=(.30,.38)
@@ -448,7 +449,7 @@ try:from pontos import ESCA
 except ImportError:pass
 som(101.55,'expira',-3);som(102.75,'porta_carro',0);som(103.35,'trovao_longe',-3)
 def c_quinto(T,t,g):# 103.8 -> 104.95
-    tr=.12;m=camera(T,'escapou',ESCA[0],ESCA[1],1.36,dx=8*math.sin(t),brilho=.55 if t>tr+.1 else 1.);c=T.c;x,y=m(ESCA[0],ESCA[1]-.10);raio_t(c,t-tr,x+50,-60,x,y,120,64,.75,ramos=6);clarao(T,t-tr,1.,.45);contador(c,5,t-.30,960,860,1.35);vinheta(T.a,.6);abala(T.a,1,*treme(t,tr,36,.5))
+    tr=.12;m=camera(T,'escapou',max(ESCA[0],.40),max(ESCA[1],.40),1.36,dx=8*math.sin(t),brilho=.55 if t>tr+.1 else 1.);c=T.c;x,y=m(ESCA[0],ESCA[1]-.10);raio_t(c,t-tr,x+50,-60,x,y,120,64,.75,ramos=6);clarao(T,t-tr,1.,.45);contador(c,5,t-.30,960,860,1.35);vinheta(T.a,.6);abala(T.a,1,*treme(t,tr,36,.5))
 som(103.92,'raio_seco',4);som(104.12,'contador',1)
 def c_banho(T,t,g):# 104.95 -> 107.9
     if t<1.32:
@@ -463,16 +464,16 @@ def c_banho(T,t,g):# 104.95 -> 107.9
 FOGO7=None
 try:from pontos import FOGO7
 except ImportError:pass
-som(105.05,'fosforo',2);som(106.32,'balde_',2);som(106.6,'vapor',1)
+som(105.05,'fosforo',2);som(106.32,'balde_',-4);som(107.05,'vapor',0)
 def c_sexto(T,t,g):# 107.9 -> 109.1
     ceu(T,9+t,1,.5);c=T.c;tr=.20;raio_t(c,t-tr,1230,-60,1120,640,130,58,.6,ramos=6)
     P=ator('sexto',2,[(0,dict(NEUTRO,vira=.4,ox=1,oy=-.6,abe=1.2,abd=1.2)),(tr,dict(te='aberta',td='aberta',mex=-160,mey=-130,mer=-30,cote=.4,mdx=120,mdy=-150,mdr=20,cotd=-.4,boca=1,abe=1.4,abd=1.4,se=-24,sd=-24,vira=.6,crot=-14,pdx=130,pex=-20))],[(tr,'y',-1100),(tr,'rot',-60),(tr,'x',-500)],semente=16,pisca=False);desenha(c,P(t),560,1010,.92)
     chuva(c,t,120);clarao(T,t-tr,.9);contador(c,6,t-.34,1250,700,1.75);vinheta(T.a,.55);abala(T.a,1,*treme(t,tr,26,.4))
-som(108.1,'raio_seco',1);som(108.26,'contador',2)
+som(108.0,'raio_seco',-6);som(108.26,'contador',-5)
 def c_pesca(T,t,g):# 109.1 -> 111.15
     camera(T,'pesca',.5,.5,1.03+.08*t/2,dx=14*math.sin(t*.8),dz=.07*t);c=T.c;q=T.a[...,:3];k=suave(r(t,.6,1.6))*.25;q[:]=cv2.convertScaleAbs(q,alpha=1-k);contador(c,7,t-.38,300,900) if t>.26 else None;vinheta(T.a,.4);corte(T,t,0,60,.1)
     if t>1.66:clarao(T,t-1.70,1.,.4)
-som(109.48,'contador',3);som(110.8,'trovao_perto',3)
+som(109.48,'contador',-1);som(110.92,'trovao_perto',2)
 def c_denovo(T,t,g):# 111.15 -> 113.45
     m=camera(T,'fogo7',.5,.45,1.04+.10*suave(t/2.3),dx=6*math.sin(t),dz=.05);c=T.c
     if FOGO7:chamas(c,*m(*FOGO7),1.45,g)
@@ -483,7 +484,7 @@ som(111.2,'fosforo',1);som(111.5,'foguinho',1);som(112.6,'baquinho',-1)
 def c_urso(T,t,g):# 113.45 -> 116.7 : chicote para o lado, urso de verdade, e os dois se encarando
     c=T.c
     if t<.80:
-        k=entra(r(t,.45,.80));camera(T,'pesca',mix(.35,.62,k),.5,1.45,dx=-30*k);borrao(T.a,170*k,0);return
+        k=entra(r(t,.45,.80));camera(T,'pesca',mix(.42,.60,k),.52,1.2,dx=-30*k);borrao(T.a,170*k,0);return
     u=t-.80
     if u<1.75:V['930'](T,URS+u,1,1.03,1.03+.03*u,nit=.5,cor=.2);credito(c,'Pixabay',u);corte(T,u,0,150,.14);vinheta(T.a,.5);return
     v=u-1.75;m=camera(T,'urso',.5,.5,1.03+.02*v)
@@ -496,7 +497,7 @@ except ImportError:pass
 som(113.95,'agua_pe',-1);som(115.2,'peixe',1);som(116.05,'silencio_urso',0)
 def c_galho(T,t,g):# 116.7 -> 119.85
     tp=1.78;m=camera(T,'galho',.5,.5,1.03+.07*suave(t/3),dx=14*math.sin(t),dz=.07*t);c=T.c
-    if t<1.4:placa(c,'SEGUNDO O ROY...',560,190,120,t-.15,rot=-3,sem=6)
+    if t<1.4:placa(c,'SEGUNDO O ROY...',960,960,130,t-.15,rot=-3,sem=6)
     if t>tp:
         x,y=m(*GALHO);k=elast(t-tp,3,7);c.save();c.translate(x,y);c.scale(k,k);estouro(c,10,14,250,ESC,15,4,0,lb=0);estouro(c,0,0,240,AMAR,15,4,0,lb=14);estouro(c,0,0,170,BRA,15,6,12,lb=0);letreiro(c,'POU!',0,62,190,VERM,cor2=(170,10,40),rot=-7,t=9,fundo=None);c.restore()
     vinheta(T.a,.4);corte(T,t,0,60,.1);abala(T.a,soco(t,tp,.06),*treme(t,tp,26,.4))
@@ -527,7 +528,7 @@ som(125.4,'erro',0)
 def c_acredita(T,t,g):# 126.35 -> 129.4
     palco(T,g,'azul');c=T.c;P=ator('acredita',4,[(0,dict(PENSA,pisca=0,luz=.35,lampy=0,vira=0,ox=0,oy=0,se=8,sd=-14,abd=1.15,abe=.7)),(1.2,dict(ox=-1,vira=-.4)),(1.9,dict(ox=1,vira=.4)),(2.55,dict(ox=0,vira=0,crot=12))],[(0,'y',-300)],semente=17,pisca=False);desenha(c,P(t),960,985,.84)
     letreiro(c,'VOCÊ ACREDITA?',W/2,155,160,t=t-.12,rot=-2);botao(c,'SIM',370,600,440,220,(40,180,90),t-.62,.5+.5*math.sin(max(0,t-1.4)*5) if 1.4<t<2 else 0,rot=-5);botao(c,'NÃO',1550,600,440,220,(230,50,60),t-.85,.5+.5*math.sin(max(0,t-2.0)*5) if 2<t<2.6 else 0,rot=5)
-    if t>1.55:faixa(c,'CONTA NOS COMENTÁRIOS',1035,t-1.55,36)
+    if t>1.55:placa(c,'CONTA NOS COMENTÁRIOS',W/2,985,84,t-1.55,rot=-1.5,sem=8)
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(126.95,'pop',0);som(127.2,'pop2',0)
 def c_trilha(T,t,g):# 129.4 -> 132.75
