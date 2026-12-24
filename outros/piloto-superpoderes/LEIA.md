@@ -42,3 +42,7 @@ Montar: `CORTE=corte_falcao python3 montar_video.py v4.json saida.mp4`; som: `tr
 ## Capa da tamarutaca, versão 2 (dedo x vidro)
 `bash baixar_capa3.sh && python3 capa_dedo.py /dev/shm/k/A.png` (gera também `A_p.jpg`, 1280x720). Substitui `capa_soco.py` (luvas), recusada.
 Fotos: tamarutaca de William Warby (Unsplash), vidro da Unsplash, dedo e cacos da Pixabay; licenças livres, sem crédito obrigatório. Montagem: o dedo e o vidro não estavam na foto original.
+
+## Capas em desenho (versão 3)
+A capa com foto e dedo (`capa_dedo.py`) também foi recusada. A capa do Fala Sério para este tema é desenho de contorno grosso em dois painéis; seguimos a receita, com personagens nossos.
+`python3 capa_desenho.py A|B /dev/shm/q/A.png` (gera também `_p.jpg`, 1280x720; ~3 s). A: tamarutaca fofinha | furiosa atravessando o vidro. B: "SEU SOCO" (boneco) | "O SOCO DELA". Tudo desenhado por código; nenhuma foto, nenhum crédito.
