@@ -57,3 +57,5 @@ A pedido do dono ("refaça sem montagem, crie uma imagem mesmo do bicho como um 
 - 2: `capa_letreiro.py a4x.png saida.jpg 215 312 .95 188 "868,230;614,220;602,230"`
 
 Letreiro na fonte Bangers (OFL, repositório google/fonts, em `/dev/shm/g/f`). Artes sem letreiro: `/tmp/claude-0/outros/piloto-superpoderes/ilustracao-*-base.png`.
+
+**Capa oficial escolhida pelo dono (24/12/2026): a 2** (`CAPA-OFICIAL.jpg`). Episódio fechado: vídeo e capa aprovados.
