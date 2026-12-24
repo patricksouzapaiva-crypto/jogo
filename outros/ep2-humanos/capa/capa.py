@@ -1,13 +1,17 @@
-"""capa.py ILUSTRACAO.png SAIDA.png [x y escala do personagem] — capa do episódio: ilustração única, letreiro de quadrinho e o personagem do canal apontando para quem olha."""
+"""capa.py ILUSTRACAO.png SAIDA.png — capa do episódio: ilustração única, contorno de luz nas silhuetas, '?' no emblema, personagem do canal apontando e letreiro."""
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','motor'))
 from cenas import *;from cenas import _k
-E=sys.argv[1];S=sys.argv[2];px,py,pe=(float(v) for v in sys.argv[3:6]) if len(sys.argv)>5 else (1640,1150,1.0)
 from PIL import Image
-im=Image.open(E).convert('RGB');k=max(W/im.width,H/im.height);im=im.resize((round(im.width*k),round(im.height*k)),3);x0=(im.width-W)//2;y0=0;a=np.asarray(im.crop((x0,y0,x0+W,y0+H)))
+E,S=sys.argv[1:3];im=Image.open(E).convert('RGB').resize((W,H),3);a=np.asarray(im).copy()
+# contorno de luz: só nas grandes áreas pretas (as silhuetas), do lado do céu
+pre=(a.max(2)<26).astype(np.uint8);g=cv2.morphologyEx(pre,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(61,61)));g=cv2.dilate(g,np.ones((15,15)))&pre
+ceu=((a[...,2].astype(int)>a[...,1]+45)&(a[...,2]>110)).astype(np.uint8);ceu=cv2.morphologyEx(ceu,cv2.MORPH_OPEN,np.ones((45,45)));ceu[:, :int(W*.41)]=0;ceu[int(H*.62):]=0
+perto=cv2.dilate(ceu,cv2.getStructuringElement(2,(19,19)));lin=cv2.GaussianBlur((g&perto).astype(np.float32),(0,0),1.4)[...,None];a=(a*(1-lin)+np.float32([255,206,30])*lin).astype(np.uint8)
+br=cv2.GaussianBlur((g&perto).astype(np.float32),(0,0),22)[...,None]*1.3;a=np.clip(a+np.float32([255,170,40])*br*.5*(1-g[...,None]*.75),0,255).astype(np.uint8)
 T=Tela();T.a[...,:3]=a;T.a[...,3]=255;c=T.c
-# escurece o pé para o letreiro
-g=skia.GradientShader.MakeLinear([P2(0,H*.55),P2(0,H)],[skia.Color(14,6,34,0),skia.Color(14,6,34,215)]);c.drawPaint(skia.Paint(Shader=g))
-POSE=[(0,dict(NEUTRO,te='voce',mex=-78,mey=-30,mer=-10,cote=.4,vira=0,crot=4,luz=1,lampy=-95,boca=.7,abe=1.25,abd=1.25))]
-desenha(c,Ator(4,POSE,semente=7)(2.),px,py,pe)
-letreiro(c,'VOCÊ TEM UM?',720,985,300,rot=-4,t=9);vinheta(T.a,.35)
+sh=skia.GradientShader.MakeLinear([P2(0,H*.62),P2(0,H)],[skia.Color(14,6,34,0),skia.Color(14,6,34,225)]);c.drawPaint(skia.Paint(Shader=sh))
+letreiro(c,'?',1286,800,205,cor=ESC,cor2=ESC,borda=(255,226,70),fundo=None,rot=0,t=9)
+POSE=[(0,dict(NEUTRO,td='aponta',mdx=178,mdy=-62,mdr=66,cotd=.4,vira=.5,ox=.5,oy=.1,crot=5,luz=1,lampy=-95,boca=.7,abe=1.25,abd=1.25,se=-14,sd=-14))]
+desenha(c,Ator(4,POSE,semente=7)(2.),400,1090,1.02)
+letreiro(c,'VOCÊ TEM UM?',W/2,H-38,262,rot=-2,t=9);vinheta(T.a,.3)
 o=np.asarray(T.a)[...,2::-1];cv2.imwrite(S,cv2.resize(np.ascontiguousarray(o),(1280,720),interpolation=cv2.INTER_AREA))

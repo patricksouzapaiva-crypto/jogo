@@ -175,10 +175,10 @@ def c4_calmante(T,t,g):# 266.45 -> 270.72 sobra a substância calmante
     vinheta(T.a,.5);corte(T,t)
 som(267.1,'bolhas',-5);som(268.65,'placa',-6)
 def c4_montanha(T,t,g):# 270.72 -> 275.35 quase sem ansiedade, quase sem medo
-    e=t/4.6;j=7;m=camera(T,'montanha',.5,.5+.02*math.sin(t*3),1.10+.14*suave(e),dx=26*math.sin(t*2.2),dy=16*math.sin(t*5),dz=.05*e,rot=1.6*math.sin(t*2.1));c=T.c
+    e=t/4.6;j=7;m=camera(T,'montanha',.5-.05*suave(e),.5+.02*math.sin(t*3),1.10+.14*suave(e),dx=26*math.sin(t*2.2),dy=16*math.sin(t*5),dz=.05*e,rot=1.6*math.sin(t*2.1));c=T.c
     if t<1.75:letreiro(c,'PACOTE COMPLETO',W/2,190,180,t=t-.7,some=r(t,1.6,1.75))
-    if t>2.3:placa(c,'QUASE SEM ANSIEDADE',560,H-170,92,t-2.35,cor=(120,250,200),sem=5,rot=-4)
-    if t>3.6:placa(c,'QUASE SEM MEDO',1380,H-90,104,t-3.75,cor=(120,250,200),sem=7,rot=-3)
+    if t>2.3:placa(c,'QUASE SEM ANSIEDADE',560,H-228,84,t-2.35,cor=(120,250,200),sem=5,rot=-4)
+    if t>3.6:placa(c,'QUASE SEM MEDO',560,H-75,104,t-3.75,cor=(120,250,200),sem=7,rot=-3)
     vinheta(T.a,.45);abala(T.a,1.02,math.sin(t*47)*j,math.cos(t*39)*j);corte(T,t,90,120)
 som(270.8,'trilho',0);som(271.62,'estampa',-6);som(273.1,'placa',-5);som(274.5,'placa',-5)
 def c4_ferida(T,t,g):# 275.35 -> 277.75 feridas que parecem fechar mais rápido
@@ -204,7 +204,7 @@ def c4_presente(T,t,g):# 277.75 -> 279.45
 som(277.8,'pop',-3);som(278.5,'lampada',-5)
 def c4_alarme(T,t,g):# 279.45 -> 281.35 a dor é um alarme
     e=suave(t/1.9);m=camera(T,'casafogo',mix(.5,SINO[0],e*.45),mix(.5,SINO[1],e*.45),1.06+.22*e,dx=24*math.sin(t*.8),dz=.03*e,brilho=1+.05*math.sin(t*19));c=T.c;letreiro(c,'A DOR É UM ALARME',W/2,H-90,180,t=t-.35,rot=-2,passo=.02);vinheta(T.a,.5);corte(T,t)
-SINO=(.42,.52)
+SINO=(.675,.69)
 som(280.35,'sino',-1)
 def c4_quadril(T,t,g):# 281.35 -> 284.20 o quadril se desgastou
     T.fundo((4,10,30));c=T.c;grade_rx(c,g);k=suave(r(t,.1,.7));m=esqueleto(10.6+math.sin(t)*.12);e=mix(1.05,2.7,k);luz_(T,m,W/2,mix(H/2,H/2+60,k),e,(90,180,255),1.7,.8);x,y=W/2+290*k,H/2+30*k;p=.5+.5*math.sin(t*10)
