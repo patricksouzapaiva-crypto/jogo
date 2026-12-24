@@ -21,7 +21,7 @@ def c_mao(T,t,g):# 0 -> 3.3
         k=sai(r(t,.12,.5));pts=[(3.42,345,45),(3.62,345,75),(3.8,350,120),(4.1,340,135),(4.42,350,150)];ts=[p[0] for p in pts];x,y=m(np.interp(s,ts,[p[1] for p in pts]),np.interp(s,ts,[p[2] for p in pts]))
         x,y=max(260,min(W-260,x)),max(235,y);c.save();c.translate(x,y);c.rotate(-10)
         for w,co in((26,ESC),(13,AMAR)):
-            p=skia.Path();p.addArc(skia.Rect.MakeLTRB(-330,-190,330,190),-70,372*k);c.drawPath(p,tin(co,1-r(t,1.7,2.0),w))
+            p=skia.Path();p.addArc(skia.Rect.MakeLTRB(-330,-190,330,190),-70,359.8*k);c.drawPath(p,tin(co,1-r(t,1.7,2.0),w))
         c.restore()
     if t>1.62:placa(c,'30 METROS',520,860,150,t-1.68,cor=AMAR,rot=-4,sem=7,sub='de profundidade')
     credito(c,DCN,t);vinheta(T.a,.9)
@@ -109,7 +109,7 @@ def seis(T,t,g,nomes=True):
 def c_seis(T,t,g):# 21.9 -> 24.3
     seis(T,t,g);j=max([_TP[i]+.13 for i in range(6) if t>=_TP[i]+.13] or [9]);abala(T.a,1,*treme(t,j,12,.2));corte(T,t,90,70,.09)
 for i,k in enumerate(_TP):som(21.9+k+.12,'quadro',-1+.4*i)
-_VX=[300+i*264 for i in range(6)]
+_VX=[190,450,710,1210,1470,1730]
 def _varal(c,t,g,luz,ys=250,e=1.05,trinca=0,bal=1.):
     p=skia.Path();p.moveTo(-40,60);p.cubicTo(500,170,1420,170,W+40,60);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((70,56,96),1,9))
     for i,x in enumerate(_VX):
@@ -122,7 +122,7 @@ def c_vidas(T,t,g):# 24.3 -> 25.7 "você tem seis vidas"
 for i in range(6):som(24.42+i*.075,'lampada',-4+i*.6)
 def c_ab(T,t,g):# 25.7 -> 29.3
     palco(T,g,'azul');c=T.c;ta,tb=2.30,2.92
-    P=ator('ab',4.2,[(0,dict(NEUTRO,vira=0)),(.62,dict(te='aberta',mex=-60,mey=-40,mer=-4,mez=1.35,cote=.4,crot=4,abe=.8,abd=.8,se=6,sd=6)),(1.28,dict(APONTA,vira=0,pisca=0,mez=1,te='punho',mex=-60,mey=130,mer=188,luz=.4,abe=1,abd=1,se=-6,sd=-6,boca=.35)),(ta-.05,dict(ox=-1,vira=-.6,crot=-8,boca=0,te='aberta',mex=-140,mey=0,mer=-60,cote=.4)),(tb-.05,dict(ox=1,vira=.6,crot=9,td='aberta',mdx=140,mdy=0,mdr=60,cotd=-.4))],[(.62,'y',-250),(1.28,'cy',-200)],semente=8)
+    P=ator('ab',4.2,[(0,dict(NEUTRO,vira=0)),(.62,dict(te='aberta',mex=-205,mey=-40,mer=-10,mez=1.35,cote=.5,crot=6,abe=.8,abd=.8,se=6,sd=6)),(1.28,dict(APONTA,vira=0,pisca=0,mez=1,te='punho',mex=-60,mey=130,mer=188,luz=.4,abe=1,abd=1,se=-6,sd=-6,boca=.35)),(ta-.05,dict(ox=-1,vira=-.6,crot=-8,boca=0,te='aberta',mex=-140,mey=0,mer=-60,cote=.4)),(tb-.05,dict(ox=1,vira=.6,crot=9,td='aberta',mdx=140,mdy=0,mdr=60,cotd=-.4))],[(.62,'y',-250),(1.28,'cy',-200)],semente=8)
     if .62<t<1.6:
         kk=1-r(t,1.3,1.6);letreiro(c,'EU PARO',W/2,190,170,BRA,t=t-.66,rot=-3,some=1-kk)
     if t>1.30:letreiro(c,'E PERGUNTO',W/2,190,170,AMAR,t=t-1.34,rot=-3)
@@ -132,16 +132,17 @@ def c_ab(T,t,g):# 25.7 -> 29.3
 som(26.35,'baquinho',0);som(28.03,'carta_',1);som(28.65,'carta_',2)
 def c_cinco(T,t,g):# 29.3 -> 31.4
     palco(T,g,'verm');c=T.c;u=t-.12;contagem(c,W/2-330,540,300,max(.01,5-max(0,u-.25)*2.5),5,u,baixo=2)
-    P=ator('cinco',3,[(0,dict(NEUTRO,te='punho',td='punho')),(.78,dict(te='aberta',td='aberta',mex=-92,mey=-190,mer=30,cote=.5,mdx=92,mdy=-190,mdr=-30,cotd=-.5,boca=1.2,abe=.5,abd=.5,se=-10,sd=-10,crot=-8,cy=-10))],[(.78,'y',-300),(.78,'cy',-240)],semente=9,pisca=False);q=P(t);desenha(c,q,1390,1040,.92)
+    P=ator('cinco',3,[(0,dict(NEUTRO,te='punho',td='punho')),(.78,dict(te='punho',td='punho',mex=-150,mey=-20,mer=-40,cote=.5,mdx=60,mdy=130,mdr=172,cotd=-.35,boca=1.2,abe=.6,abd=.6,vira=-.5,se=-10,sd=-10,crot=-8,cy=-10))],[(.78,'y',-300),(.78,'cy',-240)],semente=9,pisca=False);q=P(t);o=desenha(c,q,1430,1040,.92)
+    if t>.7:x,y=o['mao0'];megafone(c,x-10,y-16,.95*elast(t-.7,3,8),6*math.sin(g*22)*(t>.85)*.4)
     if t>.8:
-        for i in range(3):R=150+((t*1.6+i/3)%1)*330;a=1-((t*1.6+i/3)%1);c.drawArc(skia.Rect.MakeLTRB(1330-R,520-R*.8,1330+R,520+R*.8),150,60,False,tin(AMAR,a,14))
+        for i in range(3):R=150+((t*1.6+i/3)%1)*330;a=1-((t*1.6+i/3)%1);c.drawArc(skia.Rect.MakeLTRB(1120-R,590-R*.8,1120+R,590+R*.8),150,60,False,tin(AMAR,a,14))
         letreiro(c,'EM VOZ ALTA!',1330,215,170,t=t-.85,rot=-4,treme=3*math.exp(-(t-.85)*2))
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 for i in range(4):som(29.75+i*.4,'tique',1)
 som(30.15,'estampa',-1)
 def c_errou(T,t,g):# 31.4 -> 33.6
     tq=1.40;palco(T,g,'roxo');c=T.c;a=r(t,tq,tq+.05);piscar=(0 if int((t-.7)*14)%3==0 else 1) if .7<t<tq else 1-a;_varal(c,t,g,[1]*5+[piscar*1.],trinca=a)
-    P=ator('errou',3,[(0,dict(NEUTRO,vira=.5,ox=1,oy=-.9,crot=-6,luz=.6)),(tq,dict(te='aberta',td='aberta',mex=-60,mey=-210,mer=26,cote=.5,mdx=60,mdy=-210,mdr=-26,cotd=-.5,abe=1.4,abd=1.4,se=-22,sd=-22,boca=.9,luz=0,casq=.5))],[(tq,'y',-200)],semente=10,pisca=False);desenha(c,P(t),1010,1040,.86)
+    P=ator('errou',3,[(0,dict(NEUTRO,vira=.5,ox=1,oy=-.9,crot=-6,luz=.6)),(tq,dict(te='aberta',td='aberta',mex=-165,mey=-215,mer=22,cote=.5,mdx=165,mdy=-215,mdr=-22,cotd=-.5,abe=1.4,abd=1.4,se=-22,sd=-22,boca=.9,luz=0,casq=.5))],[(tq,'y',-200)],semente=10,pisca=False);desenha(c,P(t),950,1040,.82)
     letreiro(c,'ERROU?',400,820,250,VERM,cor2=(170,10,40),t=t-.10,rot=-7)
     if t>tq:
         if t<tq+.5:faiscas(c,_VX[5],330,t-tq,3,16,AMAR,300,0,math.pi)
@@ -153,7 +154,7 @@ def c_bora(T,t,g):# 33.6 -> 36.3 : o personagem aponta; a lâmpada dele pisca e 
     te=1.75;palco(T,g,'roxo');c=T.c
     P=ator('bora',4,[(0,dict(NEUTRO,te='voce',mex=-50,mey=10,mer=0,mez=1.35,cote=.4,crot=5,vira=-.1,luz=.5,abe=.85,abd=.85)),(.62,dict(APONTA,mez=1)),(te,dict(ox=.2,oy=-1,abe=1.35,abd=1.35,pisca=0,se=-18,sd=-18,te='aberta',mex=-140,mey=-30,mer=-40,crot=-4,boca=.5))],[(.62,'y',-760),(te,'cy',-200)],semente=11,pisca=False);q=P(t)
     if t>te-.1:q.luz=.2 if int(t*17)%2 else 1.3
-    letreiro(c,'ATÉ ONDE',400,400,190,BRA,t=t-.42,rot=-6,some=r(t,te-.1,te+.1));letreiro(c,'VOCÊ CHEGA?',1500,420,190,t=t-.75,rot=5,some=r(t,te-.1,te+.1))
+    letreiro(c,'ATÉ ONDE',400,400,190,BRA,t=t-.42,rot=-6,some=r(t,te-.1,te+.1));letreiro(c,'VOCÊ CHEGA?',1545,430,150,t=t-.75,rot=5,some=r(t,te-.1,te+.1))
     o=desenha(c,q,960,1040,1.0);escurece(T,.55*r(t,te-.05,te+.25));lx,ly=o['lamp']
     if t>te+.32:
         u=t-te-.32;raio_t(c,u,lx+260,-60,lx,ly+20,40,46,d=.7,ramos=6);clarao(T,u,.9,.34)
@@ -185,13 +186,13 @@ def c_torre(T,t,g):# 40.4 -> 43.85
     if t<1.75:letreiro(c,'1942',420,960,300,BRA,t=t-.18,rot=-5,some=r(t,1.6,1.75))
     if t>tr-.02:
         x,y=m(.5,.93);raio_t(c,t-tr,W*.72,-60,x+40,y-10,21,40,.6,ramos=6);clarao(T,t-tr,.9)
-        if t>tr+.25:contador(c,1,t-tr-.28,1640,900)
-        if t>tr+.75:placa(c,'NA PERNA!',470,930,150,t-tr-.78,rot=-5,sem=8)
+        if t>tr+.25:contador(c,1,t-tr-.28,300,900)
+        if t>tr+.75:placa(c,'NA PERNA!',930,960,140,t-tr-.78,rot=-4,sem=8,alvo=m(.725,.86))
     vinheta(T.a,.55);abala(T.a,1,*treme(t,tr,26,.5));corte(T,t,0,60,.1)
 som(40.6,'estampa',-2);som(42.27,'trovao_perto',3);som(42.55,'contador',-2);som(43.05,'placa',-3)
 def c_azar(T,t,g):# 43.85 -> 45.5
     palco(T,g,'roxo');c=T.c;P=ator('azar',2.6,[(0,dict(NEUTRO,luz=.3)),(.12,dict(te='aberta',td='aberta',mex=-175,mey=10,mer=-68,cote=.5,mdx=175,mdy=10,mdr=68,cotd=-.5,cy=14,se=-14,sd=-14,abe=.62,abd=.62,crot=-9,ox=.2)),(.86,dict(crot=10,cy=22,ox=-.3))],[(.12,'cy',220),(.86,'cy',160)],semente=12,pisca=False);desenha(c,P(t),960,1030,1.0)
-    letreiro(c,'AZAR.',420,470,230,t=t-.16,rot=-6);letreiro(c,'ACONTECE.',1500,470,190,BRA,t=t-.80,rot=5);vinheta(T.a,.4);corte(T,t,0,60,.09)
+    letreiro(c,'AZAR.',420,470,230,t=t-.16,rot=-6);letreiro(c,'ACONTECE.',1560,500,160,BRA,t=t-.80,rot=5);vinheta(T.a,.4);corte(T,t,0,60,.09)
 som(44.0,'pop',0);som(44.65,'pop2',0)
 def c_estrada(T,t,g):# 45.5 -> 51.3
     c=T.c;tv=3.55
@@ -208,8 +209,8 @@ for i in range(8):som(45.80+i*.125,'tique',-2)
 som(46.82,'impacto',-1);som(47.9,'trovao_longe',-1);som(49.25,'trovao_medio',2)
 def c_agora(T,t,g):# 51.3 -> 53.05
     ceu(T,6+t,1,.5);c=T.c;raio_t(c,t-.72,1500,-40,1640,760,51,26,.5);clarao(T,t-.72,.5,.35);chuva(c,t,120);raios(c,W/2,H*.5,14,BRA,.05,g*.05)
-    P=ator('agora',3,[(0,dict(NEUTRO,te='punho',mex=-40,mey=60,mer=180,crot=0,vira=0,luz=.4)),(.42,dict(te='voce',mex=-30,mey=-30,mer=0,mez=1.75,cote=.3,crot=6,cesc=1.05,abe=.75,abd=.75,se=10,sd=10,luz=1,lampy=-40))],[(.42,'mez',5),(.42,'cy',160)],semente=13,pisca=False);desenha(c,P(t),960,1060,1.08)
-    letreiro(c,'AGORA É',380,430,200,BRA,t=t-.16,rot=-6);letreiro(c,'COM VOCÊ',1540,430,200,t=t-.62,rot=5);vinheta(T.a,.6);corte(T,t,0,60,.09);abala(T.a,soco(t,.44,.06))
+    P=ator('agora',3,[(0,dict(NEUTRO,te='punho',mex=-40,mey=60,mer=180,crot=0,vira=0,luz=.4)),(.42,dict(te='voce',mex=-165,mey=40,mer=0,mez=1.7,cote=.3,crot=6,cesc=1.05,abe=.75,abd=.75,se=10,sd=10,luz=1,lampy=-40))],[(.42,'mez',5),(.42,'cy',160)],semente=13,pisca=False);desenha(c,P(t),960,1060,1.08)
+    letreiro(c,'AGORA É',350,450,175,BRA,t=t-.16,rot=-6);letreiro(c,'COM VOCÊ',1575,450,165,t=t-.62,rot=5);vinheta(T.a,.6);corte(T,t,0,60,.09);abala(T.a,soco(t,.44,.06))
 som(51.8,'baquinho',1);som(52.02,'trovao_longe',-2)
 _RA=((.12,300,560,61),(.52,1500,640,62),(.86,880,900,63),(1.22,1240,520,64),(1.55,460,960,65),(1.86,1700,980,66),(2.05,960,1080,67))
 def c_raios(T,t,g):# 53.05 -> 55.45
@@ -282,8 +283,15 @@ def _pl(P):
     q=skia.Path();q.moveTo(float(P[0][0]),float(P[0][1]))
     for x,y in P[1:]:q.lineTo(float(x),float(y))
     return q
+JANF=[(484,232),(578,234),(600,262),(626,301),(487,302)]
+def motorista(c,m,t,u):
+    """o personagem sentado ao volante, visto pela janela fechada"""
+    p=skia.Path();p.addPoly([P2(*m(x/1024,y/576)) for x,y in JANF],True);c.save();c.clipPath(p,True);c.drawPath(p,tin((34,26,60)))
+    a,b=m(.53,.52),m(.53,.62);e=(b[1]-a[1])/57.6*.212
+    P=ator('volante',5,[(0,dict(NEUTRO,luz=.4,lampy=50,vira=.5,ox=.5,crot=2)),(1.10,dict(oy=-1,abe=1.4,abd=1.4,se=-20,sd=-20,boca=.6)),(1.95,dict(vira=.1,ox=0,oy=0,abe=1,abd=1,se=0,sd=0,boca=0,luz=.8,td='joia',mdx=170,mdy=-10,mdr=10,cotd=-.4,pisca=1))],semente=21,pisca=False);X,Y=m(.527,.665);desenha(c,P(t),X,Y-4,e,sombra=False)
+    q=skia.Path();q.addPoly([P2(*m(x/1024,y/576)) for x,y in((500,232),(530,232),(505,302),(487,302),(484,262))],True);c.drawPath(q,tin(BRA,.16));c.restore();c.drawPath(p,tin(ESC,1,7))
 def c_metal(T,t,g):# 68.6 -> 72.3
-    tr=1.10;z=1.05+.10*suave(t/3.7);m=camera(T,'perfil',.5,.55,z,dx=6*math.sin(t*.6),brilho=mix(1,.48,r(t,.2,.55)));c=T.c;grade_rx(c,t,(60,130,220)) if t>.25 else None;chuva(c,t,60,8,a=.18);E=[m(*p) for p in CARRO['esq']];D=[m(*p) for p in CARRO['dir']];x,y=m(*CARRO['raio'])
+    tr=1.10;z=1.05+.10*suave(t/3.7);m=camera(T,'perfil',.5,.55,z,dx=6*math.sin(t*.6),brilho=mix(1,.48,r(t,.2,.55)));c=T.c;grade_rx(c,t,(60,130,220)) if t>.25 else None;chuva(c,t,60,8,a=.18);E=[m(*p) for p in CARRO['esq']];D=[m(*p) for p in CARRO['dir']];x,y=m(*CARRO['raio']);motorista(c,m,t,t-tr)
     u=t-tr
     if t>.35 and u<.3:# a casca do carro acende
         for q in(E,D):w=_pl(q);c.drawPath(w,tin(AMAR,sai(r(t,.35,.7))*(1-r(u,0,.3)),12))
@@ -304,21 +312,24 @@ def grade_rx(c,g,cor=(40,120,200)):
     for i in range(0,W,96):c.drawLine(i,0,i,H,tin(cor,.16,2))
     for i in range(0,H,96):c.drawLine(0,i,W,i,tin(cor,.16,2))
 som(68.85,'raiox',0);som(69.7,'trovao_perto',2);som(69.8,'corrente_el',0);som(70.75,'placa',-4);som(71.5,'placa',-3)
+ARV=(.5,.45)
+try:from pontos import ARV
+except ImportError:pass
 def c_arvore(T,t,g):# 72.3 -> 74.75
-    tr=.18;camera(T,'arvore',.5,.5,1.16-.10*sai(t/2),dx=14*math.sin(t),dz=.09*t,brilho=.45 if t<tr else 1.);c=T.c;chuva(c,t,130);clarao(T,t-tr,.95,.4)
+    tr=.18;m=camera(T,'arvore',.5,.5,1.16-.10*sai(t/2),dx=14*math.sin(t),dz=.09*t,brilho=.45 if t<tr else 1.);c=T.c;x,y=m(*ARV);raio_t(c,t-tr,x+330,-60,x,y,180,62,.75,ramos=6);raio_t(c,t-tr-.95,x-420,-60,x-20,y,190,34,.5,ramos=4);chuva(c,t,130);clarao(T,t-tr,.95,.4)
     if t>1.05:placa(c,'UM DOS PIORES LUGARES',W/2,955,140,t-1.1,cor=VERM,letra=BRA,rot=-2,sem=9)
     vinheta(T.a,.5);abala(T.a,1,*treme(t,tr,28,.5))
 som(72.48,'raio_seco',3);som(72.6,'arvore_racha',1);som(73.4,'placa',-2)
 def c_apaga(T,t,g):# 74.75 -> 77.45
     tq=1.42;palco(T,g,'roxo');c=T.c;a=r(t,tq,tq+.05);pi=(0 if int((t-.8)*14)%3==0 else 1) if .8<t<tq else 1-a;_varal(c,t,g,[1]*5+[pi],trinca=a)
-    P=ator('apaga',3.4,[(0,dict(NEUTRO,te='punho',td='punho',vira=.2,ox=.7,oy=-.8,luz=.6)),(tq-.22,dict(td='aberta',mdx=150,mdy=-120,mdr=26,cotd=-.4)),(tq,dict(mdy=-90,mdr=10,cy=12,abe=.6,abd=.6,se=4,sd=4,luz=.2)),(tq+.45,dict(vira=0,ox=0,oy=0,td='punho',mdx=60,mdy=130,mdr=172,crot=7))],[(tq,'cy',120)],semente=15,pisca=False);desenha(c,P(t),1010,1040,.86)
+    P=ator('apaga',3.4,[(0,dict(NEUTRO,te='punho',td='punho',vira=.2,ox=.7,oy=-.8,luz=.6)),(tq-.22,dict(td='aberta',mdx=150,mdy=-120,mdr=26,cotd=-.4)),(tq,dict(mdy=-90,mdr=10,cy=12,abe=.6,abd=.6,se=4,sd=4,luz=.2)),(tq+.45,dict(vira=0,ox=0,oy=0,td='punho',mdx=60,mdy=130,mdr=172,crot=7))],[(tq,'cy',120)],semente=15,pisca=False);desenha(c,P(t),950,1040,.82)
     selo(c,'B',330,720,t-.45,CB,1.25)
     if t>tq:
         if t<tq+.5:faiscas(c,_VX[5],330,t-tq,3,16,AMAR,300,0,math.pi)
         fumaca(c,_VX[5],330,_VX[5]+50,40,t-tq,.8);letreiro(c,'-1',1620,800,260,AMAR,t=t-tq-.05,rot=6);escurece(T,.36*math.exp(-(t-tq)*3)+.10)
     vinheta(T.a,.5);corte(T,t,0,60,.1);abala(T.a,1,*treme(t,tq,10,.3))
 som(75.2,'selo',-3);som(76.17,'queima',0)
-JAN=(.42,.45)
+JAN=(.62,.42)
 def c_janela(T,t,g):# 77.45 -> 81.0
     k=suave(r(t,2.05,2.75));camera(T,'janela',mix(.5,JAN[0],k),mix(.5,JAN[1],k),mix(1.03,1.34,k)+.04*t/3.5,dx=14*math.sin(t*.8),dy=3*math.sin(t*14)*.5,dz=.06*t/3);c=T.c;chuva(c,t,130,20)
     if t<2.0:placa(c,'O ROY TAMBÉM',480,930,130,t-.42,rot=-4,sem=6,cor=CA,letra=BRA)

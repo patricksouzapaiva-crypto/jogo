@@ -214,3 +214,9 @@ def pauseai(c,t,x=960,y=150):
     k=elast(t,2.6,7);c.save();c.translate(x,y);c.scale(k,k);c.rotate(-3);w=300;q=skia.Rect.MakeLTRB(-w,-74,w,74);c.drawRoundRect(q.makeOffset(10,14),30,30,tin(ESC,.7));c.drawRoundRect(q.makeOutset(9,9),36,36,tin(ESC));c.drawRoundRect(q,30,30,tin(VERM));c.drawRoundRect(q.makeInset(11,11),22,22,tin(BRA,1,6))
     for i in(0,1):c.drawRoundRect(skia.Rect.MakeXYWH(-250+i*44,-42,28,84),6,6,tin(BRA))
     letreiro(c,'PAUSA AÍ!',55,38,104,BRA,rot=0,t=9,fundo=None,borda=(120,0,20));c.restore()
+
+def megafone(c,x,y,e,rot=0):
+    """megafone na mão, boca larga para a esquerda"""
+    if e<=.01:return
+    c.save();c.translate(x,y);c.rotate(rot-4);c.scale(e,e);p=skia.Path();p.moveTo(70,-26);p.lineTo(-120,-92);p.lineTo(-120,92);p.lineTo(70,26);p.close();b=skia.Path();b.addRoundRect(skia.Rect.MakeLTRB(60,-34,120,34),12,12);cab=grosso(seg((10,30),(14,88)),26);u=une(p,b,cab)
+    c.drawPath(u,tin(ESC,1,24));c.drawOval(skia.Rect.MakeLTRB(-156,-104,-84,104),tin(ESC));c.drawPath(cab,tin((60,50,80)));c.drawPath(p,tin(BRA));q=skia.Path();q.moveTo(-60,-71);q.lineTo(-10,-54);q.lineTo(-10,54);q.lineTo(-60,71);q.close();c.drawPath(q,tin(VERM));c.drawPath(b,tin(VERM));c.drawOval(skia.Rect.MakeLTRB(-146,-93,-94,93),tin(AMAR));c.drawOval(skia.Rect.MakeLTRB(-132,-66,-104,66),tin((90,50,10)));c.drawPath(seg((-80,-66),(50,-20)),tin((214,208,232),1,8));c.restore()
