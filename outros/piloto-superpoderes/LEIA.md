@@ -46,3 +46,7 @@ Fotos: tamarutaca de William Warby (Unsplash), vidro da Unsplash, dedo e cacos d
 ## Capas em desenho (versão 3)
 A capa com foto e dedo (`capa_dedo.py`) também foi recusada. A capa do Fala Sério para este tema é desenho de contorno grosso em dois painéis; seguimos a receita, com personagens nossos.
 `python3 capa_desenho.py A|B /dev/shm/q/A.png` (gera também `_p.jpg`, 1280x720; ~3 s). A: tamarutaca fofinha | furiosa atravessando o vidro. B: "SEU SOCO" (boneco) | "O SOCO DELA". Tudo desenhado por código; nenhuma foto, nenhum crédito.
+
+## Capa "Poderes reais" (versão 4, trio de heróis)
+Análise de 36 vídeos longos do tema por views/inscritos: os canais pequenos que estouraram em 2026 usam fundo branco, trio de bichos em desenho detalhado, pose de herói e texto curto preto e vermelho. `bash baixar_capa4.sh`, `python3 hq.py cor1` e `python3 hq.py pol1` (foto vira traço de HQ), `python3 capa_herois.py saida.png` (~10 s; gera `_p.jpg`).
+Fotos: cabeça da tamarutaca, Borja Fierro-Leva, iNaturalist 568120403 (CC BY, **exige crédito na descrição**); coruja, James Lee, e polvo, Serena Repice Lentini (Unsplash); corpo, OpenClipart-Vectors (Pixabay).
