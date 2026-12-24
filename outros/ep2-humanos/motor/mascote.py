@@ -69,7 +69,7 @@ class Pose:
     vira:float=-.25      # rosto virado -1..1
     ox:float=0;oy:float=0        # pupila -1..1
     abe:float=1;abd:float=1      # olho aberto 0..1.4
-    pisca:float=0        # olho da direita da tela em piscadela (arco)
+    pisca:float=0        # 1: olho da direita da tela em piscadela (arco); 2: os dois fechados
     se:float=0;sd:float=0;sae:float=0;sad:float=0   # sobrancelha: altura e ângulo
     bigrot:float=0;bigx:float=0;bigy:float=0;bigesc:float=1;enrola:float=0
     boch:float=0         # bochecha cheia 0..1
@@ -178,7 +178,7 @@ def desenha(c,P,X,Y,S=1.,espelha=False,sombra=True,entre=None):
     # --- rosto
     TM=c.getTotalMatrix();pt=lambda a,b:(lambda q:(q.x(),q.y()))(TM.mapXY(a,b));olhos={}
     fx=v*74;esp=62*(1-.10*abs(v))
-    for l_,ab,wk,sh,sa in((-1,P.abe,0,P.se,P.sae),(1,P.abd,P.pisca,P.sd,P.sad)):
+    for l_,ab,wk,sh,sa in((-1,P.abe,float(P.pisca>1),P.se,P.sae),(1,P.abd,min(1,P.pisca),P.sd,P.sad)):
         per=1-.16*max(0,l_*v);ex=fx+l_*esp;ey=-154+4*l_
         if wk>.5 or ab<.12:
             c.drawPath(seg((ex-27*per,ey+4),(ex,ey-20 if wk>.5 else ey+12),(ex+27*per,ey+4)),tinta(PRETO,9))

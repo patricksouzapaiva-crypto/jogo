@@ -1,10 +1,13 @@
 """render.py folha SAIDA.png t1 t2 ...   |  render.py video SAIDA.mp4 a b [escala]   |  render.py tudo PASTA (4 processos, partes)"""
 import sys,subprocess,os,time
-from cenas import *
+from ep import *
 def folha(sai_,ts,col=4,l=640):
     T=Tela();q=[]
     for t in ts:
-        a=time.time();o=cv2.resize(quadro(T,t),(l,l*9//16),interpolation=cv2.INTER_AREA);cv2.putText(o,f'{t:.2f} {time.time()-a:.2f}s',(8,16),0,.5,(255,255,255),2);cv2.putText(o,f'{t:.2f} {time.time()-a:.2f}s',(8,16),0,.5,(0,0,0),1);q.append(o)
+        a=time.time()
+        try:f=quadro(T,t)
+        except FileNotFoundError as e:f=np.full((1080,1920,3),40,np.uint8);cv2.putText(f,os.path.basename(str(e.filename)),(300,560),0,3,(255,200,0),6)
+        o=cv2.resize(f,(l,l*9//16),interpolation=cv2.INTER_AREA);cv2.putText(o,f'{t:.2f} {time.time()-a:.2f}s',(8,16),0,.5,(255,255,255),2);cv2.putText(o,f'{t:.2f} {time.time()-a:.2f}s',(8,16),0,.5,(0,0,0),1);q.append(o)
     while len(q)%col:q.append(np.zeros_like(q[0]))
     cv2.imwrite(sai_,np.vstack([np.hstack(q[i:i+col]) for i in range(0,len(q),col)])[:,:,::-1])
 def video(sai_,a,b,esc=1.):

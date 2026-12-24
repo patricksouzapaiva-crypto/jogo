@@ -1,0 +1,10 @@
+{"fim":614.32,"troca":1.6,"musicas":[
+{"arq":"/dev/shm/ep2/mus/Galactic Rap.mp3","de":0,"ate":49.5,"inicio":0},
+{"arq":"/dev/shm/ep2/mus/Floating Cities.mp3","de":49.5,"ate":138.9,"inicio":8,"db":2.5},
+{"arq":"/dev/shm/ep2/mus/Rising Tide.mp3","de":138.9,"ate":217.6,"inicio":20},
+{"arq":"/dev/shm/ep2/mus/Crypto.mp3","de":217.6,"ate":306.5,"inicio":10},
+{"arq":"/dev/shm/ep2/mus/Perspectives.mp3","de":306.5,"ate":387.0,"inicio":60},
+{"arq":"/dev/shm/ep2/mus/Half Mystery.mp3","de":387.0,"ate":475.5,"inicio":30},
+{"arq":"/dev/shm/ep2/mus/The Lift.mp3","de":475.5,"ate":567.3,"inicio":60},
+{"arq":"/dev/shm/ep2/mus/Galactic Rap.mp3","de":567.3,"ate":614.32,"inicio":49}],
+"quedas":[[257.9,260.0,-34],[359.5,361.0,-30],[369.1,370.5,-34],[385.9,387.7,-40],[395.6,409.9,-70]]}
