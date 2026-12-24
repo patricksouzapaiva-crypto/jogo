@@ -3,13 +3,13 @@
 Vídeo: 26:30, 1080p (`/tmp/claude-0/contos4/ep/ContosDoAbrigo04.mp4`; partes + zip após aprovação). Legenda PT: `ContosDoAbrigo04.srt`.
 Horário: o #1–#3 saíram às 21h; o Registros #4 já ocupa 27/12 às 18h.
 
-## Título (fórmula do #2/#3; aguardando escolha)
-1. Histórias de Terror Para Dormir na Última Noite do Ano | Os Demônios de Palha e Outros Contos do Japão
+## Título (fórmula do #2/#3)
+1. **Histórias de Terror Para Dormir na Última Noite do Ano | Os Demônios de Palha e Outros Contos do Japão** ← escolhido
 2. 5 Histórias de Terror Japonesas Para Dormir: Os Namahage Batem na Porta na Noite de Ano-Novo
 3. Histórias de Terror Para Dormir com Som de Neve: A Última Noite do Ano no Japão Antigo
 
 ## Capas (`gerar_capas.py` → `previas/contos04/capas/`; aprovadas 24/12)
-- A `capa_A_raposas_fogo_azul.jpg` · B `capa_B_namahage.jpg` · C `capa_C_tocha_caixao.jpg` (teste A/B/C; se for uma só, a B)
+- A `capa_A_raposas_fogo_azul.jpg` · B `capa_B_namahage.jpg` · C `capa_C_tocha_caixao.jpg` ← ESCOLHIDA pelo usuário: B (capa única)
 
 ## Descrição
 ```
