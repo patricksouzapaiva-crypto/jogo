@@ -361,7 +361,7 @@ def c_preci(T,t,g):# 85.4 -> 88.6
     vinheta(T.a,.6);abala(T.a,1,0,0,1.8*math.exp(-max(0,t-1.5)*3)*math.sin(max(0,t-1.5)*11)*(t>1.5));corte(T,t,0,90,.12)
 som(85.45,'motor_',0);som(86.95,'freio',0);som(87.4,'pedrinhas',1);som(87.72,'contador',-1)
 def c_quintal(T,t,g):# 88.6 -> 90.9
-    tr=.72;camera(T,'quintal',.5,.5,1.03+.07*t/2.3,dx=16*math.sin(t),dz=.07*t,brilho=1 if t>tr else .97);c=T.c;clarao(T,t-tr,.9)
+    tr=.72;m=camera(T,'quintal',.5,.5,1.03+.07*t/2.3,dx=16*math.sin(t),dz=.07*t,brilho=1 if t>tr else .97);c=T.c;clarao(T,t-tr,.9);x,y=m(.153,.13);X,Y=m(.565,.40);raio_t(c,t-tr,x+150,-60,x,y,61,40,.5,ramos=2);raio_t(c,t-tr-.06,x+30,y+10,X,Y,62,46,.75,ramos=5)
     contador(c,3,t-.30,300,900);vinheta(T.a,.4);corte(T,t,0,60,.1);abala(T.a,1,*treme(t,tr,24,.45))
 som(88.88,'contador',0);som(89.3,'raio_seco',2)
 def chamas(c,x,y,e,t,n=5,sem=2):
@@ -373,8 +373,8 @@ def chamas(c,x,y,e,t,n=5,sem=2):
             u=(i+.5)/n;X=x+(u-.5)*230*e;h=(150+60*math.sin(math.pi*u))*e*es*(.82+.24*math.sin(t*13+i*2.1)+.14*math.sin(t*21+i*3.7));w=58*e*es*(1.05);o=22*e*math.sin(t*9+i*1.7);q=skia.Path();q.moveTo(X-w,y);q.cubicTo(X-w*1.15,y-h*.45,X-w*.1+o*.4,y-h*.55,X+o,y-h);q.cubicTo(X+w*.25+o*.3,y-h*.6,X+w*1.15,y-h*.4,X+w,y);q.cubicTo(X+w*.6,y+22*e*es,X-w*.6,y+22*e*es,X-w,y);p=q if i==0 else une(p,q)
         c.drawPath(p,tin(co)) if cam else (c.drawPath(p,tin(ESC)),)
 def c_posto(T,t,g):# 90.9 -> 94.6
-    m=camera(T,'posto',.5,mix(.5,.42,suave(r(t,1.9,2.8))),1.03+.24*suave(r(t,1.9,2.8))+.02*t,dx=12*math.sin(t*.8),dz=.06);c=T.c;contador(c,4,t-.28,300,900) if t<2.3 else None
-    if POSTO:chamas(c,*m(*POSTO),1.2,t)
+    m=camera(T,'posto',.5,mix(.5,.42,suave(r(t,1.9,2.8))),1.03+.16*suave(r(t,1.9,2.8))+.02*t,dx=12*math.sin(t*.8),dz=.06);c=T.c;contador(c,4,t-.28,300,900) if t<2.3 else None
+    if POSTO and t>.44:chamas(c,*m(*POSTO),1.*elast(t-.44,3,7),t)
     if t>2.45:letreiro(c,'FOGO NO CABELO!',W/2,960,170,t=t-2.5,rot=-2,cor=(255,150,30))
     vinheta(T.a,.45);corte(T,t,0,60,.1)
 POSTO=None
@@ -454,7 +454,7 @@ def c_banho(T,t,g):# 104.95 -> 107.9
     if t<1.32:
         m=camera(T,'fogo7',.5,.42,1.16+.05*t,dx=8*math.sin(t),dz=.05);c=T.c
         if FOGO7:chamas(c,*m(*FOGO7),1.5,g)
-        letreiro(c,'CABELO EM CHAMAS',W/2,960,170,(255,150,30),t=t-.22,rot=-2);vinheta(T.a,.45);corte(T,t,0,60,.1);return
+        letreiro(c,'CABELO EM CHAMAS',W/2,1000,135,(255,150,30),t=t-.22,rot=-2);vinheta(T.a,.45);corte(T,t,0,60,.1);return
     u=t-1.32;camera(T,'banho',.5,.5,1.14-.08*sai(u),dx=10*math.sin(u*2),dz=.07*u);c=T.c;rg=np.random.default_rng(4)
     for i in range(26):
         a=rg.uniform(-2.9,-.2);v=rg.uniform(300,900);f=(u*1.5+rg.uniform(0,1))%1;x,y=W*.5+math.cos(a)*v*f,H*.32+math.sin(a)*v*f*.6+900*f*f;s=rg.uniform(8,22)*(1-f*.4);c.drawCircle(x,y,s+4,tin(ESC));c.drawCircle(x,y,s,tin((130,214,255)));c.drawCircle(x-s*.3,y-s*.3,s*.3,tin(BRA))
@@ -476,7 +476,7 @@ som(109.48,'contador',3);som(110.8,'trovao_perto',3)
 def c_denovo(T,t,g):# 111.15 -> 113.45
     m=camera(T,'fogo7',.5,.45,1.04+.10*suave(t/2.3),dx=6*math.sin(t),dz=.05);c=T.c
     if FOGO7:chamas(c,*m(*FOGO7),1.45,g)
-    letreiro(c,'DE NOVO.',W/2,975,220,BRA,t=t-1.42,rot=-2)
+    letreiro(c,'DE NOVO.',W/2,985,165,BRA,t=t-1.42,rot=-2)
     vinheta(T.a,.45)
     if t<.2:flash(T.a,1-t/.2)
 som(111.2,'fosforo',1);som(111.5,'foguinho',1);som(112.6,'baquinho',-1)

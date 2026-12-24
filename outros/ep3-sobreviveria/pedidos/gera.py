@@ -70,6 +70,9 @@ mao=(E+"A single bare dark-skinned human hand hangs down into black-green water 
 fogo7=(E+"Chest-up front portrait of a burly middle-aged man with a rugged face and messy grey hair, no hat, grey shirt and dark green tie. He looks straight at the viewer with half closed eyes, totally fed up, dry comic expression, arms hanging down. Behind him a green forest with a mountain pool and a waterfall. His head is in the centre of the picture with plenty of empty bright sky above his hair."+N,261),
 posto=(E+"Inside a cosy wooden ranger station with a desk, a map of a mountain park on the wall and a window with rain outside. A burly middle-aged man with a rugged face and messy grey hair, no hat, grey shirt and dark green tie stands in the middle, seen from the waist up, arms crossed on his chest, comic annoyed face, eyes looking up towards his own hair. Plenty of empty wooden wall above his head. A tan flat-brimmed hat lies on the desk."+N,262),
 ))
+D.update(dict(
+corredor=(E+"Deep under water, inside the corridor of a sunken ship, everything is in murky dark green water up to the ceiling. The round spot of a diver's flashlight, held by the viewer, lights up the middle of the picture, the edges are almost black. Rusty steel walls with pipes and rivets, a dark open doorway at the end. One wooden chair and one shoe hover weightlessly in the middle of the water, tilted, far above the floor, with many tiny drifting particles and bubbles. The ceiling is plain rusty steel. Nobody is there."+N,271),
+))
 so=sys.argv[2:] or list(D)
 with open(P+'/lote.txt','w') as f:
     for n in so:
