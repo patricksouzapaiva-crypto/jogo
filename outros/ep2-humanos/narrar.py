@@ -5,7 +5,7 @@ A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,A+'/..');from voz
 DIRECAO="""Leia em português do Brasil, com sotaque brasileiro neutro (nunca português de Portugal).
 Você narra um canal de curiosidades no YouTube, para toda a família. Fale como quem conta uma história inacreditável para um amigo: voz calorosa, viva, rápida e bem-humorada, com sorriso, respiração natural e muita variação de ritmo. Nada de leitura robótica, nada de tom de locutor de rádio.
 Ritmo animado, sem arrastar. Reticências são pausas de suspense de verdade, de cerca de um segundo. Frases curtas de desafio são ditas olhando no olho de quem assiste, com provocação simpática. As piadas são ditas com naturalidade, sem avisar que são piadas. Nas explicações, fale com encantamento e clareza.
-Pronúncias: bajaus é ba-JAUS. Melissa Ilardo é nome italiano, i-LAR-do."""
+Pronúncias: bajaus é ba-JAUS. Melissa Ilardo é nome italiano, i-LAR-do. Yale é IÊIL. Jo Cameron é djou CÂ-meron. Joy Milne é djói MILN. Parkinson é PÁR-quinson. Daniel Kish é dâ-niel QUICH. Gary Collins é GUÉ-ri CÓ-lins. Manchester é MAN-tches-ter."""
 def linhas(n):
     t=open(A+'/ROTEIRO.md').read();t=t[t.index(f'\n## {n}')+1:];t=t.split('\n---')[0];p=' '.join(l[1:].strip() or '\n' for l in t.split('\n') if l.startswith('>'));return [q.strip() for q in p.split('\n') if q.strip()]
 L=[l for n in sys.argv[2:] for l in linhas(n)]
