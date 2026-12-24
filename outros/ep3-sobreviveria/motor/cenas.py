@@ -457,7 +457,7 @@ def c_banho(T,t,g):# 104.95 -> 107.9
         letreiro(c,'CABELO EM CHAMAS',W/2,1000,135,(255,150,30),t=t-.22,rot=-2);vinheta(T.a,.45);corte(T,t,0,60,.1);return
     u=t-1.32;camera(T,'banho',.5,.5,1.14-.08*sai(u),dx=10*math.sin(u*2),dz=.07*u);c=T.c;rg=np.random.default_rng(4)
     for i in range(26):
-        a=rg.uniform(-2.9,-.2);v=rg.uniform(300,900);f=(u*1.5+rg.uniform(0,1))%1;x,y=W*.5+math.cos(a)*v*f,H*.32+math.sin(a)*v*f*.6+900*f*f;s=rg.uniform(8,22)*(1-f*.4);c.drawCircle(x,y,s+4,tin(ESC));c.drawCircle(x,y,s,tin((130,214,255)));c.drawCircle(x-s*.3,y-s*.3,s*.3,tin(BRA))
+        a=rg.uniform(-2.9,-.2);v=rg.uniform(300,900);f=(u*1.5+rg.uniform(0,1))%1;x,y=W*.5+math.cos(a)*(v*f+190),H*.27+math.sin(a)*v*f*.6+900*f*f;s=rg.uniform(8,22)*(1-f*.4);c.drawCircle(x,y,s+4,tin(ESC));c.drawCircle(x,y,s,tin((130,214,255)));c.drawCircle(x-s*.3,y-s*.3,s*.3,tin(BRA))
     if u>.25:letreiro(c,'TSSSSS!',1500,300,190,CIANO,t=u-.28,rot=7,treme=3)
     vinheta(T.a,.4);corte(T,u,90,90,.1)
 FOGO7=None
@@ -541,7 +541,7 @@ except ImportError:pass
 som(130.35,'trovao_longe',1);som(131.4,'passos_',-2)
 def c_tchau(T,t,g):# 132.75 -> 135.85
     k=suave(r(t,1.4,2.4));camera(T,'tchau',mix(.5,TCH[0],k),mix(.5,TCH[1],k),mix(1.03,1.22,k),dx=mix(-24,20,t/3),dy=5*abs(math.sin(t*9)),dz=.06*t/3);c=T.c
-    if t>1.62:balao(c,*TCHB,t-1.65);letreiro(c,'ATÉ MAIS TARDE, ROY!',TCHB[0],TCHB[1]+28,78,ESC,cor2=ESC,borda=BRA,fundo=None,rot=0,t=t-1.75) if t>1.75 else None
+    if t>1.62:balao(c,*TCHB,t-1.65);letreiro(c,'ATÉ MAIS TARDE, ROY!',TCHB[0],TCHB[1]+32,92,ESC,cor2=ESC,borda=BRA,fundo=None,rot=0,t=t-1.75) if t>1.75 else None
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 TCH=(.6,.45);TCHB=(700,210,860,190,(1080,400))
 try:from pontos import TCH,TCHB

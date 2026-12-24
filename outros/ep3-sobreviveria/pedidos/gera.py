@@ -73,6 +73,9 @@ posto=(E+"Inside a cosy wooden ranger station with a desk, a map of a mountain p
 D.update(dict(
 corredor=(E+"Deep under water, inside the corridor of a sunken ship, everything is in murky dark green water up to the ceiling. The round spot of a diver's flashlight, held by the viewer, lights up the middle of the picture, the edges are almost black. Rusty steel walls with pipes and rivets, a dark open doorway at the end. One wooden chair and one shoe hover weightlessly in the middle of the water, tilted, far above the floor, with many tiny drifting particles and bubbles. The ceiling is plain rusty steel. Nobody is there."+N,271),
 ))
+D.update(dict(
+galho=(E+"Funny scene at a mountain pool in the forest. On the left a burly man with grey hair, a grey shirt, a dark green tie and dark green trousers shouts angrily and holds up one short thick wooden stick in his raised right fist, his left hand is an empty fist at his side. On the right a big black bear stands upright on its hind legs and leans back in surprise with round wide comic eyes and closed mouth, front paws raised. A wide empty space between the two. Clear sky behind the stick. Sunny day, pine trees far away, mountains."+N,281),
+))
 so=sys.argv[2:] or list(D)
 with open(P+'/lote.txt','w') as f:
     for n in so:
