@@ -1,5 +1,7 @@
 """render.py folha SAIDA.png t1 t2 ...   |  render.py video SAIDA.mp4 a b [escala]   |  render.py tudo PASTA (4 processos, partes)"""
 import sys,subprocess,os,time
+import os as _o
+if _o.environ.get("AMOSTRA")!="1":import episodio
 from cenas import *
 def folha(sai_,ts,col=4,l=640):
     T=Tela();q=[]
