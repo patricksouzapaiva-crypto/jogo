@@ -50,3 +50,10 @@ A capa com foto e dedo (`capa_dedo.py`) também foi recusada. A capa do Fala Sé
 ## Capa "Poderes reais" (versão 4, trio de heróis)
 Análise de 36 vídeos longos do tema por views/inscritos: os canais pequenos que estouraram em 2026 usam fundo branco, trio de bichos em desenho detalhado, pose de herói e texto curto preto e vermelho. `bash baixar_capa4.sh`, `python3 hq.py cor1` e `python3 hq.py pol1` (foto vira traço de HQ), `python3 capa_herois.py saida.png` (~10 s; gera `_p.jpg`).
 Fotos: cabeça da tamarutaca, Borja Fierro-Leva, iNaturalist 568120403 (CC BY, **exige crédito na descrição**); coruja, James Lee, e polvo, Serena Repice Lentini (Unsplash); corpo, OpenClipart-Vectors (Pixabay).
+
+## Capa ilustrada (versão 5, sem montagem)
+A pedido do dono ("refaça sem montagem, crie uma imagem mesmo do bicho como um super herói"). Ilustração criada inteira pelo gerador local (`outros/estudio/imagem`): `pedidos/c1.txt` semente 3 com `rh.png` (recorte da foto 568120403) de guia = capa 1; `pedidos/p4.txt` semente 1 com `rt.png` = capa 2. Depois `amplia.py` e `capa_letreiro.py`:
+- 1: `capa_letreiro.py b1x.png saida.jpg 205 312 .95 188 "415,140;945,248;590,262"`
+- 2: `capa_letreiro.py a4x.png saida.jpg 215 312 .95 188 "868,230;614,220;602,230"`
+
+Letreiro na fonte Bangers (OFL, repositório google/fonts, em `/dev/shm/g/f`). Artes sem letreiro: `/tmp/claude-0/outros/piloto-superpoderes/ilustracao-*-base.png`.
