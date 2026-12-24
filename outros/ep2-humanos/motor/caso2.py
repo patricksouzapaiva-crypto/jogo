@@ -95,7 +95,7 @@ def c2_kish(T,t,g):# 416.95 -> 419.35 Daniel Kish, no palco do TED
     V['kish'](T,2.0+t,z=1.34+.05*t,cx=.46,cy=.95,**FR);c=T.c;vinheta(T.a,.5);credito(c,CK,t);letreiro(c,'DANIEL KISH',W/2,300,230,t=t-.12,rot=-3);corte(T,t)
 som(417.1,'estampa',-4)
 def c2_bebe(T,t,g):# 419.35 -> 426.0 bebê estalando
-    e=suave(t/6.6);m=camera(T,'bebe',mix(.5,BOCA2[0],e*.6),mix(.5,BOCA2[1],e*.6),1.06+.24*e,dx=22*math.sin(t*.6-.4),dz=.10*e);c=T.c;x,y=m(*BOCA2);es=[2.45,2.95,3.45,3.95,5.2,5.7]
+    e=suave(t/6.6);m=camera(T,'bebe',mix(.5,BOCA2[0],e*.6),mix(.5,BOCA2[1],e*.6),1.06+.24*e,dx=0,dz=0);c=T.c;x,y=m(*BOCA2);es=[2.45,2.95,3.45,3.95,5.2,5.7]
     ondas(c,x,y,t,es,(255,232,140),vel=900,n=3,R0=30,vida=.8)
     if t<2.4:placa(c,'1 ANO E 1 MÊS',W/2,H-100,120,t-.35,sem=5,rot=-2)
     elif t<4.9:letreiro(c,'TÁ!  TÁ!  TÁ!',W/2+20,H-90,190,t=t-2.45,rot=-3,passo=.10)
@@ -185,10 +185,10 @@ def c2_moeda(T,t,g):# 435.55 -> 438.55 uma moeda a meio metro
 som(435.7,'moeda',-2);som(437.55,'placa',-7)
 for x in(.3,1.1,1.9):som(435.55+x,'estalo_boca',-1)
 def c2_predio(T,t,g):# 438.55 -> 441.62
-    e=suave(t/3);m=camera(T,'predio',.5,mix(.80,.36,e),1.42-.34*e,dx=22*math.sin(t*.6),dz=.10*e);c=T.c;x,y=m(*HOM);ondas(c,x,y,t,(.2,1.0,1.8),(255,232,140),ang=-90,vel=1100,n=3,R0=30,vida=1.0,abre=90)
+    e=suave(t/3);m=camera(T,'predio',.5,mix(.80,.36,e),1.42-.34*e,dx=0,dz=0);c=T.c;x,y=m(*HOM);ondas(c,x,y,t,(.2,1.0,1.8),(255,232,140),ang=-90,vel=1100,n=3,R0=30,vida=1.0,abre=90)
     if t>1.6:placa(c,'A CENTENAS DE METROS',W/2,H-90,106,t-1.7,sem=6,rot=-2)
     vinheta(T.a,.45);corte(T,t)
-BOCA2=(.5,.5);HOM=(.5,.86)
+BOCA2=(.506,.578);HOM=(.496,.80)
 for x in(.2,1.0,1.8):som(438.55+x,'estalo_boca',0)
 som(440.3,'placa',-7)
 def c2_trilha(T,t,g):# 441.62 -> 445.15 trilha, árvore, bicicleta: imagens dele
@@ -225,16 +225,17 @@ def c2_cerebro(T,t,g):# 454.45 -> 461.45 o eco acende a área da visão (atrás)
     e=suave(t/7);tv=456.35-454.45;to=457.92-454.45;tp=459.52-454.45;m=camera(T,'cerebro',.5,.46,1.10+.10*e,dx=14*math.sin(t*.6),dz=.05*e);c=T.c;q=.5+.5*math.sin(t*6);V_=m(*VIS);O_=m(*OUV)
     def brilha(p,cor,k,R_):c.drawCircle(*p,R_,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(*p),R_,[skia.Color(*cor,int(245*k)),skia.Color(*cor,int(120*k)),skia.Color(*cor,0)],[0,.45,1])))
     es=[.15,.65,1.15,3.5,4.1];ondas(c,O_[0],O_[1],t,es,CIANO,vel=-520 if False else 420,n=2,R0=30,vida=.5,larg_=12)
-    if t>tv:brilha(V_,(255,206,20),sai(r(t,tv,tv+.4))*(.75+.25*q),270)
-    if t>to:brilha(O_,(60,190,255),.7,130)
+    if t>tv:kk=sai(r(t,tv,tv+.4))*(.8+.2*q);brilha(V_,(255,190,0),kk,250);brilha(V_,(255,236,120),kk*.9,120)
+    if t>to:brilha(O_,(230,250,255),.9,95)
     if .3<t<tv:placa(c,'OUVINDO OS ECOS...',W/2,H-90,100,t-.35,cor=CIANO,sem=5,rot=-1)
     if tv<t<to:letreiro(c,'ÁREA DA VISÃO',W/2,H-90,190,t=t-tv-.15,rot=-2)
     if t>to:
         placa(c,'ENTRA PELO OUVIDO',O_[0]-330 if VIS[0]>.5 else O_[0]+330,900,84,t-to-.1,cor=CIANO,sem=5,rot=-2)
         if t>tp:# seta que corre do ouvido para a área da visão
-            k=sai(r(t,tp-.2,tp+.4));p=skia.Path();p.moveTo(*O_);p.quadTo((O_[0]+V_[0])/2,min(O_[1],V_[1])-150,*V_);pm=skia.PathMeasure(p,False);o=skia.Path();pm.getSegment(0,pm.getLength()*k*.86,o,True);c.drawPath(o,tin(ESC,1,30));c.drawPath(o,tin(BRA,1,15));placa(c,'USA A PARTE DE VER',V_[0],150,92,t-tp-.25,sem=6,rot=2)
+            k=sai(r(t,tp-.2,tp+.4));p=skia.Path();p.moveTo(*O_);p.quadTo((O_[0]+V_[0])/2,min(O_[1],V_[1])-150,*V_);pm=skia.PathMeasure(p,False);o=skia.Path();D=pm.getLength()*k*.88;pm.getSegment(0,D,o,True);q0,tg=pm.getPosTan(D);an=math.degrees(math.atan2(tg.fY,tg.fX));pt=skia.Path();pt.addPoly([P2(44,0),P2(-14,-34),P2(-14,34)],True)
+            c.drawPath(o,tin(ESC,1,32));c.save();c.translate(q0.fX,q0.fY);c.rotate(an);c.drawPath(pt,tin(ESC,1,18));c.drawPath(pt,tin(BRA));c.restore();c.drawPath(o,tin(BRA,1,15));placa(c,'USA A PARTE DE VER',V_[0],150,92,t-tp-.25,sem=6,rot=2)
     vinheta(T.a,.5);corte(T,t)
-VIS,OUV=(.62,.42),(.52,.52)
+VIS,OUV=(.677,.345),(.535,.585)
 som(456.35,'lampada',-3);som(456.5,'estampa',-6);som(458.0,'placa',-7);som(459.8,'placa',-6)
 for x in(.15,.65,1.15,3.5,4.1):som(454.45+x,'estalo_boca',-3)
 KN=[(0,dict(NEUTRO,te='aponta',mex=-128,mey=-150,mer=-6,cote=.4,luz=1,lampy=-90,boca=.6,vira=.2,ox=.4)),(1.4,_k(pisca=1,boca=0))]

@@ -37,16 +37,16 @@ def c1_londres(T,t,g):# 482.12 -> 487.55
     if t<1.25:V['29162'](T,2+t,z=1.10+.04*t,cx=.5,cy=.5,nit=.2,cor=.15);letreiro(c,'LONDRES',W/2,H-200,240,t=t-.08,rot=-3);placa(c,'AGOSTO DE 2011',W/2,H-80,96,t-.65,sem=5,rot=-2);u=t
     elif t<2.45:u=t-1.25;V['riot1'](T,30.5+u*1.2,z=1.12+.05*u,cx=.5,cy=.5,nit=.2,cor=.1);credito(c,'LondonRiotsNews, 2011',9)
     elif t<4.15:
-        u=t-2.45;m=camera(T,'londres',mix(.40,.55,suave(u/1.7)),.5,1.22,dx=30*math.sin(u-.8),dz=.10*u,brilho=1+.06*math.sin(t*23)+.04*math.sin(t*37))
+        u=t-2.45;m=camera(T,'londres',mix(.40,.50,suave(u/1.7)),.5,1.22,dx=14*math.sin(u-.8),dz=.04*u,brilho=1+.06*math.sin(t*23)+.04*math.sin(t*37))
         rg=np.random.default_rng(3)
         for i in range(46):# fagulhas do carro em chamas
             f=(t*rg.uniform(.25,.6)+rg.random())%1;x,y=m(CARRO[0]+rg.uniform(-.10,.12)+.05*math.sin(t*2+i)*f,CARRO[1]-.75*f);c.drawCircle(x,y,rg.uniform(2,6)*(1-f*.6),tin((255,int(210-110*f),50),1-f))
     else:u=t-4.15;V['riot1'](T,37.2+u*1.1,z=1.15+.05*u,cx=.5,cy=.5,nit=.2,cor=.1);credito(c,'LondonRiotsNews, 2011',9)
     vinheta(T.a,.5);corte(T,u)
-CARRO=(.5,.6)
+CARRO=(.485,.60)
 som(482.25,'estampa',-4);som(482.85,'placa',-7);som(484.6,'cacos_',-3);som(486.17,'fogo',-1)
 def c1_horas(T,t,g):# 487.55 -> 490.2 200 mil horas
-    m=camera(T,'monitores',.5,.42,1.10+.22*suave(t/2.7),dx=34*math.sin(t*.7),dz=.16*t/2.7,brilho=1+.05*math.sin(t*17));c=T.c;k=sai(r(t,.55,1.7));q=T.a[...,:3];q[:]=cv2.convertScaleAbs(q,alpha=1-.4*r(t,.4,.7))
+    m=camera(T,'monitores',.5,.42,1.10+.22*suave(t/2.7),dx=8*math.sin(t*.7),dz=.02*t/2.7,brilho=1+.05*math.sin(t*17));c=T.c;k=sai(r(t,.55,1.7));q=T.a[...,:3];q[:]=cv2.convertScaleAbs(q,alpha=1-.4*r(t,.4,.7))
     if t>.5:letreiro(c,f'{int(200000*k):,}'.replace(',','.'),W/2,600,330,t=t-.5,rot=-2,passo=.01,treme=4*(1-r(t,1.7,1.8)))
     if t>1.7:letreiro(c,'HORAS DE VÍDEO',W/2,810,160,BRA,t=t-1.7,rot=-2,passo=.014)
     vinheta(T.a,.6);corte(T,t);abala(T.a,soco(t,1.7,.06))
@@ -95,11 +95,11 @@ def c1_olhos(T,t,g):# 505.95 -> 513.3 gorro, lenço, só os olhos
 FENDA=(.36,.58)
 som(506.25,'placa',-6);som(508.05,'placa',-6);som(509.6,'placa',-6);som(512.2,'estampa',-6)
 def c1_nome(T,t,g):# 513.3 -> 517.65 entrou, olhou, disse o nome
-    m=camera(T,'monitores',.5,.40,1.50+.10*t/4,dx=24*math.sin(t*.6),dz=.10*t/4);c=T.c;to=515.37-513.3;td=516.68-513.3
+    m=camera(T,'monitores',.5,mix(.40,.34,suave(t/4)),1.50+.10*t/4,dx=8*math.sin(t*.6),dz=.02*t/4);c=T.c;to=515.37-513.3;td=516.68-513.3
     if t<to:placa(c,'ENTROU NA SALA',W/2,H-100,110,t-.45,sem=6,rot=-2)
     elif t<td:
         d=int((t-to)/.35);letreiro(c,'OLHOU...',W/2,H-90,200,BRA,t=t-to-.02,rot=-2)
-    else:balao(c,1330,330,900,330,m(.56,.20),t-td);letreiro(c,'JÁ SEI QUEM É!',1330,370,140,VERM,(170,10,40),t=t-td-.12,rot=-2,fundo=None,borda=BRA,passo=.014)
+    else:balao(c,1540,170,680,220,(1200,335),t-td);letreiro(c,'JÁ SEI QUEM É!',1540,210,112,VERM,(170,10,40),t=t-td-.12,rot=-2,fundo=None,borda=BRA,passo=.014)
     vinheta(T.a,.5);corte(T,t)
 som(513.45,'porta_',-2);som(513.95,'placa',-7);som(515.5,'estampa',-6);som(516.7,'pop',-2)
 def c1_encontro(T,t,g):# 517.65 -> 523.85 um encontro rápido, seis anos antes
@@ -129,7 +129,7 @@ def _xis2(c,x,y,k):
         if u>0:[c.drawLine(x+a[0]*430,y+a[1]*170,x+mix(a[0],b[0],u)*430,y+mix(a[1],b[1],u)*170,tin(co,1,w)) for w,co in((54,ESC),(30,VERM))]
 som(524.45,'placa',-6);som(525.4,'risca',-4);som(526.05,'papel',-2);som(527.55,'placa',-6)
 def c1_super(T,t,g):# 528.75 -> 531.85
-    camera(T,'herois',.5,.5,1.04+.10*suave(t/3),dx=22*math.sin(t*.7),dz=.09*t/3);c=T.c;raios(c,W/2,H,18,AMAR,.14,t*.3);letreiro(c,'SUPER-',W/2,390,300,t=t-1.05,rot=-4);letreiro(c,'RECONHECEDORES',W/2,640,230,t=t-1.35,rot=-4,passo=.02);vinheta(T.a,.5);corte(T,t);abala(T.a,soco(t,1.1,.06))
+    camera(T,'herois',.5,.5,1.04+.10*suave(t/3),dx=22*math.sin(t*.7),dz=.09*t/3);c=T.c;0;letreiro(c,'SUPER-',W/2,390,300,t=t-1.05,rot=-4);letreiro(c,'RECONHECEDORES',W/2,640,230,t=t-1.35,rot=-4,passo=.02);vinheta(T.a,.5);corte(T,t);abala(T.a,soco(t,1.1,.06))
 som(529.85,'impacto',-3)
 def c1_cem(T,t,g):# 531.85 -> 536.85 uma ou duas em cada cem; será que é você?
     palco(T,g,'azul');c=T.c;ti=533.0-531.85;tv=535.85-531.85

@@ -26,12 +26,12 @@ def c3_joy(T,t,g):# 311.62 -> 314.05 Joy Milne de verdade
 som(311.72,'camera',-3);som(313.05,'placa',-6)
 def c3_marido(T,t,g):# 314.05 -> 318.12 o cheiro mudou: mais forte, mofado
     e=suave(t/4);k1=r(t,2.07,2.5);k2=r(t,3.1,3.7);m=camera(T,'casal',mix(.5,NUCA3[0],.45*e),mix(.5,NUCA3[1],.35*e),1.06+.26*e,dx=22*math.sin(t*.7),dz=.08*e);c=T.c;a,b=m(*NUCA3),m(*NARIZ3);cor=tuple(tuple(int(mix(p,q,k2)) for p,q in zip(x,y)) for x,y in zip(DOU,MOF));dx,dy=b[0]-a[0],b[1]-a[1]
-    fita(c,[a,(a[0]+dx*.1-90,a[1]-190),(b[0]-dx*.2+150,b[1]-150),b],t,cor,mix(26,86,k1),.92,14+16*k1,2.4,sai(r(t,.3,1.0)))
+    fita(c,[m(.36,.66),m(.415,.52),m(.47,.445),m(.513,.385),b],t,cor,mix(22,70,k1),.9,10+10*k1,2.4,sai(r(t,.3,1.0)))
     if .9<t<2.0:placa(c,'MUDOU',420,H-120,120,t-.95,sem=4,rot=-4)
     if 2.07<t<3.1:placa(c,'MAIS FORTE',480,H-120,130,t-2.15,cor=(255,150,70),sem=5,rot=-4)
     if t>=3.1:placa(c,'MEIO MOFADO',500,H-120,130,t-3.2,cor=(196,180,96),sem=6,rot=-4)
     vinheta(T.a,.5);corte(T,t)
-NUCA3,NARIZ3=(.5,.4),(.6,.3)
+NUCA3,NARIZ3=(.487,.41),(.545,.315)
 som(315.05,'placa',-7);som(316.25,'placa',-6);som(317.3,'placa',-6)
 def c3_naosabia(T,t,g):# 318.12 -> 319.75
     m=camera(T,'cheiro',.5,.46,1.12+.10*suave(t/1.6),dx=16*math.sin(t),dz=.06*t);c=T.c;letreiro(c,'O QUE É ISSO?',W/2,H-90,180,t=t-.3,rot=-3);vinheta(T.a,.55);corte(T,t)
@@ -54,14 +54,14 @@ def c3_coincid(T,t,g):# 323.85 -> 325.55 casal de mãos dadas, real
     V['152798'](T,2+t*.8,z=1.12+.03*t,cx=.5,cy=.5,nit=.15,cor=.05);c=T.c;vinheta(T.a,.5);placa(c,'COINCIDÊNCIA?',W/2,H-120,120,t-.75,sem=5,rot=-2);corte(T,t,0,40)
 som(324.65,'placa',-7)
 def c3_grupo(T,t,g):# 325.55 -> 331.52 o grupo de apoio: o mesmo cheiro em todos
-    tg=328.86-325.55;e=suave(t/5.9);m=camera(T,'grupo',mix(.42,.5,e),.5,1.18-.10*e,dx=30*math.sin(t*.5-.6),dz=.12*e);c=T.c;n=m(*NARIZG)
+    tg=328.86-325.55;e=suave(t/5.9);m=camera(T,'grupo',mix(.42,.5,e),.5,1.18-.10*e,dx=18*math.sin(t*.5-.6),dz=.05*e);c=T.c;n=m(*NARIZG)
     if t<1.7:placa(c,'GRUPO DE APOIO',W/2+200,H-100,104,t-1.0,sem=6,rot=-2)
     for i,(x,y) in enumerate(CADEIRAS):
         u=t-tg-i*.13
         if u>0:a=m(x,y);fita(c,[a,(a[0]-60,a[1]-220-30*(i%3)),(mix(a[0],n[0],.6),n[1]-200+60*(i%2)),n],t+i,MOF,46,.8,20,2.,sai(u/.7))
     if t>tg+.9:letreiro(c,'O MESMO CHEIRO',W/2+120,H-90,190,t=t-tg-.95,rot=-2,passo=.02)
     vinheta(T.a,.5);corte(T,t)
-CADEIRAS=[(.4,.5),(.5,.5),(.6,.5),(.7,.5),(.8,.5),(.9,.5)];NARIZG=(.2,.35)
+CADEIRAS=[(.41,.24),(.51,.225),(.675,.22),(.80,.225)];NARIZG=(.248,.29)
 som(326.6,'placa',-7);som(327.4,'porta_',-4);som(328.9,'inspira',-2);som(329.85,'estampa',-4)
 def c3_cientista(T,t,g):# 331.52 -> 334.22
     e=suave(t/2.7);m=camera(T,'cientista',.5,.46,1.05+.16*e,dx=22*math.sin(t*.7),dz=.08*e);c=T.c
@@ -180,6 +180,10 @@ def c3_pesquisa(T,t,g):# 381.10 -> 383.45
 som(381.2,'carimbo',-2);som(382.35,'placa',-8)
 def c3_final(T,t,g):# 383.45 -> 387.98 porque uma mulher prestou atenção no marido
     e=suave(t/3);m=camera(T,'casal',.5,.48,1.22-.12*e,dx=14*math.sin(t*.5),dz=.05*e);c=T.c;vinheta(T.a,.55+.2*r(t,1.6,2.6));k=r(t,2.55,2.62);a=T.a[...,:3]
-    if k>0:a[:]=0
-som(386.05,'interruptor',0)
+    if k>0:# luz apagada: sobram dois olhos no escuro, olhando para um lado e para o outro
+        a[:]=0;u=t-2.95
+        if u>0:
+            ab=elast(u,3,9)*(0.06 if .78<u<.90 or 1.02<u<1.10 else 1);ox=-26 if u<.40 else (26 if u<.75 else 0)
+            for l in(-1,1):x=W/2+l*78;c.drawPath(oval(x,H/2,58,80*ab),tin(BRA));c.save();c.clipPath(oval(x,H/2,58,80*ab),doAntiAlias=True);c.drawPath(oval(x+ox,H/2,30,46),tin(ESC));c.drawCircle(x+ox+10,H/2-18,11,tin(BRA));c.restore()
+som(386.42,'pop2',-6);som(386.05,'interruptor',0)
 CENAS3=[(306.48,c3_ponte),(308.15,c3_titulo),(311.62,c3_joy),(314.05,c3_marido),(318.12,c3_naosabia),(319.75,c3_anos),(321.32,c3_diag),(323.85,c3_coincid),(325.55,c3_grupo),(331.52,c3_cientista),(334.22,c3_varal),(339.45,c3_socheirar),(341.10,c3_joga),(343.90,c3_pausa),(347.80,c3_resposta),(355.45,c3_placar),(358.70,c3_fimteste),(360.68,c3_carta),(364.22,c3_virada),(373.05,c3_nuca),(377.32,c3_exame),(381.10,c3_pesquisa),(383.45,c3_final)]
