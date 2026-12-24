@@ -1,0 +1,98 @@
+# Guia do editor: Parece Mentira
+
+Vale para todos os episódios a partir do 2. Junta o que já deu certo no episódio 1 (`../piloto-superpoderes/`), o estudo do
+Fala Sério (`../canal-curiosidades/ESTUDO_FALA_SERIO.md`), um react brasileiro lido inteiro e guias de edição, animação e som.
+
+**Grau de certeza:** [D] dado que medimos · [F] fonte técnica · [N] decisão nossa. Os números de "cortes por minuto"
+que circulam em blogs não têm estudo público por trás; usamos como ponto de partida e corrigimos pelo gráfico de retenção do canal.
+
+## 1. O que faz um reacter pausar
+Lido: "Lugares que ciência nenhuma consegue explicar", Peter Jordan reagindo ao Fatos Desconhecidos
+(youtube.com/watch?v=ZxohJh7ooSI). Ele para quase sempre no fim de uma frase ou de um caso. É um react só: serve de pista, não de lei.
+
+| Gatilho | Exemplo no react | Como usamos |
+|---|---|---|
+| Pergunta que mexe com ele | "você já escutou aquele zumbido?" | teste ao vivo, valendo ponto |
+| Dilema bobo e bom | "serrou o galho, matou uma ou duas árvores?" | botão: aperta ou não aperta? |
+| Número absurdo | rio a 86 graus | número sozinho na tela, com silêncio |
+| Algo que parece contradição | "peraí, por que o peixe nadaria ali?" | fazer a pergunta antes dele e responder |
+| Imagem estranha | árvore em cima de árvore | imagem limpa, parada, por 1,5 a 2 s |
+| Opinião dividida | "ninguém bate o martelo" | dar os dois lados e deixar aberto |
+| Explicação cheia de termo difícil | ele debocha e se perde | uma comparação do dia a dia, nunca jargão |
+
+Os cortes dele com esse tipo de tema passam de 100 mil views num canal de 6 mil inscritos (283, 213, 115, 109 e 101 mil) [D].
+
+**Regras de react [N]**
+1. **Uma parada a cada 60 a 90 s.** Depois dela, 1 a 2 s de respiro sem voz: dá tempo de apertar pausa sem perder frase.
+2. **Placa "PAUSA AÍ"** na mão do personagem, só nos testes e dilemas (3 a 5 por vídeo).
+3. **Quem reage precisa poder jogar:** relógio, placar, escolha com número.
+4. **Nunca responder junto com a pergunta.** Contagem de 3 a 10 s e só então a resposta.
+5. **Reviravolta no fim do caso**, não no meio.
+6. **Canto inferior direito livre** nas paradas: é onde costuma ficar a câmera de quem reage.
+7. **Nada que derrube o vídeo dele:** sem filme com dono, sem música de catálogo que gere reivindicação.
+8. **Convite na descrição:** "Pode reagir a este vídeo. Só deixe o link do original na descrição."
+9. O vídeo tem de ser bom **sem** reacter. React é bônus, não o plano.
+
+## 2. Estrutura
+- **0 a 5 s:** já é uma ação para o público, não apresentação. Sem vinheta, sem "olá".
+- **5 a 35 s:** promessa inteira. O YouTube mede quantos ainda estão ali aos 30 s e recomenda mexer nessa parte quando cai
+  (support.google.com/youtube/answer/9314415) [F].
+- **Um laço que atravessa o vídeo:** algo aberto no segundo 1 e fechado só no último caso.
+- **Placar na tela** que anda durante o vídeo.
+- **Reabertura em cerca de 25%, 50% e 75%:** um teste, uma virada, uma mudança de cenário [F: mediastrategylab.com].
+- **Cada caso tem ritmo próprio:** um corrido, um de suspense, um engraçado, um emocionante. Nunca dois iguais seguidos.
+- Dentro do caso: lugar > coisa normal > detalhe estranho > "mas" > prova > **preço do dom** > parada.
+
+## 3. Corte
+- Explicação: 3 a 5 s por plano. Ápice: 1 a 2 s. Plano bonito ou teste: até 10 s, com algo se mexendo.
+- Ordem para decidir um corte (Walter Murch): emoção, história, ritmo e só depois o resto (studiobinder.com/blog/walter-murch-rule-of-six) [F].
+- **Olho no mesmo lugar:** o assunto do plano novo nasce onde o olhar terminou no anterior.
+- Som antes da imagem (corte em J) na entrada de cada caso: ouve-se o lugar 0,3 a 0,6 s antes de ver.
+- Depois da frase forte, segurar 1 a 2 s. No máximo duas vezes por caso, senão vira cacoete.
+- **Nunca** cortar só porque deu a hora.
+
+## 4. Transição
+- **Entre planos: corte seco.** Entre casos: transição de história, uma por passagem.
+- Três que valem o trabalho (schoolofmotion.com/tutorials/match-cuts) [F]:
+  1. **Forma igual:** pupila vira bolha, lâmpada do hospital vira tampa.
+  2. **Movimento igual:** corta no ponto mais rápido. Num movimento de 12 quadros, sai no 6 e entra no 7.
+  3. **Câmera que atravessa:** entra no olho, no osso, no ouvido, e sai do outro lado.
+- Transição pronta (giro, cortina, tremida, falha digital): proibida.
+
+## 5. Animação
+- **Personagem oficial** (cabeça de ovo aberta, lâmpada, bigode) age na cena: segura placa, faz o teste e perde, leva o susto.
+- Toda ação tem **antecipação > ação > passa do ponto > assenta**. Bigode, lâmpada e luvas chegam 2 a 4 quadros depois do corpo.
+- **Segurar pose:** pose boa parada 8 a 12 quadros vale mais que movimento sem parar.
+- **Três profundidades sempre:** algo na frente desfocado, ação, fundo que respira.
+- **Modo raio-X:** a mesma entrada no corpo em todo episódio (linha amarela contorna, pele fica escura, o órgão acende). É a nossa marca.
+- **Luz conta a história:** uma cor dominante por caso.
+- Número na tela entra com peso (cai, amassa um pouco, para) e fica 1,5 s no mínimo.
+- Pessoas reais: silhueta, de costas ou desenho genérico. Nunca imitar o rosto de alguém.
+
+## 6. Som
+- Ordem na mistura: voz, efeito que conta história, música, ambiente.
+- **Impacto = silêncio antes + golpe grave seco.** 0,3 a 0,8 s de quase nada fazem o golpe parecer maior sem subir o volume
+  (soundonsound.com/techniques/sound-design-visual-media-radio) [F].
+- Golpe **ao lado** da palavra-chave, nunca em cima dela.
+- Efeito só onde algo acontece; cada repetição com outra gravação ou outro tom.
+- Sincronia ao quadro: 2 ou 3 quadros de erro já parecem descuido [F].
+- Cada caso tem **um som-assinatura** e uma música; troca sempre na passagem.
+- Música 18 a 22 dB abaixo da voz, sem pulo de volume; alvo de -14 LUFS e pico abaixo de -1 dB.
+- **Proibido:** whoosh, chiado, rádio, falha, sininho, brilho, pizzicato, marimba, lo-fi.
+- Conferir no celular, em mono, baixinho.
+
+## 7. Lista antes de entregar
+- [ ] Sem som, dá para entender cada caso?
+- [ ] Sem imagem, a voz se sustenta?
+- [ ] Há parada de react a cada 60 a 90 s, com respiro?
+- [ ] O laço do começo fecha no fim?
+- [ ] Todo número tem fonte e aparece na tela?
+- [ ] Nenhum plano parado sem querer; nenhum som proibido?
+- [ ] Os 30 primeiros segundos cumprem o título e a capa?
+
+## Fontes
+schoolofmotion.com/tutorials/match-cuts · schoolofmotion.com/tutorials/six-essential-motion-design-transitions-tutorial ·
+figma.com/blog/principles-in-motion · studiobinder.com/blog/walter-murch-rule-of-six · support.google.com/youtube/answer/9314415 ·
+soundonsound.com/techniques/sound-design-visual-media-radio · descript.com/blog/article/how-to-sound-design-a-youtube-video ·
+overseeros.com/blog/youtube-sound-design · mediastrategylab.com/blog/long-form-youtube-video-editing-that-retains ·
+air.io (análise própria de 100 canais, não verificada).
