@@ -61,6 +61,21 @@ def dur(p):
     return float(r) if r else DUR_PECA.get(Path(p).name, 17.0)
 
 
+def silencio(x, sr, e, a_prox):
+    """usuário (24/12): a voz "começa a palavra, trava, fica em silêncio e volta". O corte da pausa caía depois do
+    início da palavra seguinte (o Whisper erra o tempo em dezenas de ms). Agora o corte vai no ponto MAIS QUIETO
+    entre as duas palavras, e só se ali houver silêncio de verdade (< -45 dB em 30 ms)."""
+    h = int(0.005 * sr); lo = max(0.0, e - 0.25); hi = a_prox + 0.05
+    y = x[int(lo * sr):int(hi * sr)]
+    n = len(y) // h
+    if n < 6: return None
+    db = 20 * np.log10(np.sqrt((y[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-9)
+    win = np.convolve(db, np.ones(6) / 6, mode="valid")                 # 30 ms
+    k = int(np.argmin(win))
+    if win[k] > -45: return None
+    return lo + (k + 3) * 0.005
+
+
 def respiro(palavra, prox):
     if palavra.endswith(("…", "...")): return RETIC
     if re.search(r"[.?!]$", palavra): return PARAGRAFO if prox.startswith("—") else FRASE
@@ -86,11 +101,16 @@ def main():
         x, ws, fins = cache[BLOCO[nome]]; i0, i1 = faixa[nome]
         a0 = max(0.0, ws[i0][1] - 0.15) if i0 else 0.0
         a1 = ws[i1 - 1][2] + 0.35 if i1 < len(ws) else len(x) / sr
-        cortes = []
+        cortes, pend = [], 0.0
         for i in range(i0, i1 - 1):
             w, a, e = ws[i]; r = respiro(w, ws[i + 1][0])
             if i in fins: r = max(r, PAUSA)
-            if r: cortes.append((min(e + 0.12, (e + ws[i + 1][1]) / 2), r))
+            if r or pend:
+                c = silencio(x, sr, e, ws[i + 1][1]) if (r or re.search(r"[,.?!…;:]$", w)) else None
+                if c is not None: cortes.append((c, r + pend)); pend = 0.0
+                elif r:                                              # sem silêncio aqui: a pausa vai para o próximo silêncio
+                    print(f"  sem silêncio entre «{w}» e «{ws[i + 1][0]}» ({e:.2f}s): pausa adiada"); pend += r
+        if pend: cortes.append((a1 - 0.3, pend))
         pos, desl, segs = a0, 0.0, []
         for c, r in cortes:
             segs.append((pos, c, desl)); desl += r; pos = c
