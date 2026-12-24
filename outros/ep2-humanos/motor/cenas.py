@@ -525,4 +525,4 @@ def hud(T,g):
         some=entra(r(g,127.2,127.6));y-=some*420
         a=(s%1);relogio(T.c,s,x,y,R,t,puls=max(0,1-a*6) if g<123.0 else max(0,1-(g-123)*2)*2)
 def quadro(T,g):
-    i=max(k for k,(a,_) in enumerate(CENAS) if a<=g+1e-6);T.c.resetMatrix();T.c.restoreToCount(1);CENAS[i][1](T,g-CENAS[i][0],g);hud(T,g);return T.a[...,:3]
+    i=max(k for k,(a,_) in enumerate(CENAS) if a<=g+.0209);T.c.resetMatrix();T.c.restoreToCount(1);CENAS[i][1](T,max(0.,g-CENAS[i][0]),g);hud(T,g);return T.a[...,:3]

@@ -63,7 +63,7 @@ som(155.55,'susto',-4)
 def c5_denso(T,t,g):# 156.72 -> 159.10 comum x denso demais
     T.fundo((4,8,26));c=T.c;grade_rx(c,g);td=157.84-156.72;m=esqueleto(t*1.3+1.0);k=sai(r(t,.2,td+.3));luz_(T,m,560,H/2-20,1.0,(70,150,235),1.2,.5);pul=1+.12*math.sin(t*16)*r(t,td,td+.3);luz_(T,np.clip(m*1.9,0,1),1360,H/2-20,1.0,(255,226,150),1.1+.5*k*pul,.9+1.9*k*pul)
     c.drawLine(W/2,60,W/2,H-60,tin(BRA,.5,6));placa(c,'NORMAL',560,H-90,92,t-.1,cor=CIANO,sem=5,rot=-2);placa(c,'DELE',1360,H-90,92,t-.25,sem=7,rot=-2)
-    if t>td:letreiro(c,'DENSO DEMAIS',W/2,190,190,t=t-td,rot=-3,passo=.02)
+    if t>td:letreiro(c,'DENSO DEMAIS',W/2,H/2+290,190,t=t-td,rot=-3,passo=.02)
     vinheta(T.a,.4);abala(T.a,soco(t,td,.06),*treme(t,td,12))
 som(157.0,'raiox',-4);som(157.86,'impacto',-3)
 def c5_yale(T,t,g):# 159.10 -> 161.62
@@ -136,7 +136,7 @@ def _grupo(c,t,ti,cor=AMAR,dt=.034):
     rg=np.random.default_rng(12);k=0
     for lin,(y,n) in enumerate(((430,7),(660,7),(890,7))):
         for i in range(n):
-            x=330+i*210+(40 if lin==1 else -10);e=[.62,.70,.80,.9,.95,1.,1.04][k%7] if k<4 else rg.uniform(.9,1.08);bonequinho(c,x,y+math.sin(t*4+k)*3,e*1.02,cor,t-ti-k*dt,idoso=(k==20));k+=1
+            x=250+i*205+(40 if lin==1 else -10);e=[.62,.70,.80,.9,.95,1.,1.04][k%7] if k<4 else rg.uniform(.9,1.08);bonequinho(c,x,y+math.sin(t*4+k)*3,e*1.02,cor,t-ti-k*dt,idoso=(k==20));k+=1
 def c5_vinte(T,t,g):# 179.92 -> 187.45 outra família: 21 pessoas, de 3 a 93 anos
     palco(T,g,'azul');c=T.c;t21=184.05-179.92;t3=185.5-179.92;t93=186.15-179.92
     if t<t21-.2:
@@ -144,9 +144,9 @@ def c5_vinte(T,t,g):# 179.92 -> 187.45 outra família: 21 pessoas, de 3 a 93 ano
         else:
             dna(c,W/2+430,H/2,900,130,t*1.2);c.save();c.translate(0,0);placa(c,'OUTRA FAMÍLIA',560,430,120,t-1.05,sem=5,rot=-4);placa(c,'MESMA MUTAÇÃO',610,620,120,t-2.2,cor=(240,232,250),sem=7,rot=-3);c.restore()
     else:
-        _grupo(c,t,t21-.1);u=t-t21;n=int(21*lim(u/.75));letreiro(c,str(max(n,1)),1690,330,300,t=u+.2,rot=-4,passo=.01);texto(c,'pessoas',1690,410,58,BRA)
-        if t>t3:placa(c,'3 ANOS',330,520,60,t-t3,sem=4,rot=-3,alvo=(330,400));
-        if t>t93:placa(c,'93 ANOS',1590,1000,60,t-t93,sem=6,rot=-3)
+        _grupo(c,t,t21-.1);u=t-t21;n=int(21*lim(u/.75));letreiro(c,str(max(n,1)),1745,330,250,t=u+.2,rot=-4,passo=.01);texto(c,'pessoa' if n<2 else 'pessoas',1745,410,58,BRA)
+        if t>t3:placa(c,'3 ANOS',250,520,60,t-t3,sem=4,rot=-3,alvo=(245,410));
+        if t>t93:placa(c,'93 ANOS',1470,1000,60,t-t93,sem=6,rot=-3)
     vinheta(T.a,.4)
 for i in range(7):som(184.0+i*.1,'pop',-8)
 som(180.2,'estampa',-6);som(181.65,'placa',-6);som(182.72,'placa',-6);som(185.55,'pop2',-6);som(186.2,'pop2',-6)

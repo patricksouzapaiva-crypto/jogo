@@ -109,7 +109,27 @@ def _cabeca(c,x,y,e,t,boca=0.):
     if boca>0:c.drawPath(oval(152,98,20*boca,15*boca),tin(ESC))
     c.restore()
 def _arvore(c,x,y,e):
-    c.save();c.translate(x,y);c.scale(e,e);tr=skia.Path();tr.moveTo(-34,0);tr.cubicTo(-22,-120,-26,-190,-30,-260);tr.lineTo(30,-260);tr.cubicTo(24,-190,24,-110,40,0);tr.close();cp=une(oval(0,-400,150,150),oval(-110,-340,110,100),oval(112,-344,112,102),oval(0,-300,120,80));c.drawPath(tr,tin(ESC,1,26));c.drawPath(cp,tin(ESC,1,28));c.drawPath(tr,tin((140,86,60)));c.drawPath(cp,tin((70,190,100)));c.drawPath(oval(-50,-430,60,44,-20),tin((140,236,140),.8));c.restore()
+    """árvore de desenho: copa em rolos com sombra, folhas soltas e casca riscada"""
+    c.save();c.translate(x,y);c.scale(e,e);tr=skia.Path();tr.moveTo(-58,4);tr.cubicTo(-26,-20,-24,-150,-32,-270);tr.lineTo(32,-270);tr.cubicTo(24,-150,26,-24,66,4);tr.cubicTo(30,-8,14,-6,2,6);tr.cubicTo(-14,-8,-34,-6,-58,4);tr.close();gal=une(grosso(seg((0,-200),(-70,-290)),20),grosso(seg((4,-180),(76,-280)),18));cp=une(oval(0,-420,128,120),oval(-104,-370,92,84),oval(106,-372,94,86),oval(-60,-310,84,64),oval(58,-306,88,66),oval(-62,-470,84,72),oval(66,-468,86,74));som_=skia.Op(cp,une(oval(24,-296,190,60),oval(168,-360,70,110),oval(60,-330,80,44)),skia.PathOp.kIntersect_PathOp)
+    c.drawPath(une(tr,gal),tin(ESC,1,24));c.drawPath(cp,tin(ESC,1,26));c.drawPath(une(tr,gal),tin((150,92,60)));c.save();c.clipPath(tr,doAntiAlias=True);c.drawRect(skia.Rect.MakeLTRB(8,-280,80,10),tin((112,66,46)));[c.drawPath(seg((xx,-60-i*54),(xx+3,-94-i*54)),tin(ESC,.7,5)) for i in range(4) for xx in(-14+(i%2)*10,)];c.restore();c.drawPath(cp,tin((70,186,96)));c.drawPath(som_,tin((40,140,84)));c.save();c.clipPath(cp,doAntiAlias=True)
+    for ox,oy,R_ in((-62,-476,60),(-112,-376,58),(40,-440,66),(96,-386,46)):c.drawArc(skia.Rect.MakeLTRB(ox-R_,oy-R_,ox+R_,oy+R_),190,120,False,tin((170,240,140),.9,11))
+    for i in range(15):
+        f=i*2.4;q=30+13.5*i;xx,yy=math.cos(f)*q*.8,-380+math.sin(f)*q*.5;c.drawPath(seg((xx-9,yy),(xx,yy+8),(xx+10,yy-2)),tin(ESC,.45,5))
+    c.restore();c.restore()
+def _comoda(c,x,y,w,h):
+    """cômoda de madeira com tampo, veios, duas gavetas e pés; (x,y) = quina de baixo, à esquerda"""
+    def caixa(q,co):c.drawRect(q,tin(co));c.drawRect(q,tin(ESC,1,9))
+    for xx in(x+20,x+w-74):p=skia.Path();p.moveTo(xx,y-120);p.lineTo(xx+54,y-120);p.lineTo(xx+44,y);p.lineTo(xx+10,y);p.close();c.drawPath(p,tin(ESC,1,18));c.drawPath(p,tin((112,64,38)))
+    q=skia.Rect.MakeLTRB(x,y-h+40,x+w,y-96);c.drawRect(q.makeOutset(10,10),tin(ESC));c.drawRect(q,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(0,y-h),P2(0,y-90)],[skia.Color(196,122,68),skia.Color(148,84,48)])));c.save();c.clipRect(q)
+    for i in range(9):yy=y-h+70+i*52;p=skia.Path();p.moveTo(x,yy);p.cubicTo(x+w*.3,yy-14,x+w*.6,yy+18,x+w,yy-4);c.drawPath(p,tin((104,56,34),.45,5))
+    c.restore()
+    for i in(0,1):
+        lx=x+44+i*(w/2-10);r_=skia.Rect.MakeLTRB(lx,y-h+110,lx+w/2-78,y-136);c.drawRect(r_.makeOffset(6,8),tin((90,48,30)));caixa(r_,(206,134,78));r2=r_.makeInset(24,24);c.drawRect(r2,tin((120,66,38),.8,6));cx,cy=r_.centerX(),r_.centerY();c.drawCircle(cx+4,cy+7,24,tin(ESC,.5));c.drawCircle(cx,cy,24,tin(ESC));c.drawCircle(cx,cy,17,tin(AMAR));c.drawCircle(cx-5,cy-6,5,tin(BRA))
+    p=skia.Path();p.moveTo(x-34,y-h+52);p.lineTo(x+w+34,y-h+52);p.lineTo(x+w+6,y-h-22);p.lineTo(x-6,y-h-22);p.close();c.drawPath(p,tin(ESC,1,20));c.drawPath(p,tin((222,152,92)));c.drawRect(skia.Rect.MakeLTRB(x-34,y-h+30,x+w+34,y-h+56),tin((170,100,56)));c.drawLine(x-34,y-h+30,x+w+34,y-h+30,tin(ESC,1,6))
+    vx=x+w*.72;v=skia.Path();v.moveTo(vx-46,y-h-10);v.cubicTo(vx-80,y-h-90,vx-34,y-h-110,vx-34,y-h-140);v.lineTo(vx+34,y-h-140);v.cubicTo(vx+34,y-h-110,vx+80,y-h-90,vx+46,y-h-10);v.close()
+    for a_,L_,co in((-24,120,(255,120,140)),(4,150,AMAR),(28,116,(200,150,255))):
+        ex=vx+math.sin(math.radians(a_))*L_;ey=y-h-136-math.cos(math.radians(a_))*L_;c.drawPath(seg((vx,y-h-130),(ex,ey)),tin(ESC,1,16));c.drawPath(seg((vx,y-h-130),(ex,ey)),tin((70,186,96),1,7));fl=une(*[oval(ex+22*math.cos(k*1.2566),ey+22*math.sin(k*1.2566),19,19) for k in range(5)]);c.drawPath(fl,tin(ESC,1,14));c.drawPath(fl,tin(co));c.drawCircle(ex,ey,12,tin(ESC));c.drawCircle(ex,ey,8,tin(BRA))
+    c.drawPath(v,tin(ESC,1,18));c.drawPath(v,tin((60,180,220)));c.drawPath(seg((vx-38,y-h-50),(vx-26,y-h-88)),tin(BRA,.7,9))
 def c2_volta(T,t,g):# 426.0 -> 430.65 o estalo bate e volta; ele lê a volta
     palco(T,g,'azul');c=T.c;per=1.15;hx,hy=400,560;ox=1500;_arvore(c,ox,960,1.35);f=(t-.25)%per;ab=max(0,1-f*5) if t>.25 else 0
     if t>.25:
@@ -121,7 +141,7 @@ def c2_volta(T,t,g):# 426.0 -> 430.65 o estalo bate e volta; ele lê a volta
             q=(u-.45)/.55;x=mix(x1,x0-150,sai(q))
             for i in range(3):R_=60+i*40;c.drawArc(skia.Rect.MakeLTRB(x+i*14-20,hy+20-R_*1.4,x+i*14+R_*2,hy+20+R_*1.4),120,120,False,tin(CIANO,(1-.25*i)*(1-.4*q),16-4*i))
     _cabeca(c,hx,hy,1.35,t,ab)
-    if t<2.9:letreiro(c,'VAI...',960,250,170,t=t-.35,rot=-3);letreiro(c,'...E VOLTA',1010,420,170,CIANO,(30,120,220),t=t-1.6,rot=-2)
+    if t<2.9:letreiro(c,'VAI...',900,250,170,t=t-.35,rot=-3);letreiro(c,'...E VOLTA',900,420,150,CIANO,(30,120,220),t=t-1.6,rot=-2)
     else:letreiro(c,'ELE LÊ A VOLTA',W/2,220,190,CIANO,(30,120,220),t=t-3.2,rot=-3)
     vinheta(T.a,.4);corte(T,t)
 for i in range(4):som(426.25+i*1.15,'estalo_boca',0)
@@ -168,14 +188,14 @@ def c2_predio(T,t,g):# 438.55 -> 441.62
     e=suave(t/3);m=camera(T,'predio',.5,mix(.80,.36,e),1.42-.34*e,dx=22*math.sin(t*.6),dz=.10*e);c=T.c;x,y=m(*HOM);ondas(c,x,y,t,(.2,1.0,1.8),(255,232,140),ang=-90,vel=1100,n=3,R0=30,vida=1.0,abre=90)
     if t>1.6:placa(c,'A CENTENAS DE METROS',W/2,H-90,106,t-1.7,sem=6,rot=-2)
     vinheta(T.a,.45);corte(T,t)
-HOM=(.5,.86)
+BOCA2=(.5,.5);HOM=(.5,.86)
 for x in(.2,1.0,1.8):som(438.55+x,'estalo_boca',0)
 som(440.3,'placa',-7)
 def c2_trilha(T,t,g):# 441.62 -> 445.15 trilha, árvore, bicicleta: imagens dele
     c=T.c
     if t<1.15:V['kish'](T,16.6+t,z=1.10+.04*t,cx=.5,cy=.5,**FR);n,u,s='TRILHA',t-.1,0
     elif t<2.2:
-        palco(T,g,'azul');_arvore(c,1240,1010,2.15);h=sai(r(t,1.2,1.75));desenha(c,ator('2arv',3,[(0,dict(NEUTRO,te='aponta',mex=-90,mey=-130,mer=0,cote=.4,pisca=1,boch=.2)),(.4,_k(boca=.5,pisca=2))],semente=53)(t-1.15),1240,mix(1500,700,h),.52);n,u,s='ÁRVORE',t-1.26,1
+        palco(T,g,'azul');h=volta(r(t,1.2,1.75),1.4);desenha(c,ator('2arv',3,[(0,dict(NEUTRO,te='aponta',mex=-90,mey=-130,mer=0,cote=.4,pisca=1,boch=.2)),(.4,_k(boca=.5,pisca=2))],semente=53)(t-1.15),1250,mix(1000,570,h),.56);_arvore(c,1250,1040,1.16);n,u,s='ÁRVORE',t-1.26,1
     else:V['kish'](T,12.2+(t-2.2),z=1.10+.04*t,cx=.5,cy=.5,**FR);n,u,s='E BICICLETA',t-2.35,2
     vinheta(T.a,.45)
     if s!=1:credito(c,CK,9);letreiro(c,n,W/2,H-90,220,t=u,rot=-3)
@@ -188,12 +208,11 @@ def c2_dedinho(T,t,g):# 445.15 -> 449.30 tem gente que enxerga e bate o dedinho 
     if t<tb:P.y-=abs(math.sin(t*7))*26;P.tomba=getattr(P,'tomba',0)+4*math.sin(t*7)
     else:u=t-tb;pul=-abs(math.sin(u*8.5))*150*math.exp(-u*.75);x=860-40*min(1,u*2)
     # quina do móvel
-    mx=1010;q=skia.Rect.MakeLTRB(mx,520,1800,900);c.drawRect(q.makeOutset(12,12),tin(ESC));c.drawRect(q,tin((176,108,60)));c.drawRect(skia.Rect.MakeLTRB(mx,520,1800,580),tin((206,138,84)));[c.drawRect(skia.Rect.MakeLTRB(xx,900,xx+60,1016),tin(ESC)) or c.drawRect(skia.Rect.MakeLTRB(xx+10,900,xx+50,1006),tin((140,82,44))) for xx in(mx,1740)]
-    for xx in(1130,1480):r_=skia.Rect.MakeXYWH(xx,620,270,230);c.drawRect(r_,tin((196,126,74)));c.drawRect(r_,tin(ESC,1,8));c.drawCircle(xx+135,735,20,tin(AMAR));c.drawCircle(xx+135,735,20,tin(ESC,1,7))
+    mx=1010;_comoda(c,mx+10,1016,760,430)
     P.y+=pul;desenha(c,P,x,1010,.86)
-    if t>tb:u=t-tb;estouro(c,mx-20,985,120*elast(u,3,8),AMAR,11,5,20) if u<.4 else None;letreiro(c,'AI! AI! AI!',1400,330,230,t=u,rot=-5,treme=5)
-    elif t>.7:placa(c,'QUEM ENXERGA:',1400,300,100,t-.75,sem=5,rot=-3)
-    if t>3.15:placa(c,'TODA SEMANA',1400,450,96,t-3.2,cor=(240,232,250),sem=6,rot=3)
+    if t>tb:u=t-tb;estouro(c,mx-20,985,120*elast(u,3,8),AMAR,11,5,20) if u<.4 else None;letreiro(c,'AI! AI! AI!',1390,250,210,t=u,rot=-5,treme=5)
+    elif t>.7:placa(c,'QUEM ENXERGA:',1390,190,100,t-.75,sem=5,rot=-3)
+    if t>3.15:placa(c,'TODA SEMANA',1300,370,90,t-3.2,cor=(240,232,250),sem=6,rot=3)
     vinheta(T.a,.4);abala(T.a,soco(t,tb,.06),*treme(t,tb,22));corte(T,t)
 som(445.9,'placa',-7);som(446.98,'dedinho',2);som(448.35,'placa',-6)
 def c2_cientistas(T,t,g):# 449.30 -> 454.45 aparelho que mostra o cérebro

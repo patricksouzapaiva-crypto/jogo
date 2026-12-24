@@ -17,16 +17,23 @@ def video(sai_,a,b,esc=1.):
         if esc!=1:o=cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA)
         p.stdin.write(np.ascontiguousarray(o).tobytes())
     p.stdin.close();p.wait()
+def cortes():
+    L=[z for z in CENAS if z[0]>=INI-.01];q=lambda x:round(x*FPS)/FPS
+    return [(i,q(a),q(L[i+1][0] if i+1<len(L) else FIM),f) for i,(a,f) in enumerate(L)]
 if __name__=='__main__':
     m=sys.argv[1]
     if m=='folha':folha(sys.argv[2],[float(x) for x in sys.argv[3:]])
     elif m=='video':video(sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]) if len(sys.argv)>5 else 1.)
     elif m=='sons':json.dump(SONS,open(sys.argv[2],'w'),ensure_ascii=False)
-    elif m=='tudo':
-        P=sys.argv[2];os.makedirs(P,exist_ok=True);N=28;lim_=[round(i*FIM/N*FPS)/FPS for i in range(N+1)];fila=[(i,lim_[i],lim_[i+1]) for i in range(N) if len(sys.argv)<4 or str(i) in sys.argv[3].split(',')];viv=[];t=time.time()
+    elif m=='lista':# cenas novas (de INI em diante), cada uma num arquivo; só faz as que faltam
+        print('\n'.join(f'{i:03d} {a:.2f} {b:.2f} {f.__name__}' for i,a,b,f in cortes()))
+    elif m=='tudo':# tudo PASTA [nomes...]: 4 processos, uma cena por arquivo; depois junta com a amostra aprovada
+        P=sys.argv[2];os.makedirs(P,exist_ok=True);so=sys.argv[3:];C_=cortes();fila=[(f'{P}/{f.__name__}.mp4',a,b) for i,a,b,f in C_ if (not so or f.__name__ in so) and not os.path.exists(f'{P}/{f.__name__}.mp4')];viv=[];t=time.time();print(len(fila),'cenas')
         while fila or viv:
-            viv=[p for p in viv if p.poll() is None]
-            while fila and len(viv)<int(os.environ.get('PROC',4)):i,a,b=fila.pop(0);viv.append(subprocess.Popen([sys.executable,__file__,'video',f'{P}/{i:02d}.mp4',str(a),str(b)]))
+            for p,x in viv:
+                if p.poll()==0:os.replace(x+'.tmp.mp4',x)
+                elif p.poll() is not None:print('ERRO',x,flush=True)
+            viv=[z for z in viv if z[0].poll() is None]
+            while fila and len(viv)<int(os.environ.get('PROC',4)):x,a,b=fila.pop(0);viv.append((subprocess.Popen([sys.executable,__file__,'video',x+'.tmp.mp4',str(a),str(b)],stderr=subprocess.DEVNULL),x))
             time.sleep(.3)
-        if any(not os.path.exists(f'{P}/{i:02d}.mp4') for i in range(N)):print('faltam partes');sys.exit()
-        open(P+'/lista.txt','w').write(''.join(f"file '{i:02d}.mp4'\n" for i in range(N)));subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',P+'/lista.txt','-c','copy',P+'/mudo.mp4'],check=True);print('pronto',round(time.time()-t),'s')
+        falta=[f.__name__ for i,a,b,f in C_ if not os.path.exists(f'{P}/{f.__name__}.mp4')];print('faltam',len(falta),falta[:8]) if falta else print('todas prontas',round(time.time()-t),'s')

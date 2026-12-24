@@ -23,7 +23,7 @@ def c4_recusa(T,t,g):# 223.55 -> 226.0 "olha, não vou precisar de remédio para
     m=camera(T,'cirurgia',ELA[0]+.13,ELA[1]+.04,1.75+.05*t,dx=16*math.sin(t),dz=.05*t);c=T.c;b=m(*ELA);X,Y=1330,300;balao(c,X,Y,980,330,(b[0]+150,b[1]+40),t-.12)
     if t>.22:letreiro(c,'NÃO VOU PRECISAR',X,Y-20,122,ESC,rot=0,t=t-.24,passo=.012,fundo=None,borda=BRA);letreiro(c,'DE REMÉDIO PARA DOR',X,Y+100,104,VERM,(170,10,40),rot=0,t=t-.95,passo=.012,fundo=None,borda=BRA)
     vinheta(T.a,.4);corte(T,t)
-ELA=(.35,.40)
+ELA=(.335,.435)
 som(223.65,'pop',-3)
 def c4_nao(T,t,g):# 226.0 -> 227.62 "ele não acreditou"
     k=entra(t/1.6);m=camera(T,'anestesista',.5,.42,1.05+.35*k,dx=12*math.sin(t),dz=.12*k);c=T.c
@@ -43,7 +43,7 @@ def c4_regua(T,t,g):# 227.62 -> 233.72
     desenha(c,ator('4regua',7,KR,[(4.75,'y',-700)],semente=31)(t),mix(W/2,620,suave(r(t,tz-.3,tz))),1050,.72)
     if t>1.3:_regua(c,t-1.3,v if t>2.6 else 5,y=300)
     if t<2.5:letreiro(c,'A PERGUNTA DE SEMPRE' if t<2.45 else '',W/2,190,150,BRA,t=t-.3,passo=.014,some=r(t,1.15,1.3))
-    elif t<tz:letreiro(c,'QUANTO DÓI?',1430,860,170,t=t-3.6,rot=-4) if t>3.6 else None
+    elif t<tz:letreiro(c,'QUANTO DÓI?',1480,850,150,t=t-3.6,rot=-4) if t>3.6 else None
     else:letreiro(c,'ZERO',W/2+330,830,380,(90,240,140),(20,150,80),t=t-tz,rot=-4);raios(c,300,300,16,(90,240,140),.25*math.exp(-(t-tz)),t,900,120)
     vinheta(T.a,.4);abala(T.a,soco(t,tz,.07),*treme(t,tz,12));corte(T,t)
 som(228.95,'desliza',-4);som(231.3,'placa',-6);som(232.72,'impacto',-1);som(232.75,'pop',-3)
@@ -70,7 +70,7 @@ def c4_aperta(T,t,g):# 236.42 -> 239.35 o médico aperta o osso em volta do olho
         for i in range(3):f=(u*1.3+i/3)%1;c.drawCircle(x,y,50+230*f,tin(VERM,.8*(1-f),12))
         placa(c,'APERTOU O OSSO DO OLHO',W/2,H-85,104,u-.3,sem=5,rot=-2)
     vinheta(T.a,.5);abala(T.a,1,*(treme(t,ta,10,.4)));corte(T,t)
-DED=(.55,.35)
+DED=(.577,.277)
 som(236.6,'placa',-6);som(237.6,'espreme',-2);som(238.0,'placa',-7)
 KP=[(0,dict(NEUTRO,vira=.5,ox=.9,oy=-.1,crot=2)),(.95,dict(te='aberta',td='aberta',mex=-150,mey=-150,mer=-30,mdx=150,mdy=-150,mdr=30,cote=.4,cotd=-.4,boca=1.1,abe=1.4,abd=1.4,se=-24,sd=-24,luz=1,lampy=-120,ox=0,oy=0,pex=-120,pdx=120))]
 def c4_pula(T,t,g):# 239.35 -> 241.40 "um teste que faz qualquer um pular"
@@ -85,12 +85,26 @@ def c4_pula(T,t,g):# 239.35 -> 241.40 "um teste que faz qualquer um pular"
 som(240.3,'boing',2)
 def c4_sentiu(T,t,g):# 241.40 -> 244.10 "ela sentiu... um aperto."
     m=camera(T,'aperta',.5,.45,1.30-.05*t,dx=10*math.sin(t*.7),dz=.04);c=T.c
-    if t>1.6:texto(c,'“um aperto.”',W/2,H-120,110,BRA,a=r(t,1.6,1.85))
+    if t>1.6:letreiro(c,'UM APERTO.',W/2,H-85,170,BRA,t=t-1.6,rot=-2)
     vinheta(T.a,.7);corte(T,t)
 som(243.1,'pop2',-8)
 def _silhueta(c,x,y,e,cor,borda=ESC,cabelo=True):
-    """busto de mulher de cabelo curto, sem rosto"""
-    c.save();c.translate(x,y);c.scale(e,e);cab=oval(0,-150,92,108);cb=skia.Path();cb.moveTo(-112,-110);cb.cubicTo(-140,-290,140,-290,112,-110);cb.cubicTo(120,-60,96,-64,92,-90);cb.lineTo(-92,-90);cb.cubicTo(-96,-64,-120,-60,-112,-110);cb.close();om=skia.Path();om.moveTo(-230,190);om.cubicTo(-230,40,-130,10,-44,-6);om.lineTo(-44,-70);om.lineTo(44,-70);om.lineTo(44,-6);om.cubicTo(130,10,230,40,230,190);om.close();u=une(cab,cb,om) if cabelo else une(oval(0,-168,98,122),om);c.drawPath(u,tin(borda,1,22));c.drawPath(u,tin(cor));c.restore()
+    """busto sem rosto; cabelo=True: mulher de cabelo curto, com o cabelo num tom diferente do rosto"""
+    c.save();c.translate(x,y);c.scale(e,e);om=skia.Path();om.moveTo(-230,190);om.cubicTo(-230,40,-130,10,-44,-6);om.lineTo(-44,-80);om.lineTo(44,-80);om.lineTo(44,-6);om.cubicTo(130,10,230,40,230,190);om.close()
+    if not cabelo:
+        u=une(oval(0,-168,98,122),om);c.drawPath(u,tin(borda,1,22));c.drawPath(u,tin(cor));c.restore();return
+    cl=sum(cor[:3])>380;hc=tuple(int(v*.62) for v in cor[:3]) if cl else tuple(int(v+(255-v)*.45) for v in cor[:3]);tr=skia.Path();tr.moveTo(-104,-62);tr.cubicTo(-160,-300,160,-300,104,-62);tr.cubicTo(84,-40,58,-46,50,-66);tr.lineTo(-50,-66);tr.cubicTo(-58,-46,-84,-40,-104,-62);tr.close();u=une(tr,om)
+    c.drawPath(u,tin(borda,1,22));c.drawPath(tr,tin(hc));c.drawPath(om,tin(cor));c.drawPath(oval(0,-132,74,94),tin(borda,1,9));c.drawPath(oval(0,-132,74,94),tin(cor));fr=skia.Path();fr.moveTo(-88,-112);fr.cubicTo(-104,-262,96,-266,88,-112);fr.cubicTo(70,-176,34,-196,8,-200);fr.cubicTo(-30,-168,-72,-160,-88,-112);fr.close();c.drawPath(fr,tin(hc));p=skia.Path();p.moveTo(-86,-116);p.cubicTo(-70,-160,-30,-168,8,-200);p.cubicTo(34,-196,70,-176,86,-116);c.drawPath(p,tin(borda,1,8));c.restore()
+def _chama(c,x,y,L,u):
+    """jato de fogo que sai da boca: três línguas, uma dentro da outra, com a borda ondulando para a frente"""
+    k=sai(r(u,0,.28))*(1-r(u,1.45,1.75));L*=k
+    if L<20:return
+    for q,(co,l,a) in enumerate(((ESC,1.03,1.12),((235,60,20),1,1.),((255,150,20),.80,.68),((255,232,90),.56,.40))):
+        up=[];lo=[]
+        for i in range(25):
+            f=i/24;w=(30+175*f**.8)*a*(1-f**5)*k;on=(.20+.55*f)*w*math.sin(f*11-u*19+max(q,1)*.6);on2=(.20+.55*f)*w*math.sin(f*10-u*17+2+max(q,1)*.5);px=x+L*l*f;up.append((px,y-w-on-20*f));lo.append((px,y+w+on2-20*f))
+        p=skia.Path();p.moveTo(x-6,y);[p.lineTo(*z) for z in up];p.quadTo(x+L*l*1.10,y-20,*lo[-1]);[p.lineTo(*z) for z in lo[::-1]];p.close();c.drawPath(p,skia.Paint(AntiAlias=True,Color=skia.Color(*co),PathEffect=skia.CornerPathEffect.Make(40)));
+        if q==0:c.drawPath(p,skia.Paint(AntiAlias=True,Color=skia.Color(*co),Style=skia.Paint.kStroke_Style,StrokeWidth=14,StrokeJoin=skia.Paint.kRound_Join))
 def c4_jo(T,t,g):# 244.10 -> 246.35 ficha com o nome, em silhueta
     palco(T,g,'azul');c=T.c;k=elast(t,2.4,7);c.save();c.translate(560,520);c.rotate(-5+math.sin(t*2));c.scale(k,k);c.drawRoundRect(skia.Rect.MakeLTRB(-268,-322,292,352),24,24,tin(ESC,.6));c.drawRoundRect(skia.Rect.MakeLTRB(-290,-340,270,330),24,24,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-278,-328,258,318),18,18,tin((250,247,238)));q=skia.Rect.MakeLTRB(-248,-298,228,206);c.save();c.clipRect(q);c.drawRect(q,tin((40,190,210)));reticula(c,-248,-298,476,504,BRA,.3,24);_silhueta(c,-10,40,1.0,(44,24,84));c.restore();c.drawRect(q,tin(ESC,1,8));texto(c,'caso clínico, 2019',-10,276,44,ESC);c.restore()
     letreiro(c,'JO CAMERON',1370,570,196,t=t-1.05,rot=-3);vinheta(T.a,.4);corte(T,t)
@@ -101,7 +115,7 @@ def c4_decadas(T,t,g):# 246.35 -> 249.50 mais de seis décadas sem saber
     for i in range(66):
         a=math.radians(-90+(i-65*k)*11);x,y=cx+math.cos(a)*760,1180+math.sin(a)*760
         if y<H+60:on=i<=65*k+.5;c.save();c.translate(x,y);c.rotate(math.degrees(a)+90);c.drawLine(0,-30 if i%5 else -56,0,0,tin(AMAR if on else BRA,1 if on else .35,9));(texto(c,str(i),0,58,46,BRA,'Bangers') if i%5==0 else None);c.restore()
-    p=skia.Path();p.moveTo(cx,372+40);p.lineTo(cx-30,330);p.lineTo(cx+30,330);p.close();c.drawPath(p,tin(VERM));c.drawPath(p,tin(ESC,1,7));letreiro(c,str(max(n,1))+' ANOS',cx,280,230,t=9,rot=-2);_silhueta(c,cx,840,1.15,AMAR if t>2.1 else (190,205,240))
+    p=skia.Path();p.moveTo(cx,372+40);p.lineTo(cx-30,330);p.lineTo(cx+30,330);p.close();c.drawPath(p,tin(VERM));c.drawPath(p,tin(ESC,1,7));letreiro(c,str(max(n,1))+(' ANO' if n<2 else ' ANOS'),cx,280,230,t=9,rot=-2);_silhueta(c,cx,840,1.15,AMAR if t>2.1 else (190,205,240))
     if t>1.75:letreiro(c,'SEM SABER',cx,H-60,190,BRA,t=t-1.85,rot=-2)
     vinheta(T.a,.5);corte(T,t)
 for i in range(12):som(246.5+i*.155,'clique',-6)
@@ -116,13 +130,10 @@ def c4_ardido(T,t,g):# 250.95 -> 253.70 ele come e pega fogo; para ela, um calor
     if t<.6:cola(T,rec('pimenta'),o['mao1'][0]-34,o['mao1'][1]-50,.20,-20)
     if u>0:
         lx,ly=o['lamp'];fumaca(c,lx-70,ly+190,lx-190,ly-260,u,1.,1.7);fumaca(c,lx+80,ly+190,lx+210,ly-240,u+.4,1.,1.6);bx,by=o['boca']
-        for i in range(12):
-            f=((u*2.2+i/12)%1);a=-.25+.5*((i*7)%12)/12;x=bx+math.cos(a)*620*f;y=by+math.sin(a)*620*f;s=mix(18,80,f);c.drawCircle(x,y,s+7,tin(ESC,1-f)) if x<W/2-20 else None
-        for i in range(12):
-            f=((u*2.2+i/12)%1);a=-.25+.5*((i*7)%12)/12;x=bx+math.cos(a)*620*f;y=by+math.sin(a)*620*f;s=mix(18,80,f);c.drawCircle(x,y,s,tin((255,int(230-150*f),30),1-f*.8)) if x<W/2-20 else None
-    _silhueta(c,1440,760,1.75,(226,240,250));
+        c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,W/2,H));_chama(c,bx+4,by+4,430,u-.12);c.restore()
+    _silhueta(c,1440,800,1.75,(226,240,250));
     for i in range(3):# calorzinho: ondinhas
-        f=(t*.5+i/3)%1;p=skia.Path();x=1300+i*140;y=430-160*f;p.moveTo(x,y);p.cubicTo(x+34,y-30,x-34,y-60,x,y-90);c.drawPath(p,tin((255,170,60),1-abs(2*f-1),15))
+        f=(t*.5+i/3)%1;p=skia.Path();x=1300+i*140;y=370-90*f;p.moveTo(x,y);p.cubicTo(x+34,y-30,x-34,y-60,x,y-90);c.drawPath(p,tin((255,170,60),1-abs(2*f-1),15))
     c.drawLine(W/2,0,W/2,H,tin(ESC,1,22));c.drawLine(W/2,0,W/2,H,tin(AMAR,1,8));placa(c,'QUALQUER UM',480,100,84,t-.1,sem=5,rot=-3);placa(c,'JO',1440,100,96,t-.2,cor=(240,232,250),sem=6,rot=2)
     if t>.75:placa(c,'“UM CALORZINHO AGRADÁVEL”',1440,H-70,58,t-.8,cor=(120,250,200),sem=4,rot=-1)
     vinheta(T.a,.35);abala(T.a,1,*treme(t,1.0,16,.5));corte(T,t)
@@ -142,7 +153,7 @@ def c4_sucata(T,t,g):# 260.30 -> 264.70 DNA tratado como sucata
     if t<1.7:placa(c,'A PISTA',420,220,120,t-.5,sem=4,rot=-4)
     if t>2.9:letreiro(c,'“SUCATA”',W/2,H-90,220,BRA,t=t-3.15,rot=-4)
     vinheta(T.a,.55);escurece(T,1-t/.35)
-DNA_=(.5,.33)
+DNA_=(.503,.30)
 som(260.9,'placa',-6);som(263.5,'metalzinho',-1)
 def c4_falta(T,t,g):# 264.70 -> 266.45 faltava um pedacinho
     c=T.c;grad(c,(50,18,120),(12,6,34),True);reticula(c,0,0,700,H,(130,80,240),.18,30);c.save();c.translate(W/2,H/2);c.rotate(90);c.scale(1.6,1.6);dna(c,0,0,1500,130,1.0+t*.5);c.restore();u=t-.45
@@ -171,19 +182,23 @@ def c4_montanha(T,t,g):# 270.72 -> 275.35 quase sem ansiedade, quase sem medo
     vinheta(T.a,.45);abala(T.a,1.02,math.sin(t*47)*j,math.cos(t*39)*j);corte(T,t,90,120)
 som(270.8,'trilho',0);som(271.62,'estampa',-6);som(273.1,'placa',-5);som(274.5,'placa',-5)
 def c4_ferida(T,t,g):# 275.35 -> 277.75 feridas que parecem fechar mais rápido
-    palco(T,g,'azul');c=T.c;u=suave(r(t,.9,1.7));c.save();c.translate(W/2,470);c.rotate(-14);L=560
-    # corte que se fecha como zíper
-    a=(1-u);p=skia.Path();p.moveTo(-L,0);p.quadTo(0,-150*a,L,0);p.quadTo(0,150*a,-L,0);p.close();c.drawRoundRect(skia.Rect.MakeLTRB(-L-120,-230,L+120,230),110,110,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-L-104,-214,L+104,214),96,96,tin((240,190,150)));c.drawPath(p,tin((190,40,60)));c.drawPath(p,tin(ESC,1,10))
-    for i in range(9):x=-L*.8+i*L*.2;k=elast(t-.55-i*.06,3,8);h=34+110*a*(1-(x/L)**2);c.drawLine(x,-h*k,x,h*k,tin(ESC,1,24));c.drawLine(x,-h*k,x,h*k,tin(BRA,1,11))
-    c.restore();ph=t*900;relogio(c,(t*22)%60,1640,250,130,9)
-    placa(c,'PARECEM FECHAR MAIS RÁPIDO',W/2,H-110,106,t-.75,cor=(120,250,200),sem=5,rot=-2);vinheta(T.a,.4);corte(T,t)
+    palco(T,g,'azul');c=T.c;u=suave(r(t,.9,1.7));k=elast(t-.02,2.2,6);X,Y,R_=880,440,370;L=470;c.save();c.translate(X,Y);c.scale(max(.01,k),max(.01,k));cb=seg((R_*.72,R_*.72),(R_*1.42,R_*1.42));c.drawPath(cb,tin(ESC,1,104));c.drawPath(cb,tin(AMAR,1,74));c.drawPath(cb,tin((214,150,10),1,20));c.drawCircle(0,0,R_+34,tin(ESC));c.drawCircle(0,0,R_+22,tin((206,212,232)));c.drawCircle(0,0,R_+4,tin(ESC))
+    ci=skia.Path();ci.addCircle(0,0,R_-8);c.save();c.clipPath(ci,doAntiAlias=True);c.drawPaint(tin((240,190,150)));rg=np.random.default_rng(4)
+    for i in range(150):px,py=rg.uniform(-R_,R_,2);c.drawCircle(px,py,rg.uniform(2,5),tin((206,142,104),.55))
+    for i in range(26):px,py=rg.uniform(-R_,R_,2);h=rg.uniform(26,54);q=skia.Path();q.moveTo(px,py);q.quadTo(px+h*.3,py-h*.6,px+h,py-h*.7);c.drawPath(q,tin((120,78,50),.7,4))
+    c.rotate(-14+3*math.sin(t*2));an=1-u;in_=skia.Path();in_.moveTo(-L*.76,0);in_.quadTo(0,-230*an-50,L*.76,0);in_.quadTo(0,230*an+50,-L*.76,0);c.drawPath(in_,tin((236,120,104),.75*an+.2));p=skia.Path();p.moveTo(-L*.66,0);p.quadTo(0,-150*an-3,L*.66,0);p.quadTo(0,150*an+3,-L*.66,0);p.close();c.drawPath(p,tin((176,30,52)));c.drawPath(p,tin(ESC,1,10))
+    for i in range(7):x=-L*.48+i*L*.16;kk=elast(t-.45-i*.06,3,8);h=30+92*an*(1-(x/(L*.66))**2);c.drawLine(x-6,-h*kk,x+6,h*kk,tin(ESC,1,22));c.drawLine(x-6,-h*kk,x+6,h*kk,tin(BRA,1,10))
+    c.restore();c.drawArc(skia.Rect.MakeLTRB(-R_*.86,-R_*.86,R_*.86,R_*.86),200,58,False,tin(BRA,.75,20));c.restore();relogio(c,(t*22)%60,1560,270,140,9)
+    placa(c,'PARECEM FECHAR MAIS RÁPIDO',W/2,H-90,106,t-.75,cor=(120,250,200),sem=5,rot=-2);vinheta(T.a,.4);corte(T,t)
 som(276.2,'ziper',-2)
 KG=[(0,dict(NEUTRO,te='aberta',td='aberta',mex=-90,mey=20,mer=-20,mdx=90,mdy=20,mdr=20,cote=.4,cotd=-.4,luz=1,lampy=-60,ox=.7,oy=.2,vira=.4,abe=1.2,abd=1.2)),(1.0,_k(luz=.1,lampy=0,se=8,sd=8,sae=12,sad=12,abe=.8,abd=.8,oy=.5))]
 def c4_presente(T,t,g):# 277.75 -> 279.45
     palco(T,g,'roxo');c=T.c;k=elast(t-.05,2.4,6);x,y=1230,930;c.save();c.translate(x,y);c.scale(k*.86,k*.86);ab=elast(t-.75,2.4,5) if t>.75 else 0
-    q=skia.Rect.MakeLTRB(-260,-330,260,0);c.drawRect(q.makeOutset(12,12),tin(ESC));c.drawRect(q,tin((40,170,190)));c.drawRect(skia.Rect.MakeLTRB(-46,-330,46,0),tin(VERM));c.drawRect(skia.Rect.MakeLTRB(-46,-330,46,0),tin(ESC,1,8))
-    if ab>0:raios(c,0,-340,14,AMAR,.5*min(1,ab),t,520,10)
-    c.save();c.translate(-290*ab*.0,-330-150*ab);c.rotate(-24*ab);l=skia.Rect.MakeLTRB(-300,-96,300,0);c.drawRect(l.makeOutset(12,12),tin(ESC));c.drawRect(l,tin((60,200,214)));c.drawRect(skia.Rect.MakeLTRB(-46,-96,46,0),tin(VERM));c.drawRect(skia.Rect.MakeLTRB(-46,-96,46,0),tin(ESC,1,8))
+    if ab>0:raios(c,0,-340,14,AMAR,.5*min(1,ab),t,620,10)
+    def pol(co,*z,b=11):p=skia.Path();p.moveTo(*z[0]);[p.lineTo(*q) for q in z[1:]];p.close();c.drawPath(p,tin(ESC,1,b*2));c.drawPath(p,tin(co))
+    pol((40,170,190),(-260,-330),(200,-330),(200,0),(-260,0));pol((24,120,150),(200,-330),(290,-380),(290,-50),(200,0));pol((14,70,96),(-260,-330),(-170,-380),(290,-380),(200,-330),b=5);pol(VERM,(-72,-330),(12,-330),(12,0),(-72,0),b=4);pol((160,14,40),(232,-348),(262,-364),(262,-34),(232,-18),b=4)
+    if ab>0:c.drawCircle(15,-355,150*min(1.2,ab),skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(15,-355),150*min(1.2,ab)+1,[skia.Color(255,244,170,230),skia.Color(255,214,40,0)])))
+    c.save();c.translate(0,-330-170*ab);c.rotate(-20*ab);pol((60,200,214),(-296,-90),(236,-90),(236,0),(-296,0));pol((30,136,166),(236,-90),(330,-142),(330,-52),(236,0));pol((120,230,236),(-296,-90),(-202,-142),(330,-142),(236,-90));pol(VERM,(-72,-90),(12,-90),(12,0),(-72,0),b=4);pol(VERM,(-72,-90),(22,-142),(106,-142),(12,-90),b=4);c.translate(16,-40)
     for s in(-1,1):c.save();c.rotate(s*28);c.drawPath(oval(s*70,-140,86,44),tin(ESC));c.drawPath(oval(s*70,-140,72,31),tin(VERM));c.restore()
     c.restore();c.restore();desenha(c,ator('4pres',3,KG,[(0,'y',-400)],semente=35)(t),520,1010,.92);letreiro(c,'UM PRESENTE?',W/2+150,200,190,t=t-.45,rot=-3);vinheta(T.a,.4);corte(T,t)
 som(277.8,'pop',-3);som(278.5,'lampada',-5)

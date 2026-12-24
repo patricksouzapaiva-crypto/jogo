@@ -44,23 +44,30 @@ def pedras(c,x,y,t,sem=1,n=16,R=520,cor=(150,120,190)):
         if yy>H+60 or t<=0:continue
         c.save();c.translate(xx,yy);c.rotate(rg.uniform(0,360)+t*rg.uniform(-500,500));p=skia.Path();m=6;p.addPoly([P2(math.cos(6.283*j/m)*s*rg.uniform(.7,1.1),math.sin(6.283*j/m)*s*rg.uniform(.7,1.1)) for j in range(m)],True);c.drawPath(p,tin(cor));c.drawPath(p,tin(ESC,1,6));c.restore()
 def poeira(c,x,y,t,n=18,R=520,cor=BRA,sem=1,achata=.22,a=.8):
-    if t<=0 or t>1.4:return
-    rg=np.random.default_rng(sem)
+    """nuvem de poeira de desenho: rolos que se fundem num contorno só, com a sombra embaixo de cada rolo"""
+    if t<=0 or t>1.15:return
+    rg=np.random.default_rng(sem);k=r(t,.35,1.15);U=skia.Path();S=skia.Path()
     for i in range(n):
-        an=rg.uniform(0,6.283);d=sai(t/1.1)*R*rg.uniform(.4,1);s=mix(16,80,sai(t/1.2))*rg.uniform(.5,1);al=(1-r(t,.3,1.3))*a;xx,yy=x+math.cos(an)*d,y+math.sin(an)*d*achata-40*t;c.drawCircle(xx,yy,s,tin(ESC,.3*al,7));c.drawCircle(xx,yy,s,tin(cor,al))
+        an=rg.uniform(0,6.283);d=sai(t/1.1)*R*rg.uniform(.4,1);s=mix(26,92,sai(t/.5))*rg.uniform(.5,1)*(1-k)**.8
+        if s<4:continue
+        xx,yy=x+math.cos(an)*d,y+math.sin(an)*d*achata-50*t;U.addCircle(xx,yy,s);S.addCircle(xx,yy+s*.30,s*.72)
+    U=skia.Simplify(U);S=skia.Op(U,skia.Simplify(S),skia.PathOp.kIntersect_PathOp);sc=tuple(int(v*.84) for v in cor[:3]);c.drawPath(U,tin(ESC,1,13));c.drawPath(U,tin(cor));c.drawPath(S,tin(sc))
 def osso_(c,x,y,L,rot=0,cor=(250,246,228),e=1.,brilho=0.):
     """osso desenhado"""
     p=une(grosso(seg((-L/2,0),(L/2,0)),44),*[oval(l*L/2+l*8,s*26,34,32) for l in(-1,1) for s in(-1,1)]);c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e)
     if brilho:
         g=tin(AMAR,.75*brilho,46);g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,24));c.drawPath(p,g)
     c.drawPath(p,tin(ESC,1,24));c.drawPath(p,tin(cor));c.drawPath(seg((-L*.42,-9),(L*.36,-9)),tin(BRA,.9,9));c.drawPath(seg((-L*.3,12),(L*.42,12)),tin((190,176,150),.8,7));c.restore()
+PELES=((244,206,170),(230,170,130),(196,136,96),(140,92,64),(250,220,190));CABS=((60,36,24),(24,20,24),(200,150,70),(150,66,34),(96,60,36));ROUPAS=((226,60,70),(40,140,220),(255,190,30),(60,180,110),(150,80,220),(240,130,40),(40,190,190))
 def bonequinho(c,x,y,e,cor=AMAR,t=9,idoso=False,brilho=0):
-    """pessoinha de queixo quadrado; y = pés"""
+    """pessoinha de queixo quadrado; y = pés. AMAR: cada uma com sua pele, cabelo e roupa; outra cor: todas iguais, num tom só"""
     k=elast(t,3,8)
     if k<=.01:return
+    n=int(x*7.3+round(y/70)*11);v=max(cor)>200 and cor[2]<100;pe=PELES[n%5] if v else cor;ca=(236,238,246) if idoso else (CABS[n//3%5] if v else tuple(int(q*.62) for q in cor));ro=ROUPAS[n//2%7] if v else tuple(int(q*.8) for q in cor);ca_=(52,60,110) if v else tuple(int(q*.6) for q in cor);lon=n%3==0 and not idoso
     c.save();c.translate(x,y);c.scale(e*k,e*k*(1 if t>.5 else 1+.2*math.sin(t*20)*(1-t*2)))
-    corpo=skia.Path();corpo.addRoundRect(skia.Rect.MakeLTRB(-34,-118,34,-46),24,24);bra=une(grosso(seg((-30,-100),(-52,-62)),20),grosso(seg((30,-100),(52,-62)),20));per=une(grosso(seg((-15,-52),(-17,-8)),24),grosso(seg((15,-52),(17,-8)),24));cab=skia.Path();cab.moveTo(-28,-176);cab.cubicTo(-28,-204,28,-204,28,-176);cab.lineTo(28,-134);cab.lineTo(20,-124);cab.lineTo(-20,-124);cab.lineTo(-28,-134);cab.close();u=une(corpo,bra,per,cab)
-    c.drawPath(u,tin(ESC,1,15));c.drawPath(u,tin(cor));c.drawPath(seg((-16,-184),(6,-188)),tin(BRA,.7,7))
+    corpo=skia.Path();corpo.addRoundRect(skia.Rect.MakeLTRB(-34,-118,34,-46),24,24);bra=une(grosso(seg((-30,-100),(-52,-62)),20),grosso(seg((30,-100),(52,-62)),20));per=une(grosso(seg((-15,-52),(-17,-8)),24),grosso(seg((15,-52),(17,-8)),24));cab=skia.Path();cab.moveTo(-28,-176);cab.cubicTo(-28,-204,28,-204,28,-176);cab.lineTo(28,-134);cab.lineTo(20,-124);cab.lineTo(-20,-124);cab.lineTo(-28,-134);cab.close()
+    cl=skia.Path();f=-122 if lon else -160;cl.moveTo(-36,f);cl.cubicTo(-46,-222,46,-222,36,f);cl.lineTo(27,f);cl.cubicTo(28,-172,14,-178,-4,-182);cl.cubicTo(-16,-178,-28,-172,-27,f);cl.close();mao=une(oval(-53,-58,11,11),oval(53,-58,11,11));u=une(corpo,bra,per,cab,cl,mao)
+    c.drawPath(u,tin(ESC,1,15));c.drawPath(per,tin(ca_));c.drawPath(mao,tin(pe));c.drawPath(une(corpo,bra),tin(ro));c.drawPath(cab,tin(pe));c.drawPath(cl,tin(ca))
     for l in(-1,1):c.drawCircle(l*10,-160,4.6,tin(ESC))
     c.drawPath(seg((-10,-142),(0,-138),(10,-142)),tin(ESC,1,5));c.drawLine(-18,-125,18,-125,tin(ESC,1,5))
     if idoso:c.drawPath(seg((56,-62),(62,0)),tin(ESC,1,15));c.drawPath(seg((56,-62),(62,0)),tin((176,104,50),1,7));c.drawPath(seg((-26,-186),(0,-200),(26,-186)),tin(BRA,1,14))
