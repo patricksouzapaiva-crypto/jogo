@@ -183,3 +183,15 @@ def faiscas(c,x,y,t,sem=1,n=22,cor=AMAR,R=420,ang0=-math.pi,ang1=0.):
         a=rg.uniform(ang0,ang1);v=rg.uniform(.35,1)*R;f=sai(min(1,t*2.2));d=v*f;l=v*.32*(1-r(t,.12,.5))
         if l<4:continue
         yy=y+math.sin(a)*d+260*t*t;c.drawLine(x+math.cos(a)*d,yy,x+math.cos(a)*(d+l),yy+math.sin(a)*l,tin(ESC,.8,13));c.drawLine(x+math.cos(a)*d,yy,x+math.cos(a)*(d+l),yy+math.sin(a)*l,tin(cor if i%3 else BRA,1,7))
+
+def fumaca(c,x0,y0,x1,y1,t,a=1.,larg=1.,cor3=((236,232,244),(214,208,230),(200,194,220))):
+    """fumaça desenhada: três fitas onduladas que sobem de (x0,y0) até (x1,y1), abrem e somem no alto"""
+    N=26;L=math.hypot(x1-x0,y1-y0)
+    for i,(fa,am,wd,op) in enumerate(((0,.10,30,.62),(2.1,.14,20,.5),(4.0,.07,14,.7))):
+        P,Q=[],[]
+        for j in range(N+1):
+            f=j/N;s=min(1,t/.9*1.15);f*=s;w=wd*larg*(.18+1.2*f)*(1+.35*math.sin(f*9-t*2.6+fa))*(1-.75*f**4);o=math.sin(f*7.2-t*3.1+fa)*am*L*f**.8;x,y=mix(x0,x1,f**1.25)+o,mix(y0,y1,f);P.append((x-w/2,y+w*.12));Q.append((x+w/2,y-w*.12))
+        p=skia.Path();p.moveTo(*P[0])
+        for q in P[1:]+Q[::-1]:p.lineTo(*q)
+        p.close();g=lambda al:skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(x0,y0),P2(x1,y1)],[skia.Color(*cor3[0],int(255*al)),skia.Color(*cor3[1],int(230*al)),skia.Color(*cor3[2],0)],[0,.6,1]))
+        c.drawPath(p,g(op*a));b=g(.9*a);b.setStyle(skia.Paint.kStroke_Style);b.setStrokeWidth(3.2);b.setStrokeJoin(skia.Paint.kRound_Join);c.drawPath(p,b)

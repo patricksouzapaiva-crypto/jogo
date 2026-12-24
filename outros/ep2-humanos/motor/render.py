@@ -23,6 +23,7 @@ if __name__=='__main__':
         P=sys.argv[2];os.makedirs(P,exist_ok=True);N=28;lim_=[round(i*FIM/N*FPS)/FPS for i in range(N+1)];fila=[(i,lim_[i],lim_[i+1]) for i in range(N) if len(sys.argv)<4 or str(i) in sys.argv[3].split(',')];viv=[];t=time.time()
         while fila or viv:
             viv=[p for p in viv if p.poll() is None]
-            while fila and len(viv)<4:i,a,b=fila.pop(0);viv.append(subprocess.Popen([sys.executable,__file__,'video',f'{P}/{i:02d}.mp4',str(a),str(b)]))
+            while fila and len(viv)<int(os.environ.get('PROC',4)):i,a,b=fila.pop(0);viv.append(subprocess.Popen([sys.executable,__file__,'video',f'{P}/{i:02d}.mp4',str(a),str(b)]))
             time.sleep(.3)
+        if any(not os.path.exists(f'{P}/{i:02d}.mp4') for i in range(N)):print('faltam partes');sys.exit()
         open(P+'/lista.txt','w').write(''.join(f"file '{i:02d}.mp4'\n" for i in range(N)));subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',P+'/lista.txt','-c','copy',P+'/mudo.mp4'],check=True);print('pronto',round(time.time()-t),'s')

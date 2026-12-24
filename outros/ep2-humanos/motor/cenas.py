@@ -119,7 +119,7 @@ def c_povo(T,t,g):# 22.4 : caçadores bajaus de verdade
 som(22.4,'mergulho',-3);som(24.95,'estampa',-4)
 def c_osso(T,t,g):# 26.25
     tb=28.18-26.25;b=t-tb;u=r(t,.25,tb);tr_=u*5 if b<0 else 0
-    m=camera(T,'osso',.5,.56,1.04+.08*t/2.6,dx=20*math.sin(t*1.1),dz=.04*t);c=T.c;q=T.a[...,:3];q0=q.copy();raios(c,W/2,620,18,(70,40,170),.5,t*.15,1500,330);k_=np.clip((q0.max(2).astype(np.float32)-14)/26.,0,1)[...,None];q[:]=(q0*k_+q*(1-k_)).astype(np.uint8);x,y=m(.5,.505)
+    m=camera(T,'osso',.5,.47,1.02+.05*t/2.6,dx=20*math.sin(t*1.1),dz=.04*t);c=T.c;q=T.a[...,:3];q0=q.copy();raios(c,W/2,620,18,(70,40,170),.5,t*.15,1500,330);k_=np.clip((q0.max(2).astype(np.float32)-14)/26.,0,1);b_=q0.max(2)>150;ch=((np.maximum.accumulate(b_,0)&np.maximum.accumulate(b_[::-1],0)[::-1])*255).astype(np.uint8);k_=np.maximum(k_,cv2.GaussianBlur(cv2.dilate(ch,np.ones((9,9))),(0,0),2)/255.)[...,None];q[:]=(q0*k_+q*(1-k_)).astype(np.uint8);x,y=m(.5,.450)
     desce=sai(r(t,0,.3));do=0 if b<0 else 250*elast(b,2.6,5)
     parafuso(c,x+math.sin(t*95)*tr_*.8,y+6-(1-desce)*620+math.cos(t*88)*tr_*.5,455,(t*3.2 if b<0 else tb*3.2),(18*u*math.sin(t*60) if b<0 else do))
     if .3<t<tb:
@@ -129,13 +129,13 @@ def c_osso(T,t,g):# 26.25
     if t<.08:flash(T.a,.8-t*8)
 som(26.3,'broca',-7);som(28.18,'metal',0)
 def c_fogao(T,t,g):# 28.9
-    camera(T,'fogao',.5+.03*t/3,.5,1.08+.12*suave(t/2.9),dx=44*math.sin(t*.8-.6),dz=.12*t/3);c=T.c
-    if t>1.55:placa(c,'QUE CHEIRO É ESSE?',W/2,H-140,96,t-1.55,sem=5,rot=-2)
+    m=camera(T,'fogao',.5+.02*t/3,.5,1.04+.12*suave(t/2.9),dx=36*math.sin(t*.8-.6),dz=.10*t/3);c=T.c;fumaca(c,*m(.668,.852),*m(.545,.20),t+.35,.95,1.5)
+    if t>1.55:placa(c,'QUE CHEIRO É ESSE?',1500,170,88,t-1.55,sem=5,rot=3)
     vinheta(T.a,.55)
     if t<.14:borrao(T.a,80*(1-t/.14))
 som(28.95,'fritura',-6);som(30.45,'placa',-5)
 def c_cheiro(T,t,g):# 31.85
-    camera(T,'cheiro',.5,.46,1.05+.14*suave(t/3.5),dx=-46*math.sin(t*.7-.6),dz=.12*t/3);c=T.c;u=t-(33.38-31.85)
+    m=camera(T,'cheiro',.5,.46,1.05+.14*suave(t/3.5),dx=-46*math.sin(t*.7-.6),dz=.12*t/3);c=T.c;u=t-(33.38-31.85)
     if u>0:letreiro(c,'12 ANOS ANTES',W/2,H-100,170,t=u)
     vinheta(T.a,.55);abala(T.a,soco(t,1.53,.05))
     if t<.14:borrao(T.a,80*(1-t/.14))
@@ -156,7 +156,7 @@ def c_eco(T,t,g):# 35.45
     T.a[...,:3]=np.clip(o,0,255).astype(np.uint8);c=T.c
     if .25<t:placa(c,'CEGO',330,220,120,t-.35,sem=8,rot=-6)
     vinheta(T.a,.4);u=t-1.45
-    if u>0:janela(c,V['kish'].quadro(12.75+u*1.1,.495,.05,.965,.655),500,650,760,u);credito(c,'TED, Daniel Kish',u)
+    if u>0:janela(c,V['kish'].quadro(12.75+u*1.1,.500,.055,.950,.638),375,650,600,u);credito(c,'TED, Daniel Kish',u)
 def _u_():
     from base import _u;return _u
 def _v_():
@@ -164,8 +164,8 @@ def _v_():
 for k in(.12,.85,1.6,2.3):som(35.45+k,'estalo',0)
 som(36.9,'camera',-3)
 def c_herois(T,t,g):# 38.55
-    camera(T,'herois',.5,.52,1.05+.13*sai(t/2.2),dx=20*math.sin(t),dy=30-26*t/2,dz=.14*t/2);c=T.c
-    letreiro(c,'6 SUPERPODERES',W/2,H-95,210,t=t-.12);vinheta(T.a,.5);abala(T.a,soco(t,.12,.07),*treme(t,.12,12))
+    camera(T,'herois',.5,.5,1.02+.05*sai(t/2.2),dx=18*math.sin(t),dy=14-12*t/2,dz=.07*t/2);c=T.c
+    letreiro(c,'6 SUPERPODERES',W/2,215,205,t=t-.12);vinheta(T.a,.5);abala(T.a,soco(t,.12,.07),*treme(t,.12,12))
     if t<.1:flash(T.a,1-t*10,AMAR)
 som(38.62,'impacto',1)
 def c_placar(T,t,g):# 40.6  "e três testes para você fazer junto, valendo ponto"
@@ -365,7 +365,7 @@ def c_casas(T,t,g):# 89.0 -> 90.55
     if t<.12:flash(T.a,.7-t*6)
 for k in(.12,.42,.72,1.02,1.32):som(89.0+k,'pop',-4)
 def c_ultra(T,t,g):# 90.55 -> 92.45
-    m=camera(T,'ultrassom',.52,.5,1.03+.12*suave(t/2),dx=-40*math.sin(t*.8-.5),dz=.10*t);c=T.c;placa(c,'ULTRASSOM PORTÁTIL',W/2,930,100,t-.25,sem=6,rot=-2);vinheta(T.a,.5)
+    m=camera(T,'ultrassom',.52,.5,1.03+.12*suave(t/2),dx=-16*math.sin(t*.8-.5),dz=.03*t);c=T.c;placa(c,'ULTRASSOM PORTÁTIL',W/2,930,100,t-.25,sem=6,rot=-2);vinheta(T.a,.5)
 som(90.8,'placa',-5);som(91.3,'coracao',-6)
 # lugar do baço no torso: do lado esquerdo do corpo = direita de quem olha de frente
 BX,BY=.590,.555
@@ -459,8 +459,8 @@ REDE=(.635,.63)
 som(110.45,'rede',-5);som(112.5,'placa',-7);som(113.6,'impacto',-6)
 def c_dna(T,t,g):# 114.85 -> 120.5
     palco(T,g,'roxo');c=T.c;tn=115.61-114.85;td_=117.85-114.85;ts=suave(r(t,1.55,2.05))
-    c.save();c.translate(-ts*1900,0);letreiro(c,'SÓ TREINO?',900,560,250,BRA,t=t-.05);u=t-tn-.12
-    if u>0:q=sai(u/.16);c.drawLine(360,620,360+1090*q,620-190*q,tin(ESC,1,58));c.drawLine(360,620,360+1090*q,620-190*q,tin(VERM,1,36))
+    c.save();c.translate(-ts*2300,0);letreiro(c,'SÓ TREINO?',1270,540,210,BRA,t=t-.05);u=t-tn-.12
+    if u>0:q=sai(u/.16);c.drawLine(800,585,800+940*q,585-150*q,tin(ESC,1,52));c.drawLine(800,585,800+940*q,585-150*q,tin(VERM,1,32))
     c.restore()
     if t>1.6:
         k=suave(r(t,1.6,2.9));dna(c,mix(2300,1180,ts),540,1300,150,t*1.0)
