@@ -31,7 +31,7 @@ def c5_titulo(T,t,g):# 145.40 -> 147.0 "guarda essa informação"
     palco(T,g,'azul');c=T.c;titulo(T,t,5,'O OSSO',AMAR,tam=250,x=1230);desenha(c,ator('5info',2.4,KI,[(.1,'y',-600)],semente=21)(t),430,1010,.98);placa(c,'GUARDA ISSO!',800,150,80,t-.25,sem=4,rot=-5);vinheta(T.a,.45);abala(T.a,soco(t,.04,.08),*treme(t,.04,14));pisca_(T,t,.9)
 som(145.42,'impacto',0);som(145.75,'estampa',-6);som(145.55,'lampada',-6)
 def c5_batida(T,t,g):# 147.0 -> 150.62
-    e=suave(t/3.6);m=camera(T,'batida',mix(.60,.46,e),.5,mix(1.30,1.06,e),dx=34*math.sin(t*.6-.5),dz=.10*e);c=T.c
+    e=suave(t/3.6);m=camera(T,'batida',mix(.60,.46,e),.5,mix(1.30,1.06,e),dx=34*math.sin(t*.6-.5),dz=.04*e);c=T.c
     if BAT:fumaca(c,*m(*BAT),*m(BAT[0]+.05,BAT[1]-.42),t+.6,.9,1.7)
     if t<1.6:letreiro(c,'1994',W/2,250,250,t=t-.02,some=r(t,1.4,1.6))
     if t>2.6:placa(c,'ESTADOS UNIDOS',W/2,H-90,100,t-2.6,sem=7,rot=-2)

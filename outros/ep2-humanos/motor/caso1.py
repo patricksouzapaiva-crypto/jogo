@@ -63,7 +63,7 @@ def c1_programa(T,t,g):# 490.2 -> 496.25 o programa achou um
 for i in range(16):som(490.4+i*.18,'clique',-9)
 som(493.5,'pop2',-3);som(495.5,'impacto',-2)
 def c1_equipe(T,t,g):# 496.25 -> 502.1 policiais com um dom estranho
-    e=suave(t/5.8);m=camera(T,'equipe',.5,mix(.55,.42,e),1.05+.22*e,dx=26*math.sin(t*.6-.6),dz=.14*e);c=T.c;td=497.93-496.25;tn=499.99-496.25
+    e=suave(t/5.8);m=camera(T,'equipe',.5,mix(.55,.42,e),1.05+.13*e,dx=10*math.sin(t*.6-.6),dz=.03*e);c=T.c;td=497.93-496.25;tn=499.99-496.25
     if t<td-.1:placa(c,'AÍ CHAMARAM GENTE',W/2,H-90,110,t-.15,sem=5,rot=-2)
     elif t<tn-.05:letreiro(c,'UM DOM ESTRANHO',W/2,H-90,190,t=t-td-.35,rot=-3,passo=.018)
     else:letreiro(c,'NÃO ESQUECEM UM ROSTO',W/2,H-85,170,BRA,t=t-tn-.1,rot=-2,passo=.018)
@@ -87,12 +87,12 @@ def c1_olhos(T,t,g):# 505.95 -> 513.3 gorro, lenço, só os olhos
     e=suave(t/7.2);tg=507.95-505.95;tl=509.49-505.95;to=511.09-505.95;m=camera(T,'olhos',.5,.5,1.05+.30*e,dx=20*math.sin(t*.5),dz=.06*e);c=T.c;y=int((t*330)%(H+200))-100;c.drawRect(skia.Rect.MakeLTRB(0,y,W,y+70),tin((160,220,255),.07));p=int(t*2)%2;c.drawCircle(90,90,18,tin(VERM if p==0 else (90,20,30)));texto(c,'CÂMERA 07',250,106,46,BRA)
     if t<tg-.1:placa(c,'UM DOS PIORES',W/2,H-100,120,t-.25,cor=(255,120,100),sem=5,rot=-2)
     for ti,n,yy in((tg,'GORRO',210),(tl,'LENÇO',880)):
-        if t>ti and t<to+1.7:placa(c,n,1560,yy,120,t-ti-.05,alvo=m(.60,.16 if yy<500 else .80),sem=4,rot=3)
+        if t>ti and t<to+1.7:placa(c,n,1560,yy,120,t-ti-.05,alvo=m(.66,.20 if yy<500 else .74),sem=4,rot=3)
     if t>to+.3:
         k=suave(r(t,to+.3,to+.75));y0,y1=m(.5,FENDA[0])[1],m(.5,FENDA[1])[1];c.drawRect(skia.Rect.MakeLTRB(0,0,W,y0*k),tin(ESC,.93));c.drawRect(skia.Rect.MakeLTRB(0,H-(H-y1)*k,W,H),tin(ESC,.93));
     if t>to+1.0:letreiro(c,'SÓ ISSO.',W/2,H-90,180,BRA,t=t-to-1.05,rot=0)
     vinheta(T.a,.55);corte(T,t)
-FENDA=(.36,.58)
+FENDA=(.31,.565)
 som(506.25,'placa',-6);som(508.05,'placa',-6);som(509.6,'placa',-6);som(512.2,'estampa',-6)
 def c1_nome(T,t,g):# 513.3 -> 517.65 entrou, olhou, disse o nome
     m=camera(T,'monitores',.5,mix(.40,.34,suave(t/4)),1.50+.10*t/4,dx=8*math.sin(t*.6),dz=.02*t/4);c=T.c;to=515.37-513.3;td=516.68-513.3
@@ -103,7 +103,7 @@ def c1_nome(T,t,g):# 513.3 -> 517.65 entrou, olhou, disse o nome
     vinheta(T.a,.5);corte(T,t)
 som(513.45,'porta_',-2);som(513.95,'placa',-7);som(515.5,'estampa',-6);som(516.7,'pop',-2)
 def c1_encontro(T,t,g):# 517.65 -> 523.85 um encontro rápido, seis anos antes
-    ts=522.32-517.65;e=suave(t/6);m=camera(T,'encontro',mix(.45,.53,e),.5,1.18-.06*e,dx=34*math.sin(t*.45-.7),dz=.08*e);c=T.c;q=T.a[...,:3];q[:]=np.clip(q.astype(np.float32)@np.float32([[.52,.40,.30],[.36,.48,.30],[.12,.12,.40]]),0,255).astype(np.uint8)
+    ts=522.32-517.65;e=suave(t/6);m=camera(T,'encontro',mix(.45,.53,e),.5,1.18-.06*e,dx=10*math.sin(t*.45-.7),dz=.02*e);c=T.c;q=T.a[...,:3];q[:]=np.clip(q.astype(np.float32)@np.float32([[.52,.40,.30],[.36,.48,.30],[.12,.12,.40]]),0,255).astype(np.uint8)
     if 1.0<t<2.9:placa(c,'A ÚLTIMA VEZ',W/2,H-90,110,t-1.05,cor=(240,232,250),sem=5,rot=-2)
     elif 2.9<t<ts-.1:placa(c,'UM ENCONTRO RÁPIDO',W/2,H-90,110,t-2.95,sem=6,rot=-2)
     elif t>=ts-.05:
@@ -146,7 +146,12 @@ som(531.95,'pop2',-6);som(533.0,'lampada',-6);som(533.45,'lampada',-7);som(535.8
 def _face(n,cache={}):
     if n not in cache:
         a=np.asarray(img(f'r{n}'));h,w=a.shape[:2]
-        if w>h*1.2:x=int(w*.505-h*.5);a=a[:,x:x+h]
+        if n==7:# mesmo fundo dos outros, para não entregar a resposta
+            x=int(w*.505-h*.5);a=cv2.resize(a[:,x:x+h],(640,640),interpolation=cv2.INTER_AREA);m=np.zeros((642,642),np.uint8)
+            for p in((3,3),(636,3),(3,300),(636,300)):cv2.floodFill(a.copy(),m,p,0,(5,5,5),(5,5,5),4|(255<<8)|cv2.FLOODFILL_MASK_ONLY)
+            m=cv2.morphologyEx(m[1:-1,1:-1],cv2.MORPH_CLOSE,np.ones((5,5)));m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),1.1)[...,None]/255.
+            yy,xx=np.mgrid[0:640,0:640]/640.;f=np.clip(1.12-.34*xx-.14*yy,0,2)[...,None]*np.float32([88,38,92]);a=(a*(1-m)+f*m).clip(0,255).astype(np.uint8)
+        else:d=int(h*.85);x=(w-d)//2;y=int(h*.068);a=a[y:y+d,x:x+d]
         cache[n]=skia.Image.fromarray(np.ascontiguousarray(np.dstack([cv2.resize(a,(640,640),interpolation=cv2.INTER_AREA),np.full((640,640),255,np.uint8)])))
     return cache[n]
 def _painel(c,t,entra_=None,foco=None,k=0.):
@@ -155,7 +160,7 @@ def _painel(c,t,entra_=None,foco=None,k=0.):
     for i in range(12):
         u=9 if entra_ is None else entra_-i*.07
         if u<=0:continue
-        x=x0+(i%6)*gx;y=y0+(i//6)*gy;s=elast(u,2.8,8);a=1 if foco is None or i+1==foco else 1-.78*k;c.save();c.translate(x,y);c.scale(s,s);q=skia.Rect.MakeLTRB(-e/2,-e/2,e/2,e/2);c.drawRoundRect(q.makeOutset(13,13),22,22,tin(ESC));c.drawRoundRect(q.makeOutset(6,6),16,16,tin(AMAR if foco==i+1 else BRA));p=skia.Paint(AntiAlias=True,Alphaf=a);c.drawImageRect(_face(i+1),q,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear),p);c.drawCircle(-e/2+20,e/2-6,44,tin(ESC));c.drawCircle(-e/2+20,e/2-6,36,tin(AMAR if foco in(None,i+1) else (150,150,170)));texto(c,str(i+1),-e/2+20,e/2+13,54,ESC,'Bangers');c.restore()
+        x=x0+(i%6)*gx;y=y0+(i//6)*gy;s=elast(u,2.8,8);a=0 if foco is None or i+1==foco else .74*k;c.save();c.translate(x,y);c.scale(s,s);q=skia.Rect.MakeLTRB(-e/2,-e/2,e/2,e/2);c.drawRoundRect(q.makeOutset(13,13),22,22,tin(ESC));c.drawRoundRect(q.makeOutset(6,6),16,16,tin(AMAR if foco==i+1 else BRA));c.drawImageRect(_face(i+1),q,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear));c.drawRoundRect(q.makeOutset(6,6),16,16,tin((22,10,48),a));c.drawCircle(-e/2+20,e/2-6,44,tin(ESC));c.drawCircle(-e/2+20,e/2-6,36,tin(AMAR if foco in(None,i+1) else (150,150,170)));texto(c,str(i+1),-e/2+20,e/2+13,54,ESC,'Bangers');c.restore()
 def c1_doze(T,t,g):# 536.85 -> 547.0 doze pessoas; uma é o rosto do começo
     palco(T,g,'roxo');c=T.c;_painel(c,t,t-.05);tu=540.34-536.85;td=543.37-536.85;tf=544.72-536.85
     if t<tu-.1:
@@ -177,7 +182,7 @@ def _tira(T,t,tg,tl,z=1.12,dx=0):
     if a.shape!=b.shape:a=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA)
     mg,ml=_masc();u,v=t-tg,t-tl;o=a.astype(np.float32)
     if u>0:o=o*(1-mg)+b*mg
-    if v>0:o=o*(1-ml)+b*ml
+    if v>0:o=o*(1-ml)+b*ml;kf=r(v,0,.35);o=o*(1-kf)+b*kf
     for f,mk,s in((u,mg,-1),(v,ml,1)):# a peça solta voa
         if 0<f<.55:M=cv2.getRotationMatrix2D((w*.5,h*(.2 if s<0 else .8)),s*70*f,1+f*.4);M[1,2]+=s*h*2.2*f*f+s*h*.35*f;M[0,2]+=w*.28*f;pa=cv2.warpAffine(a,M,(w,h));pm=cv2.warpAffine(mk[...,0],M,(w,h))[...,None];o=o*(1-pm)+pa*pm
     s_=max(W/w,H/h)*z;M=np.float32([[s_,0,W/2-w*.505*s_+dx],[0,s_,H/2-h*.47*s_]]);T.a[...,:3]=cv2.warpAffine(np.clip(o,0,255).astype(np.uint8),M,(W,H),flags=cv2.INTER_AREA if s_<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);T.a[...,3]=255
@@ -188,7 +193,7 @@ def _masc(cache={}):
         d=cv2.GaussianBlur(np.abs(a.astype(np.float32)-b).max(2),(0,0),6);k=(d>26).astype(np.uint8);k=cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((41,41)));k=cv2.dilate(k,np.ones((15,15)));corte_=int(h*CORTE);sup=k.copy();sup[corte_:]=0;inf=k.copy();inf[:corte_]=0
         cache['m']=tuple(cv2.GaussianBlur(q.astype(np.float32),(0,0),5)[...,None] for q in(sup,inf))
     return cache['m']
-CORTE=.42
+CORTE=.48
 def c1_sete(T,t,g):# 556.5 -> 564.35 é o sete... tira o gorro, tira o lenço
     ts=557.0-556.5;tz=558.3-556.5;tg=560.95-556.5;tl=562.0-556.5;te=562.89-556.5;c=T.c
     if t<tz:

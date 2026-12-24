@@ -26,7 +26,7 @@ def c4_recusa(T,t,g):# 223.55 -> 226.0 "olha, não vou precisar de remédio para
 ELA=(.335,.435)
 som(223.65,'pop',-3)
 def c4_nao(T,t,g):# 226.0 -> 227.62 "ele não acreditou"
-    k=entra(t/1.6);m=camera(T,'anestesista',.5,.42,1.05+.35*k,dx=12*math.sin(t),dz=.12*k);c=T.c
+    k=entra(t/1.6);m=camera(T,'anestesista',.5,.42,1.05+.35*k,dx=12*math.sin(t),dz=.04*k);c=T.c
     if t>.6:letreiro(c,'NÃO ACREDITOU',W/2,H-90,200,t=t-.65,rot=-3,passo=.018)
     vinheta(T.a,.6+.25*k);corte(T,t)
 som(226.05,'susto',-5);som(226.68,'estampa',-4)
@@ -175,7 +175,7 @@ def c4_calmante(T,t,g):# 266.45 -> 270.72 sobra a substância calmante
     vinheta(T.a,.5);corte(T,t)
 som(267.1,'bolhas',-5);som(268.65,'placa',-6)
 def c4_montanha(T,t,g):# 270.72 -> 275.35 quase sem ansiedade, quase sem medo
-    e=t/4.6;j=7;m=camera(T,'montanha',.5,.5+.02*math.sin(t*3),1.10+.14*suave(e),dx=26*math.sin(t*2.2),dy=16*math.sin(t*5),dz=.10*e,rot=1.6*math.sin(t*2.1));c=T.c
+    e=t/4.6;j=7;m=camera(T,'montanha',.5,.5+.02*math.sin(t*3),1.10+.14*suave(e),dx=26*math.sin(t*2.2),dy=16*math.sin(t*5),dz=.05*e,rot=1.6*math.sin(t*2.1));c=T.c
     if t<1.75:letreiro(c,'PACOTE COMPLETO',W/2,190,180,t=t-.7,some=r(t,1.6,1.75))
     if t>2.3:placa(c,'QUASE SEM ANSIEDADE',560,H-170,92,t-2.35,cor=(120,250,200),sem=5,rot=-4)
     if t>3.6:placa(c,'QUASE SEM MEDO',1380,H-90,104,t-3.75,cor=(120,250,200),sem=7,rot=-3)
@@ -203,7 +203,7 @@ def c4_presente(T,t,g):# 277.75 -> 279.45
     c.restore();c.restore();desenha(c,ator('4pres',3,KG,[(0,'y',-400)],semente=35)(t),520,1010,.92);letreiro(c,'UM PRESENTE?',W/2+150,200,190,t=t-.45,rot=-3);vinheta(T.a,.4);corte(T,t)
 som(277.8,'pop',-3);som(278.5,'lampada',-5)
 def c4_alarme(T,t,g):# 279.45 -> 281.35 a dor é um alarme
-    e=suave(t/1.9);m=camera(T,'casafogo',mix(.5,SINO[0],e*.45),mix(.5,SINO[1],e*.45),1.06+.22*e,dx=24*math.sin(t*.8),dz=.10*e,brilho=1+.05*math.sin(t*19));c=T.c;letreiro(c,'A DOR É UM ALARME',W/2,H-90,180,t=t-.35,rot=-2,passo=.02);vinheta(T.a,.5);corte(T,t)
+    e=suave(t/1.9);m=camera(T,'casafogo',mix(.5,SINO[0],e*.45),mix(.5,SINO[1],e*.45),1.06+.22*e,dx=24*math.sin(t*.8),dz=.03*e,brilho=1+.05*math.sin(t*19));c=T.c;letreiro(c,'A DOR É UM ALARME',W/2,H-90,180,t=t-.35,rot=-2,passo=.02);vinheta(T.a,.5);corte(T,t)
 SINO=(.42,.52)
 som(280.35,'sino',-1)
 def c4_quadril(T,t,g):# 281.35 -> 284.20 o quadril se desgastou

@@ -83,15 +83,15 @@ def f_iguais(T,t,g):# 597.32 -> 599.42 achavam que eram iguais a todo mundo
     letreiro(c,'IGUAIS A TODO MUNDO',W/2,H/2+60,190,t=t-.5,rot=-3,passo=.018);vinheta(T.a,.5);corte(T,t)
 som(597.95,'estampa',-6)
 def f_espelho(T,t,g):# 599.42 -> 602.82 vai que tem alguma coisa em você que ninguém nunca mediu
-    e=suave(t/3.4);m=camera(T,'espelho',mix(.5,HER[0],.5*e),mix(.5,HER[1],.4*e),1.04+.28*e,dx=20*math.sin(t*.6),dz=.12*e);c=T.c;x,y=m(*HER);q=.5+.5*math.sin(t*5);c.drawCircle(x,y,560,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(x,y),560,[skia.Color(255,214,60,int((40+50*q)*r(t,.8,1.6))),skia.Color(255,190,30,0)])))
+    e=suave(t/3.4);m=camera(T,'espelho',mix(.5,HER[0],.5*e),mix(.5,HER[1],.4*e),1.04+.24*e,dx=0,dz=0);c=T.c;x,y=m(*HER);q=.5+.5*math.sin(t*5);c.drawCircle(x,y,560,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(x,y),560,[skia.Color(255,214,60,int((40+50*q)*r(t,.8,1.6))),skia.Color(255,190,30,0)])))
     if t>1.5:letreiro(c,'E SE FOR VOCÊ?',W/2,H-90,210,t=t-1.55,rot=-3)
     vinheta(T.a,.5);corte(T,t)
-HER=(.5,.4)
+HER=(.70,.44)
 som(600.4,'inspira',-6);som(601.0,'impacto',-4)
 def f_comenta(T,t,g):# 602.82 -> 605.6 conta nos comentários: quantos pontos
     palco(T,g,'roxo');c=T.c;k=elast(t-.02,2.2,6);c.save();c.translate(1190,430);c.scale(max(.01,k),max(.01,k));q=skia.Rect.MakeLTRB(-640,-190,640,190);p=skia.Path();p.moveTo(-430,170);p.lineTo(-520,300);p.lineTo(-290,180);p.close();c.drawPath(p,tin(ESC,1,30));c.drawRoundRect(q.makeOutset(15,15),60,60,tin(ESC));c.drawRoundRect(q,46,46,tin(BRA));c.drawPath(p,tin(BRA));c.drawCircle(-510,-60,66,tin((110,60,220)));_ic(c,-510,-60);txt='eu fiz      pontos';n=int(lim((t-.5)/.9)*len(txt));f=fonte(92,'Outfit');s=txt[:n];c.drawString(s,-400,-28,f,tin(ESC));w=f.measureText(s)
     if int(t*3)%2==0:c.drawRect(skia.Rect.MakeXYWH(-396+w,-104,8,100),tin(ESC))
-    if t>1.35:letreiro(c,str(int(t*7)%4),-400+f.measureText('eu fiz  ')+22,-18,130,VERM,(170,10,40),rot=0,t=9,fundo=None,borda=BRA)
+    if t>1.35:letreiro(c,str((0,2,3)[int(t*7)%3]),-400+f.measureText('eu fiz  ')+22,-18,130,VERM,(170,10,40),rot=0,t=9,fundo=None,borda=BRA)
     c.drawRoundRect(skia.Rect.MakeLTRB(300,60,600,150),45,45,tin((230,20,40)));texto(c,'COMENTAR',450,122,50,BRA,'Bangers');c.restore();desenha(c,ator('0com',4,[(0,dict(NEUTRO,vira=.5,ox=.9,oy=-.4,td='aponta',mdx=140,mdy=-60,mdr=60,cotd=.4,boca=.4)),(1.3,_k(pisca=1,boca=0))],[(0,'y',-400)],semente=78)(t),340,1010,.88);letreiro(c,'0, 1, 2 OU 3?',1190,900,210,t=t-1.45,rot=-3);vinheta(T.a,.4);corte(T,t)
 def _ic(c,x,y):c.drawCircle(x,y-16,22,tin(BRA));p=skia.Path();p.addArc(skia.Rect.MakeLTRB(x-38,y+12,x+38,y+80),180,180);c.drawPath(p,tin(BRA))
 som(602.9,'pop',-3);som(604.35,'estampa',-5)
@@ -121,7 +121,7 @@ for i in range(6):som(605.62+i*.06,'pop2',-8)
 som(605.95,'estampa',-5);som(607.05,'placa',-5)
 KX=[(0,dict(NEUTRO,te='aberta',mex=-130,mey=-140,mer=-10,cote=.4,boca=.8,luz=.4)),(.25,_k(mer=20)),(.45,_k(mer=-20)),(.65,_k(mer=20)),(.85,_k(mer=-20)),(1.2,dict(APONTA,boca=0,vira=0,ox=0,oy=0,luz=1,lampy=-110))]
 def f_fim(T,t,g):# 608.25 -> 614.32 os seis e o sétimo lugar: o seu
-    e=suave(t/6);tv=609.7-608.25;camera(T,'herois',.5,.5,1.16-.12*e,dx=22*math.sin(t*.5),dz=.10*e);c=T.c;raios(c,W/2,H*.95,20,AMAR,.13,t*.25)
+    e=suave(t/6);tv=609.7-608.25;camera(T,'herois',.5,.5,1.16-.12*e,dx=22*math.sin(t*.5),dz=.04*e);c=T.c
     k=sai(r(t,tv,tv+.35))
     if k>0:# silhueta com interrogação, na frente dos seis
         x,y=W/2,H*.70;q=.5+.5*math.sin(t*5);c.drawCircle(x,y-120,620*k,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(x,y-120),620*k,[skia.Color(255,240,150,int(200+40*q)),skia.Color(255,206,20,0)])));_silhueta(c,x,y+110,2.05*k,(70,30,170),AMAR,cabelo=False);letreiro(c,'?',x,y-120,330*k,t=9,rot=4*math.sin(t*3)) if k>.3 else None;letreiro(c,'VOCÊ TEM UM?',W/2,H-60,190,BRA,t=t-tv-.45,rot=-2)
