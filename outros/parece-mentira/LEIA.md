@@ -13,3 +13,6 @@ Arte oficial (não vai para o git): `/tmp/claude-0/outros/parece-mentira/persona
 
 ## Visual do canal
 Preto no fundo, amarelo e roxo em pinceladas, meio-tom de pontinhos, raios, interrogações, lupa, olho roxo, cérebro, globo e foguete. Letreiro inclinado: "PARECE" branco, "MENTIRA" amarelo, com borda roxa.
+
+## Capa do canal
+A mesma arte (`personagem-oficial.webp`, 2560x1440) é a capa oficial do canal no YouTube, por decisão do dono (24/12/2026).
