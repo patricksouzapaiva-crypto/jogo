@@ -38,11 +38,11 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 
 > Número seis. Roy Sullivan, guarda de um parque nos Estados Unidos. Em mil novecentos e quarenta e dois, um raio acertou a perna dele. Azar, acontece.
 >
-> Vinte e sete anos depois, ele dirigia numa estrada na montanha, no meio de uma tempestade. Agora é com você. Tem raio caindo por todo lado. A: fica dentro do carro, com tudo fechado. B: sai e se abriga debaixo de uma árvore.
+> Vinte e sete anos depois, ele dirigia numa estrada na montanha, no meio de uma tempestade. Agora é com você. Tem raio caindo por todo lado. Letra A: fica dentro do carro, com tudo fechado. Letra B: sai e se abriga debaixo de uma árvore.
 
 **PAUSA AÍ:** A CARRO FECHADO | B ÁRVORE (5 s)
 
-> É A. O metal do carro leva a eletricidade por fora até o chão. Árvore é um dos piores lugares. Quem ficou no B, apaga uma.
+> É a letra A. O metal do carro leva a eletricidade por fora até o chão. Árvore é um dos piores lugares. Quem ficou na letra B, apaga uma.
 >
 > O Roy também estava no carro. Só que com a janela aberta.
 >
@@ -71,11 +71,11 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 >
 > Ele viu um clarão. Mais forte que mil sóis, ele contou depois. O feixe entrou por trás da cabeça e saiu perto do nariz. E sabe o que ele sentiu? Nada. Dor nenhuma.
 >
-> Você está ali e entendeu exatamente o que aconteceu. A: para tudo e avisa alguém. B: continua trabalhando e não conta para ninguém.
+> Você está ali e entendeu exatamente o que aconteceu. Letra A: para tudo e avisa alguém. Letra B: continua trabalhando e não conta para ninguém.
 
 **PAUSA AÍ:** A AVISA | B FICA QUIETO (5 s)
 
-> A, sempre A. Se você marcou B, apaga uma lâmpada. Mas foi isso que o Anatoli fez. Continuou trabalhando e, no começo, não contou para ninguém.
+> Letra A, sempre. Se você marcou a B, apaga uma lâmpada. Mas foi isso que o Anatoli fez. Continuou trabalhando e, no começo, não contou para ninguém.
 >
 > Só que uma dose de radiação cinco, no corpo inteiro, já costuma matar. No caminho do feixe, a dele foi de uns dois mil. Ou mais.
 
@@ -108,11 +108,11 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 >
 > No hospital, mediram a temperatura dela. O normal é por volta de trinta e seis e meio. A dela era treze vírgula sete.
 >
-> Você é o médico. O coração está parado há pelo menos uma hora e meia. O aparelho mostra uma linha reta. A: acabou, não tem mais o que fazer. B: continua.
+> Você é o médico. O coração está parado há pelo menos uma hora e meia. O aparelho mostra uma linha reta. Letra A: acabou, não tem mais o que fazer. Letra B: continua.
 
 **PAUSA AÍ:** A PARA | B CONTINUA (5 s)
 
-> B. O médico achou que ela parecia completamente morta. Mas ele conhecia uma regra de lugar frio: primeiro aquece, depois decide.
+> Letra B. O médico achou que ela parecia completamente morta. Mas ele conhecia uma regra de lugar frio: primeiro aquece, depois decide.
 >
 > O sangue dela passou por uma máquina, foi aquecido e voltou para o corpo. Mais de cem pessoas se revezaram. Até que, às dez e quinze da noite, no aparelho...
 
@@ -140,11 +140,11 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 >
 > Vem a tempestade. Cinco dias. O motor morre, o rádio morre. O barco tem sete metros, sem teto, sem vela, sem remo. As buscas param depois de dois dias. E a correnteza leva os dois para o meio do maior oceano do planeta.
 >
-> Não chove. A garganta fecha. Tem água por todos os lados, e nenhuma dá para beber. Duas opções. A: um golinho de água do mar. B: sangue de tartaruga.
+> Não chove. A garganta fecha. Tem água por todos os lados, e nenhuma dá para beber. Duas opções. Letra A: um golinho de água do mar. Letra B: sangue de tartaruga.
 
 **PAUSA AÍ:** A ÁGUA DO MAR | B SANGUE DE TARTARUGA (5 s)
 
-> É B. Eu sei. Eu também fiz essa cara. A água do mar tem tanto sal que o corpo gasta mais água para se livrar dele do que ganhou no gole. Você bebe e fica com mais sede.
+> É a letra B. Eu sei. Eu também fiz essa cara. A água do mar tem tanto sal que o corpo gasta mais água para se livrar dele do que ganhou no gole. Você bebe e fica com mais sede.
 >
 > Quando a chuva veio, eles guardaram em garrafas que boiavam no lixo do mar. Comiam peixe cru e pássaros pegos com a mão. Passavam navios enormes. Eles tentaram fogo, tentaram espelho. Ninguém viu.
 >
@@ -181,13 +181,13 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 >
 > Ninguém sabe direito como. Talvez a fileira de poltronas tenha girado e freado a queda. Talvez as árvores tenham amortecido.
 >
-> Ela escuta aviões de busca. Mas a mata é tão fechada que ninguém vê nada lá de cima. A: fica parada e espera o resgate. B: vai andando pela água, seguindo o riacho.
+> Ela escuta aviões de busca. Mas a mata é tão fechada que ninguém vê nada lá de cima. Letra A: fica parada e espera o resgate. Letra B: vai andando pela água, seguindo o riacho.
 
 **PAUSA AÍ:** A ESPERA | B SEGUE A ÁGUA (5 s)
 
-> Calma, porque essa vai dar briga. Quase sempre, a resposta certa é A. Fique perto do avião e espere. Só que ali foi o B que salvou.
+> Calma, porque essa vai dar briga. Quase sempre, a resposta certa é a letra A. Fique perto do avião e espere. Só que ali foi a B que salvou.
 >
-> Os pais dela eram cientistas e moravam no meio daquela floresta. Ela tinha aprendido a regra: riacho leva a rio, e rio leva a gente. Então quem marcou A perde a lâmpada. Pode reclamar nos comentários, eu deixo.
+> Os pais dela eram cientistas e moravam no meio daquela floresta. Ela tinha aprendido a regra: riacho leva a rio, e rio leva a gente. Então quem marcou a letra A perde a lâmpada. Pode reclamar nos comentários, eu deixo.
 >
 > De comida, ela só tinha um saquinho de balas. Andava com o pé calçado na frente, testando o chão, por causa das cobras. Quando as balas acabaram, não comeu mais nada.
 >
@@ -220,11 +220,11 @@ As vidas são **seis lâmpadas amarelas**, iguais à da cabeça do personagem, n
 
 *(2 segundos: preto, só a respiração)*
 
-> Última pergunta. Está tudo escuro, a água é gelada e o ar está acabando. A: mergulha pelos corredores e procura a saída. B: fica na bolha.
+> Última pergunta. Está tudo escuro, a água é gelada e o ar está acabando. Letra A: mergulha pelos corredores e procura a saída. Letra B: fica na bolha.
 
 **PAUSA AÍ:** tela quase preta, só as duas letras (5 s)
 
-> B. E ele sabe, porque tentou a outra. Rasgou um macacão, fez uma corda para não se perder e mergulhou várias vezes. Só achou uma lata de refrigerante e umas sardinhas. Então voltou para a bolha e rezou.
+> Letra B. E ele sabe, porque tentou a outra. Rasgou um macacão, fez uma corda para não se perder e mergulhou várias vezes. Só achou uma lata de refrigerante e umas sardinhas. Então voltou para a bolha e rezou.
 >
 > O problema é que cada respiração estraga um pouco o ar. Um especialista calculou: ali, o ar começaria a envenenar alguém em cinquenta e seis horas.
 >

@@ -1,0 +1,13 @@
+"""Baixa os sons gravados (Sonniss GDC, uso livre) próprios do episódio 3; os comuns vêm dos episódios anteriores."""
+import json,subprocess,urllib.parse;from pathlib import Path;from concurrent.futures import ThreadPoolExecutor as T
+I=json.load(open(Path(__file__).resolve().parents[3]/'video/painel/sons/sonniss/indice.json'));D=Path('/dev/shm/ep3/sfx');D.mkdir(exist_ok=True,parents=True)
+T1='Soundopolis - Natures Fury_Thunder/';L={'tr_boom':T1+'Thunder_Boom','tr_crack':T1+'Thunder_Crack','tr_fundo':T1+'Thunder_Rumble_Deep','tr_medio':T1+'Thunder_Rumble_Mid','tr_texas':'Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/STORM_Texas','chuva':'Double Trouble Audio - Rain and Thunder/RATH - Rain Hard Loop 08',
+'mergulhador':'Ivo Vicic - Scuba Diving equipment and underwater diving/56 Underwater_breathing_approach_cave','bolha_reg':'Ivo Vicic - Scuba Diving equipment and underwater diving/24 Bubbles_regulator','urso':'Gamemaster Audio - Animal Sounds/bear_pain','fosforo':'InspectorJ - Party Pack/Party-Pack_Match_Ignite','foguinho':'The Sound Keeper - Small Fire/sm-fire-firewood-small-03','peixe':'Soundrangers - Hydrology Bubbles and Splashes/fish_small_jump','chapeu_abre':'Sergey Eybog - Automatic Umbrellas/Cane Umbrella','chapeu_fecha':'Sergey Eybog - Automatic Umbrellas/Umbrella 1,Compact,Close','galho':'BluezoneCorp - Forest Textures/Bluezone_BC0279_forest_tree_branch_leaf_foliage_impact',
+'vapor':'Soundopolis - Foley Plus_Full/Sizzle_Frying Pan','balde':'2496SoundEffects - Bits, Scraps and Pieces Super Pack/Wine bottle open pour 2','pedrinhas':'Soundrangers - Foley Elements Rocks, Dirt And Stone/rockslide_02','arvore_racha':'Mechanical Wave - Lumberjack/WOODBrk_Tree Crack','vidro_carro':'Pole Position - Toyota C-HR Turbo 2017/Toyota_CHR_Turbo_t18','motor_idle':'Pole Position - M1 Corbitt Prime Mover Cargo Truck/M1_Corbitt_t1_','boom1':'Federico Soler Fernández - Effective Trailer Booms/Boom 036','boom2':'Federico Soler Fernández - Effective Trailer Booms/Boom 091','riso':'Timothy McHugh - Crowd Laughter/WALLA - Crowd laugh and shout - Interior - Medium - 22','filme':'SoundHolder -  Cameras/camera kodak coloursnap','ohomem':'UberDuo - Inhale – Owen – Character Playset/HMNBrth_Human, Adult, Male, Breath, Surprise, Gasp_UberDuo_INHL_17'}
+def um(k):
+    f=next((x for x in I if x['arq'].startswith(L[k])),None)
+    if not f:return k,'NÃO ACHADO'
+    d=D/f'{k}.flac'
+    if not d.exists():subprocess.run(['curl','-sL','--fail','--retry','2','-m','90','-o',str(d),f"https://archive.org/download/{f['id']}/"+urllib.parse.quote(f['arq'])])
+    return k,round(d.stat().st_size/1e6,2) if d.exists() else 'FALHOU'
+with T(8) as t:print(*t.map(um,L))
