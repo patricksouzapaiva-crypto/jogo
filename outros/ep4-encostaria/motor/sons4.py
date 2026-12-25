@@ -1,0 +1,13 @@
+"""Sons presos aos gestos da amostra → /dev/shm/ep4/sons.json (tempo, som, ajuste em dB)."""
+import json
+A=[(7.6,'coracao',-1),(8.8,'coracao',1),(8.2,'cerdas_',0),(10.0,'coracao',3),
+(11.03,'susto_grave',-3),(11.18,'risca',-2),(11.28,'estampa',0),(12.38,'quadro',-1),(12.45,'risca',0),(14.0,'pano',-1),(15.68,'susto_grave',0),(15.85,'raiox',0),(16.2,'coracao',0),(16.9,'sangue',0),(17.4,'coracao',2),(18.29,'estampa',-1),(18.6,'coracao',2),
+(19.3,'estampa',-4),(19.7,'carimbo',0),(19.80,'carimbo',-2),(20.2,'desliza',0),(20.52,'estampa',-4),(21.1,'carimbo',0),(21.2,'carimbo',-2),(22.42,'estampa',0),(24.95,'boing',-2),(25.45,'passos_',2),(25.68,'selo',0)]
+A+=[(27.0+i*.11,'carta',-3) for i in range(6)]+[(27.89,'impacto',-3),(29.42,'estampa',-4),(30.8,'susto_grave',-3),(31.08,'estampa',0)]+[(34.09+i*.09,'carimbo_leve',-1) for i in range(6)]+[(35.22,'impacto',0),(35.5,'estampa',0)]
+A+=[(36.9,'valendo',0),(37.2,'estampa',-1),(39.05,'boing',-3),(40.06,'quadro',-3),(40.34,'estampa',-4),(41.2,'quadro',-3),(41.48,'estampa',-4),(42.46,'pop',1),(42.62,'pop',2),(42.56,'estampa',-4),(43.7,'desliza',0),(44.5,'navio_apito',-3),(45.33,'estampa',-3),(46.07,'placa',0),(48.57,'placa',0),(49.45,'tesoura_',0),(50.3,'tesoura_',-1),(51.0,'tesoura_',-2),
+(52.1,'risca',0),(53.36,'placa',0),(53.94,'placa',0),(54.98,'linha_',0),(55.4,'selo',1),(56.02,'abafado',-3),(57.77,'placa',-1),(59.4,'gota_',0),(59.51,'risca',-2),(59.66,'placa',-1),(59.9,'gota_',-1),(60.5,'gota_',0),(61.1,'gota_',-1),(62.74,'placa',0),(63.57,'placa',-1),
+(63.5,'zumbido',0),(63.95,'zumbido',1),(64.4,'zumbido',0),(65.0,'zumbido',0),(65.4,'zumbido',1),(65.9,'zumbido',1),(66.96,'placa',-1),(67.95,'feixe_',1),(68.25,'lua_',2),(72.12,'abafado',0),(73.1,'coracao',0),
+(74.18,'placa',0),(75.2,'placa',1),(80.33,'pop',2),(83.45,'risca',0),(84.86,'raiox',1),(84.9,'placa',0),(85.88,'placa',0),(86.82,'placa',0),(88.1,'placa',0),(88.0,'sangue',2),(88.9,'gota_',2),
+(89.93,'estampa',-1),(90.15,'corda',0),(91.15,'susto_grave',4),(91.16,'impacto',3),(92.35,'coracao',1),(93.3,'baque',-1),(94.3,'abafado',-2),(95.72,'estampa',-3),(95.85,'enche',0),(96.45,'aquece_',3),(97.13,'impacto',2),(97.18,'estampa',1),(98.4,'bip',0),(98.95,'bip',0),(99.5,'bip',0),(99.06,'placa',0),(99.95,'desliza',2),(100.83,'estampa',0),(101.74,'erro',0),
+(102.8,'raiox',-1),(103.0,'coracao',0),(103.7,'coracao',1),(104.28,'quadro',2),(104.33,'estampa',-2),(105.18,'placa',0)]+[(106.13+i*.17,'carta',0) for i in range(5)]+[(106.55,'estampa',-2),(107.7,'placa',0),(109.6,'espreme',-1),(112.3,'estampa',-1),(113.75,'desliza',1),(114.80,'baquinho',1),(115.0,'passos_',1),(115.06,'estampa',-2),(115.85,'pegada_',0),(116.4,'pegada_',2),(117.05,'susto_grave',1)]
+json.dump([(a,b,c,{}) for a,b,c in A],open('/dev/shm/ep4/sons.json','w'))

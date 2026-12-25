@@ -102,6 +102,7 @@ def _anat(c,m,t,g,k,oco=0.,ven=0.):
         q=vaso_([m(*p) for p in P]) if len(P)>2 else skia.Path().addPoly([P2(*m(*p)) for p in P],False);p=tin((90,180,255),.35*a*k,w*2.2*e);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,w*.7*e));c.drawPath(q,p);c.drawPath(q,tin((190,226,255),.85*a*k,w*e));c.drawPath(q,tin((240,250,255),.8*a*k,w*.45*e))
     L([(.20,.42),(.29,.47),(.385,.60)],30);L([(.385,.60),(.47,.565),(.575,.455)],26);L([(.40,.635),(.49,.60),(.585,.475)],14)
     for P in ([(.60,.44),(.68,.40),(.735,.335)],[(.61,.44),(.71,.395),(.79,.345)],[(.615,.45),(.73,.42),(.825,.395)],[(.615,.465),(.72,.47),(.82,.46)],[(.61,.48),(.67,.54),(.735,.60)]):L(P,12)
+    L([(.546,.414),(.584,.436)],15);L([(.584,.436),(.612,.452)],22);L([(.580,.462),(.612,.472)],20)
     for p in((.385,.60),(.58,.455),(.735,.335),(.79,.345),(.825,.395),(.82,.46),(.735,.60)):x,y=m(*p);c.drawCircle(x,y,17*e,tin((225,242,255),.9*k))
     # esporão
     A,B,C_=m(.545,.392),m(.548,.436),m(.474,.446);q=skia.Path();q.moveTo(*A);q.quadTo(*m(.505,.392),*C_);q.quadTo(*m(.515,.436),*B);q.close();kk=sai(r(t,.12,.45));p=tin(AMAR,.6*kk,26*e);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,18*e));c.drawPath(q,p);c.drawPath(q,tin((255,246,214),.96*kk));c.drawPath(q,tin(ESC,kk,13*e));c.drawPath(q,tin(AMAR,kk,7*e))
@@ -197,13 +198,13 @@ def c6_punho(T,t,g):img4(T,'punho',t,.5,.5,1.03,1.24,3.6,cx1=.52,cy1=.52);placa(
 def c6_naomata(T,t,g):lento(T,'or_bico3',t,2.6,.9,z0=1.03,z1=1.14,d=2.2,cx=.5,cy=.5);letreiro(T.c,'NÃO MATA',1340,950,190,(120,255,170),t=t-1.05,rot=-3)
 def _recorte():
     if 'rec' not in TEMP:
-        g=np.asarray(img('orni19'));k=np.load('/dev/shm/ep4/c/orni19.k.npy');ys,xs=np.where(k>60);s=(slice(ys.min(),ys.max()),slice(xs.min(),xs.max()));a=k[s];a=np.where(a>0,a,0).astype(np.uint8);TEMP['rec']=skia.Image.fromarray(np.ascontiguousarray(np.dstack([g[s],a])),skia.ColorType.kRGBA_8888_ColorType,skia.AlphaType.kUnpremul_AlphaType)
+        g=np.asarray(img('orni19'));k=np.load('/dev/shm/ep4/c/orni19.k.npy').copy();h_,w_=k.shape;cv2.fillPoly(k,[np.int32([(x/1100*w_,y/626*h_) for x,y in((60,398),(98,402),(125,416),(160,428),(212,428),(225,480),(60,490))])],0);k=cv2.GaussianBlur(cv2.erode((k>140).astype(np.uint8)*255,np.ones((7,7))),(0,0),1.6);g=((g.astype(np.float32)-70)*1.75+62).clip(0,255).astype(np.uint8);ys,xs=np.where(k>60);s=(slice(ys.min(),ys.max()),slice(xs.min(),xs.max()));a=k[s];a=np.where(a>0,a,0).astype(np.uint8);TEMP['rec']=skia.Image.fromarray(np.ascontiguousarray(np.dstack([g[s],a])),skia.ColorType.kRGBA_8888_ColorType,skia.AlphaType.kUnpremul_AlphaType)
     return TEMP['rec']
 def c6_solta(T,t,g):# 113.42 -> 115.75 : o personagem devolve o bicho bem devagar e sai na ponta dos pés
     palco(T,g,'roxo');c=T.c;b=suave(r(t,.25,1.35));so=r(t,1.35,1.45);v=suave(r(t,1.5,2.35));P=ator('solta4',2.5,[(0,dict(NEUTRO,te='segura',td='segura',mex=-150,mey=40,mer=-30,mdx=150,mdy=40,mdr=30,abe=1.25,abd=1.25,oy=.6,se=-12,sd=-12)),(.25,dict(agacha=.75,mex=-150,mey=120,mdx=150,mdy=120)),(1.40,dict(agacha=.15,te='aberta',td='aberta',mex=-120,mey=-60,mer=-20,mdx=120,mdy=-60,mdr=20,vira=.6,ox=-.8,oy=.5))],[],semente=9,pisca=False)
     p=P(t);pa=math.sin(t*15)*r(t,1.5,1.6);p.pey=-30*max(0,pa);p.pdy=-30*max(0,-pa);desenha(c,p,W/2+v*1150,1000,1.02);im=_recorte();e=760/im.width();y=mix(690,930,b);s=tin(ESC,.45*r(b,.5,1));s.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,14));c.drawOval(skia.Rect.MakeLTRB(W/2-360,985,W/2+360,1040),s);c.save();c.translate(W/2,y);c.rotate(17+1.6*math.sin(t*9)*(1-so));c.scale(e,e)
-    pt=skia.Paint(AntiAlias=True);pt.setImageFilter(skia.ImageFilters.DropShadow(0,0,5/e,5/e,skia.Color(255,255,255,255)));o=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
-    for _ in range(3):c.drawImage(im,-im.width()/2,-im.height()/2,o,pt)
+    pt=skia.Paint(AntiAlias=True);pt.setImageFilter(skia.ImageFilters.Dilate(9/e,9/e,skia.ImageFilters.ColorFilter(skia.ColorFilters.Blend(skia.Color(255,255,255,255),skia.BlendMode.kSrcIn))));o=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
+    for _ in range(1):c.drawImage(im,-im.width()/2,-im.height()/2,o,pt)
     c.drawImage(im,-im.width()/2,-im.height()/2,o);c.restore();letreiro(c,'INESQUECÍVEL',W/2,190,190,t=t-1.62,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.09)
 def _pegada(c,x,y,e,rot,a=1.):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e)
