@@ -31,7 +31,7 @@ def c4_riacho(T,t,g):real(T,'riachogelo',t,1.,1,1.06,1.16,1.2,cx=.4);tinge(T,(15
 som(237.0,'gota',-2)
 def c4_abre(T,t,g):# o gelo racha em volta dela e ela some
     if t<.86:
-        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.62,.95,2.35+.12*t,dx=0,brilho=.95);c=T.c;x,y=W/2,H*.76;rachaduras(c,x,y,720,r(t,.04,.34),sem=5,n=13,achata=.32,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,470*k,150*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
+        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.62,.95,2.35+.12*t,dx=0,brilho=.95);c=T.c;x,y=W*.46,H*.76;rachaduras(c,x,y,720,r(t,.04,.34),sem=5,n=13,achata=.32,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,470*k,150*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
         if t>.36:pedras(c,x,y,t-.36,3,16,430,(214,236,250))
         vinheta(T.a,.5);corte(T,t,90,60,.08);abala(T.a,1,*treme(t,.05,26,.5));return
     u=t-.86;camera(T,'gelo',.5,mix(.40,.55,suave(u/1.2)),1.22-.10*u,dy=-60+70*u,dz=.08*u,brilho=1-.25*u);c=T.c;bolhas(c,g*1.6,34,6,420,a=.8,rmax=22);vinheta(T.a,.8);corte(T,u,90,130,.16)

@@ -138,18 +138,19 @@ def c3_chuva(T,t,g):
     b=2.25;m=camera(T,'chuva3',mix(.46,.55,suave(t/2.2)),.5,1.06+.10*suave(t/2.2),dx=16-14*t,dy=8*math.sin(t*1.8),dz=.08*t) if t<b else camera(T,'chuva3',.5,.76,1.62-.08*(t-b),dx=-20+20*(t-b),dy=6*math.sin(t*1.8),dz=.05);c=T.c;chuva(c,g,210,8,a=.55);pingos(c,g,H*.70,H,20,a=.5);t<b and t>.35 and letreiro(c,'CHUVA!',400,260,230,CIANO,t=t-.4,rot=-5);t>b+.3 and placa(c,'GARRAFAS DO LIXO',W/2,190,126,t-b-.35,rot=-2,sem=6);vinheta(T.a,.4);corte(T,t if t<b else t-b,0,60,.1)
 som(401.0,'chuva_',1);som(401.45,'estampa',-2);som(403.55,'placa',-3);som(403.2,'garrafa',0)
 def c3_ave(T,t,g):
-    tp=1.55;k=entra(r(t,tp-.2,tp));m=camera(T,'ave3',.5,.5,1.05+.10*suave(t/1.5)+.12*k,dx=10-9*t,dz=.08*t);c=T.c;t>.10 and t<.95 and placa(c,'PEIXE CRU',420,240,130,t-.12,cor=CIANO,rot=-4,sem=5);t>.95 and placa(c,'E PÁSSARO',420,240,130,t-.98,rot=-4,sem=6)
-    if t>tp:raios(c,*m(.4,.5),14,BRA,.5*(1-r(t,tp,tp+.5)),t,1500,260);letreiro(c,'NA MÃO!',1420,930,210,t=t-tp,rot=-5)
+    tp=1.55;k=entra(r(t,tp-.2,tp));m=camera(T,'ave3',.5,.5,1.05+.10*suave(t/1.5)+.12*k,dx=10-9*t,dz=.08*t);c=T.c;t>.10 and t<.95 and placa(c,'PEIXE CRU',1400,230,130,t-.12,cor=CIANO,rot=-4,sem=5);t>.95 and placa(c,'E PÁSSARO',1400,230,130,t-.98,rot=-4,sem=6)
+    if t>tp:raios(c,*m(.73,.55),14,BRA,.5*(1-r(t,tp,tp+.5)),t,1500,260);letreiro(c,'NA MÃO!',1420,930,210,t=t-tp,rot=-5)
     vinheta(T.a,.4);corte(T,t,0,60,.1);abala(T.a,1,*treme(t,tp,16,.3))
 som(405.35,'placa',-3);som(406.2,'placa',-3);som(406.78,'folha',2);som(406.8,'baquinho',1)
 def c3_navioreal(T,t,g):real(T,'navioreal',t,1.,1,1.05,1.14,1.5,cx=.3)
 som(407.7,'navio_apito',0)
 def c3_navio(T,t,g):
-    k=suave(t/2.4);b=1.1;m=camera(T,'navio3',mix(.45,.62,k),mix(.45,.60,k),1.10+.22*k,dx=-30+50*k,dy=6*math.sin(t*1.4),dz=.09*k);c=T.c;x,y=m(*N3)
-    if t<b:t>.4 and placa(c,'FOGO',420,900,150,t-.45,cor=(255,140,30),rot=-4,sem=5);t>.45 and chamas(c,x,y,.40,g)
+    k=suave(t/2.4);b=1.1;m=camera(T,'navio3',mix(.45,.62,k),mix(.45,.60,k),1.10+.22*k,dx=-30+50*k,dy=6*math.sin(t*1.4),dz=.09*k);c=T.c;x,y=m(*(NF if t<b else NE))
+    if t<b:
+        t>.4 and placa(c,'FOGO',420,900,150,t-.45,cor=(255,140,30),rot=-4,sem=5);c.drawLine(x,y+26,x+10,y-70,tin(ESC,1,17));c.drawLine(x,y+22,x+9,y-66,tin((150,92,44),1,9));t>.45 and (halo(c,x+10,y-120,260,(255,170,60),.6),chamas(c,x+10,y-62,.26,g))
     else:u=t-b;placa(c,'ESPELHO',440,900,150,u-.15,cor=CIANO,rot=-4,sem=6);s=abs(math.sin(u*6));halo(c,x,y,330*s,(255,255,220),.9);[c.drawLine(x+math.cos(a)*30,y+math.sin(a)*30,x+math.cos(a)*(90+190*s),y+math.sin(a)*(90+190*s),tin(BRA,s,9)) for a in [i*math.pi/4+.3 for i in range(8)]]
     vinheta(T.a,.5);corte(T,t,0,60,.1)
-N3=(.775,.78)
+N3=(.775,.78);NF,NE=(.811,.645),(.761,.636)
 som(409.75,'fosforo',1);som(410.65,'lampada',0);som(409.75,'placa',-4);som(410.6,'placa',-4)
 def c3_ninguem(T,t,g):
     m=camera(T,'navio3',N3[0]-.05,N3[1]-.05,1.75-.12*t,dx=10*t,brilho=.62);c=T.c;letreiro(c,'NINGUÉM VIU.',W/2,300,230,BRA,t=t-.12,rot=0);vinheta(T.a,.8);corte(T,t,0,60,.1)
@@ -182,7 +183,7 @@ def c3_luas(T,t,g):# uma lua por batida
 for i,a in enumerate(_TL):som(a,'lua_',-3+i);
 som(428.1,'impacto',-4)
 def c3_ilha(T,t,g):
-    k=suave(t/3.2);m=camera(T,'ilha3',mix(.5,I3[0],k*.7),mix(.5,I3[1],k*.6),1.05+.30*k,dx=20-16*t,dy=8*math.sin(t*1.5),dz=.10*k);c=T.c;halo(c,*m(*I3),700,(255,250,200),.22);t>2.05 and letreiro(c,'UMA ILHA!',W/2,970,230,t=t-2.08,rot=-3);vinheta(T.a,.4);corte(T,t,0,60,.1);t<.4 and escurece(T,1-t/.4,(8,8,34))
+    k=suave(t/3.2);m=camera(T,'ilha3',mix(.49,.60,k),mix(.5,I3[1],k*.6),1.05+.30*k,dx=20-16*t,dy=8*math.sin(t*1.5),dz=.10*k);c=T.c;halo(c,*m(*I3),700,(255,250,200),.22);t>2.05 and letreiro(c,'UMA ILHA!',W/2,970,230,t=t-2.08,rot=-3);vinheta(T.a,.4);corte(T,t,0,60,.1);t<.4 and escurece(T,1-t/.4,(8,8,34))
 I3=(.71,.36)
 som(431.55,'certo',-1);som(429.9,'gaivota',0)
 def c3_nada(T,t,g):m=camera(T,'nada3',.5,mix(.62,.40,suave(t/1.7)),1.22,dx=8*math.sin(t*3),dz=.08*t);c=T.c;vinheta(T.a,.35);corte(T,t,90,90,.12);t>.45 and letreiro(c,'E NADOU',420,300,200,CIANO,t=t-.5,rot=-5)
@@ -193,7 +194,7 @@ def c3_marshall(T,t,g):# o mapa do caminho
 som(436.0,'corre_regua',-5);som(437.2,'placa',-2);som(437.7,'impacto',-3)
 def c3_praia(T,t,g):
     b1,b2=440.45-438.05,441.95-438.05
-    if t<b1:m=camera(T,'praia3',P3[0],P3[1],1.42+.08*t/2,dx=10-9*t,dz=.07*t)
+    if t<b1:m=camera(T,'praia3',.43,.43,1.16+.08*t/2,dx=10-9*t,dz=.07*t)
     elif t<b2:m=camera(T,'praia3',P3[0],P3[1]-.03,2.0+.05*(t-b1),dx=6*math.sin(t*9))
     else:m=camera(T,'praia3',.5,.5,1.05+.08*(t-b2)/2,dx=12-9*(t-b2),dz=.07*(t-b2))
     c=T.c

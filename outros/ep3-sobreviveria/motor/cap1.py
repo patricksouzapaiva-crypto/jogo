@@ -115,7 +115,7 @@ def c1_pergunta(T,t,g):
         u=g-q
         if u>0 and t>b-.0:placa(c,tx,W/2,360+i*220,140,u if i else t-b,cor=co,letra=BRA if co==VERM else ESC,rot=(-3,2,-2)[i],sem=5+i)
     vinheta(T.a,.85);corte(T,t,0,60,.1)
-som(643.95,'susto_grave',0);som(646.2,'placa',-3);som(647.75,'placa',-2)
+som(643.95,'susto_grave',-5);som(646.2,'placa',-3);som(647.75,'placa',-2)
 def _cl1(T,t):bolhas(T.c,t,10,6,120,a=.4,rmax=10)
 A1=dict(n='corda1',cx=.55,brilho=.95,rot='PROCURA A SAÍDA',tl=.95,x=960,tam=130,t2=100);B1=dict(n='bolha1',cx=.5,brilho=1.05,rot='FICA NA BOLHA',tl=4.15,t2=106)
 def c1_opcoes(T,t,g):
@@ -159,11 +159,11 @@ def c1_martelo(T,t,g):
     BT=(1.75,2.65,3.55,4.45,5.35);m0=camera(T,'martelo1',.5,.5,1.05+.02*t,dx=10*math.sin(t*.8),dy=8*math.sin(t*1.2),dz=.06*t/5,brilho=.62);u=min([t-a for a in BT if t>=a] or [9]);x,y=m0(*MA);c=T.c
     if u<.5:q=T.a[...,:3];q[:]=cv2.convertScaleAbs(q,alpha=1+.75*math.exp(-u*9));ondinhas(c,x,y,u);raios(c,x,y,14,BRA,.6*math.exp(-u*9),t,900,90)
     t<1.6 and t>.1 and placa(c,'UM MOTOR LÁ EM CIMA!',W/2,200,126,t-.15,cor=BRA,rot=-2,sem=5)
-    for i,a in enumerate(BT[:3]):q=t-a;0<q<.75 and letreiro(c,'TÁM!',(1350,620,1300)[i],(330,300,880)[i],230,(AMAR,CIANO,VERM)[i],t=q,rot=(8,-8,5)[i])
+    for i,a in enumerate(BT[:3]):q=t-a;0<q<.75 and letreiro(c,'TÁM!',(1350,400,1300)[i],(330,230,880)[i],230,(AMAR,CIANO,VERM)[i],t=q,rot=(8,-8,5)[i])
     vinheta(T.a,.7);corte(T,t,0,60,.1);u<.5 and abala(T.a,1,*treme(u,0,24,.35))
 def ondinhas(c,x,y,u):
     for j in range(3):R=80+1500*max(0,u-j*.07);c.drawCircle(x,y,R,tin(BRA,.7*math.exp(-u*5),12))
-MA=(.62,.4)
+MA=(.81,.31)
 som(687.4,'motor_',-10)
 for i,a in enumerate((1.75,2.65,3.55,4.45,5.35)):som(687.4+a,'martelo_',4-i*.5)
 def c1_some(T,t,g):# o motor se afasta: a onda de som encolhe até virar reta
@@ -173,7 +173,7 @@ def c1_some(T,t,g):# o motor se afasta: a onda de som encolhe até virar reta
 som(693.6,'motor_',-12)
 def c1_luz(T,t,g):
     ta=.75;k=suave(r(t,ta,ta+1.6));m=camera(T,'luz1',.5,.5,1.05+.14*suave(t/3.6),dx=8*math.sin(t*.7),dy=8*math.sin(t*1.1),dz=.09*t/3,brilho=.22+.86*k);c=T.c;x,y=m(*LZ);halo(c,x,y,760*k*(1+.06*math.sin(g*7)),(200,255,226),.55*k);bolhas(c,g,8,6,80,a=.35*k,rmax=9);t>1.9 and letreiro(c,'UMA LUZ',W/2,970,200,(210,255,230),cor2=(90,220,170),t=t-1.95,rot=0);vinheta(T.a,.9)
-LZ=(.55,.5)
+LZ=(.51,.72)
 som(696.9,'lua_',3);som(698.6,'susto_grave',-3)
 def c1_quatro(T,t,g):# só água turva e a lanterna, imagem real; respeito
     s=8.0+t*.62;resgate(T,s,1.12,.5,.3,brilho=.62);c=T.c;capacete(c,9,g);credito(c,DCN,t);t>2.2 and texto(c,'ninguém esperava encontrar alguém vivo',W/2,900,58,BRA,a=r(t,2.2,2.6));vinheta(T.a,.9);corte(T,t,0,60,.1)
@@ -190,8 +190,8 @@ for i,a in enumerate((709.95,710.65,711.25)):som(a,'coracao',1+i)
 def c1_vivo(T,t,g):
     b=1.15
     if t<.10:T.fundo((0,0,0));return
-    if t<b:u=t-.10;camera(T,'aperto',.5,.5,1.06+.30*(1-sai(r(u,0,.3)))+.05*u,dz=.1*sai(u*2));c=T.c;raios(c,W/2,H*.47,26,BRA,.3*(1-r(u,0,.5)),.1,2300,430);bolhas(c,g,22,12,520,a=.7,rmax=20);u<.09 and flash(T.a,1-u/.09);u>.12 and letreiro(c,'“ELE TÁ VIVO!”',W/2,960,230,t=u-.12,rot=-3);vinheta(T.a,.5);abala(T.a,1,*treme(u,0,40,.5));return
-    u=t-b;resgate(T,31.0+u*.8,1.04,.4,.2,frio=.4);c=T.c;credito(c,DCN,u);u<3 and u>.2 and placa(c,'HARRISON, DEPOIS DE 60 HORAS',W/2,955,110,u-.3,cor=AP,rot=-2,sem=6);u>3.3 and letreiro(c,'“ELE TÁ VIVO!”',W/2,955,190,t=u-3.35,rot=-3);vinheta(T.a,.6);corte(T,u,0,60,.1)
+    if t<b:u=t-.10;camera(T,'aperto',.5,.5,1.06+.30*(1-sai(r(u,0,.3)))+.05*u,dz=.1*sai(u*2));c=T.c;raios(c,W/2,H*.47,26,BRA,.3*(1-r(u,0,.5)),.1,2300,430);bolhas(c,g,22,12,520,a=.7,rmax=20);u<.09 and flash(T.a,1-u/.09);u>.12 and letreiro(c,'“ELE ESTÁ VIVO!”',W/2,960,230,t=u-.12,rot=-3);vinheta(T.a,.5);abala(T.a,1,*treme(u,0,40,.5));return
+    u=t-b;resgate(T,31.0+u*.8,1.04,.4,.2,frio=.4);c=T.c;credito(c,DCN,u);u<3 and u>.2 and placa(c,'HARRISON, DEPOIS DE 60 HORAS',W/2,955,110,u-.3,cor=AP,rot=-2,sem=6);u>3.3 and letreiro(c,'“ELE ESTÁ VIVO!”',W/2,955,190,t=u-3.35,rot=-3);vinheta(T.a,.6);corte(T,u,0,60,.1)
 som(712.0,'susto_grave',4);som(712.05,'mergulho',2);som(716.3,'certo',-1);som(713.3,'splash_',-6)
 def c1_pressao(T,t,g):# por que não podia subir de uma vez
     c=T.c;grad(c,(40,170,210),(3,16,40));k=suave(r(t,.15,1.1));y0=170;ondas=skia.Path()

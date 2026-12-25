@@ -15,7 +15,8 @@ def c2_formou(T,t,g):# capelo
         x,y=960,390+8*math.sin(g*2);c.save();c.translate(x,y-40*(1-min(1,elast(t-.1,2.4,6))));c.rotate(-6);p=skia.Path();p.addPoly([P2(0,-90),P2(300,0),P2(0,90),P2(-300,0)],True);b=skia.Path();b.addRoundRect(skia.Rect.MakeLTRB(-150,20,150,130),20,20);c.drawPath(b,tin(ESC,1,24));c.drawPath(b,tin((50,40,90)));c.drawPath(p,tin(ESC,1,24));c.drawPath(p,tin((70,56,130)));c.drawPath(seg((0,0),(230,30),(236,150)),tin(ESC,1,20));c.drawPath(seg((0,0),(230,30),(236,150)),tin(AMAR,1,9));c.drawCircle(236,164,20,tin(AMAR));c.restore()
     fala(T,t,g,'azul','formou',[(0,dict(NEUTRO,te='joia',mex=-150,mey=-40,mer=-10,cote=.4,pisca=1,luz=0,cy=40))],[(0,'y',-500)],e=1.0,y=1080,linhas=(('ONTEM: FORMADA',W/2,170,150,AMAR,.15,-2),),sem=50,dur=2.5,frente=fr)
 som(465.3,'pop',0);som(465.5,'festa',-5)
-def c2_embarque(T,t,g):real(T,'voo',t,.4,1,1.05,1.14,2.2);t>.5 and placa(T.c,'ELA E A MÃE',480,930,130,t-.55,cor=VD,rot=-4,sem=5)
+def c2_embarque(T,t,g):
+    m=camera(T,'aviao2',.5,.70,1.95-.16*suave(t/2.2),dx=14-13*t,dz=.08*t);c=T.c;motas(c,g,24,(255,240,190));t>.5 and placa(c,'ELA E A MÃE',430,190,130,t-.55,cor=VD,rot=-4,sem=5);vinheta(T.a,.45);corte(T,t,0,60,.1)
 som(467.4,'placa',-2)
 def c2_mapa(T,t,g):
     u=suave(r(t,.5,1.9));on=mapa(T,t,(-60,0),(-75.6,-10),500,1900,{'Peru':1},cor=(14,60,40),dur=.8);c=T.c;a,b=on(-77.03,-12.05),on(-74.53,-8.38);t>.55 and placa(c,'LIMA',560,850,110,t-.6,cor=AMAR,rot=-3,sem=5,alvo=a[:2]);t>1.1 and placa(c,'PUCALLPA',1370,260,110,t-1.15,cor=CIANO,rot=3,sem=6,alvo=b[:2],sub='o pai espera aqui')
