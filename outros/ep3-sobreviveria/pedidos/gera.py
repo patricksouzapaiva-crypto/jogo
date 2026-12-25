@@ -164,6 +164,11 @@ praiaf1=(E+"Evening on a beach in Nigeria. One man in a white shirt, seen from b
 borda1=(E+"On a dive boat in bright sunshine: one diver in a black wetsuit with a yellow air tank on his back, seen from behind, sits on the edge of the boat and pulls his diving mask onto his face. In front of him a brilliant clear turquoise ocean and blue sky. Triumphant, fresh, wide."+N+SEM,394),
 mergulho1=(E+"Under water in brilliant clear blue sea: one diver in a black wetsuit with a yellow air tank and yellow fins has just jumped in and glides down between sun rays, a big cloud of silver bubbles rises above him to the bright surface, colorful fish far away. Free, joyful, beautiful."+N+SEM,395),
 ))
+# ---- segunda tomada, depois de conferir uma a uma em tamanho grande
+D.update(dict(
+tomba4=(E+"A woman in a turquoise ski suit and black ski goggles has fallen on a steep snowy slope and slides down on her back, head first. On each foot she wears a big stiff white ski boot clamped into one long red ski, both skis point up into the air. One ski pole flies away, snow sprays up. Below her at the foot of the slope a frozen mountain stream with a smooth blue-white sheet of ice between snowy rocks. Dynamic diagonal comic action, no blood."+N+SEM,1322),
+bolsao4=(E+"Extreme close-up under thick ice: only the face of a young woman with a turquoise hood, eyes open and frightened, looking up. Dark blue water covers her ears, chin and neck, but her nose, mouth and eyes are above the water in a small air pocket. Just above her nose hangs a rough ceiling of pale blue ice with cracks, light glows through it. A small white cloud of breath under the ice. Horizontal waterline around her face, dark water fills the lower half. Suspense."+N+SEM,1324)
+))
 so=sys.argv[2:] or list(D)
 with open(P+'/lote.txt','w') as f:
     for n in so:

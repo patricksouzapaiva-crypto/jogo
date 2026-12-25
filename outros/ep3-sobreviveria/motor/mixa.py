@@ -4,7 +4,7 @@ import sys,json,subprocess as sp,numpy as np,os
 from scipy.signal import butter,sosfilt,sosfiltfilt
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 SR=48000;P1='/dev/shm/pil/sfx/';P2='/dev/shm/ep2/sfx/';P3='/dev/shm/ep3/sfx/';db=lambda x:10**(x/20);rg=np.random.default_rng(7)
-E=json.load(open('/dev/shm/ep3/sons.json'));FIM=138.93;N=int(FIM*SR)
+E=json.load(open('/dev/shm/ep3/sons.json'));FIM=138.93 if os.environ.get('AMOSTRA') else 785.08;N=int(FIM*SR)
 def le(a,ch=2,ss=0,d=None):
     r=sp.run(['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(d)] if d else [])+['-i',a,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,ch).copy()
 def corta(x,lo=None,hi=None):
@@ -60,6 +60,7 @@ M.update({'susto_grave':(-20,[('boom1',0,0,2.6,None,900,None),('boom2',-5,0,1.8,
 'lata_agua':(-27,[('bolhas1',0,0,1.,90,1800,0.),('metal',-7,0,.8,None,1800,0.)]),'cinto':(-27,[('trinco',0,0,.4,None,4500,None),('clique',-3,.05,.3,None,None,None)]),'nuvem_':(-26,[('tr_fundo',0,0,2.6,25,420,8.2),('desaba',-9,0,1.8,None,400,None)]),'balde_':(-24,[('splash',0,0,1.9,60,4200,.55)]),'vapor':(-33,[('vapor',0,0,1.3,None,2800,3.)]),
 'agua_pe':(-30,[('esgoto',0,0,2.4,None,2600,None)]),'peixe':(-25,[('peixe',0,0,.8,None,5000,None),('splash',-6,.05,1.,80,3000,.55)]),'silencio_urso':(-27,[('timpano',0,0,1.2,None,380,None),('timpano',-2,.32,1.2,None,300,None)]),'paulada':(-21,[('galho',0,0,.9,None,5000,None),('soco2',-1,0,.5,None,3500,None),('impacto',-4,0,.9,None,1600,None)]),
 'urso_':(-25,[('urso',0,0,1.,None,2800,None)]),'carimbo_leve':(-27,[('carimbo',0,0,.4,None,4200,None),('soco',-5,0,.3,None,1200,None)]),'passos_':(-32,[('passos',0,0,1.9,None,3500,None)]),'guardachuva':(-26,[('chapeu_fecha',0,0,.7,None,5000,.7),('pano',-4,0,.5,None,3500,None)]),'feixe_':(-28,[('sobe_',0,0,1.4,None,900,None)]),'alfinete':(-26,[('soco',0,0,.4,None,3000,None),('estalo',-4,0,.3,None,4000,None)]),'inspira_':(-28,[('ohomem',0,0,.6,None,None,None)])})
+from mesa import M2,AMB;M.update(M2(C,corta,som,tons))
 fx=np.zeros((N+SR*6,2),np.float32);ult={}
 for t,n,v,k in sorted(E,key=lambda e:e[0]):
     alvo,L=M[n];z=np.zeros((SR*5,2));ult[n]=ult.get(n,0)+1
@@ -77,12 +78,18 @@ for a,b,g in((0,11.7,-31),(11.9,17.1,-33)):
 ch=corta(le(P3+'chuva.flac'),60,1500);ch/=rms(ch)
 for a,b,g in((36.3,37.3,-37),(40.4,43.85,-36),(45.5,68.6,-36),(68.6,72.3,-40),(72.3,74.75,-36),(77.45,82.45,-35),(85.4,88.6,-37),(107.9,109.1,-37),(135.85,138.05,-36)):
     n=int((b-a)*SR);x=ch[int(a*SR)%(len(ch)-n):][:n]*db(g);f=int(.18*SR);x[:f]*=np.linspace(0,1,f)[:,None];x[-f:]*=np.linspace(1,0,f)[:,None];i=int(a*SR);fx[i:i+len(x)]+=x
+for nome,lo,hi,ss,L in ([] if os.environ.get('AMOSTRA') else AMB):# o som de cada lugar, bem baixo
+    x=som(nome,ss);x=corta(np.vstack([x]*2) if len(x)<SR*8 else x,lo,hi);x/=rms(x)
+    if len(x)>SR*6:# emenda sem degrau quando precisa repetir
+        k=SR;x[:k]=x[:k]*np.linspace(0,1,k)[:,None]+x[-k:]*np.linspace(1,0,k)[:,None];x=x[:-k]
+    for a,b,g,e,sa in L:
+        n=int((b-a)*SR);y=np.take(x,np.arange(n)%len(x),axis=0)*db(g);f=min(n//2,int(e*SR)+1);y[:f]*=np.linspace(0,1,f)[:,None];f=min(n//2,int(sa*SR)+1);y[-f:]*=np.linspace(1,0,f)[:,None];i=int(a*SR);fx[i:i+n]+=y[:len(fx)-i]
 fx=fx[:N]
 v=np.zeros((N,2),np.float32);q=corta(le(sys.argv[1],1),75)[:,0];m=min(N,len(q));at=np.abs(q)>db(-40);v[:m]=(q[:m]*db(-18)/rms(q[at]))[:,None]
 b=np.sqrt(sosfilt(butter(1,12/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));v*=np.where(b>db(-17),(b/db(-17))**-.35,1.)[:,None]
 mu=le(sys.argv[2],2)[:N];mu=np.vstack([mu,np.zeros((N-len(mu),2),np.float32)]);med=corta(mu,900,3800);mu-=.4*med;del med;mu*=db(float(os.environ.get('NIVEL','-29.5')))/rms(mu)
-f=int(1.2*SR);mu[-f:]*=(np.linspace(1,0,f)[:,None]**1.3).astype(np.float32)
-np.save('/tmp/claude-0/ep3-cache/mu-ep.npy',mu.astype(np.float32));np.save('/tmp/claude-0/ep3-cache/fx-ep.npy',fx.astype(np.float32))
+f=int((1.2 if os.environ.get('AMOSTRA') else .5)*SR);mu[-f:]*=(np.linspace(1,0,f)[:,None]**1.3).astype(np.float32)
+[np.save(f'/dev/shm/ep3/{n}-8k.npy',a[:len(a)//6*6].mean(1).reshape(-1,6).mean(1).astype(np.float16)) for n,a in(('voz',v),('mu',mu),('fx',fx))]
 s=np.sqrt(sosfilt(butter(1,5/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));fx*=(1-.5*(s/db(-22)).clip(0,1))[:,None]
 o=np.tanh((v+mu+fx)*1.05)/1.05
 p=sp.Popen(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14.5:TP=-2:LRA=11:linear=true,aresample=192000,alimiter=limit=.78:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_s16le',sys.argv[3]],stdin=sp.PIPE);p.communicate(o.astype(np.float32).tobytes());print('ok')
