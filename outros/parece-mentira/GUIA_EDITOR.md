@@ -24,7 +24,7 @@ Os cortes dele com esse tipo de tema passam de 100 mil views num canal de 6 mil 
 
 **Regras de react [N]**
 1. **Uma parada a cada 60 a 90 s.** Depois dela, 1 a 2 s de respiro sem voz: dá tempo de apertar pausa sem perder frase.
-2. **Placa "PAUSA AÍ"** na mão do personagem, só nos testes e dilemas (3 a 5 por vídeo).
+2. **Placa "PAUSA AÍ" e perguntas:** só em momentos muito específicos (pedido do canal no ep. 4): no máximo uma por vídeo, onde a resposta vira a história. O resto é contado como história, sem jogo de perguntas.
 3. **Quem reage precisa poder jogar:** relógio, placar, escolha com número.
 4. **Nunca responder junto com a pergunta.** Contagem de 3 a 10 s e só então a resposta.
 5. **Reviravolta no fim do caso**, não no meio.
