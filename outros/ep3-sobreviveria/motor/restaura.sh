@@ -1,7 +1,7 @@
 #!/bin/bash
 # restaura.sh [clipes|sons|imagens] — refaz em /dev/shm tudo que se perde quando a máquina reinicia (originais no disco ou na internet)
 M=$(cd "$(dirname "$0")" && pwd);D=/tmp/claude-0/ep3-cache/doc;E=/tmp/claude-0/ep3-cache/est;V=/dev/shm/ep3/v;mkdir -p /dev/shm/ep3/{v,c,sfx,est,cenas} /dev/shm/ep2/sfx /dev/shm/pil/sfx /dev/shm/g/f;cp -n /tmp/claude-0/ep2-cache/f/* /dev/shm/g/f/
-FF="nice ffmpeg -threads 1 -v error -y";X="-c:v libx264 -preset veryfast -an -pix_fmt yuv420p"
+FF="nice ffmpeg -nostdin -threads 1 -v error -y";X="-c:v libx264 -preset veryfast -an -pix_fmt yuv420p"
 c(){ [ -s $V/$5.mp4 ]||$FF -ss $2 -t $3 -i $D/$1 -vf "$4,scale=1920:1080:flags=lanczos,fps=24" $X -crf 16 -g 12 $V/$5.mp4; }
 p(){ [ -s $V/$4.mp4 ]&&return;curl -s --retry 3 -o /dev/shm/ep3/est/$1.mp4 https://storage.orshot.com/stock/pixabay/video/$1.mp4&&$FF -ss $2 -t $3 -i /dev/shm/ep3/est/$1.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=24" $X -crf 17 -g 12 $V/$4.mp4&&rm /dev/shm/ep3/est/$1.mp4; }
 B="crop=640:360:107:12";W="crop=960:540:0:80"
@@ -54,4 +54,7 @@ L
 wait;ls $V|wc -l
 fi
 if [ "$1" = sons ];then O=$M/../..;(python3 $O/piloto-superpoderes/sons_piloto.py;python3 $O/piloto-superpoderes/sons_poraque.py)& python3 $O/ep2-humanos/motor/sons.py& (python3 $M/sons.py;python3 $M/sons2.py)& wait;fi
+# ampliador de desenho (BSD) e contornos do mapa: pequenos, sempre conferidos
+mkdir -p /dev/shm/g/m/av3 /dev/shm/ep2/geo;[ -s /dev/shm/g/m/av3/animevideov3.pth ]||curl -sL --fail --retry 4 -o /dev/shm/g/m/av3/animevideov3.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth
+[ -d /dev/shm/ep2/geo/package ]||curl -s --retry 4 https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz|tar xz -C /dev/shm/ep2/geo
 if [ "$1" = imagens ];then shift;for n in "$@";do [ -e /dev/shm/ep3/c/$n.npy -o -e /dev/shm/ep3/c/$n.rgba.npy ]||F="$F $n";done;echo $F|xargs -n5 nice python3 $M/prepara.py;rm -f /dev/shm/ep3/c/*.4.png;fi

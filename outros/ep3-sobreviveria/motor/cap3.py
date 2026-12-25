@@ -41,9 +41,9 @@ def c3_lancha(T,t,g):real(T,'lancha',t,.3,1,1.04,1.12,2.2,cy=.6);c=T.c;t>.10 and
 som(349.6,'mar_',0);som(349.7,'estampa',-3)
 def c3_parte(T,t,g):
     m=camera(T,'parte3',.5,.52,1.05+.12*suave(t/2.4),dx=20-16*t,dy=6*math.sin(t*1.6),dz=.09*t);c=T.c
-    if t<2.35:placa(c,'JOSÉ SALVADOR ALVARENGA',W/2+120,190,104,t-.15,cor=CIANO,rot=-2,sem=6,alvo=m(*J3));t>1.35 and placa(c,'MÉXICO',380,930,140,t-1.4,rot=-4,sem=5)
+    if t<2.35:placa(c,'JOSÉ SALVADOR ALVARENGA',1130,960,104,t-.15,cor=CIANO,rot=-2,sem=6,alvo=m(.42,.52));t>1.35 and placa(c,'MÉXICO',1560,220,140,t-1.4,rot=-4,sem=5)
     vinheta(T.a,.45);corte(T,t,0,60,.1)
-J3,E3=(.40,.55),(.60,.52)
+J3,E3=(.40,.27),(.575,.28)
 som(351.2,'placa',-1);som(352.6,'placa',-3)
 def c3_dia(T,t,g):
     c=T.c;grad(c,(90,190,240),(210,240,255));c.drawCircle(1500,250,120,tin((255,240,170)));ondas(c,g,650);barquinho(c,mix(560,840,t/2),640+16*math.sin(g*1.6),1.0,3*math.sin(g*1.3));folhinha(c,'1',1400,420,1.35,t-.25,sub='DIA',rot=5);t>.9 and placa(c,'E POUQUINHO',1400,760,110,t-.95,rot=-3,sem=8);vinheta(T.a,.4);corte(T,t,0,60,.1)
@@ -61,7 +61,7 @@ def c3_motor(T,t,g):
     m=camera(T,'motor3',.5,.5,1.05+.10*suave(t/2.1),dx=16-14*t,dy=12*math.sin(t*2.2),dz=.08*t,rot=1.5*math.sin(t*1.8));c=T.c;x,y=m(*M3);chuva(c,g,170,20,a=.45)
     for i in range(7):f=(t*.7+i/7)%1;c.drawCircle(x+60*f+40*math.sin(i+t*2)+140*f*f,y-330*f,34+90*f,tin((30,30,40),.40*(1-f)))
     t>.35 and carimbo(c,'MOTOR',480,300,t-.4,-8,tam=130);t>1.25 and carimbo(c,'RÁDIO',1440,840,t-1.3,6,tam=130);vinheta(T.a,.55);corte(T,t,0,60,.1);abala(T.a,1,*treme(t,.4 if t<1.3 else 1.3,14,.3))
-M3=(.5,.4)
+M3=(.235,.34)
 som(362.2,'carimbo',0);som(363.1,'carimbo',0);som(361.8,'motor_morre',0)
 def c3_barco(T,t,g):
     m=camera(T,'barco',.55,.52,1.10+.10*suave(t/4),dx=16*math.sin(t*.6),dy=9*math.sin(t*1.3),dz=.06*t/2,rot=1.2*math.sin(t*1.1));c=T.c;A,B_=m(*B3[0]),m(*B3[1]);k=sai(r(t,.5,1.1));y=max(A[1],B_[1])+90
@@ -86,7 +86,7 @@ def c3_deriva(T,t,g):# a corrente leva o barco para o meio do Pacífico
     x,y,z=on(lo,la);e=mix(.34,.17,suave(r(t,.2,3)));barquinho(c,x,y,e,6*math.sin(g*2));t>1.9 and letreiro(c,'OCEANO PACÍFICO',W/2,970,150,CIANO,t=t-1.95,rot=-2,passo=.016)
 som(370.4,'mar_',1);som(372.2,'placa',-4)
 def c3_sede(T,t,g):
-    m=camera(T,'sede3',.5,.45,1.05+.16*suave(t/2.3),dx=12-10*t,dz=.09*t);c=T.c;halo(c,W/2,60,1100,(255,240,170),.35+.06*math.sin(g*3));t>.15 and t<1.0 and letreiro(c,'NÃO CHOVE',W/2,960,190,CIANO,t=t-.18,rot=-2);t>1.0 and letreiro(c,'A GARGANTA FECHA',W/2,970,160,AMAR,t=t-1.05,rot=-2);vinheta(T.a,.5);corte(T,t,0,60,.1)
+    m=camera(T,'sede3',.5,.45,1.05+.16*suave(t/2.3),dx=12-10*t,dz=.09*t);c=T.c;halo(c,W/2,60,1100,(255,240,170),.35+.06*math.sin(g*3));t>.15 and t<1.0 and letreiro(c,'NÃO CHOVE',1370,880,190,CIANO,t=t-.18,rot=-2);t>1.0 and letreiro(c,'A GARGANTA FECHA',1290,930,140,AMAR,t=t-1.05,rot=-2);vinheta(T.a,.5);corte(T,t,0,60,.1)
     q=T.a[...,:3];hh=H//2;yy=np.arange(H,dtype=np.float32)[:,None]+np.zeros((1,W),np.float32);xx=np.arange(W,dtype=np.float32)[None]+3.2*np.sin(yy*.03+g*6);q[:]=cv2.remap(q,xx.astype(np.float32),yy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)# ar quente que treme
 som(374.3,'baquinho',-1);som(375.3,'baquinho',0)
 def c3_agua(T,t,g):# a câmera sobe e o barco vira um pontinho
@@ -149,7 +149,7 @@ def c3_navio(T,t,g):
     if t<b:t>.4 and placa(c,'FOGO',420,900,150,t-.45,cor=(255,140,30),rot=-4,sem=5);t>.45 and chamas(c,x,y,.40,g)
     else:u=t-b;placa(c,'ESPELHO',440,900,150,u-.15,cor=CIANO,rot=-4,sem=6);s=abs(math.sin(u*6));halo(c,x,y,330*s,(255,255,220),.9);[c.drawLine(x+math.cos(a)*30,y+math.sin(a)*30,x+math.cos(a)*(90+190*s),y+math.sin(a)*(90+190*s),tin(BRA,s,9)) for a in [i*math.pi/4+.3 for i in range(8)]]
     vinheta(T.a,.5);corte(T,t,0,60,.1)
-N3=(.8,.8)
+N3=(.775,.78)
 som(409.75,'fosforo',1);som(410.65,'lampada',0);som(409.75,'placa',-4);som(410.6,'placa',-4)
 def c3_ninguem(T,t,g):
     m=camera(T,'navio3',N3[0]-.05,N3[1]-.05,1.75-.12*t,dx=10*t,brilho=.62);c=T.c;letreiro(c,'NINGUÉM VIU.',W/2,300,230,BRA,t=t-.12,rot=0);vinheta(T.a,.8);corte(T,t,0,60,.1)
@@ -159,7 +159,7 @@ def c3_ezequiel(T,t,g):# respeito: mar parado, a camiseta dobrada, música some
     if t<2.0:letreiro(c,'QUATRO MESES DEPOIS',W/2,250,120,BRA,t=t-.25,rot=0,some=r(t,1.7,2.0))
     if t>5.9:letreiro(c,'SOZINHO.',W/2,960,170,BRA,t=t-5.95,rot=0,passo=.05)
     vinheta(T.a,.75);t<.35 and escurece(T,1-t/.35);t>8.3 and escurece(T,.75*r(t,8.3,8.75),(8,8,34))
-S3=(.42,.5)
+S3=(.68,.67)
 som(413.0,'mar_calmo',1);som(416.6,'mar_calmo',1);som(419.9,'mar_calmo',0)
 _TL=(424.08,424.94,425.84,427.05,428.10);_NL=(1,2,5,10,15)
 @functools.lru_cache(1)
@@ -183,7 +183,7 @@ for i,a in enumerate(_TL):som(a,'lua_',-3+i);
 som(428.1,'impacto',-4)
 def c3_ilha(T,t,g):
     k=suave(t/3.2);m=camera(T,'ilha3',mix(.5,I3[0],k*.7),mix(.5,I3[1],k*.6),1.05+.30*k,dx=20-16*t,dy=8*math.sin(t*1.5),dz=.10*k);c=T.c;halo(c,*m(*I3),700,(255,250,200),.22);t>2.05 and letreiro(c,'UMA ILHA!',W/2,970,230,t=t-2.08,rot=-3);vinheta(T.a,.4);corte(T,t,0,60,.1);t<.4 and escurece(T,1-t/.4,(8,8,34))
-I3=(.6,.4)
+I3=(.71,.36)
 som(431.55,'certo',-1);som(429.9,'gaivota',0)
 def c3_nada(T,t,g):m=camera(T,'nada3',.5,mix(.62,.40,suave(t/1.7)),1.22,dx=8*math.sin(t*3),dz=.08*t);c=T.c;vinheta(T.a,.35);corte(T,t,90,90,.12);t>.45 and letreiro(c,'E NADOU',420,300,200,CIANO,t=t-.5,rot=-5)
 som(432.95,'mergulho',1);som(433.6,'bracada',0)

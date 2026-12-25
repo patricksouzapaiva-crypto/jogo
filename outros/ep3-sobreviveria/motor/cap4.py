@@ -31,7 +31,7 @@ def c4_riacho(T,t,g):real(T,'riachogelo',t,1.,1,1.06,1.16,1.2,cx=.4);tinge(T,(15
 som(237.0,'gota',-2)
 def c4_abre(T,t,g):# o gelo racha em volta dela e ela some
     if t<.86:
-        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.60,.80,1.7+.12*t,dx=0,brilho=.95);c=T.c;x,y=W/2,H*.66;rachaduras(c,x,y,1300,r(t,.04,.34),sem=5,n=15,achata=.40,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,560*k,230*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
+        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.62,.95,2.35+.12*t,dx=0,brilho=.95);c=T.c;x,y=W/2,H*.76;rachaduras(c,x,y,720,r(t,.04,.34),sem=5,n=13,achata=.32,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,470*k,150*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
         if t>.36:pedras(c,x,y,t-.36,3,16,430,(214,236,250))
         vinheta(T.a,.5);corte(T,t,90,60,.08);abala(T.a,1,*treme(t,.05,26,.5));return
     u=t-.86;camera(T,'gelo',.5,mix(.40,.55,suave(u/1.2)),1.22-.10*u,dy=-60+70*u,dz=.08*u,brilho=1-.25*u);c=T.c;bolhas(c,g*1.6,34,6,420,a=.8,rmax=22);vinheta(T.a,.8);corte(T,u,90,130,.16)
@@ -107,7 +107,7 @@ def c4_termo(T,t,g):
             a=i/26*6.283;x,y=W/2+math.cos(a)*W*.62,H/2+math.sin(a)*H*.66;L=260*sai(r(t,tv+.6,tv+1.3))*(1+.4*math.sin(i*2.4));c.drawLine(x,y,W/2+math.cos(a)*(W*.62-L),H/2+math.sin(a)*(H*.66-L*.8),tin((200,232,255),.55,16));c.drawLine(x,y,W/2+math.cos(a)*(W*.62-L*.8),H/2+math.sin(a)*(H*.66-L*.62),tin(BRA,.7,6))
     vinheta(T.a,.5);corte(T,t,0,60,.1)
 som(275.2,'placa',-3);som(277.6,'desce_frio',0);som(278.8,'gelo_racha',-3)
-def _med(T,t,z0,z1,d,bri=1.,dx=12):return camera(T,'medico4',mix(.5,.40,suave(t/d)),.46,mix(z0,z1,suave(t/d)),dx=dx-dx*t/d*1.6,dz=.07*t/d,brilho=bri)
+def _med(T,t,z0,z1,d,bri=1.,dx=12):return camera(T,'medico4',mix(.60,.55,suave(t/d)),.46,.17+mix(z0,z1,suave(t/d)),dx=dx-dx*t/d*1.6,dz=.07*t/d,brilho=bri)
 def c4_medico(T,t,g):
     _med(T,t,1.06,1.14,1.2);c=T.c;letreiro(c,'VOCÊ É',1400,420,170,BRA,t=t-.08,rot=-4);letreiro(c,'O MÉDICO',1430,610,210,t=t-.42,rot=-4);vinheta(T.a,.6);corte(T,t,0,60,.1)
 som(279.95,'pop',-1);som(280.3,'baquinho',0)
@@ -149,7 +149,7 @@ def c4_maquina(T,t,g):
         for q in(0,180):c.drawArc(skia.Rect.MakeLTRB(X-R,Y-R,X+R,Y+R),a+q+i*40,64,False,tin(ESC,.8,20));c.drawArc(skia.Rect.MakeLTRB(X-R,Y-R,X+R,Y+R),a+q+i*40,64,False,tin((255,190,90),1,9))
     termo(c,v,250,560,.86,t+.2);letreiro(c,f'{v:.0f}°',520,420,190,BRA,cor2=(255,200,120),t=9,rot=-3) if t>1.4 else None
     vinheta(T.a,.55);corte(T,t,0,60,.1)
-R4=((.265,.475),(.735,.475))
+R4=()
 som(303.9,'bomba',0);som(305.6,'aquece_',0)
 def c4_cem(T,t,g):# mais de cem pessoas se revezando
     c=T.c;palco(T,g,'azul');n=int(104*suave(r(t,.05,1.35)));i=0
@@ -181,7 +181,7 @@ som(317.6,'placa',-3);som(319.7,'placa',-2);som(321.85,'placa',-4);som(322.6,'de
 def c4_acorda(T,t,g):
     b=329.38-325.3;c=T.c
     if t<b:
-        k=1-sai(r(t,.0,.55));m=camera(T,'acorda4',A4C[0],A4C[1],1.30-.10*suave(t/3),dx=12-8*t,dz=.05*t/3);c=T.c;motas(c,g,30);folhinha(c,str(max(1,min(10,1+int(t*14)))),1600,330,1.0,t+.1,sub='DIAS',rot=5);t>2.1 and placa(c,'NADA SE MEXIA',1450,930,126,t-2.15,cor=VERM,letra=BRA,rot=-3,sem=5);palpebras(c,k)
+        k=1-sai(r(t,.0,.55));m=camera(T,'acorda4',A4C[0],A4C[1],1.30-.10*suave(t/3),dx=12-8*t,dz=.05*t/3);c=T.c;motas(c,g,30);folhinha(c,str(max(1,min(10,1+int(t*14)))),330,340,1.0,t+.1,sub='DIAS',rot=-5);t>2.1 and placa(c,'NADA SE MEXIA',1450,930,126,t-2.15,cor=VERM,letra=BRA,rot=-3,sem=5);palpebras(c,k)
     else:u=t-b;k=suave(r(u,.7,1.5));m=camera(T,'acorda4',mix(.5,.62,k),.5,1.05+.12*k,dx=10-8*u,dz=.07*u);c=T.c;motas(c,g,30);t>b+.35 and letreiro(c,'COM RAIVA!',430,930,170,VERM,cor2=(170,10,40),t=u-.38,rot=-5);u>1.35 and placa(c,'QUEM SALVOU',1480,930,110,u-1.4,cor=CIANO,rot=3,sem=8)
     vinheta(T.a,.45);corte(T,t if t<b else t-b,0,60,.1)
 A4C=(.40,.5)
