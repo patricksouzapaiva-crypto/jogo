@@ -169,8 +169,14 @@ D.update(dict(
 tomba4=(E+"A woman in a turquoise ski suit and black ski goggles has fallen on a steep snowy slope and slides down on her back, head first. On each foot she wears a big stiff white ski boot clamped into one long red ski, both skis point up into the air. One ski pole flies away, snow sprays up. Below her at the foot of the slope a frozen mountain stream with a smooth blue-white sheet of ice between snowy rocks. Dynamic diagonal comic action, no blood."+N+SEM,1322),
 bolsao4=(E+"Extreme close-up under thick ice: only the face of a young woman with a turquoise hood, eyes open and frightened, looking up. Dark blue water covers her ears, chin and neck, but her nose, mouth and eyes are above the water in a small air pocket. Just above her nose hangs a rough ceiling of pale blue ice with cracks, light glows through it. A small white cloud of breath under the ice. Horizontal waterline around her face, dark water fills the lower half. Suspense."+N+SEM,1324)
 ))
+# ---- capa: uma ilustração só, a mão que sai do escuro
+CP="Finished professional comic book cover illustration, bold black ink outlines, rich saturated colors, dramatic light, crisp details. "
+D.update(dict(
+capaa=(CP+"Under water in a black flooded shipwreck. In the center, huge and close to us, one human hand with brown skin comes out of pitch black water from the left and grabs with full force the thick black rubber glove of a diver, whose arm reaches in from the right. The diver on the right wears a bright yellow diving helmet with a glowing lamp and stares through his visor with wide open shocked eyes and open mouth. The lamp beam hits the two gripping hands, silver bubbles burst all around. Deep blue and black with bright yellow accents, extreme suspense."+N+SEM,2401),
+capab=(CP+"Extreme foreshortening, seen from the diver's point of view under water: one brown human arm shoots up out of a pitch black doorway of a sunken ship towards us and its hand clamps around the wrist of a black diving glove that enters the picture at the lower right. The palm and five fingers are clearly drawn. A cold white lamp beam lights the hand, everything behind it is black, silver bubbles and dust. Deep blue, black, one yellow cuff. Extreme suspense."+N+SEM,2402)
+))
 so=sys.argv[2:] or list(D)
 with open(P+'/lote.txt','w') as f:
     for n in so:
-        t,s=D[n];open(f'{P}/{n}.txt','w').write(t);f.write(f'{P}/{n}.pt {IMG}{n}.png {s} 1024 576\n')
+        t,s=D[n];open(f'{P}/{n}.txt','w').write(t);f.write(f'{P}/{n}.pt {IMG}{n}.png {s} '+('1280 720' if n[:4]=='capa' else '1024 576')+'\n')
 print(len(so),'pedidos')

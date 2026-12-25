@@ -22,7 +22,7 @@ som(140.65,'placa',-1)
 def c5_fisico(T,t,g):
     m=camera(T,'tunel5',mix(.44,.56,suave(t/3)),.55,1.06+.16*suave(t/3),dx=30-26*t,dz=.12*t/3);c=T.c;motas(c,g,46,VERD)
     for i,(x,y) in enumerate(((.795,.115),(.80,.375),(.80,.475))):X,Y=m(x,y);halo(c,X,Y,(240,110,70)[i]*(1+.05*math.sin(g*11+i)),VERD,.5)
-    if t>.55:placa(c,'ANATOLI BUGORSKI',620,910,130,t-.58,cor=CIANO,rot=-3,sem=5,alvo=m(.825,.66),sub='físico')
+    if t>.55:placa(c,'ANATOLI BUGORSKI',620,872,130,t-.58,cor=CIANO,rot=-3,sem=5,alvo=m(.825,.66),sub='físico')
     vinheta(T.a,.6);corte(T,t,90,60,.1)
 som(143.2,'placa',-1);som(142.7,'passos_',-6)
 def c5_acel(T,t,g):
@@ -111,7 +111,7 @@ def _fxA(T,m):# na letra A o alarme acende e gira
     g=_fxA.g;k=.5+.5*math.sin(g*7);x,y=m(.655,.50);c=T.c;halo(c,x,y,760,(255,60,40),.55+.35*k);a=math.radians(g*200)
     for s in(0,math.pi):p=skia.Path();p.moveTo(x,y);p.lineTo(x+math.cos(a+s-.16)*1700,y+math.sin(a+s-.16)*1700);p.lineTo(x+math.cos(a+s+.16)*1700,y+math.sin(a+s+.16)*1700);p.close();q=tin((255,70,50),.24);q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,26));c.drawPath(p,q)
 _fxA.g=0.
-QA=dict(n='alarme5',cx=.56,fx=_fxA,rot='PARA TUDO E AVISA',tl=1.0,x=1000,tam=130,t2=98);QB=dict(n='quieto5',cx=.44,rot='FICA QUIETO',tl=3.4)
+QA=dict(n='alarme5',cx=.56,fx=_fxA,rot='PARA TUDO E AVISA',tl=1.0,x=1000,tam=130,t2=98);QB=dict(n='quieto5',cx=.36,rot='FICA QUIETO',tl=3.4)
 def _clima5(T,t):motas(T.c,t,34,VERD)
 def c5_opcoes(T,t,g):_fxA.g=g;opcoes(T,t,g,QA,QB,175.42-173.15,178.34-173.15,_clima5)
 som(173.2,'selo',0);som(174.15,'placa',-2);som(175.45,'selo',1);som(176.55,'placa',-2);som(177.95,'estampa',-3)
