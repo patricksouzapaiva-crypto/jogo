@@ -1,5 +1,166 @@
-{"fim":118.27,"troca":1.6,"musicas":[
-{"arq":"/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3","de":0,"ate":36.6,"inicio":0,"db":4},
-{"arq":"/tmp/claude-0/outros/ep2-humanos/Perspectives.mp3","de":36.6,"ate":74.0,"inicio":0},
-{"arq":"/tmp/claude-0/outros/ep2-humanos/Crypto.mp3","de":74.0,"ate":118.27,"inicio":0}],
-"quedas":[[10.0,11.1,-60],[72.0,74.1,-60],[91.2,93.4,-60],[115.6,116.6,-20]]}
+{
+"fim": 664.1,
+"troca": 1.6,
+"musicas": [
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3",
+"de": 0,
+"ate": 36.6,
+"inicio": 0,
+"db": 4
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Perspectives.mp3",
+"de": 36.6,
+"ate": 74.0,
+"inicio": 0,
+"db": 0
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Crypto.mp3",
+"de": 74.0,
+"ate": 118.27,
+"inicio": 0,
+"db": 0
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Floating Cities.mp3",
+"de": 118.27,
+"ate": 215.0,
+"inicio": 60,
+"db": 1.5
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Rising Tide.mp3",
+"de": 215.0,
+"ate": 329.5,
+"inicio": 90,
+"db": 2
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3",
+"de": 329.5,
+"ate": 411.3,
+"inicio": 100,
+"db": 3.5
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/The Lift.mp3",
+"de": 411.3,
+"ate": 520.2,
+"inicio": 30,
+"db": -1
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/Perspectives.mp3",
+"de": 520.2,
+"ate": 599.4,
+"inicio": 180,
+"db": 0
+},
+{
+"arq": "/tmp/claude-0/outros/ep2-humanos/The Lift.mp3",
+"de": 599.4,
+"ate": 664.1,
+"inicio": 402.7,
+"db": 0
+}
+],
+"quedas": [
+[
+10.0,
+11.1,
+-60
+],
+[
+72.0,
+74.1,
+-60
+],
+[
+91.2,
+93.4,
+-60
+],
+[
+115.6,
+116.6,
+-20
+],
+[
+141.3,
+144.3,
+-40
+],
+[
+178.6,
+183.6,
+-24
+],
+[
+213.5,
+215.0,
+-20
+],
+[
+249.9,
+251.9,
+-50
+],
+[
+296.9,
+298.8,
+-30
+],
+[
+308.9,
+311.7,
+-70
+],
+[
+332.6,
+335.3,
+-20
+],
+[
+359.2,
+363.8,
+-24
+],
+[
+435.7,
+439.9,
+-70
+],
+[
+489.7,
+491.0,
+-24
+],
+[
+515.7,
+520.0,
+-60
+],
+[
+572.2,
+573.2,
+-24
+],
+[
+579.0,
+583.4,
+-20
+],
+[
+604.0,
+605.0,
+-14
+],
+[
+631.6,
+632.2,
+-60
+]
+]
+}

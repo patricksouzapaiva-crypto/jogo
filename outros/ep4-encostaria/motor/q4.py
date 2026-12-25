@@ -16,6 +16,12 @@ def balao_(c,x,y,w,h,px,py,txt,t,tam=90,cor=ESC,fundo=BRA):
 def _maocone(c,x,y,g,tre=0.,cone=True):
     """a mão do nosso personagem com a concha real na palma"""
     bracom(c,x,y,74,'aberta',e=3.6,ombro=(x-1500,y+420));cone and ator_(c,'conrec',x+215,y-55,165,rot=-68+tre,luz=1.1,sombra=False,ancora=.5,borda=8)
+def raspa(T,t,g):# começa a raspar a concha para ver o desenho
+    palco(T,g,'azul');c=T.c;_maocone(c,820,690,g,1.5*math.sin(t*13));k=.5+.5*math.sin(t*13);x,y=mix(1010,1120,k),mix(560,610,k);rg=np.random.default_rng(5)
+    for i in range(16):# farelo que cai
+        u=(t*1.5+i/16)%1;a=float(rg.uniform(-2.6,-.5));X=x+math.cos(a)*170*u;Y=y+math.sin(a)*120*u+420*u*u;c.drawRect(skia.Rect.MakeXYWH(X-8,Y-8,17,14),tin(ESC,1-u));c.drawRect(skia.Rect.MakeXYWH(X-5,Y-5,11,8),tin((236,220,196),1-u))
+    c.save();c.translate(x,y);c.rotate(-36);l=skia.Path();l.moveTo(0,0);l.quadTo(150,40,430,22);l.lineTo(430,-34);l.lineTo(60,-34);l.quadTo(16,-26,0,0);l.close();h=skia.Path();h.addRoundRect(skia.Rect.MakeLTRB(430,-48,700,36),30,30);o=skia.Op(l,h,skia.PathOp.kUnion_PathOp);c.drawPath(o,tin(BRA,1,32));c.drawPath(o,tin(ESC,1,18));c.drawPath(l,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(0,-34),P2(0,36)],[skia.Color(250,252,255),skia.Color(150,164,192)])));c.drawPath(h,tin((150,92,48)));c.drawLine(430,-40,430,28,tin(ESC,1,12));[c.drawCircle(500+j*66,-6,10,tin((250,214,120))) for j in range(3)];c.restore()
+    letreiro(c,'raspa, raspa...',500,260,130,BRA,t=t-.35,rot=-4);fim_(T,t)
 def picada(T,t,g):# uma picadinha. nem dói.
     palco(T,g,'azul');c=T.c;_maocone(c,820,690,g,3*math.sin(t*30)*(0<t-.75<.3));u=t-.75
     if u>0:
@@ -121,7 +127,7 @@ def _corpo_so(c,t,g,z,x=1500,y=1022,alt=870):
         for (zx,zy,ra) in _ZON[n]:
             if k>0:X,Y,R_=x+zx*e,y+zy*e,ra*e*k;p=tin((255,60,80),.55+.25*math.sin(g*7));p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,R_*.45));c.drawCircle(X,Y,R_*1.05,p);c.drawCircle(X,Y,R_*.42,tin((255,190,190),k))
 def riem(T,t,g):# os amigos riem
-    img4(T,'anzol',t,.72,.30,1.9,2.05,2.7);letreiro(T.c,'HA HA',420,300,200,BRA,t=t-.55,rot=-8);letreiro(T.c,'HA!',400,560,230,t=t-1.0,rot=6)
+    img4(T,'anzol',t,.72,.30,1.9,2.05,2.7);letreiro(T.c,'HA HA',1650,470,190,BRA,t=t-.55,rot=-8);letreiro(T.c,'HA!',1660,720,230,t=t-1.0,rot=6)
 def min45(T,t,g):# 293.9 -> 296.8
     _pov(T,t,g,30,.6,.4,ss=6);c=T.c;palpebras(c,.40);_corpo(c,t+9,g,[('boca',0),('mao',0),('olhos',0)]);_corpo_so(c,t,g,[('pernas',1.45)]);crono(c,mix(30,45,suave(r(t,0,.4))),t+9,g,330,190,1.25,cor=(255,90,90));t>1.5 and placa(c,'PERNAS',700,640,160,t-1.5,rot=-3,sem=6);fim_(T,t,.35)
 def ninguem(T,t,g):# agora ninguém ri
@@ -161,7 +167,7 @@ def pradorr(T,t,g):
     t<.12 and flash(T.a,.8*(1-t/.12));fim_(T,t)
 def boca(T,t,g):# a abertura escura da concha vira a boca de uma caverna
     m=foto(T,'cone09',t,.60,.45,1.25,1.25+3.2*entra(r(t,0,1.35)),1.4,.62,.50,vin=.6);escurece_(T,suave(r(t,.85,1.35)))
-CENAS=cenas_([(215.07,titulo4),(216.85,FT('textil02',.45,.50,1.02,1.16,_luzagua,d=3.2)),(219.9,hayman),(224.25,IL('barco35',.42,.55,1.05,1.18,P_('CHARLES GARBUTT',1330,170,110,.15,sub='27 anos'),d=4)),(228.3,IL('barco35',.80,.72,2.1,1.9,d=2.0)),(230.2,FT('cone10',.52,.50,1.05,1.18)),(231.5,FT('cone09',.52,.46,1.25,1.42,S_('LINDA!',1500,850,1.45,cor=(255,150,40)))),(233.55,IL('raspa2',.5,.5,1.05,1.2)),(236.1,picada),(239.05,irritado),(242.5,arrepio),(245.25,cutuca),(249.42,None)])
+CENAS=cenas_([(215.07,titulo4),(216.85,FT('textil02',.45,.50,1.02,1.16,_luzagua,d=3.2)),(219.9,hayman),(224.25,IL('barco35',.42,.55,1.05,1.18,P_('CHARLES GARBUTT',1330,170,110,.15,sub='27 anos'),d=4)),(228.3,IL('barco35',.80,.72,2.1,1.9,d=2.0)),(230.2,FT('cone10',.52,.50,1.05,1.18)),(231.5,FT('cone09',.52,.46,1.25,1.42,S_('LINDA!',1500,850,1.45,cor=(255,150,40)))),(233.55,raspa),(236.1,picada),(239.05,irritado),(242.5,arrepio),(245.25,cutuca),(249.42,None)])
 def denovo(T,t,g):# e ela atira de novo: clarão, congela
     u=t-.55;m=foto(T,'cone18',min(t,.55),.55,.50,1.5,1.62,1.2,vin=.6);c=T.c
     if u>0:
