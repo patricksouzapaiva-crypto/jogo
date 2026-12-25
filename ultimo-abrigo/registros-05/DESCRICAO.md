@@ -1,6 +1,6 @@
 # Registros do Abrigo 05 — descrição do vídeo
 
-> Capítulos medidos na timeline da prévia v2 (25/12, 21:42). Rascunho no vidIQ com a capa C, para DOM 03/01 às 18h.
+> Capítulos medidos na timeline da prévia v2 (25/12). **Agendado pelo vidIQ em 25/12 para DOM 03/01 às 18h (público), capa C, título 1: https://www.youtube.com/watch?v=YrwMFRU0QMk**
 
 ## Título (proposto)
 1. 7 Gravações REAIS Mais Perturbadoras de Câmeras de Segurança | Registros do Abrigo #5 (recomendado)
