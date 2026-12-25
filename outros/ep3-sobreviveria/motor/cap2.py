@@ -2,7 +2,7 @@
 from mais import *
 VD=(110,220,120)
 def c2_titulo(T,t,g):
-    real(T,'copareal',t,.2,1,1.05,1.15,1.,corta=False);titulo(T,t,2,'A QUEDA',cor=VD,cn=AMAR,cn2=(255,140,0),tam=290);vinheta(T.a,.5);t<.2 and flash(T.a,.9*(1-t/.2));abala(T.a,soco(t,.06,.08),*treme(t,.06,18))
+    real(T,'copareal',t,.2,1,1.05,1.15,1.,corta=False,brilho=1.35);titulo(T,t,2,'A QUEDA',cor=VD,cn=AMAR,cn2=(255,140,0),tam=290);vinheta(T.a,.5);t<.2 and flash(T.a,.9*(1-t/.2));abala(T.a,soco(t,.06,.08),*treme(t,.06,18))
 som(459.3,'impacto',0)
 def c2_natal(T,t,g):
     m=camera(T,'aviao2',.5,.5,1.05+.13*suave(t/3),dx=22-17*t,dz=.10*t/2);c=T.c;motas(c,g,30,(255,240,190));t>.15 and placa(c,'VÉSPERA DE NATAL',620,190,130,t-.2,cor=VERM,letra=BRA,rot=-3,sem=5);t>1.35 and letreiro(c,'1971',1560,940,230,t=t-1.4,rot=4);vinheta(T.a,.4);corte(T,t,0,60,.1)
@@ -28,7 +28,7 @@ def aviaozinho(c,x,y,e,rot):
     c.drawPath(seg((-150,0),(130,0)),tin((220,60,60),1,12));c.restore()
 som(469.5,'placa',-3);som(470.1,'placa',-3)
 def c2_nuvem(T,t,g):
-    V['283426'](T,3+t,1.6,.42,1.05+.05*t,nit=.3);c=T.c;k=t/2.1;raio_t(c,t-1.35,1500,-40,1380,700,61,26,.5);x,y=mix(200,1250,suave(k)),mix(420,600,suave(k))+10*math.sin(g*9);c.save();c.translate(x,y);s=mix(1.25,.35,suave(k));c.scale(s,s);_lado(c,4+3*math.sin(g*7));c.restore()
+    V['283426'](T,3+t,1.6,.80,1.75+.05*t,.5,.0,nit=.3);c=T.c;k=t/2.1;raio_t(c,t-1.35,1500,-40,1380,700,61,26,.5);x,y=mix(200,1250,suave(k)),mix(420,600,suave(k))+10*math.sin(g*9);c.save();c.translate(x,y);s=mix(1.25,.35,suave(k));c.scale(s,s);_lado(c,4+3*math.sin(g*7));c.restore()
     for i in range(9):# a nuvem fecha na frente
         q=skia.Paint(AntiAlias=True,Color=skia.Color(20,20,36,int(200*lim(k*1.4))));q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,60));c.drawCircle(W-(i%3)*260+300*(1-k),200+i*100,220+30*(i%4),q)
     clarao(T,t-1.35,.5,.35);chuva(c,g,150,40,a=.4);vinheta(T.a,.7);corte(T,t,0,60,.1)
@@ -50,10 +50,10 @@ def c2_maos(T,t,g):# tudo calmo; uma frase
     m=camera(T,'maos2',.5,.5,1.05+.12*suave(t/4),dx=10-5*t,dy=3*math.sin(t*7),dz=.06*t/3,brilho=.92-.35*r(t,2.2,3.2));c=T.c;t>1.55 and letreiro(c,'“É O FIM. ACABOU.”',W/2,960,150,BRA,t=t-1.6,rot=0,passo=.05,fundo=None);vinheta(T.a,.85);corte(T,t,0,60,.1);t>3.1 and escurece(T,r(t,3.1,3.35))
 def c2_silencio(T,t,g):# preto; depois só o céu
     if t<1.9:T.fundo((4,6,16));c=T.c;t>.9 and texto(c,'silêncio.',W/2,560,64,BRA,a=.75*r(t,.9,1.4));return
-    u=t-1.9;V['283428'](T,1+u,.5,.9*r(u,0,.6),1.1,nit=.2);tinge(T,(130,140,200),.6);vinheta(T.a,.8)
+    u=t-1.9;V['283426'](T,6+u,.5,1.0*r(u,0,.6),1.75,.6,.0,nit=.2);tinge(T,(150,170,230),.6);vinheta(T.a,.8)
 som(482.75,'vento_alto',1)
 def c2_semaviao(T,t,g):# o contorno do avião se apaga em volta dela
-    V['283428'](T,2.3+t,.5,.9,1.1+.03*t,nit=.2);tinge(T,(130,140,200),.6);c=T.c;a=1-suave(r(t,.8,1.9));c.save();c.translate(960,540);c.scale(2.1,2.1);f=skia.Path();f.moveTo(330,10);f.cubicTo(330,-40,260,-56,210,-56);f.lineTo(-230,-50);f.lineTo(-300,-170);f.lineTo(-352,-170);f.lineTo(-330,-10);f.cubicTo(-280,40,-100,56,120,56);f.cubicTo(250,56,330,46,330,10);f.close();q=tin(BRA,.9*a,6);q.setPathEffect(skia.DashPathEffect.Make([20,14],-t*60));c.drawPath(f,tin((200,220,255),.10*a));c.drawPath(f,q);c.restore();poltronas(c,960+6*math.sin(t*3),560+10*math.sin(t*2.2),.55,4*math.sin(t*1.7));vinheta(T.a,.7);corte(T,t,0,60,.1)
+    V['283426'](T,7.3+t,.5,1.0,1.75+.03*t,.6,.0,nit=.2);tinge(T,(150,170,230),.6);c=T.c;a=1-suave(r(t,.8,1.9));c.save();c.translate(960,540);c.scale(2.1,2.1);f=skia.Path();f.moveTo(330,10);f.cubicTo(330,-40,260,-56,210,-56);f.lineTo(-230,-50);f.lineTo(-300,-170);f.lineTo(-352,-170);f.lineTo(-330,-10);f.cubicTo(-280,40,-100,56,120,56);f.cubicTo(250,56,330,46,330,10);f.close();q=tin(BRA,.9*a,6);q.setPathEffect(skia.DashPathEffect.Make([20,14],-t*60));c.drawPath(f,tin((200,220,255),.10*a));c.drawPath(f,q);c.restore();poltronas(c,960+6*math.sin(t*3),560+10*math.sin(t*2.2),.55,4*math.sin(t*1.7));vinheta(T.a,.7);corte(T,t,0,60,.1)
 def poltronas(c,x,y,e,rot,menina=True):
     """fileira de três poltronas, de frente, com a menina na da direita"""
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e)
@@ -77,7 +77,7 @@ def c2_caindo(T,t,g):
     t>.12 and t<1.5 and letreiro(c,'CAINDO.',W/2,930,240,BRA,t=t-.15,rot=0);vinheta(T.a,.6);corte(T,t,90,70,.1)
 som(487.35,'vento_queda',2)
 def c2_gira(T,t,g):# a mata girando lá embaixo, imagem real
-    k=t/3.6;c=T.c;V['copareal'](T,1+t*.6,1,1,1.0,nit=.3,cor=.1);q=T.a[...,:3];a=95*k+t*55;s=1.32+1.3*entra(k);M=cv2.getRotationMatrix2D((W/2,H/2),a,s);q[:]=cv2.warpAffine(q,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);credito(T.c,CR['copareal'],t);vinheta(T.a,.7+.25*k);corte(T,t,0,60,.1);t>2.45 and palpebras(T.c,suave(r(t,2.45,3.35)))
+    k=t/3.6;c=T.c;V['copareal'](T,1+t*.6,1,1.4,1.0,nit=.3,cor=.1);q=T.a[...,:3];a=95*k+t*55;s=1.32+1.3*entra(k);M=cv2.getRotationMatrix2D((W/2,H/2),a,s);q[:]=cv2.warpAffine(q,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);credito(T.c,CR['copareal'],t);vinheta(T.a,.7+.25*k);corte(T,t,0,60,.1);t>2.45 and palpebras(T.c,suave(r(t,2.45,3.35)))
 som(494.6,'abafado',1)
 def c2_preto(T,t,g):T.fundo((0,0,0))
 def c2_acorda(T,t,g):
@@ -92,7 +92,7 @@ som(499.9,'placa',-2);som(500.7,'placa',-2);som(502.95,'placa',-2);som(504.25,'p
 def c2_como(T,t,g):real(T,'poltrona',t,.5,1,1.04,1.12,2.);t>.2 and letreiro(T.c,'COMO?',W/2,960,260,t=t-.25,rot=-3)
 som(505.7,'baquinho',1)
 def c2_girou(T,t,g):# a fileira girando como semente
-    real(T,'copa3',t,.5,1.4,1.05,1.3,3.4,corta=False,cred=True);tinge(T,(170,190,210),.5);c=T.c;y=mix(-200,560,sai(t/1.4))+14*math.sin(t*3);x=W/2+90*math.sin(t*1.6);k=math.cos(g*7.5);c.save();c.translate(x,y);c.scale(k if abs(k)>.12 else .12*(1 if k>=0 else -1),1);poltronas(c,0,0,1.0,6*math.sin(t*2));c.restore()
+    real(T,'copa3',t,.5,1.4,1.05,1.3,3.4,corta=False,brilho=1.4);tinge(T,(170,190,210),.5);c=T.c;y=mix(-200,560,sai(t/1.4))+14*math.sin(t*3);x=W/2+90*math.sin(t*1.6);k=math.cos(g*7.5);c.save();c.translate(x,y);c.scale(k if abs(k)>.12 else .12*(1 if k>=0 else -1),1);poltronas(c,0,0,1.0,6*math.sin(t*2));c.restore()
     for s in(0,1):q=tin(BRA,.8,12);c.drawArc(skia.Rect.MakeLTRB(x-360,y+30,x+360,y+170),20+180*s+t*420,110,False,q)
     t>.6 and placa(c,'GIROU E FREOU?',W/2,960,130,t-.65,rot=-2,sem=6);vinheta(T.a,.5);corte(T,t,90,70,.1)
 som(507.4,'helice',-5);som(509.2,'placa',-3)
@@ -101,7 +101,7 @@ som(511.5,'folha',3);som(511.8,'folha',2);som(512.1,'folha',1);som(511.3,'placa'
 def c2_busca(T,t,g):m=camera(T,'busca2',.5,.5,1.05+.12*suave(t/1.8),dx=-30+34*t,dz=.10*t);c=T.c;t>.4 and placa(c,'AVIÕES DE BUSCA',W/2,950,130,t-.45,cor=BRA,rot=-2,sem=5);vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(512.8,'helice',1);som(513.3,'placa',-3)
 def c2_fechada(T,t,g):# a mesma mata, de cima (real), e o ponto que ninguém vê
-    real(T,'copa3',t,.2,1,1.04,1.5,3.8,vin=.5);c=T.c;x,y=W*.52,H*.56
+    real(T,'copa3',t,.2,1,1.04,1.5,3.8,vin=.5,brilho=1.4);c=T.c;x,y=W*.52,H*.56
     if t>1.0:
         u=t-1.0;c.drawCircle(x,y,60+60*(1-sai(u/.3)),tin(ESC,1,18));c.drawCircle(x,y,60+60*(1-sai(u/.3)),tin(VERM,1,9));placa(c,'ELA ESTÁ AQUI',480,250,120,u-.1,cor=VERM,letra=BRA,rot=-3,sem=6,alvo=(x-50,y-36))
     t>2.4 and letreiro(c,'NINGUÉM VÊ',W/2,970,170,BRA,t=t-2.45,rot=-2)
@@ -112,7 +112,7 @@ def c2_opcoes(T,t,g):opcoes(T,t,g,A2,B2,521.9-518.35,525.59-518.35,_cl2)
 som(518.45,'selo',0);som(519.35,'placa',-2);som(521.95,'selo',1);som(523.15,'placa',-2);som(525.2,'estampa',-3)
 for i in range(5):som(525.59+i,'tique',2)
 def c2_briga(T,t,g):
-    fala(T,t,g,'verm','briga',[(0,dict(NEUTRO,te='aberta',td='aberta',mex=-150,mey=0,mer=-20,cote=.4,mdx=150,mdy=0,mdr=20,cotd=-.4,se=-10,sd=-10)),(.9,dict(mex=-120,mey=-150,mer=-6,mdx=120,mdy=-150,mdr=6,boca=.7,abe=1.3,abd=1.3,crot=-6))],[(0,'y',-300),(.9,'cy',-200)],e=1.03,linhas=(('CALMA!',400,430,220,BRA,.08,-6),('VAI DAR BRIGA',1510,440,150,AMAR,.95,5)),sem=51,dur=3)
+    fala(T,t,g,'verm','briga',[(0,dict(NEUTRO,te='aberta',td='aberta',mex=-150,mey=0,mer=-20,cote=.4,mdx=150,mdy=0,mdr=20,cotd=-.4,se=-10,sd=-10)),(.9,dict(mex=-120,mey=-150,mer=-6,mdx=120,mdy=-150,mdr=6,boca=.7,abe=1.3,abd=1.3,crot=-6))],[(0,'y',-300),(.9,'cy',-200)],e=1.03,linhas=(('CALMA!',400,430,220,BRA,.08,-6),('VAI DAR BRIGA',1490,440,116,AMAR,.95,5)),sem=51,dur=3)
 som(530.6,'pop',0);som(531.75,'baquinho',1)
 def _regra(T,t,g):# cartaz: a regra geral
     c=T.c;palco(T,g,'azul');k=elast(t,2.4,7);c.save();c.translate(W/2,540);c.scale(k,k);c.rotate(-1.5);q=skia.Rect.MakeLTRB(-700,-400,700,400);c.drawRoundRect(q.makeOffset(16,22),40,40,tin(ESC,.6));c.drawRoundRect(q.makeOutset(12,12),48,48,tin(ESC));c.drawRoundRect(q,38,38,tin((250,246,234)));c.save();rr=skia.Path();rr.addRoundRect(q,38,38);c.clipPath(rr,True);c.drawRect(skia.Rect.MakeLTRB(-700,-400,700,-220),tin((40,170,90)));c.restore();letreiro(c,'REGRA GERAL',0,-262,130,BRA,rot=0,t=9,fundo=None,borda=(16,90,46));c.restore();selo(c,'A',330,250,t-.55,CA,.9)
@@ -126,16 +126,30 @@ def c2_certa(T,t,g):certa(T,t,g,A2,B2,-1,_cl2,txt='SÓ QUE ALI...' if False else
 som(538.3,'impacto',-3);som(538.65,'certo',0)
 def c2_pais(T,t,g):m=camera(T,'pais2',.5,.5,1.05+.14*suave(t/3.8),dx=18-10*t,dz=.10*t/3);c=T.c;motas(c,g,50,(255,226,140),a=.9);halo(c,W*.8,120,900,(255,220,130),.25);t>.6 and placa(c,'PAIS CIENTISTAS',470,930,120,t-.65,cor=VD,rot=-3,sem=5);t>1.95 and placa(c,'CASA: A FLORESTA',1390,930,120,t-2.0,rot=3,sem=6);vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(540.3,'placa',-2);som(541.65,'placa',-2)
+@functools.lru_cache(400)
+def _copa(q):
+    rg=np.random.default_rng(int(q*10)%99991);R=rg.uniform(46,74);n=int(rg.integers(7,10));f0=rg.uniform(0,6);p=skia.Path();L=[]
+    for i in range(n):a=f0+i*6.283/n;L.append((math.cos(a)*R*.62,math.sin(a)*R*.62,R*rg.uniform(.42,.54)))
+    p.addCircle(0,0,R*.7)
+    for x,y,r_ in L:p=une(p,oval(x,y,r_,r_))
+    return p,R,L,int(rg.integers(0,4)),f0
+def copa(c,x,y,q,g):
+    '''copa de árvore vista de cima: sombra, folhagem em gomos e luz'''
+    p,R,L,k,f0=_copa(q);A,B,D=(((34,122,58),(58,160,74),(110,204,96)),((26,104,64),(44,140,82),(92,190,112)),((60,134,40),(92,172,54),(156,214,88)),((22,92,52),(38,124,66),(78,170,92)))[k];c.save();c.translate(x+2.5*math.sin(g*1.3+q),y);c.save();c.translate(14,20);c.drawPath(p,tin((6,34,24),.45));c.restore();c.drawPath(p,tin(ESC,1,11));c.drawPath(p,tin(A));c.save();c.clipPath(p,True)
+    for x_,y_,r_ in L:c.drawCircle(x_-r_*.16,y_-r_*.2,r_*.78,tin(B))
+    c.drawCircle(-R*.1,-R*.12,R*.46,tin(B));q_=skia.Path()
+    for i in range(9):a=f0+i*.7;d=R*(.25+.55*((i*37)%10)/10);u,v=math.cos(a)*d-R*.12,math.sin(a)*d-R*.16;q_.moveTo(u-R*.10,v+R*.05);q_.quadTo(u,v-R*.10,u+R*.10,v+R*.05)
+    c.drawPath(q_,tin(D,1,6));c.restore();c.restore()
 def c2_mapario(T,t,g):# riacho -> rio -> gente
     c=T.c;k1,k2,k3=suave(r(t,1.6,2.35)),suave(r(t,2.5,3.3)),r(t,3.45,3.9);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(40,120,60),skia.Color(18,70,40)])));rg=np.random.default_rng(5);A=[(120,150),(300,240),(380,380),(560,430),(700,540)];B=[(700,540),(900,560),(1080,680),(1320,660),(1560,790)]
-    pts=sorted([(float(rg.uniform(0,W)),float(rg.uniform(20,H+40))) for _ in range(150)],key=lambda q:q[1])
+    pts=sorted([(float(rg.uniform(0,W)),float(rg.uniform(20,H+40))) for _ in range(210)],key=lambda q:q[1])
     def perto(x,y):return min(math.hypot(x-mix(p[0],q[0],s),y-mix(p[1],q[1],s)) for L in(A,B) for p,q in zip(L,L[1:]) for s in(0,.25,.5,.75,1))
     for L,k,w in((A,k1,34),(B,k2,96)):
         p=skia.Path();p.moveTo(*L[0]);[p.quadTo(L[i][0],L[i][1],(L[i][0]+L[i+1][0])/2,(L[i][1]+L[i+1][1])/2) for i in range(1,len(L)-1)];p.lineTo(*L[-1]);pm=skia.PathMeasure(p,False);s=skia.Path();pm.getSegment(0,pm.getLength()*k,s,True)
         if k>0:c.drawPath(s,tin(ESC,1,w+22));c.drawPath(s,tin((60,170,230),1,w));q=tin(BRA,.7,max(5,w*.10));q.setPathEffect(skia.DashPathEffect.Make([50,60],-g*160));c.drawPath(s,q)
     for x,y in pts:
-        if perto(x,y)<115 or math.hypot(x-1640,y-800)<230:continue
-        R=rg.uniform(34,58);c.drawCircle(x,y,R+7,tin(ESC));c.drawCircle(x,y,R,tin((46,150,70) if int(x)%2 else (66,176,84)));c.drawCircle(x-R*.28,y-R*.3,R*.45,tin((120,214,110),.8))
+        if perto(x,y)<112 or math.hypot(x-1640,y-800)<225:continue
+        copa(c,x,y,x*.37+y*.11,g)
     if k3>0:
         for i,(x,y) in enumerate(((1600,700),(1740,770),(1680,880))):
             e=elast(t-3.45-i*.12,2.8,7);c.save();c.translate(x,y);c.scale(e,e);b=skia.Path();b.addRect(skia.Rect.MakeLTRB(-46,-30,46,44));tt=skia.Path();tt.addPoly([P2(-66,-28),P2(0,-86),P2(66,-28)],True);c.drawPath(une(b,tt),tin(ESC,1,18));c.drawPath(b,tin((250,230,190)));c.drawPath(tt,tin(VERM));c.drawRect(skia.Rect.MakeLTRB(-14,4,14,44),tin((110,66,40)));c.restore()
@@ -170,7 +184,7 @@ for i in range(5):som(560.4+i*.26,'balinha',-3)
 som(561.75,'carimbo',-1)
 def c2_dias(T,t,g):# 1 a 10 no real andando pelo rio
     b=1.7
-    if t<b:real(T,'riachomata',t,1.,1,1.05,1.14,1.7);tinge(T,(190,220,200),.3);c=T.c;j=min(10,1+int(t/.13));folhinha(c,str(j),W/2,540,1.5,t+.2,sub='DIA',cor=(40,150,80),rot=-3)
+    if t<b:real(T,'riachomata',t,1.,1,1.05,1.14,1.7,brilho=1.9);c=T.c;j=min(10,1+int(t/.13));folhinha(c,str(j),W/2,540,1.5,t+.2,sub='DIA',cor=(40,150,80),rot=-3)
     else:u=t-b;real(T,'rio1',u,1.0,1,1.04,1.10,2.3);c=T.c;q=T.a[...,:3];w=6*math.sin(u*2.4);abala(T.a,1.04,w,3*math.sin(u*3.1),1.2*math.sin(u*1.9));u>.3 and placa(T.c,'JÁ NEM FICAVA EM PÉ',W/2,950,116,u-.35,cor=BRA,rot=-2,sem=6)
 for i in range(10):som(562.9+i*.13,'papel',-7+i*.3)
 som(565.0,'placa',-3)
@@ -209,7 +223,7 @@ def c2_cuida(T,t,g):real(T,'anda1',t,.5,1,1.04,1.10,3.);t>.8 and placa(T.c,'ELA 
 som(595.8,'placa',-4)
 def c2_inferno(T,t,g):
     b=600.75-598.05
-    if t<b:real(T,'copa3',t,1.,1,1.04,1.12,2.7);c=T.c;tinge(T,(255,170,120),.35);t>.95 and letreiro(c,'“INFERNO VERDE”',W/2,600,190,VERM,cor2=(170,10,40),t=t-1.0,rot=-3)
+    if t<b:real(T,'copa3',t,1.,1,1.04,1.12,2.7,brilho=1.35);c=T.c;tinge(T,(255,170,120),.35);t>.95 and letreiro(c,'“INFERNO VERDE”',W/2,600,190,VERM,cor2=(170,10,40),t=t-1.0,rot=-3)
     else:u=t-b;k=suave(u/2.8);m=camera(T,'riacho2',.5,.5,1.05+.14*k,dx=14-8*u,dz=.10*k);c=T.c;motas(c,g,60,(230,255,190),a=.9);halo(c,W*.5,100,900,(255,246,190),.3);u>.55 and letreiro(c,'A ESCOLA DELA',W/2,960,190,VD,cor2=(30,150,70),t=u-.6,rot=-2);vinheta(T.a,.35);corte(T,u,0,60,.1)
 som(599.05,'baquinho',1);som(601.35,'certo',-3)
 def c2_ponte(T,t,g):# a mão na madeira escurece e vira a mão do começo

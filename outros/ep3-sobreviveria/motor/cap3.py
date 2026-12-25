@@ -1,5 +1,6 @@
 """Caso 3 — O mar (José Salvador Alvarenga, 2012 a 2014) com o placar do meio do vídeo. 340,64 a 459,19."""
 from mais import *
+from mais import _varal,_VX
 from mais import _qrs
 AG=(60,190,230);_G=globals()
 def ondas(c,t,y0=640,cores=((40,150,200),(24,116,176),(12,80,140),(6,50,104)),amp=26,passo=120):
@@ -23,13 +24,13 @@ def barquinho(c,x,y,e,rot=0,homens=2):
     c.drawPath(ha,tin(ESC,1,34));c.drawPath(ha,tin((90,94,110),1,16));c.drawPath(mt,tin(ESC,1,18));c.drawPath(mt,tin((60,66,84)));c.drawPath(cas,tin(ESC,1,24));c.drawPath(cas,tin((244,246,250)));c.save();c.clipPath(cas,True);c.drawRect(skia.Rect.MakeLTRB(-320,-20,320,2),tin((40,130,210)));c.drawRect(skia.Rect.MakeLTRB(-320,22,320,60),tin((190,200,214)));c.restore();c.restore()
 # ---------------------------------------------------------------- placar do meio
 def c3_placar(T,t,g):
-    palco(T,g,'azul');c=T.c;luz=[1,1,1,1,.75+.25*math.sin(g*9) if int(g*3)%4 else .3,0];_varal(c,t,g,luz,ys=250);P=ator('placar',4,[(0,dict(NEUTRO,te='punho',td='aberta',mdx=150,mdy=-120,mdr=20,cotd=-.4,vira=.2,ox=.6,oy=-1,luz=.6)),(1.0,dict(ox=-.6,vira=-.2,te='aberta',mex=-150,mey=-120,mer=-20,cote=.4,td='punho',mdx=60,mdy=130,mdr=172)),(2.0,dict(ox=0,oy=0,vira=0,crot=9,te='voce',mex=-70,mey=30,mer=0,mez=1.35))],[(0,'y',-300)],semente=40,pisca=False);desenha(c,P(t),950,1040,.82);t>.10 and placa(c,'METADE DO VÍDEO',420,860,104,t-.1,rot=-4,sem=6);t>1.55 and letreiro(c,'QUANTAS ACESAS?',1500,880,140,CIANO,t=t-1.6,rot=4);vinheta(T.a,.4);t<.2 and flash(T.a,.5*(1-t/.2))
+    palco(T,g,'azul');c=T.c;luz=[1,1,1,1,.75+.25*math.sin(g*9) if int(g*3)%4 else .3,0];_varal(c,t,g,luz,ys=250);P=ator('placar',4,[(0,dict(NEUTRO,te='punho',td='aberta',mdx=150,mdy=-120,mdr=20,cotd=-.4,vira=.2,ox=.6,oy=-1,luz=.6)),(1.0,dict(ox=-.6,vira=-.2,te='aberta',mex=-150,mey=-120,mer=-20,cote=.4,td='punho',mdx=60,mdy=130,mdr=172)),(2.0,dict(ox=0,oy=0,vira=0,crot=9,te='voce',mex=-70,mey=30,mer=0,mez=1.35))],[(0,'y',-300)],semente=40,pisca=False);desenha(c,P(t),950,1040,.82);t>.10 and placa(c,'METADE DO VÍDEO',420,860,104,t-.1,rot=-4,sem=6);t>1.55 and letreiro(c,'QUANTAS ACESAS?',1480,880,112,CIANO,t=t-1.6,rot=4);vinheta(T.a,.4);t<.2 and flash(T.a,.5*(1-t/.2))
 som(340.75,'placa',-1);som(342.3,'pop',0)
 def c3_botao(T,t,g):
     palco(T,g,'verm');c=T.c;tp=346.95-343.98;ap=math.sin(math.pi*lim((t-tp)/.35)) if t>tp else 0;feito=t>tp+.18
+    if feito:raios(c,1240,790,16,AMAR,.5*(1-r(t,tp+.18,tp+.7)),t,1500,420)
     P=ator('botao3',4.6,[(0,dict(NEUTRO,vira=.4,ox=.8,oy=0,te='punho')),(1.2,dict(td='aponta',mdx=150,mdy=-90,mdr=70,cotd=-.4,mdz=1.2,crot=8)),(tp-.35,dict(mdx=90,mdy=-190,mdr=60)),(tp,dict(mdx=205,mdy=-10,mdr=98)),(tp+.45,dict(mdx=150,mdy=-150,mdr=10,td='joia',pisca=1,luz=1,lampy=-50,vira=0,ox=0))],[(0,'y',-240),(tp+.45,'y',-300)],semente=41,pisca=False);desenha(c,P(t),520,1030,.98)
     lampada(c,1240,300,.95,1,rot=5*math.sin(g*2),t=g) if t>.3 else None;t>.3 and letreiro(c,'UMA JÁ BASTA',1240,560,120,BRA,t=t-.35,rot=-2);botao(c,'INSCRITO!' if feito else 'INSCREVER-SE',1240,790,760,210,(40,170,90) if feito else (230,40,50),t-.9,ap,rot=-2,tam=130)
-    if feito:raios(c,1240,790,16,AMAR,.5*(1-r(t,tp+.18,tp+.7)),t,1500,420)
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(344.9,'pop',-1);som(346.95,'cliquao',2);som(347.15,'certo',-1);som(344.3,'lampada',-2)
 # ---------------------------------------------------------------- o caso
@@ -108,8 +109,8 @@ som(381.2,'selo',0);som(381.9,'placa',-2);som(383.25,'selo',1);som(384.1,'placa'
 for i in range(5):som(385.65+i,'tique',2)
 def c3_certa(T,t,g):_fA3.g=g;certa(T,t,g,A3,B3_,-1,tv=.12)
 som(390.45,'impacto',-3);som(390.85,'certo',0)
-def copo(c,x,y,e,rot=0):
-    c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);p=skia.Path();p.moveTo(-70,-90);p.lineTo(70,-90);p.lineTo(52,90);p.lineTo(-52,90);p.close();c.drawPath(p,tin(ESC,1,24));c.drawPath(p,tin((236,240,250)));c.drawPath(p,tin((200,210,226),1,5));q=skia.Path();q.addRoundRect(skia.Rect.MakeLTRB(-84,-112,84,-80),14,14);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin((120,200,120)));c.drawPath(seg((-40,-60),(-30,60)),tin(BRA,1,12));c.restore()
+def copo(c,x,y,e,rot=0,tampa=True):
+    c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);p=skia.Path();p.moveTo(-70,-90);p.lineTo(70,-90);p.lineTo(52,90);p.lineTo(-52,90);p.close();c.drawPath(p,tin(ESC,1,24));c.drawPath(p,tin((236,240,250)));c.drawPath(p,tin((200,210,226),1,5));q=skia.Path();q.addRoundRect(skia.Rect.MakeLTRB(-84,-112,84,-80),14,14);tampa and (c.drawPath(q,tin(ESC,1,16)),c.drawPath(q,tin((120,200,120))));c.drawPath(seg((-40,-60),(-30,60)),tin(BRA,1,12));c.restore()
 def c3_careta(T,t,g):# cheira o copo tampado e faz careta
     tc=.72
     def fr(c,o):x,y=o['mao0'];copo(c,x-6,y-40,.95,-6)
@@ -127,11 +128,11 @@ def c3_sal(T,t,g):# a conta: um copo entra, sai mais do que entrou
         c.drawRect(skia.Rect.MakeLTRB(-140,-210,-112,200),tin(BRA,.5));c.restore();c.drawPath(p,tin(ESC,1,9));c.restore()
     sai_=suave(r(t,b2,b2+.9));copao(480,.62,(50,170,210),.05,0,int(26*suave(r(t,.6,1.5))));placa(c,'ENTRA',480,900,130,t-.2,cor=CIANO,rot=-3,sem=5)
     t<b1 and t>.9 and letreiro(c,'SAL',1300,560,340,BRA,t=t-.95,rot=5)
-    if t>b1:copao(1440,mix(.05,.95,suave(r(t,b1+.2,b2+.9))),(236,206,70),b1,0,int(26*r(t,b1+.4,b2)));placa(c,'SAI',1440,900,130,t-b1-.1,rot=3,sem=7);letreiro(c,'<',W/2,640,360,VERM,t=t-b2-.4,rot=0)
+    if t>b1:copao(1440,mix(.05,.95,suave(r(t,b1+.2,b2+.9))),(236,206,70),b1,0,int(26*r(t,b1+.4,b2)));placa(c,'SAI',1440,900,130,t-b1-.1,rot=3,sem=7);letreiro(c,'SAI MAIS',W/2,300,190,VERM,cor2=(170,10,40),t=t-b2-.4,rot=-3)
     vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(394.6,'papel',-3);som(393.7,'enche',0);som(396.0,'pop',0);som(396.3,'enche',1);som(397.75,'estampa',-2)
 def c3_maissede(T,t,g):
-    tb=1.05;fala(T,t,g,'verm','sede',[(0,dict(NEUTRO,te='segura',mex=-40,mey=-70,mer=20,cote=.5,boca=.3,luz=.3,vira=-.1)),(tb,dict(te='aberta',td='aberta',mex=-120,mey=40,mer=-80,mdx=120,mdy=40,mdr=80,boca=.9,abe=.45,abd=.45,se=-18,sd=-18,casq=-.8,cesc=.92,luz=0,verm=.22,crot=-8,bigrot=-14))],[(tb,'cy',160)],e=1.05,linhas=(('BEBEU',380,420,190,CIANO,.10,-6),('MAIS SEDE',1480,440,190,AMAR,tb,5)),sem=43,dur=3,frente=lambda c,o:copo(c,o['mao0'][0]-6,o['mao0'][1]-40,.9,40) if t<tb else None)
+    tb=1.05;fala(T,t,g,'verm','sede',[(0,dict(NEUTRO,te='segura',mex=-40,mey=-70,mer=20,cote=.5,boca=.3,luz=.3,vira=-.1)),(tb,dict(te='aberta',td='aberta',mex=-120,mey=40,mer=-80,mdx=120,mdy=40,mdr=80,boca=.9,abe=.45,abd=.45,se=-18,sd=-18,casq=-.8,cesc=.92,luz=0,verm=.22,crot=-8,bigrot=-14))],[(tb,'cy',160)],e=1.05,linhas=(('BEBEU',380,420,190,CIANO,.10,-6),('MAIS SEDE',1480,440,190,AMAR,tb,5)),sem=43,dur=3,frente=lambda c,o:copo(c,o['mao0'][0]-6,o['mao0'][1]-40,.9,40,False) if t<tb else None)
 som(398.9,'pop',-1);som(399.8,'expira',-4)
 def c3_chuva(T,t,g):
     b=2.25;m=camera(T,'chuva3',mix(.46,.55,suave(t/2.2)),.5,1.06+.10*suave(t/2.2),dx=16-14*t,dy=8*math.sin(t*1.8),dz=.08*t) if t<b else camera(T,'chuva3',.5,.76,1.62-.08*(t-b),dx=-20+20*(t-b),dy=6*math.sin(t*1.8),dz=.05);c=T.c;chuva(c,g,210,8,a=.55);pingos(c,g,H*.70,H,20,a=.5);t<b and t>.35 and letreiro(c,'CHUVA!',400,260,230,CIANO,t=t-.4,rot=-5);t>b+.3 and placa(c,'GARRAFAS DO LIXO',W/2,190,126,t-b-.35,rot=-2,sem=6);vinheta(T.a,.4);corte(T,t if t<b else t-b,0,60,.1)
@@ -216,7 +217,7 @@ def c3_registro(T,t,g):# o papel que provava o sumiço
     c=T.c;palco(T,g,'azul');k=sai(r(t,0,.3));c.save();c.translate(860,mix(1500,560,k));c.rotate(-4);q=skia.Rect.MakeLTRB(-420,-450,420,450);c.drawRect(q.makeOffset(16,22),tin(ESC,.6));c.drawRect(q.makeOutset(10,10),tin(ESC));c.drawRect(q,tin((248,242,222)));letreiro(c,'BARCO SUMIDO',0,-300,120,ESC,cor2=ESC,borda=(248,242,222),rot=0,t=9,fundo=None)
     c.drawRect(skia.Rect.MakeLTRB(-360,-250,360,60),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-352,-242,352,52),tin((150,206,230)));c.save();c.clipRect(skia.Rect.MakeLTRB(-352,-242,352,52));c.drawRect(skia.Rect.MakeLTRB(-352,-40,352,52),tin((40,120,180)));barquinho(c,0,-30,.72,-2,0);c.restore()
     for i in range(4):c.drawLine(-350,130+i*62,(300,340,240,330)[i],130+i*62,tin((140,130,120),.8,14))
-    c.restore();t>1.1 and carimbo(c,'NOV. 2012',1180,860,t-1.15,-9,tam=140);t>1.5 and placa(c,'REGISTRADO NO MÉXICO',1370,240,100,t-1.55,cor=AMAR,rot=3,sem=7);vinheta(T.a,.4);corte(T,t,90,60,.1)
+    c.restore();t>1.1 and carimbo(c,'NOV. 2012',1180,860,t-1.15,-9,tam=140);t>1.5 and placa(c,'REGISTRADO NO MÉXICO',1480,470,84,t-1.55,cor=AMAR,rot=3,sem=7);vinheta(T.a,.4);corte(T,t,90,60,.1)
 som(449.1,'papel',1);som(450.2,'carimbo',1);som(450.6,'placa',-3)
 def c3_ciencia(T,t,g):m=camera(T,'cientista3',.5,.5,1.05+.14*suave(t/2.5),dx=16-13*t,dz=.08*t);c=T.c;motas(c,g,30,(140,220,255));t>.6 and placa(c,'VENTO + CORRENTE',W/2,960,130,t-.65,cor=CIANO,rot=-2,sem=6);vinheta(T.a,.55);corte(T,t,0,60,.1)
 som(452.7,'placa',-2)

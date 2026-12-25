@@ -105,7 +105,7 @@ som(167.22,'baquinho',2)
 def c5_voce(T,t,g):
     camera(T,'tunel5',.5,.5,1.10+.04*t,dx=20-14*t,brilho=.55);c=T.c;motas(c,g,40,VERD)
     P=ator('voce5',3.6,[(0,dict(NEUTRO,te='punho',mex=-40,mey=60,mer=180,vira=0,luz=.4)),(.30,dict(te='voce',mex=-165,mey=40,mer=0,mez=1.7,cote=.3,crot=6,cesc=1.05,abe=.75,abd=.75,se=10,sd=10,luz=1,lampy=-40)),(1.35,dict(td='aponta',mdx=130,mdy=-120,mdr=8,cotd=-.4,te='punho',mex=-60,mey=120,mer=188,mez=1,crot=-5,abe=1,abd=1,se=-8,sd=-8))],[(.30,'mez',5),(1.35,'cy',-160)],semente=32,pisca=False);desenha(c,P(t),960,1060,1.05)
-    letreiro(c,'VOCÊ ESTÁ ALI',400,430,165,BRA,t=t-.18,rot=-6);letreiro(c,'E SABE O QUE HOUVE',1500,330,120,t=t-1.15,rot=4,passo=.016);vinheta(T.a,.6);corte(T,t,0,60,.1);abala(T.a,soco(t,.32,.05))
+    letreiro(c,'VOCÊ ESTÁ ALI',430,430,150,BRA,t=t-.18,rot=-6);letreiro(c,'E SABE O QUE HOUVE',1440,300,104,t=t-1.15,rot=4,passo=.016);vinheta(T.a,.6);corte(T,t,0,60,.1);abala(T.a,soco(t,.32,.05))
 som(170.2,'baquinho',1);som(171.2,'pop',-1)
 def _fxA(T,m):# na letra A o alarme acende e gira
     g=_fxA.g;k=.5+.5*math.sin(g*7);x,y=m(.655,.50);c=T.c;halo(c,x,y,760,(255,60,40),.55+.35*k);a=math.radians(g*200)
