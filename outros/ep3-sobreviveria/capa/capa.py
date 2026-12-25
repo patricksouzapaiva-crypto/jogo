@@ -12,5 +12,5 @@ c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,W,AG));desenha(c,Ator(4,POSE,semente=
 for i,(rx,al,w) in enumerate(((150,1,9),(215,.8,6),(290,.55,5))):
     r_=skia.Rect.MakeLTRB(X-rx,AG-rx*.16,X+rx,AG+rx*.16);c.drawArc(r_,8,164,False,tin((150,215,245),al,w))
 c.drawLine(X-120,AG+2,X+120,AG+2,tin((225,245,255),.95,8))
-letreiro(c,'ELE ESTÁ',430,204,186,BRA,rot=-4,t=9);letreiro(c,'VIVO!',420,418,292,rot=-4,t=9);vinheta(T.a,.28)
+letreiro(c,'VIVO!',420,446,280,rot=-4,t=9);letreiro(c,'ELE ESTÁ',430,192,176,BRA,rot=-4,t=9);vinheta(T.a,.28)
 o=np.asarray(T.a)[...,2::-1];cv2.imwrite(S,cv2.resize(np.ascontiguousarray(o),(1280,720),interpolation=cv2.INTER_AREA))
