@@ -146,7 +146,7 @@ def c5_rosto(T,t,g):# a cara do personagem incha
     k=sai(r(t,.45,1.0));fala(T,t,g,'verm','rosto5',[(0,dict(NEUTRO,vira=0,luz=.3)),(.42,dict(te='aberta',td='aberta',mex=-120,mey=-140,mer=30,cote=.5,mdx=120,mdy=-140,mdr=-30,cotd=-.5,boch=1,casq=.5,cesc=1.10,abe=.55,abd=.55,verm=.35,se=-14,sd=-14))],[(.42,'boch',9),(.42,'cy',-160)],e=1.10,linhas=(('INCHOU',380,430,200,AMAR,.55,-7),),sem=34,dur=2.5)
 som(200.98,'enche',2)
 def c5_hosp(T,t,g):
-    k=suave(r(t,.55,1.7));m=camera(T,'hospital5',mix(.40,.68,k),.48,mix(1.06,1.26,k),dx=18-14*t,dz=.07*t);c=T.c
+    k=suave(r(t,.55,1.7));m=camera(T,'hospital5',mix(.46,.56,k),.48,mix(1.08,1.16,k),dx=12-9*t,dz=.04*t);c=T.c
     if t<1.1:placa(c,'MOSCOU',430,920,150,t-.12,cor=CIANO,rot=-4,sem=5,some=0) if False else placa(c,'MOSCOU',430,920,150,t-.12,cor=CIANO,rot=-4,sem=5)
     neveca(c,g,16,60,20,a=.35,rmax=5);vinheta(T.a,.55);corte(T,t,0,60,.1)
 som(202.05,'placa',-1)

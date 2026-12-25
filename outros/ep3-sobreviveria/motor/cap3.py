@@ -64,14 +64,14 @@ def c3_motor(T,t,g):
 M3=(.235,.34)
 som(362.2,'carimbo',0);som(363.1,'carimbo',0);som(361.8,'motor_morre',0)
 def c3_barco(T,t,g):
-    m=camera(T,'barco',.55,.52,1.10+.10*suave(t/4),dx=16*math.sin(t*.6),dy=9*math.sin(t*1.3),dz=.06*t/2,rot=1.2*math.sin(t*1.1));c=T.c;A,B_=m(*B3[0]),m(*B3[1]);k=sai(r(t,.5,1.1));y=max(A[1],B_[1])+90
+    m=camera(T,'barco',.50,.52,1.08+.10*suave(t/4),dx=16*math.sin(t*.6),dy=9*math.sin(t*1.3),dz=.06*t/2,rot=1.2*math.sin(t*1.1));c=T.c;A,B_=m(*B3[0]),m(*B3[1]);k=sai(r(t,.5,1.1));y=max(A[1],B_[1])+48
     if k>0:
         x1=mix(A[0],B_[0],k)
         for w,co in((26,ESC),(12,AMAR)):c.drawLine(A[0],y,x1,y,tin(co,1,w));c.drawLine(A[0],y-34,A[0],y+34,tin(co,1,w));c.drawLine(x1,y-34,x1,y+34,tin(co,1,w))
-        t>.75 and letreiro(c,'7 METROS',(A[0]+B_[0])/2,y+130,130,t=t-.8,rot=-2)
-    for i,(tx,q) in enumerate((('SEM TETO',1.68),('SEM VELA',2.48),('SEM REMO',3.10))):t>q and placa(c,tx,330+i*630,190,110,t-q,cor=(CIANO,BRA,VERM)[i],letra=(ESC,ESC,BRA)[i],rot=(-3,2,-2)[i],sem=5+i)
+        t>.75 and letreiro(c,'7 METROS',(A[0]+B_[0])/2,y+116,124,t=t-.8,rot=-2)
+    for i,(tx,q) in enumerate((('SEM TETO',1.68),('SEM VELA',2.48),('SEM REMO',3.10))):t>q and placa(c,tx,350,170+i*165,110,t-q,cor=(CIANO,BRA,VERM)[i],letra=(ESC,ESC,BRA)[i],rot=(-3,2,-2)[i],sem=5+i)
     vinheta(T.a,.45);corte(T,t,0,60,.1)
-B3=((.3,.7),(.7,.7))
+B3=((.245,.78),(.735,.78))
 for a in(365.55,366.35,366.95):som(a,'placa',-2)
 som(364.6,'baquinho',-1)
 def c3_buscas(T,t,g):

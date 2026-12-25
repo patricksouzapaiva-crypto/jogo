@@ -18,20 +18,20 @@ def c4_noruega(T,t,g):
     real(T,'tromso',t,.5,1,1.04,1.10,2.2);c=T.c;neveca(c,g,50,120,60,a=.6);t>.10 and placa(c,'NORUEGA',470,880,190,t-.12,cor=BRA,rot=-4,sem=5);t>.85 and letreiro(c,'1999',1560,960,230,CIANO,t=t-.88,rot=4)
 som(230.0,'placa',0);som(230.75,'estampa',-3)
 def c4_esqui(T,t,g):
-    m=camera(T,'esqui4',.5,.52,1.04+.10*suave(t/1.6),dx=26-26*t,dz=.10*t);c=T.c;neveca(c,g,40,150,90,a=.7);t>.35 and placa(c,'TRÊS COLEGAS DE HOSPITAL',W/2,960,106,t-.38,cor=CIANO,rot=-2,sem=7);vinheta(T.a,.4);corte(T,t,0,60,.1)
+    m=camera(T,'esqui4',.5,.40,1.24+.10*suave(t/1.6),dx=26-26*t,dz=.10*t);c=T.c;neveca(c,g,40,150,90,a=.7);t>.35 and placa(c,'TRÊS COLEGAS DE HOSPITAL',W/2,960,106,t-.38,cor=CIANO,rot=-2,sem=7);vinheta(T.a,.4);corte(T,t,0,60,.1)
 som(232.1,'esqui_',0);som(232.45,'placa',-3)
 def c4_esquireal(T,t,g):real(T,'esqui',t,1.2,1,1.05,1.12,1.);neveca(T.c,g,24,150,90,a=.6)
 som(233.5,'esqui_',-2)
 def c4_tomba(T,t,g):
-    k=suave(t/2.5);m=camera(T,'tomba4',mix(.42,.56,k),mix(.42,.56,k),1.10+.10*k,dx=-30+60*k,dy=6*math.sin(t*26)*(1-.4*k),dz=.12*k,rot=-3*k);c=T.c;neveca(c,g,90,420,420,a=.85,rmax=13)
-    if t<1.7:placa(c,'ANNA BÅGENHOLM',520,240,120,t-.22,cor=BRA,rot=-3,sem=5)
+    k=suave(t/2.5);m=camera(T,'tomba4',mix(.46,.53,k),mix(.44,.50,k),1.22+.06*k,dx=-16+32*k,dy=6*math.sin(t*26)*(1-.4*k),dz=.12*k,rot=-3*k);c=T.c;neveca(c,g,90,420,420,a=.85,rmax=13)
+    if t<1.7:placa(c,'ANNA BÅGENHOLM',560,925,120,t-.22,cor=AMAR,rot=-3,sem=5)
     vinheta(T.a,.5);corte(T,t,30,90,.12);abala(T.a,1,*treme(t,.9,14,.4))
 som(234.55,'esqui_',1);som(234.7,'placa',-3);som(236.2,'baque',-1)
 def c4_riacho(T,t,g):real(T,'riachogelo',t,1.,1,1.06,1.16,1.2,cx=.4);tinge(T,(150,200,255),.4)
 som(237.0,'gota',-2)
 def c4_abre(T,t,g):# o gelo racha em volta dela e ela some
     if t<.86:
-        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.62,.95,2.35+.12*t,dx=0,brilho=.95);c=T.c;x,y=W*.46,H*.76;rachaduras(c,x,y,720,r(t,.04,.34),sem=5,n=13,achata=.32,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,470*k,150*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
+        m=camera(T,'esquis4',.52,.62,1.75-.2*t,dx=8*math.sin(t*30),brilho=.9) if False else camera(T,'tomba4',.46,.86,2.35+.12*t,dx=0,brilho=.95);c=T.c;x,y=W*.46,H*.76;rachaduras(c,x,y,720,r(t,.04,.34),sem=5,n=13,achata=.32,cor=(20,50,90),larg_=17);k=sai(r(t,.36,.80));p=oval(x,y,470*k,150*k);c.drawPath(p,tin(ESC,1,22));c.drawPath(p,tin((8,26,54)))
         if t>.36:pedras(c,x,y,t-.36,3,16,430,(214,236,250))
         vinheta(T.a,.5);corte(T,t,90,60,.08);abala(T.a,1,*treme(t,.05,26,.5));return
     u=t-.86;camera(T,'gelo',.5,mix(.40,.55,suave(u/1.2)),1.22-.10*u,dy=-60+70*u,dz=.08*u,brilho=1-.25*u);c=T.c;bolhas(c,g*1.6,34,6,420,a=.8,rmax=22);vinheta(T.a,.8);corte(T,u,90,130,.16)

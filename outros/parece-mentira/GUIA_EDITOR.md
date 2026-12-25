@@ -121,10 +121,13 @@ Fontes já localizadas para o episódio 2 (Internet Archive):
 Nenhuma ilustração entra no vídeo sem ser aberta em tamanho grande e passar por esta lista. Folha de miniaturas não serve para isso. Uma falha = refazer a imagem.
 1. **Contagem:** rodas, dedos, braços, pernas, olhos, janelas de carro, número de pessoas citado na narração.
 2. **Apoio:** pés no chão, panela na boca do fogão, objeto em cima da mesa, ninguém flutuando.
-3. **Contato:** a mão segura mesmo o objeto; o aparelho encosta na pele; ninguém toca no fogo.
-4. **Fogo, fumaça e luz** saem do lugar certo (chama só embaixo da panela).
-5. **Anatomia e idade** coerentes (barriga, pescoço, ombros, proporção das mãos).
-6. **Sentido:** a cena mostra o que a narração diz, sem nada que a contradiga.
-7. **Remendos:** borda rasgada, mancha de retoque, letra falsa, moldura sobrando.
-8. **Personagem:** sentado usa a pose `senta` (o ponto dado é a beirada do assento); mão no joelho ou no objeto; pegar objeto = mão chega antes do objeto sair do lugar.
+3. **Corpo inteiro para o mesmo lado (erro que passou no ep. 3):** em toda pessoa, siga com o dedo cabeça → peito → quadril → joelhos → pés. Se vejo as costas, vejo também a parte de trás das pernas; se os joelhos vêm para cá, o peito vem para cá. Vale dobrado para gente pequena, sentada em barco, cama ou cadeira: ampliar 3× só a pessoa.
+4. **Mãos por pessoa:** contar as mãos de cada pessoa uma a uma (o policial do ep. 3 tinha três: uma no telefone e duas na mesa). Pernas e pés soltos atrás de outra pessoa também contam.
+5. **Texto × desenho:** o que a placa diz tem de aparecer (placa "pé calçado" com pé descalço = erro). Esqui: a ponta curva fica na frente do pé.
+6. **Contato:** a mão segura mesmo o objeto; o aparelho encosta na pele; ninguém toca no fogo.
+7. **Fogo, fumaça e luz** saem do lugar certo (chama só embaixo da panela).
+8. **Anatomia e idade** coerentes (barriga, pescoço, ombros, proporção das mãos).
+9. **Sentido:** a cena mostra o que a narração diz, sem nada que a contradiga.
+10. **Remendos:** borda rasgada, mancha de retoque, letra falsa, moldura sobrando.
+11. **Personagem:** sentado usa a pose `senta` (o ponto dado é a beirada do assento); mão no joelho ou no objeto; pegar objeto = mão chega antes do objeto sair do lugar.
 Depois de animar, conferir de novo em tamanho grande um quadro do começo, um do meio e um do fim de cada cena.

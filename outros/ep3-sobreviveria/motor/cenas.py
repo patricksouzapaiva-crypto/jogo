@@ -87,7 +87,7 @@ def c_guarda(T,t,g):# 19.3 -> 21.9
     vinheta(T.a,.5);abala(T.a,soco(t,bt,.04),*treme(t,bt,12,.25));corte(T,t,0,70,.1)
 som(19.32,'papel',-2);som(19.92,'alfinete',2);som(20.72,'carimbo',0)
 # seis quadrinhos: colunas com divisória torta
-_PN=[('estrada',.52,.52,1.5),('feixe',.52,.42,1.45),('gelo',.5,.5,1.35),('barco',.55,.52,1.7),('queda',.505,.52,2.1),('mao',.70,.50,1.35)]
+_PN=[('estrada',.52,.52,1.5),('feixe',.52,.42,1.45),('gelo',.5,.5,1.35),('barco',.50,.42,1.55),('queda',.505,.52,2.1),('mao',.70,.50,1.35)]
 _NP=(('O RAIO',AMAR),('O FEIXE',CIANO),('O GELO',BRA),('O MAR',CIANO),('A QUEDA',AMAR),('A MÃO',BRA))
 _TP=(.36,.60,.84,1.05,1.26,1.47)
 def _qpoly(i,f=14):
