@@ -61,7 +61,7 @@ def c4_volta(T,t,g):
     k=suave(t/2);m=camera(T,'heli4',.5,.5,1.06+.12*k,dx=-60+110*k,dy=18-30*k,dz=.12*k,rot=-6+8*k);c=T.c;neveca(c,g,90,240,520,a=.8,rmax=11);rel(T,g);x,y=m(*H4);a=min(1,t*3)
     q=skia.Path();R=330;q.addArc(skia.Rect.MakeLTRB(1450-R*.55,250-R*.45,1450+R*.55,250+R*.45),200,-250*sai(r(t,.35,1.0)));t>.35 and (c.drawPath(q,tin(ESC,1,34)),c.drawPath(q,tin(AMAR,1,18)))
     vinheta(T.a,.5);corte(T,t,0,120,.14)
-H4=(.5,.4)
+H4=(.56,.2)
 som(254.05,'helice',1)
 def c4_tempo(T,t,g):# dez, vinte, quarenta: cada vez mais escuro
     J=(.10,1.33,2.55);tp=3.95;j=max([i for i,a in enumerate(J) if t>=a] or [-1]);z=(1.10,1.10,1.28,1.5)[j+1]+.04*t;esc=(1,.95,.72,.50)[j+1]*(1-.35*r(t,tp,tp+1.4));m=camera(T,'gelo' if j<1 else 'bolsao4',.5 if j<1 else B4[0],.5 if j<1 else B4[1],z,dx=10*math.sin(t*.8),dy=5*math.sin(t),brilho=esc);c=T.c
@@ -75,8 +75,8 @@ for i,a in enumerate((.10,1.33,2.55)):som(256.1+a,'susto_grave' if i==2 else 'im
 def c4_plastico(T,t,g):
     J=(.35,1.0,1.62);j=max([a for a in J if t>=a] or [-9]);m=camera(T,'relogio4',.5,.5,1.06+.05*t,dx=8*math.sin(t),dz=.05*t,brilho=.95);c=T.c;x,y=m(*P4)
     if j>0:u=t-j;rachaduras(c,x,y,190,r(u,0,.1),sem=int(j*9),n=8,achata=1,cor=(230,246,255),larg_=9);flash(T.a,.22*math.exp(-u*14))
-    bolhas(c,g,8,6,60,a=.5,rmax=11);t>.5 and placa(c,'NÃO QUEBRA',1400,930,140,t-.95,cor=VERM,letra=BRA,rot=-4,sem=6);rel(T,g);vinheta(T.a,.8);abala(T.a,1,*treme(t,j,14,.25));corte(T,t,0,60,.1)
-P4=(.5,.5)
+    neveca(c,g,50,170,80,a=.6);t>.5 and placa(c,'NÃO QUEBRA',1400,930,140,t-.95,cor=VERM,letra=BRA,rot=-4,sem=6);rel(T,g);vinheta(T.a,.8);abala(T.a,1,*treme(t,j,14,.25));corte(T,t,0,60,.1)
+P4=(.47,.72)
 for a in(.35,1.0,1.62):som(261.55+a,'pa_plastico',0)
 def c4_pa(T,t,g):
     ti=1.28
@@ -145,11 +145,11 @@ som(301.5,'impacto',-2);som(302.7,'impacto',-1)
 def c4_maquina(T,t,g):
     k=suave(t/4);m=camera(T,'maquina4',mix(.40,.60,k),.5,1.14+.06*k,dx=-24+48*k,dz=.07*k);c=T.c;v=mix(13.7,36,suave(r(t,1.6,3.9)));halo(c,W/2,H*.6,1000,(255,130,40),.10+.16*r(t,1.5,3.8))
     for i,(x,y) in enumerate(R4):# as bombas giram
-        X,Y=m(x,y);a=g*150;R=92
+        X,Y=m(x,y);a=g*150;R=150
         for q in(0,180):c.drawArc(skia.Rect.MakeLTRB(X-R,Y-R,X+R,Y+R),a+q+i*40,64,False,tin(ESC,.8,20));c.drawArc(skia.Rect.MakeLTRB(X-R,Y-R,X+R,Y+R),a+q+i*40,64,False,tin((255,190,90),1,9))
     termo(c,v,250,560,.86,t+.2);letreiro(c,f'{v:.0f}°',520,420,190,BRA,cor2=(255,200,120),t=9,rot=-3) if t>1.4 else None
     vinheta(T.a,.55);corte(T,t,0,60,.1)
-R4=()
+R4=((.265,.475),(.735,.475))
 som(303.9,'bomba',0);som(305.6,'aquece_',0)
 def c4_cem(T,t,g):# mais de cem pessoas se revezando
     c=T.c;palco(T,g,'azul');n=int(104*suave(r(t,.05,1.35)));i=0
