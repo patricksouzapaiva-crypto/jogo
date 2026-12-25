@@ -2,8 +2,9 @@
 import sys,os
 _A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,_A)
 import cenas4
-try:import caso6;C6=caso6.CENAS
-except ImportError:C6=[]
+C6=[]
+for _n in('caso6','q5','q4','q3','q2','q1','qf'):
+    if os.path.exists(f'{_A}/{_n}.py'):C6+=getattr(__import__(_n),'CENAS')
 from pec4 import *
 import importlib.util as IU
 CENAS=[(a,f) for a,b,f in cenas4.CENAS_H+C6];FIM=(cenas4.CENAS_H+C6)[-1][1]
