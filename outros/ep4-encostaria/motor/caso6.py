@@ -18,15 +18,15 @@ def c6_rabo(T,t,g):
     def b(T,t):TEMP['_rb']=(V['or_nada4'].quadro(1.75+t*.45),None);_meio(T,'_rb',.52,.42,1.02+.04*t,1,t)
     _dupla(T,t,g,lambda T,t:_meio(T,'castor14',.68,.44,1.55+.08*t,-1,t),b,150,130,'CASTOR','ORNITORRINCO');credito(T.c,CR['or_nada4'],t)
 def c6_ovo(T,t,g):
-    lento(T,'or_toca',t,3.7,.7,z0=1.05,z1=1.12,cx=.7,cy=.6,cred=True);c=T.c
+    lento(T,'or_toca',t,3.35,.62,z0=1.05,z1=1.12,cx=.7,cy=.6,cred=True);c=T.c
     for i,(x,y,e,ro) in enumerate(((300,860,1.35,-9),(520,905,1.5,7))):
         u=t-.10-i*.16
         if u>0:k=volta(r(u,0,.22),2.4);ovo(c,x,y+160*(1-k),e*k,ro+5*math.sin(u*16)*math.exp(-u*5))
     letreiro(c,'E BOTA OVO',470,420,170,t=t-.18,rot=-4)
 def c6_mapa(T,t,g):
     k=suave(r(t,.25,1.9));mapa(T,t,(134,-22),(20,34),440,560,{'Australia':1,'United Kingdom':1},arco=((149,-34),(0,51.5),max(.02,k)),ini=.35,dur=1.7);c=T.c;letreiro(c,'INGLATERRA',430,250,140,BRA,t=t-1.75,rot=-3);t>1.75 and None
-def c6_doca(T,t,g):m=img4(T,'doca',t,.5,.52,1.05,1.20,2.1,cx1=.52,cy1=.55);placa(T.c,'1799',300,930,170,t-.12,rot=-4,sem=3)
-def c6_shaw(T,t,g):m=img4(T,'shaw',t,.5,.5,1.04,1.24,3.9,cx1=.55,cy1=.58);placa(T.c,'GEORGE SHAW',430,150,100,t-.55,rot=-2,sem=4,sub='cientista do Museu Britânico')
+def c6_doca(T,t,g):m=img4(T,'doca',t,.5,.52,1.05,1.20,2.1,cx1=.52,cy1=.55);placa(T.c,'1799',300,150,170,t-.12,rot=-4,sem=3)
+def c6_shaw(T,t,g):m=img4(T,'shaw',t,.5,.5,1.04,1.20,3.9,cx1=.56,cy1=.45);placa(T.c,'GEORGE SHAW',470,880,112,t-.55,rot=-2,sem=4,sub='cientista do Museu Britânico')
 _COST=[(.213,.485),(.232,.535),(.252,.585),(.263,.640)]
 _COS2=[(.655,.225),(.690,.275),(.715,.330)]
 def _ponto(c,P,k,solto=0.):
@@ -85,13 +85,13 @@ def c6_colo(T,t,g):lento(T,'or_colo',t,.0,.72,z0=1.02,z1=1.16,d=2,cx=.62,cy=.5,f
 def c6_pegou(T,t,g):# 72.10 -> 74.13 : e um homem pegou (silêncio)
     img4(T,'pega',t,.5,.5,1.05,1.12,1.0,brilho=1-.35*r(t,.7,1.6),vin=.6+.3*r(t,.7,1.5));k=r(t,1.55,1.85)
     if k:T.a[...,:3]=(T.a[...,:3]*(1-k)).astype(np.uint8)
-def c6_1991(T,t,g):img4(T,'pesca',t,.5,.5,1.03,1.13,2.4,dx=16*(t/2.3-.5));placa(T.c,'AUSTRÁLIA',470,850,150,t-.05,rot=-3,sem=3,sub='1991')if t<1.06 else placa(T.c,'1991',470,850,190,t-1.06,rot=-3,sem=5,sub='AUSTRÁLIA')
+def c6_1991(T,t,g):img4(T,'pesca',t,.5,.5,1.03,1.13,2.4,dx=16*(t/2.3-.5));placa(T.c,'AUSTRÁLIA',1240,900,130,t-.05,rot=-3,sem=3,sub='1991')if t<1.06 else placa(T.c,'1991',1240,835,170,t-1.06,rot=-3,sem=5,sub='AUSTRÁLIA')
 def c6_pescador(T,t,g):lento(T,'pescador',t,3.5,1,z0=1.2,z1=1.32,d=1.2,cx=.30,cy=.72)
 def c6_tronco(T,t,g):# 77.45 -> 79.77
     lento(T,'or_tronco',t,2.45,.38,z0=1.03,z1=1.12,d=2.3,cx=.55,cy=.4)
 def c6_ajuda(T,t,g):# 79.77 -> 82.13
-    img4(T,'pega',t,.5,.5,1.35,1.62,2.4,cx1=.5,cy1=.55);u=t-.55;c=T.c
-    if u>0:e=elast(u,2.6,7);c.save();c.translate(1540,250);c.scale(e,e);estouro(c,8,12,0.1,ESC,lb=0);q=skia.Path();q.addOval(skia.Rect.MakeLTRB(-250,-135,250,120));q.moveTo(-120,90);q.lineTo(-210,215);q.lineTo(-40,112);q.close();q=skia.Op(q,q,skia.PathOp.kUnion_PathOp);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin(BRA));texto(c,'coitadinho...',0,14,78,ESC,'Bangers');c.restore()
+    img4(T,'pega',t,.52,.42,1.12,1.32,2.4,cx1=.58,cy1=.40);u=t-.55;c=T.c
+    if u>0:e=elast(u,2.6,7);c.save();c.translate(1500,215);c.scale(e,e);estouro(c,8,12,0.1,ESC,lb=0);q=skia.Path();q.addOval(skia.Rect.MakeLTRB(-250,-135,250,120));q.moveTo(-190,55);q.lineTo(-395,28);q.lineTo(-190,-55);q.close();q=skia.Op(q,q,skia.PathOp.kUnion_PathOp);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin(BRA));texto(c,'coitadinho...',0,14,78,ESC,'Bangers');c.restore()
 def c6_macho(T,t,g):# 82.13 -> 84.75 : a pata de trás do macho
     m=lento(T,'or_nada4',t,.9,.55,z0=1.12,z1=1.55,d=2.6,cx=.62,cy=.72,brilho=1-.12*r(t,1,2.4));c=T.c;laco(c,*m(float(np.interp(.9+t*.55,[.8,1.7,2.4],[.74,.73,.68])),float(np.interp(.9+t*.55,[.8,1.7,2.4],[.52,.63,.65]))),230,190,t-1.30,rot=-12)
 _GL=(.365,.545)
@@ -194,7 +194,36 @@ def c6_punhox(T,t,g):# 102.65 -> 106.05 : a dor viaja pelo nervo até anestesiar
     vinheta(T.a,.5);corte(T,t,0,60,.09)
 def c6_seis(T,t,g):# 106.05 -> 107.63
     palco(T,g,'azul');c=T.c;n=min(5,int(max(0,t-.06)/.17));v=r((t-.06)-n*.17,.0,.15) if t<1.08 else 1;folhinha(c,(str(n),str(n+1)),W/2-330,560,1.75,t+.3,vira=v if n<6 else 1.);letreiro(c,'DIAS',W/2+430,520,250,BRA,t=t-.25,rot=-4);letreiro(c,'INTERNADO',W/2+430,760,170,t=t-.5,rot=-4);vinheta(T.a,.4);corte(T,t,0,60,.09)
-def c6_punho(T,t,g):img4(T,'punho',t,.5,.5,1.03,1.24,3.6,cx1=.52,cy1=.52);placa(T.c,'3 MESES DEPOIS',420,150,100,t-.05,rot=-2,sem=4)
+def c6_punho(T,t,g):# 107.63 -> 111.24 : três meses depois, a mão tenta fechar e não consegue
+    fundorx(T,g);c=T.c;z=1+.06*suave(r(t,0,3.6));e1=suave(r(t,.75,1.3))*(1-suave(r(t,1.42,1.8)));e2=suave(r(t,1.95,2.45));f=max(.50*e1,.66*e2)+.022*(e1+e2)*math.sin(g*47)+.012*(e1+e2)*math.sin(g*71+1)
+    c.save();c.translate(1130+3*e2*math.sin(g*53),585);c.scale(1.52*z,1.52*z)
+    palma=skia.Path();palma.addRoundRect(skia.Rect.MakeLTRB(-150,-132,120,132),70,70);br=skia.Path();br.moveTo(-60,-112);br.cubicTo(-220,-92,-420,-120,-1300,-190);br.lineTo(-1300,200);br.cubicTo(-420,136,-220,100,-60,116);br.close();palma=skia.Op(palma,br,skia.PathOp.kUnion_PathOp)
+    def dedo(ax,ay,bx,by,ra,rb,dob,ls=(.46,.31,.23)):
+        L_=math.hypot(bx-ax,by-ay);ux,uy=(bx-ax)/L_,(by-ay)/L_;p=[(ax,ay)];an=0.;h=0.;P_=[1.]
+        for i,l in enumerate(ls):an+=dob*(1.,1.15,.9)[i];p.append((p[-1][0]+ux*L_*l*math.cos(an),p[-1][1]+uy*L_*l*math.cos(an)));h+=l*math.sin(an);P_.append(1+.16*h)
+        return p,[mix(ra,rb,i/3)*P_[i] for i in range(4)]
+    D=[dedo(60,-92,300,-150,39,31,f*1.0),dedo(80,-34,352,-58,41,32,f*1.04),dedo(80,30,338,34,40,31,f*.98),dedo(60,92,284,118,36,27,f*.9)]
+    pol=dedo(-60,-100,mix(116,150,f),mix(-262,-214,f),46,33,f*.45,(.40,.34,.26))
+    def forma(d):
+        p,R_=d;o=M.capsula(p[0],p[1],R_[0],R_[1])
+        for i in(1,2):o=skia.Op(o,M.capsula((p[i][0],p[i][1]),(p[i+1][0]+.01,p[i+1][1]),R_[i],R_[i+1]),skia.PathOp.kUnion_PathOp)
+        return o
+    def osso(p,q,w):[c.drawLine(mix(p[0],q[0],.14),mix(p[1],q[1],.14),mix(p[0],q[0],.86),mix(p[1],q[1],.86),tin(co,al,wd)) for co,al,wd in(((120,190,255),.45,w*1.5),((214,236,255),.8,w))]
+    FP=[forma(d) for d in D+[pol]];tudo=palma
+    for x in FP:tudo=skia.Op(tudo,x,skia.PathOp.kUnion_PathOp)
+    c.drawPath(tudo,tin(AMAR,1,20));c.drawPath(tudo,tin((24,60,130)));c.save();c.clipPath(palma,True);brl=tin((120,190,255),.3,56);brl.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,22));c.drawPath(palma,brl);c.restore()
+    for P3,w in(([(-1300,-90),(-700,-60),(-160,-40)],56),([(-1300,96),(-700,66),(-160,46)],40)):
+        for co,al,wd in(((120,190,255),.45,w*1.5),((214,236,255),.75,w)):c.drawPath(vaso_(P3),tin(co,al,wd))
+    for d in D:osso((-90,d[0][0][1]*.55),d[0][0],25)
+    for d,x in zip(D+[pol],FP):
+        c.drawPath(x,tin((30,74,152)));c.save();c.clipPath(x,True);c.drawPath(x,brl);c.restore();c.drawPath(x,tin(AMAR,.35+.65*min(1,f*1.6),7));p,_=d
+        for i in range(3):osso(p[i],p[i+1],22-4*i)
+    k=max(e1,e2);b=.6+.4*math.sin(g*11);pp=tin((255,40,56),.75*k*b);pp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,20))
+    for d in D+[pol]:
+        for q in d[0][:3]:c.drawCircle(*q,34,pp);c.drawCircle(*q,9*k,tin((255,190,170),k))
+    c.restore();placa(c,'3 MESES DEPOIS',470,160,120,t-.05,rot=-2,sem=4)
+    if t>2.42:letreiro(c,'NÃO FECHA',520,930,190,(255,70,80),t=t-2.42,rot=-3)
+    vinheta(T.a,.5);corte(T,t,0,60,.09)
 def c6_naomata(T,t,g):lento(T,'or_bico3',t,2.6,.9,z0=1.03,z1=1.14,d=2.2,cx=.5,cy=.5);letreiro(T.c,'NÃO MATA',1340,950,190,(120,255,170),t=t-1.05,rot=-3)
 def _recorte():
     if 'rec' not in TEMP:

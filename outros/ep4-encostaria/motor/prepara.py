@@ -18,7 +18,7 @@ def moldura(a):
 RAP=os.environ.get('RAPIDO')=='1'# prévia sem ampliador nem profundidade
 mod=None
 for n in sys.argv[1:]:
-    a=np.array(Image.open(I+n+'.png').convert('RGB'));m=(0,0,0,0)
+    a=np.array(Image.open(I+n+('_ok' if os.path.exists(I+n+'_ok.png') else '')+'.png').convert('RGB'));m=(0,0,0,0)
     if n not in REC:a,m=moldura(a)
     Image.fromarray(a).save(C+n+'.0.png')
     if RAP:cv2.imwrite(C+n+'.r.png',cv2.resize(a,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC)[:,:,::-1])
