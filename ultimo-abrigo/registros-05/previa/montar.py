@@ -39,6 +39,35 @@ def ficha_dados(letra):
 M.ficha_dados = ficha_dados
 
 
+# ---------------------------------------------------------------- marcador (05): cantos retos, sem traço à mão
+# Pedido em 25/12: nada de círculo torto aparecendo do nada. Só se marca em quadro PARADO (congela/tarja), nunca em
+# vídeo correndo (a pessoa sai do lugar e a marca fica no vazio). O marcador entra devagar (0,6 s), fecha de leve sobre
+# o alvo e escurece um pouco o resto do quadro para guiar o olho; fica parado, sem piscar.
+def _marca05(tela, f, jan, m, tl):
+    if not m: return
+    t0 = m.get("t0", 0); k = suave((tl - max(t0, 0.35)) / 0.6) if t0 >= 0 else suave((tl - 0.35) / 0.6)
+    if k <= 0: return
+    if "some" in m: k *= 1 - suave((tl - m["some"]) / 0.3)
+    x, y, w, h = M.caixa_px(f, m["caixa"])
+    x0, y0 = M.para_tela(f, jan, x, y); x1, y1 = M.para_tela(f, jan, x + w, y + h)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; fa = 1.0 + 0.06 + 0.10 * (1 - k)
+    hw, hh = (x1 - x0) / 2 * fa, (y1 - y0) / 2 * fa
+    a0, b0 = int(max(0, cx - hw)), int(max(0, cy - hh)); a1, b1 = int(min(W - 1, cx + hw)), int(min(H - 1, cy + hh))
+    if a1 - a0 < 8 or b1 - b0 < 8: return
+    esc = 1 - 0.28 * k                                             # o resto do quadro escurece um pouco
+    dentro = tela[b0:b1, a0:a1].copy(); tela[:] = (tela * esc).astype(np.uint8); tela[b0:b1, a0:a1] = dentro
+    L = int(min(a1 - a0, b1 - b0) * 0.22); cam = tela.copy()
+    for (px, py, sx, sy) in ((a0, b0, 1, 1), (a1, b0, -1, 1), (a0, b1, 1, -1), (a1, b1, -1, -1)):
+        pts = np.array([[px + sx * L, py], [px, py], [px, py + sy * L]], np.int32)
+        cv2.polylines(cam, [pts], False, (10, 8, 40), 11, cv2.LINE_AA)
+        cv2.polylines(cam, [pts], False, M.VERM, 6, cv2.LINE_AA)
+    tela[:] = cv2.addWeighted(cam, k, tela, 1 - k, 0)
+
+
+R._marca = _marca05
+R2.lupa = lambda *a, **k: None                       # sem janelinha "AMPLIADO" com fio: só o marcador
+
+
 # Ambiente de rua (pedido de 20/12): grilos só como fundo — distantes, espaçados, timbre variado, nada de cricrilar
 # contínuo. O tráfego e o ar passam a ser a base; o ambiente inteiro entra bem mais baixo que no #3.
 def _grilos_fundo(d):
@@ -89,7 +118,7 @@ MT_MALA, MT_CORRE, MT_LARGA, MT_FORA = (20, 0, 32, 48), (62, 2, 35, 62), (33, 36
 # mittank.mp4: 0–4,8 entra com a mala · 4,8–6,4 sai correndo · 6,4–9,2 o saguão · 9,2–11,8 o pátio · 11,8–13,4 perto ·
 #              13,4–16,1 a tomada larga · 16,1–18,9 lá fora
 EL = dict(arq="elisa.mp4", reg="05-2", cred="Imagens: câmera do elevador, polícia de Los Angeles", recorte=(0, 0, 100, 83))
-EL_FORA, EL_CANTO, EL_MAOS = (46, 22, 18, 50), (49, 7, 24, 60), (1, 25, 20, 46)
+EL_FORA, EL_CANTO, EL_MAOS = (46, 22, 18, 50), (49, 7, 24, 60), (2, 26, 24, 52)
 AN_ARQ = "anneliese.wav"                          # tempo 0 = 4100 s do vídeo original das gravações
 AN_CRED = "Áudio: gravações das sessões, 1975–1976"
 
@@ -170,10 +199,10 @@ def abertura():
          empurra=0.05)
     cortes = [(SB, 13.0, SB_ROSTO), (KS, 18.0, KS_ESC), (MT, 14.5, MT_LARGA), (EL, 92.0, EL_MAOS), (KS, 27.0, KS_CAMA)]
     for k, (c, t, cx) in enumerate(cortes):
-        mk = dict(caixa=cx, fator=1.3, t0=0.05, seed=20 + k)
+        mk = None
         add(Beat(0.55, (lambda c, t, mk: lambda tl, i: tela_de(c, t, "pausa", tl, marca=mk, seed=i, volta=tl < 0.06,
                                                                    sem_osd=True))(c, t, mk),
-                 sfx=[(0, "corte"), (0.05, "caneta")], trilha="coracao"))
+                 sfx=[(0, "corte")], trilha="coracao"))
     add(Beat(1.4, lambda tl, i: fita_tela(290 + tl, tl), (), [(0, "corte")], [(0.0, AN_ARQ, 290, 291.4, 1.0, 0.7, False)],
              "coracao"))
     preto(0.4)
@@ -190,10 +219,10 @@ def caso7():
     passada(c, [(0.0, 4.5), (4.5, 10.5), (10.5, 15.8), (15.8, 20.0)], audio=1.0, amb="quarto", pico=12.0, g_amb=0.4)
     mesa([(0.3, "r3")], minimo=1.6, tela_fn=tf(c, 19.5), empurra=0.06, trilha="caixinha")
     fita(c, 19.5, 0.0, 0.7)
-    toca(c, 0.0, 4.5, vel=0.6, falas=[(0.4, "r4")], marca=dict(caixa=RG_A, fator=1.3, t0=0.3, seed=3), trilha="vidro")
-    toca(c, 4.5, 10.5, vel=0.6, falas=[(0.3, "r5")], marca=dict(caixa=RG_B, fator=1.2, t0=0.3, seed=4), trilha="vidro")
-    toca(c, 10.5, 15.8, vel=0.6, falas=[(0.3, "r6")], marca=dict(caixa=RG_C, fator=1.15, t0=0.3, seed=19), trilha="vidro")
-    toca(c, 15.8, 20.0, vel=1.0, audio=1.0, marca=dict(caixa=RG_D, fator=1.2, t0=0.2, seed=5), silencio=True,
+    toca(c, 0.0, 4.5, vel=0.6, falas=[(0.4, "r4")], trilha="vidro")
+    toca(c, 4.5, 10.5, vel=0.6, falas=[(0.3, "r5")], trilha="vidro")
+    toca(c, 10.5, 15.8, vel=0.6, falas=[(0.3, "r6")], trilha="vidro")
+    toca(c, 15.8, 20.0, vel=1.0, audio=1.0, silencio=True,
          trilha=None)                                                                        # a menina responde
     mesa([(0.3, "r7")], tela_fn=tf(c, 3.0), empurra=0.07, trilha="caixinha")
     mesa([(0.3, "r8")], tela_fn=tf(c, 13.0), empurra=0.06, trilha="caixinha")
@@ -210,9 +239,9 @@ def caso6():
     passada(c, [(0.0, 15.2), (15.2, 23.6), (23.6, 30.1)], audio=0.0, amb="casa", pico=26.0, g_amb=0.9)
     mesa([(0.3, "w3")], minimo=1.6, tela_fn=tf(c, 29.5), empurra=0.06, trilha="drone")
     fita(c, 29.5, 7.0, 0.7)
-    toca(c, 7.0, 13.0, vel=0.5, falas=[(0.4, "w4")], marca=dict(caixa=KS_SALA, fator=1.15, t0=0.4, seed=6), trilha="vidro")
-    toca(c, 15.2, 21.0, vel=0.5, falas=[(0.3, "w5")], marca=dict(caixa=KS_ESC, fator=1.1, t0=5.2, seed=7), trilha="vidro")   # círculo só no close (a tomada abre larga)
-    toca(c, 23.6, 30.1, vel=0.4, falas=[(0.4, "w6")], marca=dict(caixa=KS_CAMA, fator=1.15, t0=0.5, seed=8),
+    toca(c, 7.0, 13.0, vel=0.5, falas=[(0.4, "w4")], trilha="vidro")
+    toca(c, 15.2, 21.0, vel=0.5, falas=[(0.3, "w5")], trilha="vidro")   # círculo só no close (a tomada abre larga)
+    toca(c, 23.6, 30.1, vel=0.4, falas=[(0.4, "w6")],
          clarear=0.25, alvo_cl=KS_CAMA, trilha="vidro")
     toca(c, 23.6, 30.1, vel=1.0, silencio=True, trilha=None)                                # na velocidade real
     mesa([(0.3, "w7")], tela_fn=tf(c, 27.0), empurra=0.07, trilha="vento")
@@ -229,9 +258,9 @@ def caso5():
     passada(c, [(0.0, 23.8)], audio=0.0, amb="quarto", pico=11.5, g_amb=0.8)
     mesa([(0.3, "b3")], minimo=1.6, tela_fn=tf(c, 23.5), empurra=0.06, trilha="drone")
     fita(c, 23.5, 0.0, 0.7)
-    toca(c, 0.0, 2.5, vel=0.4, falas=[(0.4, "b4")], marca=dict(caixa=SB_HOMEM, fator=1.1, t0=2.4, seed=9),
+    toca(c, 0.0, 2.5, vel=0.4, falas=[(0.4, "b4")],
          trilha="vidro")
-    congela(c, 6.0, minimo=3.0, marca=dict(caixa=SB_CASAL, fator=1.2, t0=0.3, seed=10), clarear=0.35, cl_t0=0.6,
+    congela(c, 6.0, minimo=3.0, clarear=0.35, cl_t0=0.6,
             alvo_cl=SB_CASAL, silencio=True, trilha=None)
     toca(c, 11.0, 14.0, vel=0.5, falas=[(0.3, "b5")], z=1.3, alvo=SB_ROSTO, trilha="vidro")
     toca(c, 14.0, 23.8, vel=1.0, falas=[(0.5, "b6")], trilha="drone")
@@ -255,7 +284,7 @@ def caso4():
     congela(c, 600.0, falas=[(0.4, "s4")], minimo=4, marca=dict(caixa=SH_ENTRADA, fator=1.1, t0=0.4, seed=11),
             pancada=False, trilha="tique")
     toca(c, 600.0, 2600.0, vel=90.0, falas=[(0.3, "s5")], extra="▶▶ 90x", trilha="tique")
-    toca(c, 2600.0, 4505.0, vel=90.0, falas=[(0.3, "s6")], marca=dict(caixa=SH_ENTRADA, fator=1.1, t0=0.5, seed=12),
+    toca(c, 2600.0, 4505.0, vel=90.0, falas=[(0.3, "s6")],
          extra="▶▶ 90x", trilha="tique")
     mesa([(0.3, "s7")], tela_fn=tf(c, 1200.0), empurra=0.07, trilha="tique")
     mesa([(0.3, "s8")], tela_fn=tf(c, 4400.0), empurra=0.06, trilha="tique")
@@ -292,18 +321,18 @@ def caso2():
     passada(c, [(0.0, 176.5)], audio=0.0, amb="porao", pico=90.0, g_amb=0.6)
     mesa([(0.3, "e3")], minimo=1.6, tela_fn=tf(c, 176.0), empurra=0.06, trilha="zumbido")
     fita(c, 176.0, 0.0, 0.9)
-    toca(c, 0.0, 18.0, vel=1.0, falas=[(0.4, "e4")], marca=dict(caixa=EL_FORA, fator=1.15, t0=15.0, seed=16),
+    toca(c, 0.0, 18.0, vel=1.0, falas=[(0.4, "e4")],
          trilha="zumbido")
-    toca(c, 19.0, 29.0, vel=0.5, falas=[(0.3, "e5")], marca=dict(caixa=EL_CANTO, fator=1.15, t0=0.5, seed=17),
+    toca(c, 19.0, 29.0, vel=0.5, falas=[(0.3, "e5")],
          trilha="vidro")
-    toca(c, 84.0, 100.0, vel=0.6, falas=[(0.4, "e6")], marca=dict(caixa=EL_MAOS, fator=1.15, t0=0.6, seed=18),
+    toca(c, 84.0, 100.0, vel=0.6, falas=[(0.4, "e6")],
          clarear=0.2, alvo_cl=EL_MAOS, trilha="vidro")
     toca(c, 84.0, 100.0, vel=1.0, silencio=True, trilha=None)                               # na velocidade real
     toca(c, 128.0, 150.0, vel=1.0, falas=[(0.5, "e7")], trilha="zumbido")
     mesa([(0.3, "e8")], tela_fn=tf(c, 60.0), empurra=0.07, trilha="zumbido")
     mesa([(0.3, "e9")], tela_fn=tf(c, 23.0), empurra=0.06, trilha="zumbido")
-    tarja(congela(c, 92.0, falas=[(0.5, "e10")], minimo=4, marca=dict(caixa=EL_MAOS, fator=1.15, t0=-1, pulsa=True),
-                  z0=1.2, z1=1.2, alvo0=EL_MAOS, alvo1=EL_MAOS, pancada=False, trilha="zumbido"),
+    tarja(congela(c, 84.0, falas=[(0.5, "e10")], minimo=4, marca=dict(caixa=EL_MAOS, fator=1.15, t0=-1, pulsa=True),
+                  pancada=False, trilha="zumbido"),
           "COM QUEM ELA ESTAVA FALANDO?")
     veredito("05-2", 5, "e11", trilha="zumbido"); respiro()
 
@@ -346,6 +375,7 @@ def fecho():
 
 def montar_tl():
     R.TL.clear(); abertura(); caso7(); caso6(); caso5(); caso4(); caso3(); caso2(); caso1(); fecho()
+    for b in R.TL: b.sfx = [x for x in b.sfx if x[1] != "caneta"]              # o marcador novo não é desenhado
     t = 0.0
     for b in R.TL: b.ini = t; t += b.dur
     return t
