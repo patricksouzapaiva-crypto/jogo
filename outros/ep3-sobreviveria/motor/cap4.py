@@ -48,7 +48,7 @@ def c4_bolsao(T,t,g):
     b=2.55;m=camera(T,'bolsao4',.5,.5,1.05+.10*suave(t/2.5),dx=14*math.sin(t*.8),dy=6*math.sin(t*1.1),dz=.07*t/2) if t<b else camera(T,'bolsao4',B4[0],B4[1],1.75+.10*(t-b),dx=10*math.sin(t*.8),dy=6*math.sin(t*1.1),dz=.05)
     c=T.c;bolhas(c,g,14,6,120,a=.55,rmax=12);X,Y=m(*B4);s=.5+.5*math.sin(g*2.6);halo(c,X,Y-40,360*(1+.1*s),(190,235,255),.22+.18*s);rel(T,g)
     if 1.05<t<b:placa(c,'UM BOLSÃO DE AR',1340,250,126,t-1.1,cor=CIANO,rot=4,sem=8,alvo=(X+30,Y-20))
-    if t>b:letreiro(c,'VIVA.',420,860,220,BRA,t=t-b-.10,rot=-4);t>b+1.05 and letreiro(c,'ACORDADA.',1430,900,200,CIANO,t=t-b-1.1,rot=3)
+    if t>b:letreiro(c,'VIVA.',330,950,190,BRA,t=t-b-.10,rot=-4);t>b+1.05 and letreiro(c,'ACORDADA.',1430,950,150,CIANO,t=t-b-1.1,rot=3)
     vinheta(T.a,.8);corte(T,t if t<b else t-b,90,60,.1)
 B4=(.45,.33)
 som(244.7,'submerso',-3);som(245.75,'respira_gelo',0);som(247.3,'respira_gelo',-1);som(247.2,'coracao',-2);som(248.3,'coracao',-1);som(245.7,'placa',-5)

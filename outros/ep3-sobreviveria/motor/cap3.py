@@ -124,7 +124,7 @@ def c3_sal(T,t,g):# a conta: um copo entra, sai mais do que entrou
         c.save();c.translate(x,560);c.scale(k,k);p=skia.Path();p.moveTo(-170,-230);p.lineTo(170,-230);p.lineTo(130,230);p.lineTo(-130,230);p.close();c.drawPath(p,tin(ESC,1,34));c.drawPath(p,tin((226,240,252)));c.save();c.clipPath(p,True);y=230-440*nivel;q=skia.Path();q.moveTo(-200,240);q.lineTo(-200,y)
         for i in range(21):q.lineTo(-200+i*20,y+7*math.sin(i*.7+g*4))
         q.lineTo(200,240);q.close();c.drawPath(q,tin(cor));rg=np.random.default_rng(4)
-        for i in range(sal):x_,y_=rg.uniform(-140,140),rg.uniform(y+30,215);c.save();c.translate(x_,y_+4*math.sin(g*2+i));c.rotate(i*37+g*20);c.drawRect(skia.Rect.MakeLTRB(-13,-13,13,13),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-9,-9,9,9),tin(BRA));c.restore()
+        for i in range(sal):x_,y_=rg.uniform(-104,104),rg.uniform(min(y+30,190),215);c.save();c.translate(x_,y_+4*math.sin(g*2+i));c.rotate(i*37+g*20);c.drawRect(skia.Rect.MakeLTRB(-13,-13,13,13),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-9,-9,9,9),tin(BRA));c.restore()
         c.drawRect(skia.Rect.MakeLTRB(-140,-210,-112,200),tin(BRA,.5));c.restore();c.drawPath(p,tin(ESC,1,9));c.restore()
     sai_=suave(r(t,b2,b2+.9));copao(480,.62,(50,170,210),.05,0,int(26*suave(r(t,.6,1.5))));placa(c,'ENTRA',480,900,130,t-.2,cor=CIANO,rot=-3,sem=5)
     t<b1 and t>.9 and letreiro(c,'SAL',1300,560,340,BRA,t=t-.95,rot=5)
@@ -156,9 +156,9 @@ def c3_ninguem(T,t,g):
     m=camera(T,'navio3',N3[0]-.05,N3[1]-.05,1.75-.12*t,dx=10*t,brilho=.62);c=T.c;letreiro(c,'NINGUÉM VIU.',W/2,300,230,BRA,t=t-.12,rot=0);vinheta(T.a,.8);corte(T,t,0,60,.1)
 som(411.85,'baquinho',1)
 def c3_ezequiel(T,t,g):# respeito: mar parado, a camiseta dobrada, música some
-    T_=415.0-412.75;m=camera(T,'sozinho3',.5,.5,1.12-.05*suave(t/5),dx=10*math.sin(t*.35),dy=5*math.sin(t*.8),dz=.04*t/5,brilho=.92) if t<5.35 else camera(T,'sozinho3',S3[0],S3[1],1.55-.06*(t-5.35)/3,dx=8*math.sin(t*.35),dy=5*math.sin(t*.8),brilho=.86);c=T.c
+    T_=415.0-412.75;m=camera(T,'sozinho3',.5,.5,1.12-.05*suave(t/5),dx=10*math.sin(t*.35),dy=5*math.sin(t*.8),dz=.04*t/5,brilho=.92) if t<5.35 else camera(T,'sozinho3',.50,.62,1.22+.05*(t-5.35)/3,dx=8*math.sin(t*.35),dy=5*math.sin(t*.8),brilho=.86);c=T.c
     if t<2.0:letreiro(c,'QUATRO MESES DEPOIS',W/2,250,120,BRA,t=t-.25,rot=0,some=r(t,1.7,2.0))
-    if t>5.9:letreiro(c,'SOZINHO.',W/2,960,170,BRA,t=t-5.95,rot=0,passo=.05)
+    if t>5.9:letreiro(c,'SOZINHO.',W/2,985,160,BRA,t=t-5.95,rot=0,passo=.05)
     vinheta(T.a,.75);t<.35 and escurece(T,1-t/.35);t>8.3 and escurece(T,.75*r(t,8.3,8.75),(8,8,34))
 S3=(.68,.67)
 som(413.0,'mar_calmo',1);som(416.6,'mar_calmo',1);som(419.9,'mar_calmo',0)

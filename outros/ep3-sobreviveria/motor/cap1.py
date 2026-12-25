@@ -121,7 +121,7 @@ A1=dict(n='corda1',cx=.55,brilho=.95,rot='PROCURA A SAÍDA',tl=.95,x=960,tam=130
 def c1_opcoes(T,t,g):
     opcoes(T,t,g,A1,B1,652.35-648.75,654.73-648.75,_cl1);n=t-(654.73-648.75)
     if n>0:# a tela vai apagando: sobram as letras e a contagem
-        a=.80*suave(r(n,.2,2.6));q=T.a[...,:3];q[:]=cv2.convertScaleAbs(q,alpha=1-a);c=T.c;selo(c,'A',230,330,9,CA);selo(c,'B',1700,330,9,CB);contagem(c,960,560,205,max(0,5-n),5,9,baixo=2);vidas(c,t,g,entra_=9)
+        a=.52*suave(r(n,.2,2.6));q=T.a[...,:3];q[:]=cv2.convertScaleAbs(q,alpha=1-a);c=T.c;selo(c,'A',230,330,9,CA);selo(c,'B',1700,330,9,CB);contagem(c,960,560,205,max(0,5-n),5,9,baixo=2);vidas(c,t,g,entra_=9)
 som(648.85,'selo',0);som(649.7,'placa',-2);som(652.4,'selo',1);som(653.05,'placa',-2);som(654.4,'estampa',-3)
 for i in range(5):som(654.73+i,'tique',2);som(654.73+i,'coracao',0)
 def c1_certa(T,t,g):certa(T,t,g,A1,B1,-1,_cl1,tv=.05)
@@ -129,7 +129,7 @@ som(659.7,'impacto',-3);som(660.1,'certo',0)
 def c1_corda(T,t,g):
     k=suave(t/5.6);m=camera(T,'corda1',.5,.5,1.05+.26*k,dx=14*math.sin(t*.7),dy=10*math.sin(t*.9),dz=.16*k,rot=2*math.sin(t*.6));c=T.c;bolhas(c,g,18,8,150,a=.55,rmax=13)
     t<1.4 and t>.05 and placa(c,'PORQUE TENTOU A OUTRA',W/2,200,116,t-.1,cor=BRA,rot=-2,sem=5);t>2.6 and t<4.2 and placa(c,'CORDA DE MACACÃO',W/2,930,130,t-2.65,cor=CIANO,rot=-3,sem=6)
-    if t>4.4:n=1+int((t-4.4)/.32);[letreiro(c,f'{i+1}ª',430+i*350,930,190,(AMAR,AMAR,AMAR,VERM)[i],t=t-4.45-i*.32,rot=-6+4*i) for i in range(min(4,n))]
+    if t>4.4:n=1+int((t-4.4)/.32);[letreiro(c,f'{i+1}',430+i*350,920,250,(AMAR,AMAR,AMAR,VERM)[i],t=t-4.45-i*.32,rot=-6+4*i) for i in range(min(4,n))]
     vinheta(T.a,.85);corte(T,t,0,60,.1)
 som(662.5,'pano_',1);som(663.9,'placa',-3);som(665.0,'mergulho',-2)
 for i in range(4):som(665.5+i*.32,'pop',-3+i*.5)
