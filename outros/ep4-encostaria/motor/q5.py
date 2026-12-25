@@ -9,11 +9,20 @@ def altura(T,t,g):# quase dois metros, ao lado de uma pessoa de 1,75 m
     ceu_(T,(60,150,140),(20,70,74));c=T.c;y=960;esc=4.05
     for i in range(5):yy=y-i*50*esc;k=sai(r(t,.05+i*.05,.3+i*.05));c.drawLine(250,yy,250+1420*k,yy,tin(BRA,.35,5));k>.5 and texto(c,('0','0,5 m','1 m','1,5 m','2 m')[i],190,yy+14,50,BRA,'Bangers',al='c')
     h=ator_(c,'casrec',1230+260*(1-sai(r(t,0,.3))),y+20,1070,luz=1.5);pessoa(c,560,y+6,175*esc*elast(t-.12,2.6,8) if t>.12 else .01);capim(c,y,t);placa(c,'QUASE 2 METROS',1330,150,120,t-1.05,rot=-2,sem=3);fim_(T,t)
+def poeira(c,x,y,t,q=1.):# nuvem de poeira que cobre as pernas na corrida, com contorno de quadrinho
+    L=[]
+    for i in range(22):
+        u=(t*1.9+i/22)%1;a=math.sin(i*12.9898)*43758.5453;a-=math.floor(a);L.append((x-u*760+40*a,y-30-150*u*(.4+a)-18*math.sin(t*20+i),(46+84*math.sin(math.pi*min(1,u*1.25+.18)))*(1-.55*max(0,u-.5)*2)*(.7+.5*a)*q))
+    for j in range(7):L.append((x+130-j*78,y-26-26*abs(math.sin(t*19+j*1.7)),(74+16*math.sin(t*23+j*2.1))*q))
+    if q>.05:
+        for a,b,r_ in L:c.drawCircle(a,b,max(1,r_)+9,tin(ESC))
+        for a,b,r_ in L:c.drawCircle(a,b,max(1,r_),tin((222,200,160)))
+        for a,b,r_ in L:c.drawCircle(a-r_*.18,b-r_*.22,max(1,r_*.70),tin((246,232,202)))
 def corre(T,t,g):# 50 por hora
     c=T.c;ceu_(T,(90,170,120),(24,80,60));f=t*2400
     for i in range(9):x=W-((f*.35+i*270)%(W+400))+200;c.drawOval(skia.Rect.MakeLTRB(x-190,250+40*(i%3),x+190,820),tin((20,86,58),.8))
     for i in range(26):x=W-((f*(1+.05*(i%5))+i*173)%(W+500))+250;yy=120+(i*137)%840;c.drawLine(x,yy,x+260,yy,tin(BRA,.30,6))
-    p=abs(math.sin(t*17));ator_(c,'casrec',940+30*math.sin(t*4),985-46*p,900,rot=5*math.sin(t*17),vira=True,luz=1.5);capim(c,970,t*3,n=60,sem=int(t*18));letreiro(c,f'{int(50*suave(r(t,.05,.7)))} km/h',420,240,200,t=9,rot=-5);fim_(T,t)
+    p=abs(math.sin(t*17));ator_(c,'casrec',940+30*math.sin(t*4),985-46*p,900,rot=5*math.sin(t*17),vira=True,luz=1.5);poeira(c,930,930,t,suave(r(t,.0,.35)));capim(c,970,t*3,n=60,sem=int(t*18));letreiro(c,f'{int(50*suave(r(t,.05,.7)))} km/h',420,240,200,t=9,rot=-5);fim_(T,t)
 def pula(T,t,g):# mais de um metro
     ceu_(T,(70,120,200),(24,40,96));c=T.c;y=960;k=r(t,.30,1.15);x=mix(1660,430,k);al=430*4*k*(1-k);ator_(c,'casrec',x,y-al+10,620,rot=mix(14,-10,k) if 0<k<1 else 0,luz=1.5,sombra=k in(0,1),ex=1+.06*(k in(0,1)))
     for s in(-1,1):c.drawLine(1050+s*120,y,1050+s*120,y-330,tin(ESC,1,34));c.drawLine(1050+s*120,y,1050+s*120,y-330,tin(BRA,1,18))
@@ -75,7 +84,7 @@ def naoesp(T,t,g):# a ave que ele criou não esperou: só o olho, e tudo escurec
 def anda1km(T,t,g):
     ceu_(T,(86,160,110),(20,74,56));c=T.c;f=t*700
     for i in range(8):x=W-((f*.4+i*300)%(W+500))+250;c.drawRect(skia.Rect.MakeLTRB(x-34,0,x+34,900),tin((44,62,48)));c.drawOval(skia.Rect.MakeLTRB(x-240,-190,x+240,220),tin((24,96,58)))
-    ator_(c,'casrec',W/2+40,985-14*abs(math.sin(t*9)),860,rot=2.5*math.sin(t*9),vira=True,luz=1.5);capim(c,972,t*2,sem=int(t*12)%7);placa(c,f'{suave(r(t,.05,1.0))*1.2:.1f} km'.replace('.',','),430,210,150,t+.2,rot=-3,sem=3);fim_(T,t)
+    ator_(c,'casrec',W/2+40,985-14*abs(math.sin(t*9)),860,rot=2.5*math.sin(t*9),vira=True,luz=1.5);poeira(c,W/2+30,945,t*.8,.62*suave(r(t,0,.3)));capim(c,972,t*2,sem=int(t*12)%7);placa(c,f'{suave(r(t,.05,1.0))*1.2:.1f} km'.replace('.',','),430,210,150,t+.2,rot=-3,sem=3);fim_(T,t)
 def broto_(c,e,n=0):
     """broto vetorial: caule e duas folhas"""
     q=skia.Path();q.moveTo(0,0);q.quadTo(5,-24,0,-44);c.drawPath(q,tin(ESC,1,15*e));c.drawPath(q,tin((120,220,90),1,8*e))
@@ -88,9 +97,14 @@ def _cem(T,t,g,viva,t0,txt,sub,cor):
         if k>0:c.save();c.translate(x,y+4);c.scale(k*.86,k*.86);broto_(c,1);c.restore()
     letreiro(c,txt,300,560,330,cor,t=t-t0,rot=-4);letreiro(c,'EM 100',300,730,130,BRA,t=t-t0-.2,rot=-4);sub and placa(c,sub,310,930,74,t-t0-.5,rot=-2,sem=3);fim_(T,t)
 Q4={27,52,68,91}
-def quatro(T,t,g):_cem(T,t,g,Q4,2.85,'4','SOZINHAS',(255,140,120))
+_esp=ator('espera5',3.2,[(0,dict(NEUTRO,te='punho',td='punho',mex=-60,mey=60,mer=170,mdx=60,mdy=60,mdr=-170,vira=.6,ox=.9,oy=.5,boca=0)),(1.1,dict(oy=.8,crot=8,se=-6)),(1.9,dict(oy=-.1,ox=0,vira=0,crot=0,se=-14,sd=-14,te='aberta',td='aberta',mex=-120,mey=10,mer=-50,mdx=120,mdy=10,mdr=50))],semente=55,pisca=True)
+def quatro(T,t,g):# ele espera, espera, e quase nada nasce
+    _cem(T,t,g,Q4,2.85,'4','SOZINHAS',(255,140,120))
+    if t<2.85:desenha(T.c,_esp(t),330+(-900*entra(r(t,2.55,2.85))),1010,.86)
 _fora={5,18,33,49,60,77,84,96};Q92=set(range(100))-_fora
-def noventa(T,t,g):_cem(T,t,g,Q92,1.95,'92','DEPOIS DO CASUAR',(130,255,150))
+def noventa(T,t,g):# o casuar atravessa a horta; atrás dele, tudo nasce
+    _cem(T,t,g,Q92,1.95,'92','DEPOIS DO CASUAR',(130,255,150))
+    if t<2.05:x=mix(-420,2350,r(t,.0,2.05));ator_(T.c,'casrec',x,800-30*abs(math.sin(t*13)),760,rot=4*math.sin(t*13),vira=True,luz=1.5);poeira(T.c,x-10,780,t,.72)
 def jardim(T,t,g):# o jardineiro com duas facas no pé; o nosso personagem sai de fininho
     ceu_(T,(120,190,120),(28,90,60));c=T.c;y=975;x=1180;h=ator_(c,'casrec',x,y+20,1000,rot=1.5*math.sin(t*3),luz=1.5);e=1000/828.
     hx,hy=x+(72-414)*e+math.sin(t*3)*9,y+20-626*e+(6)*e;c.save();c.translate(hx,hy+20-420*(1-sai(r(t,0,.28))));c.rotate(-7);A=M.oval(0,14,190,38);c.drawPath(A,tin(BRA,1,34));c.drawPath(A,tin(ESC,1,20));c.drawPath(A,tin((236,190,92)));q=skia.Path();q.moveTo(-96,10);q.cubicTo(-92,-110,92,-110,96,10);q.close();c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin((246,206,112)));q=skia.Path();q.moveTo(-94,-12);q.quadTo(0,14,94,-12);c.drawPath(q,tin((214,50,60),1,20));c.restore()
