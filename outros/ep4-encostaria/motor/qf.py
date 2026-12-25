@@ -19,7 +19,7 @@ def comenta(T,t,g):# me conta nos comentários em qual dessas você teria caído
     palco(T,g,'roxo');c=T.c;P=ator('coment',2.7,[(0,dict(APONTA,vira=.3)),(.9,dict(se=-16,sd=2,boca=.35,crot=-5)),(1.7,dict(crot=4,boca=.15))],[],semente=71,pisca=True);desenha(c,P(t),520,1040,1.06)
     e=elast(t-.25,2.6,8) if t>.25 else 0;c.save();c.translate(1290,480);c.scale(e,e);q=skia.Path();q.addRoundRect(skia.Rect.MakeLTRB(-470,-230,470,210),70,70);z=skia.Path();z.addPoly([P2(-300,180),P2(-420,350),P2(-130,190)],True);q=skia.Op(q,z,skia.PathOp.kUnion_PathOp);c.drawPath(q,tin(ESC,1,26));c.drawPath(q,tin(BRA));texto(c,'EM QUAL VOCÊ',0,-40,150,ESC,'Bangers');texto(c,'TERIA CAÍDO?',0,120,170,(124,58,220),'Bangers');c.restore();fim_(T,t)
 def eu(T,t,g):# eu teria caído no ornitorrinco
-    lento(T,'or_nada',t,3.5,.75,1.08,1.24,d=2,cx=.5,cy=.45);letreiro(T.c,'EU? NESSE AQUI',W/2,930,180,t=t-.25,rot=-2)
+    foto(T,'orni19',t,.46,.44,1.10,1.34,2.2,vin=.5);letreiro(T.c,'EU? NESSE AQUI',W/2,930,180,t=t-.25,rot=-2)
 _CARD=skia.Rect.MakeLTRB(1000,250,1840,722)
 def tela_final(T,t,g):# 653,70 -> 664,10 : vai se despedir encostado na árvore, olha o tronco e desiste
     m=musgo(T,min(t,9),g,.66,.60,1.12,1.20,10,ar=.35,cx0=.5,cx1=.5,cred=False,brilho=.80);c=T.c;x0=560;k=dict(NEUTRO)

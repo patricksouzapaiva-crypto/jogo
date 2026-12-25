@@ -152,7 +152,7 @@ def cinco(T,t,g):# 304.4 -> 311.6 : cinco horas; o coração para
     c=T.c;c.drawPaint(tin((6,14,24)));u=t-4.95
     from mais import grade_mon
     grade_mon(c,g=g);bat=[.2+i*.72+.02*i*i for i in range(6)];coracao_linha(c,100,W-100,600,230,t,vel=262.,batidas=[b for b in bat if b<4.35],cor=(90,255,140) if u<0 else (255,80,90))
-    if u<0:letreiro(c,f'{int(1+4*suave(r(t,.05,.9)))} HORAS',W/2,290,230,BRA,t=9,rot=-3);t>2.2 and placa(c,'CHEGANDO AO HOSPITAL',W/2,930,100,t-2.2,rot=-1.5,sem=4)
+    if u<0:letreiro(c,f'5 HORAS',W/2,290,230,BRA,t=9,rot=-3);t>2.2 and placa(c,'CHEGANDO AO HOSPITAL',W/2,930,100,t-2.2,rot=-1.5,sem=4)
     vinheta(T.a,.6);corte(T,t,0,60,.09);escurece_(T,suave(r(t,6.2,7.0)))
 def _spot(T,t,g,esc=.0):
     c=T.c;c.drawPaint(tin((7,5,14)));q=skia.Path();q.addPoly([P2(W/2-90,-20),P2(W/2+90,-20),P2(W/2+470,930),P2(W/2-470,930)],True);p=skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,940)],[skia.Color(255,236,190,120),skia.Color(255,236,190,26)]));p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,18));c.drawPath(q,p);o=skia.Rect.MakeLTRB(W/2-480,840,W/2+480,1010);p=tin((120,34,60));c.drawOval(o,p);p=skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(W/2,900),480,[skia.Color(230,90,120),skia.Color(90,20,44)]));c.drawOval(o,p);motas(c,g,22,(255,236,190))
