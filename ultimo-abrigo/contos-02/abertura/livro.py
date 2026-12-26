@@ -3,7 +3,12 @@ import cv2, os, numpy as np, math
 from motor import *
 
 P = f"{B}/pecas"; PR = f"{B}/prep"; HD = f"{B}/hd"; K = os.environ.get("CONTOS_K", f"{B}/k")   # episódio 3+: CONTOS_K=/tmp/claude-0/contos3/k
-ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
+def _rom(n):
+    r = ""
+    for v, c in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v: r += c; n -= v
+    return r
+ROM = [_rom(i) for i in range(1, 101)]   # as cem histórias (o #5 já passa da XX)
 EP = int(os.environ.get("CONTOS_EP", 2))
 KAN = ["一", "二", "三", "四", "五"]
 
