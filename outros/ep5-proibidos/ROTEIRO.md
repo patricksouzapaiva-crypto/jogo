@@ -250,3 +250,4 @@ Trechos de documentário: curtos, sem som, com crédito na tela e na descrição
 - Onkalo: "a ideia que sempre defenderam por lá" vem de um estudo; não há decisão oficial final sobre marcação. Manter essa frase, sem afirmar mais.
 - O barco do cozinheiro, os jornalistas e o tomate: sem nomes de pessoas.
 - A arma no caso 2 só como silhueta, sem ação.
+- O documentário de 1997 também mostra **outras** cavernas (minutos 5 a 12 e 40 em diante). Conferir cena por cena e usar como Movile só o que for de Movile.
