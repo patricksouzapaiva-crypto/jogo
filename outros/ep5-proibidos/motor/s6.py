@@ -147,7 +147,7 @@ def c_coco(T,t,g):# 90.9 -> 94.8 : e o tomateiro tinha nascido em cima de um coc
     vinheta(T.a,.45)
 def c_alguem(T,t,g):# alguém não segurou : o personagem espia de trás da pedra
     m=img4(T,'rocha',t,.5,.5,1.04,1.16,1.8,dz=0);c=T.c;TEMP_=T.a[...,:3].copy();k=volta(r(t,.10,.36),1.4)
-    P=ator('c_alguem',1.8,[(0,dict(NEUTRO,ox=.9,vira=.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(.62,dict(NEUTRO,ox=-.9,vira=-.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(1.05,dict(NEUTRO,ox=.1,oy=0,vira=0,te='punho',td='punho',abe=1.3,abd=1.3,se=-22,sd=-22,boca=.25,luz=0)),(1.36,dict(NEUTRO,ox=.8,oy=-.6,vira=.3,te='punho',td='punho',abe=.8,abd=.8,se=-6,sd=-6,boca=.12))],[],semente=4,pisca=False);x,y=m(*ROCHA['topo']);S=.80;desenha(c,P(t),x,y+S*640-S*330*k,S,sombra=False)
+    P=ator('c_alguem',1.8,[(0,dict(NEUTRO,ox=.9,vira=.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(.62,dict(NEUTRO,ox=-.9,vira=-.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(1.05,dict(NEUTRO,ox=.1,oy=0,vira=0,te='punho',td='punho',abe=1.3,abd=1.3,se=-22,sd=-22,boca=.25,luz=0)),(1.36,dict(NEUTRO,ox=.8,oy=-.6,vira=.3,te='punho',td='punho',abe=.8,abd=.8,se=-6,sd=-6,boca=.12))],[],semente=4,pisca=False);x,y=m(*ROCHA['topo']);S=.80;c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,W,m(.5,.80)[1]));desenha(c,P(t),x,y+S*640-S*330*k,S,sombra=False);c.restore()
     # a pedra volta por cima: recorte pelo contorno medido na própria ilustração
     q=skia.Path();q.addPoly([P2(*m(*p)) for p in ROCHA['pedra']],True);c.save();c.clipPath(q,True);im=skia.Image.fromarray(np.dstack([TEMP_,np.full((H,W),255,np.uint8)]));c.drawImage(im,0,0);c.restore()
     if t>1.0:
@@ -159,7 +159,7 @@ def _nota(c,x,y,e,ro,u):
     for w,co in((20,ESC),(0,BRA)):
         p=skia.Path();p.addOval(skia.Rect.MakeXYWH(-34,-14,44,30));p.addRect(skia.Rect.MakeXYWH(2,-86,9,88));f=skia.Path();f.moveTo(2,-90);f.cubicTo(20,-62,52,-58,44,-22);f.cubicTo(40,-46,20,-48,8,-54);f.close();p=skia.Op(p,f,skia.PathOp.kUnion_PathOp);w and c.drawPath(p,tin(co,1,w));w or c.drawPath(p,tin(co))
     c.restore()
-ROCHA=dict(topo=(.5,.40),pedra=[(.3,.4),(.7,.4),(.7,.9),(.3,.9)])
+ROCHA=dict(topo=(.5,.535),pedra=[(0.3369, 0.8767), (0.3252, 0.816), (0.3252, 0.7639), (0.3369, 0.7031), (0.3564, 0.651), (0.3857, 0.6042), (0.4199, 0.5642), (0.457, 0.5417), (0.4785, 0.5312), (0.5352, 0.533), (0.5664, 0.5486), (0.5957, 0.5729), (0.625, 0.6111), (0.6465, 0.6562), (0.6621, 0.7031), (0.6709, 0.7552), (0.6738, 0.8073), (0.6562, 0.8507), (0.6396, 0.8767)])
 def c_saco(T,t,g):# o especialista botou tudo num saco plástico
     m=img4(T,'saco',t,.5,.5,1.05,1.24,2.4,rot=.8*math.sin(g*1.7));placa(T.c,'PROVA DO CRIME',440,950,120,t-1.05,rot=-3,sem=4)
 def c_embora(T,t,g):m=img4(T,'segredo',t,.5,.5,1.04,1.12,3.4)
@@ -170,7 +170,7 @@ def c_45(T,t,g):# e só contou essa história 45 anos depois
 def c_nao_so(T,t,g):# e não foi só ele
     fala(T,t,g,'verm','c_nao_so',[(0,dict(NEUTRO,abe=.7,abd=.7,se=0,sd=0,td='aponta',mdx=100,mdy=-120,mdr=0,te='punho',mex=-90,mey=90)),(.5,dict(NEUTRO,abe=.55,abd=1.25,se=6,sd=-26,sad=-10,td='aponta',mdx=112,mdy=-170,mdr=0,te='punho',mex=-90,mey=90,crot=-10,tomba=-3,enrola=.5,luz=.6))],[(.42,'y',-160)],W/2-420,1060,1.16,linhas=[('NÃO FOI',1330,400,230,BRA,.12,-3),('SÓ ELE',1330,730,290,AMAR,.42,-3)],sem=3,dur=1.3)
 def c_batata(T,t,g):# os garotos da ilha vizinha também foram remando até lá
-    m=img4(T,'batata',t,.5,.62,1.06,1.28,2.6,cx1=.5,cy1=.45,rot=1.0*math.sin(g*1.5));placa(T.c,'OS VIZINHOS',400,945,120,t-.45,rot=-3,sem=5)
+    m=img4(T,'batata',t,.5,.62,1.06,1.28,2.6,cx1=.5,cy1=.52,rot=1.6*math.sin(g*2.1));placa(T.c,'CARGA SUSPEITA',460,945,120,t-.45,rot=-3,sem=5)
 def _batatinha(c,x,y,e,ro,cara=False):
     c.save();c.translate(x,y);c.rotate(ro);c.scale(e,e);p=skia.Path();p.moveTo(-86,6);p.cubicTo(-92,-56,-30,-66,14,-60);p.cubicTo(76,-54,98,-14,86,22);p.cubicTo(72,66,14,64,-24,60);p.cubicTo(-60,56,-82,42,-86,6);p.close();c.drawPath(p,tin(ESC,1,18));c.drawPath(p,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(-24,-26),130,[skia.Color(236,196,126),skia.Color(170,116,60)])))
     for a,b in((-46,-10),(30,-30),(46,20),(-8,34),(-20,-40)):c.drawOval(skia.Rect.MakeXYWH(a-8,b-4,16,8),tin((116,74,36),.9))
@@ -195,10 +195,10 @@ def c_lab(T,t,g):# o laboratório mais puro do mundo...
 def _chapeu(c,o):
     pass
 def c_horta(T,t,g):# ...quase virou uma horta
-    m=img4(T,'horta',t,.5,.5,1.04,1.16,2.2);c=T.c
-    P=ator('c_horta',2.2,[(0,dict(NEUTRO,y=700)),(.16,dict(NEUTRO,y=0,te='punho',td='joia',mdx=170,mdy=-20,mdr=20,mex=-120,mey=60,luz=.8,lampy=-10,enrola=.5,abe=.8,abd=.8)),(1.4,dict(NEUTRO,y=0,te='punho',td='joia',mdx=180,mdy=-60,mdr=24,mex=-120,mey=60,luz=1,lampy=-16,enrola=.8,abe=.8,abd=.8,crot=-4))],[(.9,'y',-160)],semente=5,pisca=False);p=P(t);X,Y,S=360,1120,.98
+    m=img4(T,'horta',t,.5,.5,1.04,1.12,2.2);c=T.c
+    P=ator('c_horta',2.2,[(0,dict(NEUTRO,y=26,te='punho',mex=-190,mey=30)),(.12,dict(NEUTRO,y=0,te='punho',td='joia',mdx=170,mdy=-20,mdr=20,mex=-190,mey=30,luz=.8,lampy=-10,enrola=.5,abe=.8,abd=.8)),(1.4,dict(NEUTRO,y=0,te='punho',td='joia',mdx=180,mdy=-60,mdr=24,mex=-190,mey=30,luz=1,lampy=-16,enrola=.8,abe=.8,abd=.8,crot=-4))],[(.9,'y',-160)],semente=5,pisca=False);p=P(t);X,Y,S=970,1100,1.0
     # enxada na mão esquerda
-    hx,hy=X+(p.x+p.mex-66)*S,Y+(p.y-165-196+30+p.mey)*S;c.save();c.translate(hx,hy);c.rotate(-7);c.drawLine(0,-330,0,560,tin(ESC,1,38));c.drawLine(0,-326,0,560,tin((186,124,66),1,22));l=skia.Path();l.addPoly([P2(-16,-338),P2(120,-300),P2(112,-248),P2(-16,-296)],True);c.drawPath(l,tin(ESC,1,16));c.drawPath(l,tin((186,194,210)));c.restore();desenha(c,p,X,Y,S);letreiro(c,'QUASE VIROU UMA HORTA',1250,975,135,t=t-.34,rot=-1.5)
+    hx,hy=X+(p.x+p.mex-66)*S,Y+(p.y-165-196+30+p.mey)*S;c.save();c.translate(hx,hy);c.rotate(-14);c.drawLine(0,-330,0,560,tin(ESC,1,38));c.drawLine(0,-326,0,560,tin((186,124,66),1,22));l=skia.Path();l.addPoly([P2(-16,-338),P2(120,-300),P2(112,-248),P2(-16,-296)],True);c.drawPath(l,tin(ESC,1,16));c.drawPath(l,tin((186,194,210)));c.restore();desenha(c,p,X,Y,S);letreiro(c,'QUASE VIROU',395,190,150,t=t-.34,rot=-3);letreiro(c,'UMA HORTA',1530,190,160,(120,240,110),(30,140,60),t=t-.80,rot=3)
 def c_mar(T,t,g):# é bom assistir logo
     filme(T,'ilha',t,7.15,1.3,1.,1.04,1.14,.5,.5)
 def c_encolhe(T,t,g):# 115.2 -> 120.5 : o mar já comeu quase metade... em 2100 some quase toda
