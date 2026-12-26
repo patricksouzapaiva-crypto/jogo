@@ -97,6 +97,11 @@ def dur_de(p):
 def animada(k, dur, saida):
     """o clipe do usuário (10 s, 1248x704) → 1920x1080 30 fps, a 0,8× com quadros interpolados, grão leve como as
     gravuras; repetido em laço com dissolve de 2,5 s até cobrir a cena"""
+    if (ANIM / f"{k.lower()}.vivo").exists():   # do motor vivo.py: 1920x1080 30 fps, laço perfeito -> só repetir
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(ANIM / f"{k.lower()}.mp4"), "-an", "-t", f"{dur:.3f}",
+                        "-vf", "noise=alls=3:allf=t,format=yuv420p", "-r", "30", "-c:v", "libx264", "-preset", "medium",
+                        "-crf", os.environ.get("MP_CRF", "19"), str(saida)], check=True)
+        print("ok", saida, "(vivo)", flush=True); return
     base = Path(str(saida) + ".base.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ANIM / f"{k.lower()}.mp4"), "-an", "-vf",
                     "setpts=PTS/0.8,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
