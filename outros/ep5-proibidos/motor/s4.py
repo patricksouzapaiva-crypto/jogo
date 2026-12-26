@@ -15,7 +15,7 @@ def c_mapa(T,t,g):# romênia, 1986
     if t>.70:u=t-.70;p=.5+.5*math.sin(u*9);c.drawCircle(x,y,34+26*p,tin(AMAR,.6*(1-p),8));c.drawCircle(x,y,20,tin(ESC));c.drawCircle(x,y,13,tin((255,84,50)));placa(c,'ROMÊNIA',430,860,160,u-.02,rot=-3,sem=5,alvo=(x-18,y+14))
     folhinha(c,'1986',1560,330,1.2,t-1.22,sub='ANO',rot=5)
 def c_operarios(T,t,g):# operários estão furando o chão pra ver se dá pra construir uma usina
-    s=.35;m=img4(T,'r_broca',t,.5,.55,1.05,1.22,3.4,cx1=.5,cy1=.5);treme5(T,int(2.4*math.sin(t*70)),0);placa(T.c,'VAI TER USINA AQUI?',W/2,965,115,t-1.95,rot=-1.5,sem=4)
+    s=.35;m=img4(T,'r_broca',t,.5,.55,1.05,1.22,3.4,cx1=.5,cy1=.5);treme5(T,int(2.4*math.sin(t*70)),0);placa(T.c,'VAI TER USINA AQUI?',1370,190,105,t-1.95,rot=1.5,sem=4)
 def _corte_terra(c,g,y0,cav=None,luz=0.,gas=0.):
     """corte do terreno: camadas, e a caverna com o lago lá embaixo. y0 = altura da superfície na tela"""
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,y0-700),P2(0,y0)],[skia.Color(84,132,180),skia.Color(214,226,226)])));rg=np.random.default_rng(3)

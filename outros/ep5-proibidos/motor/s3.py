@@ -112,7 +112,7 @@ def c_eua(T,t,g):# anos 80, EUA
     on=mapa(T,t,(-40,45),(-98,39),420,1250,{'United States of America':1},ini=.0,dur=.95);c=T.c;folhinha(c,'80',300,300,1.15,t-.20,sub='ANOS',rot=-5);letreiro(c,'ESTADOS UNIDOS',W/2,790,150,BRA,t=t-1.1,rot=-2);placa(c,'CHAMEM OS ESPECIALISTAS',W/2,970,130,t-1.55,rot=-2,sem=4)
 def c_longe(T,t,g):
     P0=dict(NEUTRO,te='aberta',td='aberta',mex=-60,mey=-70,mdx=60,mdy=-70,abe=1.3,abd=1.3,se=-20,sd=-20,boca=.5);fala(T,t,g,'verm','c_longe',[(0,dict(P0,boca=.1,mey=60,mdy=60)),(.35,P0),(.9,dict(P0,tomba=-5,crot=-7))],[(.4,'y',-260)],470,1060,1.14,linhas=[('FORAM',1330,430,230,BRA,.40,-3),('LONGE',1330,680,290,AMAR,.66,-3)],sem=36,dur=1.9)
-PED=dict(x=.5,y0=.30,y1=.62,l=.30)# laje: centro, topo, base, meia largura (fração da ilustração)
+PED=dict(x=.505,y0=.115,y1=.90,l=.24)# laje: centro, topo, base, meia largura (fração da ilustração)
 def grava_pedra(c,m,L,t):
     """texto cavado na pedra: L = [(linha,y,tamanho,t0)] em frações da ilustração"""
     e=(m(1,0)[0]-m(0,0)[0])/W
@@ -120,7 +120,7 @@ def grava_pedra(c,m,L,t):
         n=len(tx);x,yy=m(PED['x'],y);k=lim((t-t0)/.9)
         if k<=0:continue
         F=skia.Font(face('Bangers'),tam*e);w=F.measureText(tx);c.save();c.clipRect(skia.Rect.MakeXYWH(x-w/2-20,yy-tam*e*1.2,(w+40)*k,tam*e*1.7));c.drawString(tx,x-w/2+3*e,yy+4*e,F,tin((236,240,248),.75));c.drawString(tx,x-w/2,yy,F,tin((26,22,36),.94));c.restore();0<k<1 and halo(c,x-w/2+w*k,yy-tam*e*.4,60*e,(255,220,150),.8)
-LP=[('ESTE NÃO É',.36,128,1.80),('UM LUGAR DE HONRA.',.455,128,3.10),('NADA DE VALOR',.575,128,4.36),('ESTÁ AQUI.',.67,128,5.10)]
+LP=[('ESTE NÃO É',.30,150,1.80),('UM LUGAR DE HONRA.',.425,112,3.10),('NADA DE VALOR',.60,140,4.36),('ESTÁ AQUI.',.765,150,5.10)]
 def c_pedra(T,t,g):m=img4(T,'n_pedra',t,.5,.52,1.04,1.42,4.6,cx1=.5,cy1=.45);grava_pedra(T.c,m,LP,t)
 def c_pedra2(T,t,g):m=img4(T,'n_pedra',t,.5,.56,1.62,1.85,2.6,cx1=.5,cy1=.56,corta=False);grava_pedra(T.c,m,LP,t+4.36)
 def c_tesouro(T,t,g):
