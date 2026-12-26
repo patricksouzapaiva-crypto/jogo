@@ -74,9 +74,7 @@ def c_tub(T,t,g):fot(T,'limao4',t,.5,.62,1.7,1.9,1.6,cx1=.42);letreiro(T.c,'MATE
 def c_tub2(T,t,g):fot(T,'limao1',t,.42,.45,1.12,1.4,1.7);letreiro(T.c,'DE TUBARÃO',W/2,985,240,t=t-.0,rot=-2)
 def _ilha(c,g,x=1350,y=640):
     q=skia.Path();q.moveTo(x-520,y+10);q.cubicTo(x-300,y-50,x+300,y-54,x+560,y+10);q.close();c.drawPath(q,tin(ESC,1,14));c.drawPath(q,tin((248,226,164)))
-def c_chega(T,t,g):# 1991: chega de bote
-    c=T.c;ceu_(c,(250,150,90),(255,226,160),640);c.drawCircle(980,560,120,tin((255,244,200)));halo(c,980,560,420,(255,230,150),.6);_ilha(c,g,1420,640);farol(c,1500,612,.8);[c.save() or c.translate(1290,560) or c.scale(.62,.62) or _palma(c) or c.restore()]
-    c.drawRect(skia.Rect.MakeLTRB(0,636,W,H),tin((60,120,150)));c.drawLine(0,636,W,636,tin(ESC,1,10));x=mix(-260,560,sai(r(t,0,2.6)));y=860+8*math.sin(g*2.2);mulher(c,x+30,y-34,1.15);b=skia.Path();b.moveTo(x-250,y-96);b.cubicTo(x-240,y-20,x-200,y+30,x-160,y+34);b.lineTo(x+190,y+34);b.cubicTo(x+270,y+10,x+310,y-60,x+330,y-110);b.cubicTo(x+200,y-54,x-100,y-50,x-250,y-96);b.close();c.drawPath(b,tin(ESC,1,18));c.drawPath(b,tin((226,90,60)));agua(c,880,g,(70,140,160),(18,60,96),14);folhinha(c,'1991',300,270,1.05,t-.18,sub='ANO',rot=-5);letreiro(c,'25 ANOS',1330,985,230,t=t-2.32,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
+def c_chega(T,t,g):img4(T,'a_chega',t,.5,.55,1.22,1.04,3.6,cx1=.5,cy1=.5);folhinha(T.c,'1991',300,270,1.05,t-.18,sub='ANO',rot=-5);letreiro(T.c,'25 ANOS',1400,985,230,t=t-2.32,rot=-2)
 def c_zelinha(T,t,g):img4(T,'a_farol',t,.5,.35,1.35,1.55,1.5);letreiro(T.c,'ZELINHA',W/2,985,290,t=t-.12,rot=-2)
 def c_barraca(T,t,g):img4(T,'a_barraca',t,.5,.55,1.05,1.24,2.3,cx1=.45);letreiro(T.c,'3 ANOS EM BARRACA',W/2,985,190,t=t-.32,rot=-2)
 def c_43(T,t,g):# os dias passam: sol e lua giram, os riscos somam 43
@@ -134,8 +132,7 @@ def c_serio(T,t,g):filme(T,'barcos',t,1.,2.,1.,1.04,1.16,.5,.5);placa(T.c,'NEM S
 def c_arma(T,t,g):img4(T,'a_arma',t,.62,.5,1.12,1.34,2.4,cx1=.68,cy1=.45)
 def c_rede(T,t,g):filme(T,'redemar2',t,4.,1.5,1.,1.1,1.24,.55,.5);letreiro(T.c,'TIRAVA REDE',W/2,975,200,t=t-.06,rot=-2)
 def c_solta(T,t,g):img4(T,'a_rede',t,.5,.5,1.05,1.2,1.4);letreiro(T.c,'SOLTAVA BICHO',W/2,975,200,BRA,t=t-.0,rot=-2)
-def c_semarma(T,t,g):# ela sobe sozinha no barco grande
-    c=T.c;ceu_(c,(30,40,90),(240,130,90),700);c.drawRect(skia.Rect.MakeLTRB(0,690,W,H),tin((30,60,96)));c.drawLine(0,690,W,690,tin(ESC,1,10));barco(c,1250,850,2.1,g*.7,(120,60,60),-1,3);y=850+7*math.sin(g*2);x=mix(250,560,sai(r(t,0,1.2)));mulher(c,x+10,y-26,1.35);b=skia.Path();b.moveTo(x-200,y-70);b.cubicTo(x-190,y,x-150,y+30,x-120,y+30);b.lineTo(x+150,y+30);b.cubicTo(x+210,y+10,x+240,y-50,x+250,y-90);b.cubicTo(x+140,y-44,x-90,y-40,x-200,y-70);b.close();c.drawPath(b,tin(ESC,1,16));c.drawPath(b,tin((250,190,60)));agua(c,880,g,(40,90,130),(12,34,66),12);letreiro(c,'SEM ARMA NENHUMA',W/2,1005,170,t=t-.85,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
+def c_semarma(T,t,g):img4(T,'a_sobe',t,.5,.52,1.05,1.24,2.5,cx1=.5,cy1=.45);letreiro(T.c,'SEM ARMA NENHUMA',W/2,1005,170,t=t-.85,rot=-2)
 def _galinha(c,x,y,e,g,s=0):
     c.save();c.translate(x,y-8*abs(math.sin(g*8+s)));c.scale(e,e);b=une(oval(0,-50,62,46),oval(46,-104,27,29),grosso(seg((40,-60),(46,-100)),34));q=skia.Path();q.addPoly([P2(-44,-70),P2(-100,-112),P2(-92,-64),P2(-104,-40),P2(-46,-34)],True);b=une(b,q);[c.drawPath(seg((k,-10),(k,22),(k+16,22)),tin(ESC,1,9)) for k in(-12,16)];cr=une(oval(34,-138,10,12),oval(50,-142,11,14),oval(64,-134,9,10));c.drawPath(cr,tin(ESC,1,12));c.drawPath(cr,tin((230,50,60)));c.drawPath(b,tin(ESC,1,15));c.drawPath(b,tin((180,104,56)));c.drawPath(seg((-30,-62),(0,-40),(26,-56)),tin(ESC,.6,8));q=skia.Path();q.addPoly([P2(70,-108),P2(96,-98),P2(70,-90)],True);c.drawPath(q,tin(ESC,1,9));c.drawPath(q,tin(AMAR));c.drawCircle(54,-108,6,tin(ESC));c.restore()
 def c_humor(T,t,g):# "vou lá e fico com a mulher, com os filhos e com as galinhas"
@@ -154,8 +151,7 @@ def c_humor(T,t,g):# "vou lá e fico com a mulher, com os filhos e com as galinh
     letreiro(c,'NO HUMOR',1250,560,200,t=t-.95,rot=-3) if t<1.85 else None;vinheta(T.a,.3);corte(T,t,0,60,.1)
 def c_riam(T,t,g):img4(T,'a_galinhas',t,.5,.5,1.05,1.2,1.4)
 def c_choro(T,t,g):m=img4(T,'a_choro',t,.5,.5,1.04,1.34,5.,cy1=.55)
-def c_voltava(T,t,g):# outra manhã: o bote sai de novo
-    c=T.c;k=suave(r(t,0,1.6));ceu_(c,tuple(int(mix(a,b,k)) for a,b in zip((60,50,100),(250,160,100))),tuple(int(mix(a,b,k)) for a,b in zip((200,110,110),(255,232,170))),720);c.drawCircle(1300,mix(860,520,k),130,tin((255,246,206)));halo(c,1300,mix(860,520,k),460,(255,230,150),.6);c.drawRect(skia.Rect.MakeLTRB(0,716,W,H),tin((50,110,146)));c.drawLine(0,716,W,716,tin(ESC,1,10));x=mix(240,1010,suave(r(t,.1,2.2)));y=880+8*math.sin(g*2.2);[c.drawPath(seg((x-250-i*90,y+24+i*6),(x-330-i*90,y+32+i*8)),tin(BRA,.7-.15*i,9)) for i in range(4)];mulher(c,x+30,y-34,1.15);b=skia.Path();b.moveTo(x-250,y-96);b.cubicTo(x-240,y-20,x-200,y+30,x-160,y+34);b.lineTo(x+190,y+34);b.cubicTo(x+270,y+10,x+310,y-60,x+330,y-110);b.cubicTo(x+200,y-54,x-100,y-50,x-250,y-96);b.close();c.drawPath(b,tin(ESC,1,18));c.drawPath(b,tin((226,90,60)));agua(c,900,g,(70,140,160),(18,60,96),14);letreiro(c,'E VOLTAVA',430,300,210,BRA,t=t-.28,rot=-3);vinheta(T.a,.4);corte(T,t,0,60,.1)
+def c_voltava(T,t,g):img4(T,'a_manha',t,.5,.55,1.24,1.05,2.1,cx1=.5,cy1=.5);letreiro(T.c,'E VOLTAVA',W/2,985,200,BRA,t=t-.1,rot=-2)
 def c_trinta(T,t,g):
     i=min(2,int(t/.86));n,x,y=(('atoba1',.5,.42),('atoba3',.4,.4),('atoba2',.5,.6))[i];fot(T,n,t-i*.86,x,y,1.1,1.25,.9);t>.1 and letreiro(T.c,'MAIS DE',W/2,790,130,BRA,t=t-.1,rot=-2);letreiro(T.c,'30 ANOS',W/2,985,250,t=t-.75,rot=-2)
 def c_xerife(T,t,g):
