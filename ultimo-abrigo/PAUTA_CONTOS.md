@@ -56,3 +56,4 @@ Sempre baixos e sem susto, por cima da cama de inverno:
 - REGRA DA VOZ: sempre o mesmo tom calmo, baixo e devagar; nunca mexer no tom.
 - Falta: as imagens (`PEDIDO_IMAGENS.md`), as animações e a montagem.
 - 26/12: as 44 imagens chegaram (Drive 1OdOeLsV5PfCkM36riiVkvi6AX-amoeQq), conferidas sem refazer nenhuma. `PEDIDO_ANIMACOES.md` tem 16 cenas.
+- 26/12 (noite): imagens ampliadas; peças prontas (livro, 4 transições, encerramento, sala parada com 80, fecho 80 → 75); 25 cenas na câmera plana; trilha e mix prontos (−20,2 LUFS, sem silêncio). Faltam só os 16 clipes do usuário → `/tmp/claude-0/contos5/anim/<k>.mp4`; depois `montar.py secoes 2` e `juntar`.

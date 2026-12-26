@@ -25,7 +25,10 @@ AQUI = Path(__file__).parent; C3 = Path("/tmp/claude-0/contos5"); EP = C3 / "ep"
 XF, XP = 2.5, 1.0
 ADIANTA = 1.2
 SR = 48000; SAIDA = EP / "ContosDoAbrigo05.mp4"
-ANIM = C3 / "anim"; ANIMADAS = set()   # as cenas que o usuário animar entram aqui
+ANIM = C3 / "anim"
+# as 16 cenas do PEDIDO_ANIMACOES.md: entram com o clipe do usuário assim que ele chegar em anim/<k>.mp4
+PEDIDAS = {"K00b", "K02", "K04", "K05", "K11", "K13", "K15", "K16", "K20", "K22", "K26", "K31", "K32", "K35", "K37", "K39"}
+ANIMADAS = {k for k in PEDIDAS if (ANIM / f"{k.lower()}.mp4").exists()}
 PARADA = C3 / "pecas" / "sala_parada_120s.mp4"
 MUS_LUFS = -27.0                        # a trilha inteira antes das rampas (falas −30, e −32 sob as palavras)
 SONS = Path("/home/user/jogo/previas/biblioteca_sons/prontos_elevenlabs")
@@ -128,6 +131,7 @@ def cenas(jobs=3, so=None):
     for s, d in pl.items():
         if so and s != so: continue
         for k, ini, dur in d["cenas"]:
+            if os.environ.get("SEM_PEDIDAS") and k in PEDIDAS and k not in ANIMADAS: continue   # espera o clipe
             alvo = CEN / f"{k}.mp4"
             if alvo.exists() and abs(dur_de(alvo) - dur) < 0.2: continue
             fila.append(f"{k} {dur:.3f} {alvo}")
