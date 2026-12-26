@@ -16,13 +16,13 @@ def x_expl(T,t,g,m,d):pass
 def x_espiao(T,t,g,m,d):selo_(T.c,'ESPIÃO',1330,880,t-.10,rot=-6,tam=230);bate(T,t,.2,14)
 def x_jornal(T,t,g,m,d):placa(T.c,'DISFARÇADO',560,960,130,t-.55,rot=-2,sem=5)
 def x_guerra(T,t,g,m,d):
-    motas(T.c,g,26,(210,200,190),a=.4,rmax=7);placa(T.c,'1ª GUERRA MUNDIAL',500,180,115,t-.25,rot=-2,sem=4);placa(T.c,'MENSAGEM NA PATA',1390,960,115,t-1.85,rot=2,sem=6)
+    motas(T.c,g,26,(210,200,190),a=.4,rmax=7);placa(T.c,'PRIMEIRA GUERRA',335,300,88,t-.25,rot=-2,sem=4);placa(T.c,'MENSAGEM NA PATA',1390,960,115,t-1.85,rot=2,sem=6)
 def x_data15(T,t,g,m,d):folhinha(T.c,'2015',430,520,1.2,t-.05,sub='ANO',rot=-4)
 def x_mesa(T,t,g,m,d):letreiro(T.c,'OUTRO POMBO SUSPEITO',W/2,975,150,t=t-.85,rot=-2)
 def x_raiox(T,t,g,m,d):
     c=T.c;k=r(t,.0,.55);x=mix(-60,W+60,k);c.save()
     if k<1:c.drawRect(skia.Rect.MakeLTRB(x,0,W,H),tin((2,4,14),.92));c.drawRect(skia.Rect.MakeLTRB(x-8,0,x+8,H),macio((200,244,255),.95,8))
-    c.restore();placa(c,'OSSINHOS',1500,250,110,t-1.55,rot=2,sem=4,alvo=m(.60,.52),cor=(120,214,255));placa(c,'MILHO',430,330,120,t-2.15,rot=-2,sem=5,alvo=m(.335,.44),cor=(255,206,60));letreiro(c,'E MAIS NADA',W/2,985,190,BRA,t=t-2.9,rot=-2)
+    c.restore();placa(c,'OSSINHOS',470,260,120,t-1.55,rot=-2,sem=4,alvo=m(.50,.45),cor=(120,214,255));placa(c,'MILHO',1560,640,130,t-2.15,rot=2,sem=5,alvo=m(.705,.415),cor=(255,206,60));letreiro(c,'E MAIS NADA',W/2,985,190,BRA,t=t-2.9,rot=-2)
 def c_chefe(T,t,g,d):
     """234.60 -> 238.25 : o chefe da polícia declarou: não encontramos nada"""
     c=T.c;z=1+.05*r(t,0,d);c.save();c.translate(W/2,540);c.scale(z,z);c.translate(-W/2,-540);parede(c,escala=False);p=ator('k4chefe',d,[(0,dict(NEUTRO,te='punho',td='punho',crot=0,ox=0,se=4,sd=4,sae=-10,sad=-10)),(1.75,dict(NEUTRO,te='aberta',td='aberta',mex=-140,mey=0,mer=-40,mdx=140,mdy=0,mdr=40,se=-8,sd=-8,boca=.4,abe=1.1,abd=1.1)),(3.0,dict(NEUTRO,te='punho',td='punho',se=4,sd=4))],[],semente=74)(t);delegado(c,p,520,1085,1.04)
@@ -31,7 +31,7 @@ def c_chefe(T,t,g,d):
         for w_,co in((20,ESC),(9,(150,154,176))):c.drawLine(x0,796,x1,y1,tin(co,1,w_))
         c.save();c.translate(x1,y1);c.rotate(math.degrees(math.atan2(x1-x0,796-y1)));c.drawRoundRect(skia.Rect.MakeLTRB(-31,-74,31,12),30,30,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-23,-66,23,4),22,22,tin((74,76,100)));[c.drawLine(-20,-52+i*15,20,-52+i*15,tin((150,154,176),.8,4)) for i in range(4)];c.restore()
     t<1.8 and placa(c,'O CHEFE DA POLÍCIA',1380,470,100,t-.25,rot=2,sem=5)
-    c.restore();citacao(c,['NÃO ENCONTRAMOS','NADA.'],1410,470,132,t-1.85,'chefe da polícia, 2015')
+    c.restore();citacao(c,['NÃO ENCONTRAMOS','NADA.'],1375,470,122,t-1.85,'chefe da polícia, 2015')
 def c_mas(T,t,g,d):
     """238.25 -> 241.70 : mas ele continua sob custódia (a grade desce na cara do pombo)"""
     img4(T,'o_mesa15',t,.5,.5,1.7,1.9,d,cx1=.5,cy1=.46);k=entra(r(t,.55,.82));grades(T.c,k,7);bate(T,t,.82,20);citacao(T.c,['MAS ELE CONTINUA','SOB CUSTÓDIA.'],W/2,800,140,t-.12,'chefe da polícia, 2015',.035)
@@ -79,7 +79,7 @@ def x_acusa(T,t,g,m,d):
 def x_jan(T,t,g,m,d):folhinha(T.c,'JAN',1560,330,1.1,t-.10,sub='2024',rot=5)
 def x_livre(T,t,g,m,d):selo_(T.c,'LIVRE',1450,880,t-1.0,cor=(30,150,84),rot=-7,tam=210)
 def x_desculpa(T,t,g,m,d):letreiro(T.c,'SEM PEDIDO DE DESCULPA',W/2,975,140,BRA,t=t-.10,rot=-2)
-_L=[(200.0,titulo_(4,'O ESPIÃO',280,'roxo')),(201.10,mapa_('mapa4',(20,10),(76,17),520,1500,{'India':1},(72.85,18.95),'MUMBAI',sub='Índia, maio de 2023',lx=470,ly=850,tam=190)),(204.90,des('porto','o_patas',(.5,.55,1.05,1.12),x_porto,b=.95)),(207.40,des('patas','o_patas',(.5,.62,1.25,1.6,.5,.66),x_patas)),(209.65,pal('anel',c_anel,None)),(212.95,des('expl','o_jornal',(.5,.5,1.25,1.08,.5,.5),x_expl)),(216.30,des('espiao4','h_pombo',(.42,.5,1.15,1.45,.40,.46),x_espiao)),(218.25,des('jornal4','o_jornal',(.62,.5,1.35,1.5,.66,.48),x_jornal)),(220.10,des('guerra4','o_guerra',(.5,.5,1.05,1.24,.5,.42),x_guerra)),(223.55,mapa_('indo4',(100,10),(75,30),900,1700,{'India':1,'Pakistan':1},(74.9,31.9),'2015',sub='fronteira com o Paquistão',lx=560,ly=860,tam=190)),(228.40,des('mesa15','o_mesa15',(.5,.5,1.05,1.24,.5,.48),x_mesa)),(230.75,des('raiox4','o_raiox',(.5,.5,1.02,1.16,.47,.48),x_raiox)),(234.65,pal('chefe',c_chefe,None)),(238.25,pal('mas4',c_mas,None)),
+_L=[(200.0,titulo_(4,'O ESPIÃO',280,'roxo')),(201.10,mapa_('mapa4',(20,10),(76,17),520,1500,{'India':1},(72.85,18.95),'MUMBAI',sub='Índia, maio de 2023',lx=470,ly=850,tam=190)),(204.90,des('porto','o_patas',(.5,.55,1.05,1.12),x_porto,b=.95)),(207.40,des('patas','o_patas',(.5,.62,1.25,1.6,.5,.66),x_patas)),(209.65,pal('anel',c_anel,None)),(212.95,des('expl','o_jornal',(.5,.5,1.25,1.08,.5,.5),x_expl)),(216.30,des('espiao4','h_pombo',(.42,.5,1.15,1.45,.40,.46),x_espiao)),(218.25,des('jornal4','o_jornal',(.62,.5,1.35,1.5,.66,.48),x_jornal)),(220.10,des('guerra4','o_guerra',(.5,.5,1.05,1.24,.5,.42),x_guerra)),(223.55,mapa_('indo4',(100,10),(75,30),900,1700,{'India':1,'Pakistan':1},(74.9,31.9),'2015',sub='fronteira com o Paquistão',lx=560,ly=860,tam=190)),(228.40,des('mesa15','o_mesa15',(.5,.5,1.05,1.24,.5,.48),x_mesa)),(230.75,des('raiox4','o_raiox',(.51,.5,1.0,1.03,.51,.48),x_raiox)),(234.65,pal('chefe',c_chefe,None)),(238.25,pal('mas4',c_mas,None)),
 (241.70,des('volta4','o_cadeia',(.5,.5,1.05,1.12),x_volta)),(242.95,vid('hosp4','pombomao',.0,(1.03,1.16,.30,.5),x_hosp)),(244.20,des('hospb','o_hospital',(.5,.5,1.25,1.4,.55,.45),quieto_)),(246.05,des('mes1','o_cadeia',(.45,.5,1.15,1.25,.42,.5),_mes(1))),(247.55,des('mes2','o_cadeia',(.42,.5,1.35,1.5,.42,.5),_mes(2))),(249.15,des('otimo','o_hospital',(.5,.5,1.05,1.2,.45,.5),x_otimo)),(251.10,des('fila4','o_filahosp',(.5,.5,1.04,1.18,.55,.5),x_fila)),(254.95,des('oito','o_cadeia',(.42,.5,1.5,1.7,.42,.48),x_oito)),(257.85,pal('verdade',c_verdade,None)),(259.45,pal('nchines',c_nchines,None)),(260.95,_f('taiwan',mapa_tw)),(262.40,pal('atleta',c_atleta,'azul')),(265.60,des('corrida4','o_corrida',(.5,.45,1.05,1.12,.45,.45),x_corrida)),(266.95,des('perdeu','o_corrida',(.5,.55,1.4,1.6,.54,.60),x_perdeu)),(268.35,_f('rota',c_rota)),(272.10,des('cara4','o_navio',(.5,.5,1.05,1.3,.48,.5),x_cara)),(273.55,des('acusado4','o_acusado',(.5,.5,1.06,1.3,.5,.52),x_acusa)),(278.70,vid('jan4','pombosolto',.0,(1.03,1.14,.5,.5),x_jan)),(281.10,des('livre4','o_ceu',(.5,.5,1.05,1.2,.5,.45),x_livre)),(283.40,vid('desculpa','pombosolto',4.2,(1.03,1.12,.5,.5),x_desculpa)),
 (285.05,ficha_fim('ficha4','4',[('CRIME','ERRAR O CAMINHO',.40),('PENA','8 MESES DE GAIOLA',1.5)],retrato_de('r_pombo',440,10),3.0,2.4)),(289.97,None)]
 CENAS=fecha(_L)

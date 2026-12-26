@@ -20,6 +20,7 @@ mod=None
 for n in sys.argv[1:]:
     a=np.array(Image.open(I+n+('_ok' if os.path.exists(I+n+'_ok.png') else '')+'.png').convert('RGB'));m=(0,0,0,0)
     if n not in REC:a,m=moldura(a)
+    if os.path.exists(C+n+'.0.png') and not np.array_equal(np.array(Image.open(C+n+'.0.png').convert('RGB')),a) and os.path.exists(C+n+'.4.png'):os.remove(C+n+'.4.png')# imagem consertada: amplia de novo
     Image.fromarray(a).save(C+n+'.0.png')
     if RAP:cv2.imwrite(C+n+'.r.png',cv2.resize(a,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC)[:,:,::-1])
     elif not os.path.exists(C+n+'.4.png'):subprocess.run([sys.executable,AMP,C+n+'.0.png',C+n+'.4.png'],check=True,stdout=subprocess.DEVNULL)
