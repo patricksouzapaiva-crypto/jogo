@@ -128,3 +128,8 @@ def contorno(area,R0,x,y,ach=.92):
     k=math.sqrt(area);w=lim((1-area)/.6);R_=_RA*(1-w)+_RD*w;R_=R_/math.sqrt(_area(R_)/_area(_RA))*k*R0;q=skia.Path();P_=[(x+math.cos(a)*q_,y+math.sin(a)*q_*ach) for a,q_ in zip(_AN,R_)];q.moveTo((P_[-1][0]+P_[0][0])/2,(P_[-1][1]+P_[0][1])/2)
     for i in range(72):a,b=P_[i],P_[(i+1)%72];q.quadTo(*a,(a[0]+b[0])/2,(a[1]+b[1])/2)
     q.close();return q
+
+def treme5(T,dy,dx):
+    """tremor de câmera sem dar a volta na imagem: amplia o bastante para a borda nunca aparecer"""
+    import cv2
+    e=1+2*max(abs(dy),abs(dx))/540;M=np.float32([[e,0,W/2*(1-e)+dx],[0,e,H/2*(1-e)+dy]]);T.a[...,:3]=cv2.warpAffine(T.a[...,:3].copy(),M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)

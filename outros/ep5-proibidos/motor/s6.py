@@ -14,10 +14,10 @@ def c_rg(T,t,g):# ela é mais nova que muita avó : a carteirinha da ilha
     palco(T,g,'azul');c=T.c;k=elast(t,2.2,6);z=1+.04*r(t,.5,3.1);c.save();c.translate(W/2,mix(1300,520,min(k,1.06)));c.rotate(-3+1.0*math.sin(g*1.3));c.scale(1.12*z,1.12*z);q=skia.Rect.MakeLTRB(-620,-360,620,360);p=tin(ESC,.6);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,24));c.drawRoundRect(q.makeOffset(12,26),40,40,p);c.drawRoundRect(q.makeOutset(11,11),44,44,tin(ESC));c.drawRoundRect(q,36,36,tin((236,246,232)));c.save();c.clipRRect(skia.RRect.MakeRectXY(q,36,36),True)
     for i in range(-14,30):# linhas finas de documento
         l=skia.Path();l.moveTo(-640,i*34);l.cubicTo(-300,i*34-60,200,i*34+70,660,i*34-20);c.drawPath(l,tin((90,170,130),.20,3))
-    c.drawRect(skia.Rect.MakeLTRB(-620,-360,620,-236),tin((30,112,90)));c.restore();texto(c,'CARTEIRA DE IDENTIDADE',0,-272,88,BRA,'Bangers');_foto_no(c,skia.Rect.MakeLTRB(-570,-196,-170,250),cx=.52,cy=.48);texto(c,'Foto: NOAA, 1963',-370,300,34,(40,70,60),'Outfit')
+    c.drawRect(skia.Rect.MakeLTRB(-620,-360,620,-236),tin((30,112,90)));c.restore();texto(c,'CARTEIRA DE IDENTIDADE',0,-272,88,BRA,'Bangers');_foto_no(c,skia.Rect.MakeLTRB(-570,-196,-170,250),cx=.52,cy=.48);texto(c,'Foto: NOAA, 1963',-370,304,40,(24,60,50),'Outfit')
     for i,(a,b) in enumerate((('NOME','SURTSEY'),('NASCIMENTO','14/11/1963'),('MÃE','DONA VULCÃO'),('PAI','O MAR'))):
         y=-150+i*104;u=t-.10-i*.07
-        if u>0:texto(c,a,-120,y,34,(60,110,92),'Outfit','e',a=min(1,u*8));texto(c,b,-120,y+58,68,ESC,'Bangers','e',a=min(1,u*8))
+        if u>0:texto(c,a,-120,y,40,(24,84,66),'Outfit','e',a=min(1,u*8));texto(c,b,-120,y+58,68,ESC,'Bangers','e',a=min(1,u*8))
     c.restore();selo_(c,'63 ANOS',1420,850,t-1.12,rot=-9,tam=190);vinheta(T.a,.35);corte(T,t,0,60,.1)
 def c_1963(T,t,g):# novembro de 1963
     filme(T,'porto',t,1.75,2.35,1.,1.04,1.12,.45,.5);folhinha(T.c,'1963',400,800,1.25,t-.28,sub='NOV',rot=-5)
@@ -32,39 +32,39 @@ def c_perto(T,t,g):# quando eles chegam perto... não tem navio
     filme(T,'espia',t,.1,2.75,1.,1.04,1.24,.45,.45);letreiro(T.c,'CADÊ O NAVIO?',W/2,960,210,t=t-1.62,rot=-2)
 def c_corte(T,t,g):# 51.0 -> 52.4 : é o fundo do mar...  corte do mar visto de lado
     c=T.c;ym=330;p=skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,ym)],[skia.Color(40,60,96),skia.Color(170,190,206)]));c.drawRect(skia.Rect.MakeLTRB(0,0,W,ym+20),p);z=1+.10*r(t,0,1.4);c.save();c.translate(W/2,ym);c.scale(z,z);c.translate(-W/2,-ym)
-    c.drawRect(skia.Rect.MakeLTRB(-60,ym,W+60,H+60),skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,ym),P2(0,H)],[skia.Color(26,120,160),skia.Color(6,34,80)])));k=entra(r(t,.18,.80));top=mix(880,ym-10,k)
+    c.drawRect(skia.Rect.MakeLTRB(-60,ym,W+60,H+60),skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,ym),P2(0,H)],[skia.Color(26,120,160),skia.Color(6,34,80)])));k=entra(r(t,.18,.80));top=mix(540,ym-10,k)
     for i in range(7):l=skia.Path();x=120+i*300+30*math.sin(g+i);l.addPoly([P2(x,ym),P2(x+90,ym),P2(x-60,900),P2(x-260,900)],True);c.drawPath(l,tin(BRA,.05))
     b=skia.Path();b.moveTo(-60,900);b.cubicTo(340,880,560,880,720,820);b.quadTo(850,730,888,560+20*k);b.lineTo(1032,560+20*k);b.quadTo(1070,730,1200,820);b.cubicTo(1360,880,1580,880,W+60,900);b.lineTo(W+60,H+60);b.lineTo(-60,H+60);b.close();c.drawPath(b,tin(ESC,1,20));c.drawPath(b,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(0,560),P2(0,H)],[skia.Color(96,72,84),skia.Color(40,28,44)])))
     for i in range(16):x=60+i*124;a=skia.Path();a.moveTo(x,952+(i%3)*30);a.quadTo(x+40,940+(i%3)*30,x+84,956+(i%3)*30);c.drawPath(a,tin((150,116,120),.35,8))
     m=skia.Path();m.moveTo(900,H+60);m.cubicTo(930,900,930,760,926,560);m.lineTo(994,560);m.cubicTo(990,760,990,900,1020,H+60);m.close();q=tin((255,110,30),.8);q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,26));c.drawPath(m,q);c.drawPath(m,tin((255,120,30)));c.drawPath(m,tin((255,226,120),.8,12))
     rg=np.random.default_rng(3)
     for i in range(54):
-        f=((t*1.5+i/54*1.0)%1);yy=mix(570,top,f) ;rr=rg.uniform(26,66)*(.5+1.15*f);x=960+rg.uniform(-1,1)*(26+150*f*k);cc=(34,28,40) if i%3 else (230,226,238);c.drawCircle(x,yy,rr+6,tin(ESC));c.drawCircle(x,yy,rr,tin(cc))
+        f=((t*1.5+i/54*1.0)%1);yy=mix(570,top,f) ;rr=rg.uniform(26,66)*(.42+1.23*f*(.25+.75*k));x=960+rg.uniform(-1,1)*(26+150*f*k);cc=(34,28,40) if i%3 else (230,226,238);c.drawCircle(x,yy,rr+6,tin(ESC));c.drawCircle(x,yy,rr,tin(cc))
     if k>=.98:
         u=t-.80;rg=np.random.default_rng(8)
         for i in range(34):a=math.radians(rg.uniform(-158,-22));v=rg.uniform(500,1500);x=960+math.cos(a)*v*u*.8;y=ym+math.sin(a)*v*u+900*u*u;rr=rg.uniform(20,72);c.drawCircle(x,y,rr+7,tin(ESC));c.drawCircle(x,y,rr,tin((46,38,52) if i%4 else (236,232,244)))
     w=skia.Path();w.moveTo(-60,ym)
     for x in range(-60,W+100,40):w.lineTo(x,ym+9*math.sin(x*.016+g*4)-70*math.exp(-((x-960)/190)**2)*r(t,.5,.8))
     c.drawPath(w,tin(ESC,1,16));c.drawPath(w,tin((210,244,255),1,8));c.restore();letreiro(c,'FUNDO DO MAR',480,720,150,BRA,t=t-.16,rot=-3);vinheta(T.a,.4);corte(T,t,0,60,.1)
-    s=max(0,1-(t-.8)/.5) if t>.8 else 0;T.a[...,:3]=np.roll(T.a[...,:3],(int(15*s*math.sin(t*80)),int(12*s*math.cos(t*93))),(0,1))
+    s=max(0,1-(t-.8)/.5) if t>.8 else 0;treme5(T,int(15*s*math.sin(t*80)),int(12*s*math.cos(t*93)))
 def c_explode(T,t,g):# ...explodindo
-    filme(T,'jato3',t,4.1,1.,1.,1.08,1.2,.5,.5) if t<.62 else filme(T,'jato2',t-.62,.9,1.,1.,1.06,1.16,.5,.5);s=.55+.45*math.exp(-t*3);T.a[...,:3]=np.roll(T.a[...,:3],(int(9*s*math.sin(t*61)),int(8*s*math.cos(t*73))),(0,1))
+    filme(T,'jato3',t,4.1,1.,1.,1.08,1.2,.5,.5) if t<.62 else filme(T,'jato2',t-.62,.9,1.,1.,1.06,1.16,.5,.5);s=.55+.45*math.exp(-t*3);treme5(T,int(9*s*math.sin(t*61)),int(8*s*math.cos(t*73)))
 def c_dias(T,t,g):# em poucos dias tinha uma ilha ali
     m=filme(T,'aviao',t,6.6,2.1,1.,1.02,1.18,.6,.6);placa(T.c,'POUCOS DIAS DEPOIS',480,940,110,t-.20,rot=-2,sem=6)
 def c_tres(T,t,g):m=img4(T,'reporteres',t,.5,.55,1.04,1.14,2.2);placa(T.c,'3 JORNALISTAS FRANCESES',620,950,96,t-.35,rot=-1.5,sem=2)
 def c_franca(T,t,g):# declararam que ela era da frança
-    m=img4(T,'reporteres',t+2.2,.5,.62,1.16,1.34,3.3,cx1=.42,cy1=.66);c=T.c;x,y=m(.30,.90) if callable(m) else (560,960);k=entra(r(t,.72,.90));u=t-.90
+    m=img4(T,'reporteres',t+2.2,.46,.55,1.04,1.14,3.3,cx1=.42,cy1=.60);c=T.c;x,y=m(.17,.86) if callable(m) else (560,960);k=entra(r(t,.72,.90));u=t-.90
     if t>.62:
-        yy=mix(y-900,y,k);z=skia.Path();z.addOval(skia.Rect.MakeLTRB(x-70,y-14,x+70,y+16));k>=1 and c.drawPath(z,tin(ESC,.55));bandeira(c,x,yy,1.75,g,rot=4+(12*math.exp(-u*5)*math.sin(u*30) if u>0 else 0),mole=1+.8*math.exp(-max(0,u)*3))
+        yy=mix(y-900,y,k);z=skia.Path();z.addOval(skia.Rect.MakeLTRB(x-70,y-14,x+70,y+16));k>=1 and c.drawPath(z,tin(ESC,.55));bandeira(c,x,yy,1.5,g,rot=4+(12*math.exp(-u*5)*math.sin(u*30) if u>0 else 0),mole=1+.8*math.exp(-max(0,u)*3))
         if 0<u<.7:poeira(c,x,y,u,14,260,(120,110,120),sem=3)
-    letreiro(c,'É DA FRANÇA!',1330,250,190,BRA,t=t-1.98,rot=-3)
+    letreiro(c,'É DA FRANÇA!',1120,960,180,BRA,t=t-1.98,rot=-3)
 def c_quinze(T,t,g):# quinze minutos depois
     filme(T,'fundo2',t,.05,1.2,.8,1.04,1.1,.5,.5,brilho=.72);c=T.c;k=elast(t-.05,2.4,7);c.save();c.translate(W/2,440);c.scale(k*1.25,k*1.25);R=210;c.drawCircle(8,14,R+22,tin(ESC,.5));c.drawCircle(0,0,R+20,tin(ESC));c.drawCircle(0,0,R,tin((252,248,236)))
     a=skia.Path();a.moveTo(0,0);a.arcTo(skia.Rect.MakeLTRB(-R+16,-R+16,R-16,R-16),-90,max(.1,90*suave(r(t,.12,.8))),False);a.close();c.drawPath(a,tin(VERM,.85))
     for i in range(12):b=math.radians(i*30);c.drawLine(math.cos(b)*(R-34),math.sin(b)*(R-34),math.cos(b)*(R-10),math.sin(b)*(R-10),tin(ESC,1,14 if i%3==0 else 7))
     b=math.radians(-90+90*suave(r(t,.12,.8)));c.drawLine(0,0,math.cos(b)*(R-46),math.sin(b)*(R-46),tin(ESC,1,18));c.drawCircle(0,0,20,tin(ESC));c.restore();letreiro(c,'15 MINUTOS DEPOIS',W/2,960,170,t=t-.18,rot=-2);vinheta(T.a,.4)
 def c_foge(T,t,g):# o vulcão expulsou os três
-    s=.4+.6*math.exp(-t*2);m=img4(T,'foge',t,.56,.5,1.10,1.22,2.1,cx1=.42,cy1=.52,dx=-.3);T.a[...,:3]=np.roll(T.a[...,:3],(int(8*s*math.sin(t*57)),int(8*s*math.cos(t*71))),(0,1));letreiro(T.c,'EXPULSOS!',W/2,965,200,(255,84,60),(170,14,30),t=t-.38,rot=-3)
+    s=.4+.6*math.exp(-t*2);m=img4(T,'foge',t,.56,.5,1.10,1.22,2.1,cx1=.42,cy1=.52,dx=-.3);treme5(T,int(8*s*math.sin(t*57)),int(8*s*math.cos(t*71)));letreiro(T.c,'EXPULSOS!',W/2,965,200,(255,84,60),(170,14,30),t=t-.38,rot=-3)
 def c_cient(T,t,g):# os cientistas perceberam uma coisa rara
     filme(T,'praia',t,1.75,2.2,1.1,1.05,1.18,.5,.6)
 def c_zerado(T,t,g):# um pedaço do planeta zerado
@@ -89,7 +89,7 @@ def c_sem(T,t,g):# sem uma planta, sem um bicho
 def c_broto(T,t,g):# dava pra assistir à vida chegando do nada
     m=img4(T,'broto',t,.5,.52,1.04,1.42,3.1,cx1=.5,cy1=.56);motas(T.c,g,34,(255,246,200),a=.6);letreiro(T.c,'A VIDA CHEGANDO DO NADA',W/2,980,140,BRA,t=t-.95,rot=-1)
 def c_tranca(T,t,g):# então, trancaram a ilha
-    filme(T,'aerea',t,.4,1.7,1.,1.04,1.12,.5,.5,brilho=mix(1,.72,r(t,.4,.8)));tranca(T.c,t-.42,g);s=max(0,1-(t-.84)/.25) if t>.84 else 0;T.a[...,:3]=np.roll(T.a[...,:3],int(17*s*math.sin(t*80)),0)
+    filme(T,'aerea',t,.4,1.7,1.,1.04,1.12,.5,.5,brilho=mix(1,.72,r(t,.4,.8)));tranca(T.c,t-.42,g);s=max(0,1-(t-.84)/.25) if t>.84 else 0;treme5(T,int(17*s*math.sin(t*80)),0)
 def c_escova(T,t,g):# só entra pesquisador de roupa limpa, pra não levar nenhuma semente
     m=img4(T,'escova',t,.5,.42,1.05,1.40,4.0,cx1=.5,cy1=.70);c=T.c;placa(c,'BOTA ESCOVADA',430,150,108,t-.75,rot=-3,sem=3)
     if t>2.55:letreiro(c,'NEM UMA SEMENTE',W/2,975,170,t=t-2.55,rot=-2)
@@ -147,7 +147,7 @@ def c_coco(T,t,g):# 90.9 -> 94.8 : e o tomateiro tinha nascido em cima de um coc
     vinheta(T.a,.45)
 def c_alguem(T,t,g):# alguém não segurou : o personagem espia de trás da pedra
     m=img4(T,'rocha',t,.5,.5,1.04,1.16,1.8,dz=0);c=T.c;TEMP_=T.a[...,:3].copy();k=volta(r(t,.10,.36),1.4)
-    P=ator('c_alguem',1.8,[(0,dict(SENT,ox=.9,vira=.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(.62,dict(SENT,ox=-.9,vira=-.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(1.05,dict(SENT,ox=.1,oy=0,vira=0,te='punho',td='punho',abe=1.3,abd=1.3,se=-22,sd=-22,boca=.25,luz=0)),(1.36,dict(SENT,ox=.8,oy=-.6,vira=.3,te='punho',td='punho',abe=.8,abd=.8,se=-6,sd=-6,boca=.12))],[],semente=4,pisca=False);x,y=m(*ROCHA['topo']);S=.80;desenha(c,P(t),x,y+S*640-S*330*k,S,sombra=False)
+    P=ator('c_alguem',1.8,[(0,dict(NEUTRO,ox=.9,vira=.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(.62,dict(NEUTRO,ox=-.9,vira=-.4,te='punho',td='punho',abe=1.1,abd=1.1,se=-14,sd=-14,boca=0)),(1.05,dict(NEUTRO,ox=.1,oy=0,vira=0,te='punho',td='punho',abe=1.3,abd=1.3,se=-22,sd=-22,boca=.25,luz=0)),(1.36,dict(NEUTRO,ox=.8,oy=-.6,vira=.3,te='punho',td='punho',abe=.8,abd=.8,se=-6,sd=-6,boca=.12))],[],semente=4,pisca=False);x,y=m(*ROCHA['topo']);S=.80;desenha(c,P(t),x,y+S*640-S*330*k,S,sombra=False)
     # a pedra volta por cima: recorte pelo contorno medido na própria ilustração
     q=skia.Path();q.addPoly([P2(*m(*p)) for p in ROCHA['pedra']],True);c.save();c.clipPath(q,True);im=skia.Image.fromarray(np.dstack([TEMP_,np.full((H,W),255,np.uint8)]));c.drawImage(im,0,0);c.restore()
     if t>1.0:
@@ -168,7 +168,7 @@ def c_45(T,t,g):# e só contou essa história 45 anos depois
     if t>.85:
         k=suave(r(t,.92,2.35));a=int(round(1969+45*k));z=1+.12*math.exp(-max(0,t-2.35)*8)*(t>2.35);c.save();c.translate(W/2,560);c.scale(z,z);letreiro(c,str(a),0,70,370,t=9,rot=-2,cor=BRA);c.restore();letreiro(c,'45 ANOS CALADO',W/2,930,180,t=t-2.42,rot=-3)
 def c_nao_so(T,t,g):# e não foi só ele
-    fala(T,t,g,'verm','c_nao_so',[(0,dict(NEUTRO,abe=.7,abd=.7,se=0,sd=0,td='aponta',mdx=100,mdy=-120,mdr=0,te='punho',mex=-90,mey=90)),(.5,dict(NEUTRO,abe=.55,abd=1.25,se=6,sd=-26,sad=-10,td='aponta',mdx=112,mdy=-170,mdr=0,te='punho',mex=-90,mey=90,crot=-10,tomba=-3,enrola=.5,luz=.6))],[(.42,'y',-160)],W/2-420,1060,1.16,linhas=[('NÃO FOI',1330,430,230,BRA,.12,-3),('SÓ ELE',1330,690,290,AMAR,.42,-3)],sem=3,dur=1.3)
+    fala(T,t,g,'verm','c_nao_so',[(0,dict(NEUTRO,abe=.7,abd=.7,se=0,sd=0,td='aponta',mdx=100,mdy=-120,mdr=0,te='punho',mex=-90,mey=90)),(.5,dict(NEUTRO,abe=.55,abd=1.25,se=6,sd=-26,sad=-10,td='aponta',mdx=112,mdy=-170,mdr=0,te='punho',mex=-90,mey=90,crot=-10,tomba=-3,enrola=.5,luz=.6))],[(.42,'y',-160)],W/2-420,1060,1.16,linhas=[('NÃO FOI',1330,400,230,BRA,.12,-3),('SÓ ELE',1330,730,290,AMAR,.42,-3)],sem=3,dur=1.3)
 def c_batata(T,t,g):# os garotos da ilha vizinha também foram remando até lá
     m=img4(T,'batata',t,.5,.62,1.06,1.28,2.6,cx1=.5,cy1=.45,rot=1.0*math.sin(g*1.5));placa(T.c,'OS VIZINHOS',400,945,120,t-.45,rot=-3,sem=5)
 def _batatinha(c,x,y,e,ro,cara=False):
@@ -189,7 +189,7 @@ def c_planta(T,t,g):# e plantaram batata : corte da cinza preta com as batatas e
         if 0<u-.24<.6:poeira(c,x,536,(u-.24)*1.5,8,90,(150,130,150),sem=i)
         b=u-.55
         if b>0:k=elast(b,2.4,6);l=skia.Path();l.moveTo(x,yy-64);l.quadTo(x+10,620,x,530);c.drawPath(l,tin(ESC,1,24));c.drawPath(l,tin((150,206,110),1,12));c.save();c.translate(x,498);c.rotate(4*math.sin(g*3+i));c.scale(.92*k,.92*k);_folhinha_v(c,1);c.restore()
-    letreiro(c,'BATATA!',W/2,300,260,t=t-.86,rot=-3);vinheta(T.a,.35);corte(T,t,0,60,.1);s=max([0]+[1-(t-.32-i*.13)/.12 for i in range(5) if 0<=t-.32-i*.13<.12]);T.a[...,:3]=np.roll(T.a[...,:3],int(9*s),0)
+    letreiro(c,'BATATA!',W/2,300,260,t=t-.86,rot=-3);vinheta(T.a,.35);corte(T,t,0,60,.1);s=max([0]+[1-(t-.32-i*.13)/.12 for i in range(5) if 0<=t-.32-i*.13<.12]);treme5(T,int(9*s),0)
 def c_lab(T,t,g):# o laboratório mais puro do mundo...
     filme(T,'paredao',t,3.6,1.75,1.1,1.04,1.14,.5,.55);letreiro(T.c,'LABORATÓRIO MAIS PURO',W/2,880,150,BRA,t=t-.12,rot=-2);letreiro(T.c,'DO MUNDO',W/2,1020,130,BRA,t=t-1.16,rot=-2)
 def _chapeu(c,o):
@@ -215,7 +215,7 @@ def c_encolhe(T,t,g):# 115.2 -> 120.5 : o mar já comeu quase metade... em 2100 
     if t<2.75:letreiro(c,'1967',430,300,150,BRA,t=t-.05,rot=-3);letreiro(c,'HOJE',1500,300,190,t=t-1.35,rot=3)
     ano=2026+74*suave(r(t,2.85,4.55))
     if t>=2.75:letreiro(c,str(int(round(ano))),1500,320,230,(255,96,70),(180,20,24),t=t-2.75,rot=3)
-    placa(c,'QUASE METADE JÁ FOI',420,960,100,t-1.10,rot=-2,sem=4) if t<2.75 else None;letreiro(c,'SOME QUASE TODA',620,985,150,BRA,t=t-4.15,rot=-2);vinheta(T.a,.45);corte(T,t,0,60,.1)
+    placa(c,'QUASE METADE JÁ FOI',520,960,100,t-1.10,rot=-2,sem=4) if t<2.75 else None;letreiro(c,'SOME QUASE TODA',620,985,150,BRA,t=t-4.15,rot=-2);vinheta(T.a,.45);corte(T,t,0,60,.1)
 def c_nevoa(T,t,g):# ponte: a névoa cobre a tela
     filme(T,'vapor',t,.6,1.9,1.,1.05,1.3,.5,.5,brilho=.95);T.a[...,:3]=(T.a[...,:3]*(1-suave(r(t,1.25,1.88)))).astype(np.uint8)
 _T=[(32.30,c_titulo),(34.42,c_mapa),(36.30,c_rg),(39.38,c_1963),(41.70,c_cozinheiro),(44.15,c_fumaca),(45.15,c_navio),(47.28,c_socorro),(48.28,c_perto),(51.02,c_corte),(52.40,c_explode),(53.62,c_dias),(55.68,c_tres),(57.84,c_franca),(61.12,c_quinze),(62.28,c_foge),(64.44,c_cient),(66.66,c_zerado),(68.24,c_sem),(70.32,c_broto),(73.44,c_tranca),(75.08,c_escova),(79.12,c_lindo),(80.66,c_1969),(82.95,c_pensa),(85.64,c_especialista),(89.02,c_tomate),(90.92,c_coco),(94.80,c_alguem),(96.54,c_saco),(98.90,c_embora),(99.86,c_45),(103.76,c_nao_so),(105.0,c_batata),(107.50,c_planta),(109.94,c_lab),(111.72,c_horta),(113.96,c_mar),(115.22,c_encolhe),(120.52,c_nevoa),(122.42,None)]
