@@ -120,7 +120,7 @@ def c_calada(T,t,g):
         u=t-.55-i*.22
         if u>0:q=elast(u,3,8);c.drawCircle(860+i*100,930,40*q,tin(ESC));c.drawCircle(860+i*100,930,29*q,tin(BRA))
 def c_nadar(T,t,g):palco(T,g,'azul');c=T.c;radio(c,W/2-70,470,1.9,(255,190,80) if (g*2)%1<.5 else (120,80,40));letreiro(c,'NADA.',W/2,960,280,BRA,t=t-.05,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
-def c_pesc(T,t,g):img4(T,'a_pescadores',t,.5,.5,1.05,1.26,2.2,cy1=.42);placa(T.c,'OUVINDO TUDO',W/2,955,140,t-.85,rot=-2,sem=4)
+def c_pesc(T,t,g):img4(T,'a_pescadores',t,.5,.5,1.05,1.26,2.2,cy1=.42);placa(T.c,'OUVINDO TUDO',420,975,120,t-.85,rot=-2,sem=4)
 def c_volta(T,t,g):img4(T,'a_volta',t,.45,.55,1.3,1.08,1.9,cx1=.52,cy1=.48);letreiro(T.c,'FORAM EMBORA!',W/2,975,210,t=t-.10,rot=-2)
 def _navio(c,x,y,e,a):
     q=skia.Path();q.moveTo(-430,0);q.lineTo(-400,-70);q.lineTo(-250,-70);q.lineTo(-250,-150);q.lineTo(-150,-150);q.lineTo(-150,-230);q.lineTo(-60,-230);q.lineTo(-60,-330);q.lineTo(-30,-330);q.lineTo(-30,-230);q.lineTo(60,-230);q.lineTo(60,-150);q.lineTo(170,-150);q.lineTo(170,-84);q.lineTo(230,-84);q.lineTo(236,-110);q.lineTo(330,-122);q.lineTo(332,-112);q.lineTo(270,-100);q.lineTo(272,-78);q.lineTo(460,-92);q.lineTo(410,0);q.close();c.save();c.translate(x,y);c.scale(e,e)
@@ -151,7 +151,7 @@ def c_humor(T,t,g):# "vou lá e fico com a mulher, com os filhos e com as galinh
     letreiro(c,'NO HUMOR',1250,560,200,t=t-.95,rot=-3) if t<1.85 else None;vinheta(T.a,.3);corte(T,t,0,60,.1)
 def c_riam(T,t,g):img4(T,'a_galinhas',t,.5,.5,1.05,1.2,1.4)
 def c_choro(T,t,g):m=img4(T,'a_choro',t,.5,.5,1.04,1.34,5.,cy1=.55)
-def c_voltava(T,t,g):img4(T,'a_manha',t,.5,.55,1.24,1.05,2.1,cx1=.5,cy1=.5);letreiro(T.c,'E VOLTAVA',W/2,985,200,BRA,t=t-.1,rot=-2)
+def c_voltava(T,t,g):img4(T,'a_manha',t,.5,.55,1.24,1.05,2.1,cx1=.5,cy1=.5);letreiro(T.c,'E VOLTAVA',440,250,190,BRA,t=t-.1,rot=-2)
 def c_trinta(T,t,g):
     i=min(2,int(t/.86));n,x,y=(('atoba1',.5,.42),('atoba3',.4,.4),('atoba2',.5,.6))[i];fot(T,n,t-i*.86,x,y,1.1,1.25,.9);t>.1 and letreiro(T.c,'MAIS DE',W/2,790,130,BRA,t=t-.1,rot=-2);letreiro(T.c,'30 ANOS',W/2,985,250,t=t-.75,rot=-2)
 def c_xerife(T,t,g):
