@@ -29,5 +29,7 @@ for n,(ini,fim,L) in P.items():
         seg+=[z,np.zeros(int(d*r),np.float32)];o+=(len(z)+int(d*r))/r;cur=p
     y=np.concatenate(seg);y=resample_poly(y,2,1);y=y*(RA/rms(y));Y.append(y);T+=len(y)/48000;M['fim_'+n]=round(T,2)
 y=np.concatenate(Y);print('dur',len(y)/48000,'pico',abs(y).max());y=np.tanh(y*.98)/.98;y*=min(1,.95/abs(y).max())
+# no fim, o papagaio sai por último e repete o grito (a mesma fala do caso 6)
+i0,i1,q=int(48.05*48000),int(50.42*48000),int(767.35*48000);z=y[i0:i1].copy();f=int(.01*48000);z[:f]*=np.linspace(0,1,f);z[-f*6:]*=np.linspace(1,0,f*6);y[q:q+len(z)]+=z*.9;V+=[['Mamãe,',767.44,767.95],['polícia!',768.0,769.5]]
 o=wave.open(D+'voz-ep.wav','wb');o.setparams((1,2,48000,0,'NONE',''));o.writeframes((y*32767).astype(np.int16).tobytes())
 json.dump(V,open(D+'voz-ep.json','w'),ensure_ascii=False);json.dump(M,open(D+'marcas-ep.json','w'));print(M)

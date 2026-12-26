@@ -1,5 +1,5 @@
 {
- "fim": 110.54,
+ "fim": 773.16,
  "troca": 1.4,
  "musicas": [
   {
@@ -19,9 +19,58 @@
   {
    "arq": "/tmp/claude-0/outros/ep5-proibidos/Lightless_Dawn.mp3",
    "de": 104.2,
-   "ate": 110.54,
+   "ate": 110.5,
    "inicio": 20,
    "db": 2
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Floating Cities.mp3",
+   "de": 110.5,
+   "ate": 200.0,
+   "inicio": 60,
+   "db": 1.5
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3",
+   "de": 200.0,
+   "ate": 290.0,
+   "inicio": 100,
+   "db": 3.5
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Crypto.mp3",
+   "de": 290.0,
+   "ate": 322.0,
+   "inicio": 120,
+   "db": 0
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Rising Tide.mp3",
+   "de": 322.0,
+   "ate": 452.0,
+   "inicio": 90,
+   "db": 2
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/The Lift.mp3",
+   "de": 452.0,
+   "ate": 570.9,
+   "inicio": 30,
+   "db": -1
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep5-proibidos/Lightless_Dawn.mp3",
+   "de": 570.9,
+   "ate": 725.3,
+   "inicio": 0,
+   "db": -1
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/The Lift.mp3",
+   "de": 725.3,
+   "ate": 773.16,
+   "inicio": 418,
+   "db": 0
   }
  ],
  "quedas": [
@@ -33,6 +82,56 @@
   [
    80.7,
    82.6,
+   -14
+  ],
+  [
+   183.2,
+   185.0,
+   -60
+  ],
+  [
+   257.9,
+   259.2,
+   -14
+  ],
+  [
+   423.0,
+   423.9,
+   -30
+  ],
+  [
+   499.6,
+   502.6,
+   -60
+  ],
+  [
+   601.2,
+   602.0,
+   -14
+  ],
+  [
+   608.2,
+   609.0,
+   -14
+  ],
+  [
+   628.7,
+   631.9,
+   -60
+  ],
+  [
+   684.6,
+   687.4,
+   -60
+  ],
+  [
+   714.3,
+   716.0,
+   -20
+  ],
+  [
+   752.4,
+   754.1,
    -14
   ]
  ]

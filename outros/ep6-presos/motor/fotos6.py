@@ -11,3 +11,4 @@ if __name__=='__main__':
     f('gato.png','gato',larg=2400,nit=.5);f('serras.png','serras',larg=2400,nit=.5)
     f('mn2.jpg','mn2',larg=2400,nit=.4);f('mn3.jpg','mn3',larg=1400,nit=.5)
     for n in('lorocasal','loroasas','lorovoa','lororosto','lorodupla','logalho'):f(n+'.jpg',n,cont=1.04,cor=1.06)
+    f('i575464078.jpg','formfoto',nit=.35);f('i615899455.jpg','formfolha',nit=.3);f('i474060144.jpg','ursaflor')

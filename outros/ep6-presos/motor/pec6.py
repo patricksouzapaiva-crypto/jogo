@@ -6,8 +6,8 @@ from pec5 import *
 import base,mais
 base.C='/dev/shm/ep6/c/';mais.VV='/dev/shm/ep6/v/';V.clear()
 KP='PETA India via Storyful / Fox News, 2024';KV='CNN Newsroom, 2018';KG='Superintendência Penitenciária de Alagoas / CNN, 2013';KL='TV Meio Norte, 2019'
-CR.update(pombomao=KP,pombosolto=KP,penka1=KV,penka2=KV,penkabrinco=KV,loros='danydory, Pixabay')
-FC.update(gato=KG,serras=KG,mn2=KL,mn3=KL,lorocasal='Bruno Luka Bambirra Silveira, iNaturalist, CC BY',loroasas='desertnaturalist, iNaturalist, CC BY',lorovoa='avocat, iNaturalist, CC BY',lororosto='Nayara, iNaturalist, CC BY',lorodupla='Leonardo Passalacqua, iNaturalist, CC BY',logalho='Donald Davesne, iNaturalist, CC BY')
+CR.update(**{k:v+', Pixabay' for k,v in dict(formcorda='MattHrusc',forminho='julian_solorzano',formgrade='Carlos2016',formterra='PaulRobles',ursorio='Lirofilm',ursomolha='Lirofilm',ursosai='Lirofilm',ursomaca='Mehul_photography_15',ursorosto='NickyPe',pomborevoada='Garyuk31',pomboanda='Dx21',pomboceu='ChristianBodhi').items()},**{k:KV for k in('penkadono','penkafala','penkapapel','penkapasto','penkariso','penkatuite','penkaue')},pombomao=KP,pombosolto=KP,penka1=KV,penka2=KV,penkabrinco=KV,loros='danydory, Pixabay')
+FC.update(formfoto='Inacio Oliveira, iNaturalist, CC BY',formfolha='Jean Martins, iNaturalist, CC BY',ursaflor='Валерия Ковалева, iNaturalist, CC BY',gato=KG,serras=KG,mn2=KL,mn3=KL,lorocasal='Bruno Luka Bambirra Silveira, iNaturalist, CC BY',loroasas='desertnaturalist, iNaturalist, CC BY',lorovoa='avocat, iNaturalist, CC BY',lororosto='Nayara, iNaturalist, CC BY',lorodupla='Leonardo Passalacqua, iNaturalist, CC BY',logalho='Donald Davesne, iNaturalist, CC BY')
 BIC=['r_papagaio','r_gato','r_pombo','r_formiga','r_vaca','r_ursa']
 def macio(cor,a,s,larg=0):p=tin(cor,a,larg);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s));return p
 # ---------------------------------------------------------------- quepe de delegado, pousado na lâmpada

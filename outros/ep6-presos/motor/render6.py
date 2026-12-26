@@ -4,7 +4,7 @@ _A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,_A)
 import g6
 from pec6 import *
 C5=[]
-for _n in('k6','k5','k4','k3','k2','k1','kf'):
+for _n in('k6','k5','k4','ki','k3','k2','k1','kf'):
     if os.path.exists(f'{_A}/{_n}.py'):
         _L=getattr(__import__(_n),'CENAS')
         def _nome(f,n):h=lambda T,t,g:f(T,t,g);h.__name__=n;return h
@@ -21,7 +21,7 @@ def _anota(nome,f):
         except TypeError:pass
         return f(*a,**k)
     return h
-for _m in('mais','g6','k6','k5','k4','k3','k2','k1','kf'):
+for _m in('mais','aux6','g6','k6','k5','k4','ki','k3','k2','k1','kf'):
     _M=sys.modules.get(_m)
     for _n in('letreiro','placa','selo_','folhinha','laco'):
         if _M and hasattr(_M,_n):setattr(_M,_n,_anota(_n,getattr(_M,_n)))
