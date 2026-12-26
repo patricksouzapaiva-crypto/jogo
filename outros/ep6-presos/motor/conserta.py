@@ -1,4 +1,5 @@
 """conserta.py: acertos à mão nas ilustrações (grava NOME_ok.png)"""
+import os
 import cv2,numpy as np
 I='/tmp/claude-0/outros/ep6-presos/imagens/'
 # formiga: faltava uma pata do lado esquerdo -> espelha as patas do lado direito
@@ -191,3 +192,33 @@ if a is not None:
 a=cv2.imread(I+'i_juiz_2511.png')
 if a is not None:cv2.imwrite(I+'i_juiz_ok.png',a[5:568,7:1008])
 JA.add('i_juiz');olhos('i_juiz',[(739.5,91,1.9),(717,92,1.7),(336.8,110.6,1.3)])
+# trocas: gato de quatro patas, portão aberto e fila do hospital sem bicho misturado
+import shutil
+for n,k in(('e_volta','n_volta_1'),('e_portao','n_portao_1'),('o_filahosp','n_fila_1')):
+    if os.path.exists(I+k+'.png'):shutil.copy(I+k+'.png',I+n+'_ok.png')
+# jornal: a página estava em branco
+from PIL import Image,ImageDraw,ImageFont
+import glob
+a=cv2.imread(I+'o_jornal_ok.png')
+if a is not None:
+    W,H=900,900;p=Image.new('RGB',(W,H),(255,255,255));d=ImageDraw.Draw(p);F=[f for f in glob.glob('/home/user/jogo/outros/**/Bangers*.ttf',recursive=True)+glob.glob('/usr/share/fonts/**/Bangers*.ttf',recursive=True)+glob.glob('/tmp/claude-0/outros/**/Bangers*.ttf',recursive=True)+glob.glob('/dev/shm/**/Bangers*.ttf',recursive=True)][0]
+    f=ImageFont.truetype(F,210);w=d.textlength('JORNAL',font=f);d.text(((W-w)/2,110),'JORNAL',font=f,fill=(24,20,26));d.rectangle((60,340,840,350),fill=(24,20,26));d.rectangle((60,400,430,660),fill=(196,192,196),outline=(24,20,26),width=6)
+    for i in range(9):d.rectangle((470,405+i*30,840-(90 if i%4==3 else 0),413+i*30),fill=(120,116,122))
+    for i in range(5):d.rectangle((60,700+i*30,430,708+i*30),fill=(120,116,122));d.rectangle((470,700+i*30,840-(120 if i==4 else 0),708+i*30),fill=(120,116,122))
+    M=cv2.getPerspectiveTransform(np.float32([(0,0),(W,0),(W,H),(0,H)]),np.float32([(652,212),(886,186),(897,384),(686,452)]))
+    q=cv2.warpPerspective(np.array(p)[:,:,::-1],M,(a.shape[1],a.shape[0]),flags=cv2.INTER_AREA,borderValue=(255,255,255));m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[np.int32([(656,222),(740,216),(800,222),(842,214),(876,194),(896,366),(792,444),(690,440)])],255);m[a.min(2)<215]=0
+    w=cv2.GaussianBlur(m/255.,(3,3),0)[...,None];a=(a*(1-w)+q*w).astype(np.uint8);cv2.imwrite(I+'o_jornal_ok.png',a)
+# presos na vitrine: sem coldre nem bolsa de cinto (pareciam guardas)
+a=cv2.imread(I+'e_vidro.png')
+if a is not None:
+    for x0,x1,y0,y1,dx in((345,357,268,318,-13),(408,416,268,292,8),(819,826,250,284,9)):a[y0:y1,x0:x1]=a[y0:y1,x0+dx:x1+dx]
+    cv2.imwrite(I+'e_vidro_ok.png',a)
+# ursa e a maçã: some o canudinho entre a boca e a fruta
+import os as _o
+p_=I+('u_presos_ok.png' if _o.path.exists(I+'u_presos_ok.png') else 'u_presos.png');a=cv2.imread(p_)
+if a is not None:
+    b=a.copy();y=np.arange(292,307);pf=np.median(a[292:307,531:537],1);
+    b[292:307,538:570]=pf[:,None]
+    b[306:316,529:546]=a[317:327,529:546]
+    b[306:316,528:533]=b[306:316,534:539]
+    cv2.imwrite(I+'u_presos_ok.png',b)

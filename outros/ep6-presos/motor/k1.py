@@ -5,7 +5,7 @@ def x_ilu(T,t,g,m,d):
     c=T.c;s='ilustração: outro urso';w=base.larg(s,30,'Outfit',0);a=r(t,.05,.25);c.drawRoundRect(skia.Rect.MakeLTRB(40,1008,40+w+36,1054),12,12,tin(ESC,.62*a));texto(c,s,58,1042,30,BRA,'Outfit','e',a=.95*a)
 def x_lembra(T,t,g,m,d):_frio(T,1);neveca(T.c,g,60,60,.2)
 def x_katya(T,t,g,m,d):_frio(T,1);letreiro(T.c,'KATYA',W/2,960,250,t=t-.65,rot=-2)
-def x_divida(T,t,g,m,d):motas(T.c,g,16,(255,220,150),a=.35);placa(T.c,'UMA DÍVIDA',W/2,170,140,t-1.05,rot=-2,sem=5)
+def x_divida(T,t,g,m,d):motas(T.c,g,16,(255,220,150),a=.35);placa(T.c,'UMA DÍVIDA',1130,140,115,t-1.05,rot=-2,sem=5)
 def x_gar(T,t,g,m,d):placa(T.c,'GARANTIA: 1 URSA',W/2,960,130,t-1.55,rot=-2,sem=5)
 def x_buscar(T,t,g,m,d):motas(T.c,g,20,(255,200,130),a=.4)
 def x_nunca(T,t,g,m,d):
@@ -38,7 +38,7 @@ def c_sobre(T,t,g,d):
 def x_perig(T,t,g,m,d):_frio(T,1);selo_(T.c,'PERIGOSA',W/2,890,t-1.35,rot=-5,tam=230);bate(T,t,1.45,18)
 def x_zoo(T,t,g,m,d):
     n=0
-    for i,q in enumerate((2.3,2.85,3.4)):selo_(T.c,'NÃO',[430,960,1490][i],300+40*(i%2),t-q,rot=(-8,5,-4)[i],tam=190);bate(T,t,q+.1,9)
+    for i,q in enumerate((2.3,2.85,3.4)):selo_(T.c,'NÃO',[330,700,1040][i],[300,520,250][i],t-q,rot=(-8,5,-4)[i],tam=190);bate(T,t,q+.1,9)
 def x_unico(T,t,g,m,d):neveca(T.c,g,70,110,.5);_frio(T,.7)
 def c_presidio(T,t,g,d):
     """625.35 -> 632.20 : um presídio de segurança máxima. de gente. (2 s de silêncio)"""
@@ -91,7 +91,7 @@ def c_15(T,t,g,d):
     if t<3.55:c.drawPaint(tin((20,60,150),.34*inv));c.drawPaint(tin((255,190,80),.20*(1-inv)));neveca(c,g*1.6,90,240,.4) if inv>.45 else None;folhinha(c,str(n),1640,830,.72,9,sub='ANO' if n==1 else 'ANOS',rot=4)
     else:_frio(T,1);neveca(c,g,26,34,.1);folhinha(c,'15',1640,830,.72,9,sub='ANOS',rot=4)
     escuro(T,.30*r(t,3.5,4.2))
-def x_2019(T,t,g,m,d):folhinha(T.c,'ABRIL',430,430,1.2,t-.05,sub='2019',rot=-4);_frio(T,.6)
+def x_2019(T,t,g,m,d):folhinha(T.c,'ABRIL',330,400,1.1,t-.05,sub='2019',rot=-4);_frio(T,.6)
 def c_crime(T,t,g,d):
     """691.15 -> 696.0 : pera: qual foi o crime dela?"""
     m=img4(T,'u_rosto',t,.5,.40,1.6,1.95,d,cx1=.5,cy1=.36);c=T.c;_frio(T,.6)
@@ -119,5 +119,5 @@ def c_ficha1(T,t,g,d):
     for i in range(3):yy=-190+i*138;c.drawLine(-188,yy+74,640,yy+74,tin(ESC,.35,6))
     texto(c,'CULPADO',-188,-190+3*138-4,50,(210,30,60),'Bangers','e');c.drawLine(-188,-190+3*138+74,640,-190+3*138+74,tin(ESC,1,8));c.restore();u=sai(r(t,1.0,1.45));t>1.0 and (c.save(),c.translate(1320,838),c.rotate(-7),c.scale(mix(1.25,1,u),mix(1.25,1,u)),letreiro(c,'INOCENTE',0,0,170,(30,150,84),(14,100,54),t=9,al=u) if 0 else carimbao(c,'INOCENTE',0,0,t-1.0,rot=0,tam=170),c.restore());c.restore();vinheta(T.a,.45)
 _L=[(570.95,titulo_(1,'A QUE NINGUÉM VEIO BUSCAR',160,'azul')),(573.90,des('lembra','h_ursa',(.5,.5,1.12,1.3),x_lembra)),(576.05,des('katya','u_rosto',(.5,.5,1.08,1.22,.5,.46),x_katya)),(577.85,vid('ursa_','ursorosto',.3,(1.03,1.14,.5,.45),x_ilu)),(579.40,des('divida','u_trato',(.5,.5,1.05,1.22,.5,.5),x_divida)),(582.10,mapa_('mapa1',(30,40),(67,48),520,1300,{'Kazakhstan':1},(63.62,53.21),'CAZAQUISTÃO',lx=560,ly=850,tam=160)),(584.20,des('garantia','u_trato',(.6,.42,1.5,1.7,.64,.42),x_gar)),(587.25,des('buscar','u_circo',(.5,.5,1.05,1.18),x_buscar)),(590.0,des('nunca1','u_espera',(.5,.5,1.3,1.05),x_nunca)),(592.75,des('camp','u_acampa',(.5,.5,1.05,1.2),x_camp)),(597.80,des('a2004','u_acampa',(.5,.45,1.55,1.75,.5,.42),x_2004)),(599.30,des('mao','u_mao',(.5,.5,1.08,1.5,.56,.5),x_mao)),(601.20,pal('susto1',c_susto,None)),(604.70,pal('homem1',c_homem,None)),(610.40,pal('sobre',c_sobre,'roxo')),(612.35,des('perig','u_rosto',(.5,.45,1.4,1.7,.5,.40),x_perig)),(615.10,des('zoo','u_recusa',(.5,.5,1.05,1.2),x_zoo)),(619.90,des('unico','u_portao',(.5,.5,1.7,1.35,.5,.52),x_unico)),(625.35,_f('presidio',c_presidio)),(632.20,pal('c700',c_700,None)),(636.05,des('perp','u_rosto',(.5,.48,1.15,1.3,.5,.44),x_perp)),(638.35,pal('nenhuma',c_nenhuma,None)),
-(643.90,des('inesp','u_presos',(.72,.42,1.8,1.55,.70,.45),x_inesp)),(646.65,des('adot','u_presos',(.5,.5,1.25,1.05),x_adot)),(649.20,des('maca','u_presos',(.55,.5,1.2,1.4,.62,.48),x_maca)),(651.90,des('cuida','u_cuida',(.5,.5,1.05,1.24,.55,.52),x_cuida)),(656.20,des('pisc','u_piscina',(.5,.5,1.05,1.18),x_pisc)),(658.40,des('dorme','u_dorme',(.5,.5,1.05,1.18),x_dorme)),(660.40,des('acorda','u_acorda',(.5,.5,1.05,1.3,.5,.45),x_ac)),(666.05,des('estatua','h_estatua',(.5,.6,1.45,1.1,.5,.45),x_est)),(669.90,des('chefe1','u_cuida',(.62,.55,1.5,1.7,.66,.55),x_chefe)),(676.25,pal('noticia',c_noticia,None)),(680.45,_f('quinze',c_15)),(687.55,des('a2019','u_rosto',(.5,.5,1.05,1.2),x_2019)),(691.15,_f('crime1',c_crime)),(696.0,des('sai1','u_sai',(.5,.5,1.35,1.1),x_sai)),(698.95,des('novo1','u_novo',(.5,.5,1.05,1.2),x_novo)),(702.90,fto('real1','ursaflor',(.5,.5,1.05,1.22,.5,.46),x_ilu)),(706.30,vid('queria','ursosai',4.5,(1.03,1.12,.5,.5),x_ilu)),(708.60,pal('procurei',c_procurei,None)),(716.20,des('unica1','u_vazia',(.5,.5,1.05,1.18,.5,.5),x_unica)),(721.15,des('tras1','u_vazia',(.5,.52,1.25,1.33),x_tras)),(722.70,_f('ficha1',c_ficha1)),(725.30,None)]
+(643.90,des('inesp','u_presos',(.72,.42,1.8,1.55,.70,.45),x_inesp)),(646.65,des('adot','u_presos',(.5,.5,1.25,1.05),x_adot)),(649.20,des('maca','u_presos',(.55,.5,1.2,1.4,.62,.48),x_maca)),(651.90,des('cuida','u_cuida',(.5,.48,1.0,1.12,.52,.45),x_cuida)),(656.20,des('pisc','u_piscina',(.5,.5,1.05,1.18),x_pisc)),(658.40,des('dorme','u_dorme',(.5,.5,1.05,1.18),x_dorme)),(660.40,des('acorda','u_acorda',(.5,.5,1.05,1.3,.5,.45),x_ac)),(666.05,des('estatua','h_estatua',(.5,.42,1.25,1.05,.5,.47),x_est)),(669.90,des('chefe1','u_cuida',(.62,.55,1.5,1.7,.66,.55),x_chefe)),(676.25,pal('noticia',c_noticia,None)),(680.45,_f('quinze',c_15)),(687.55,des('a2019','u_rosto',(.5,.5,1.05,1.2),x_2019)),(691.15,_f('crime1',c_crime)),(696.0,des('sai1','u_sai',(.5,.5,1.35,1.1),x_sai)),(698.95,des('novo1','u_novo',(.5,.5,1.05,1.2),x_novo)),(702.90,fto('real1','ursaflor',(.5,.5,1.05,1.22,.5,.46),x_ilu)),(706.30,vid('queria','ursosai',4.5,(1.03,1.12,.5,.5),x_ilu)),(708.60,pal('procurei',c_procurei,None)),(716.20,des('unica1','u_vazia',(.5,.5,1.05,1.18,.5,.5),x_unica)),(721.15,des('tras1','u_vazia',(.5,.52,1.25,1.33),x_tras)),(722.70,_f('ficha1',c_ficha1)),(725.30,None)]
 CENAS=fecha(_L)

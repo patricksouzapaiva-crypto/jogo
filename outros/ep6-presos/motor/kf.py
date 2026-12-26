@@ -74,13 +74,13 @@ def c_chave(T,t,g,d):
     """754.35 -> 758.90 : se você tivesse a chave, qual deles soltava primeiro?"""
     palco(T,g,'roxo');c=T.c;z=1+.04*r(t,0,d);c.save();c.translate(W/2,600);c.scale(z,z);c.translate(-W/2,-600)
     for i,n in enumerate(BIC):cela(c,CX[i],880,262,380,n,AL[n],str(6-i),0,g,dx=3*math.sin(g*1.7+i))
-    c.restore();k=r(t,1.35,4.2)*5;i=min(5,int(k));f=suave(k-i) if i<5 else 0;x=mix(CX[i],CX[min(5,i+1)],f);t>1.1 and chave(c,x,340-26*abs(math.sin(k*math.pi)),1.15*volta(r(t,1.1,1.4),1.5),12*math.sin(g*4));letreiro(c,'QUAL VOCÊ SOLTAVA?',W/2,170,170,t=t-2.2,rot=-2);vinheta(T.a,.35);corte(T,t,0,60,.1)
+    c.restore();k=r(t,1.35,4.2)*5;i=min(5,int(k));f=suave(k-i) if i<5 else 0;x=mix(CX[i],CX[min(5,i+1)],f);t>1.1 and chave(c,x,340-26*abs(math.sin(k*math.pi)),1.15*volta(r(t,1.1,1.4),1.5),12*math.sin(g*4));letreiro(c,'QUAL VOCÊ SOLTAVA?',W/2,200,165,t=t-2.2,rot=-2);vinheta(T.a,.35);corte(T,t,0,60,.1)
 KU=[(0,dict(NEUTRO,te='segura',td='punho',mex=-130,mey=-40,mer=-10,cote=.4,ox=.7,vira=.5,se=-8,sd=-8,luz=.5)),(.55,dict(NEUTRO,te='punho',td='aponta',mdx=176,mdy=-10,mdr=84,vira=.6,ox=.9,luz=1,lampy=-30,se=-10,sd=-10,boca=.3)),(1.2,dict(NEUTRO,te='punho',td='aberta',mdx=150,mdy=-60,mdr=40,vira=.5,ox=.8,luz=1,lampy=-60,se=-14,sd=-14,boca=.5))]
 def c_katya(T,t,g,d):
     """758.90 -> 760.70 : eu soltava a katya (a grade dela sobe e a luz esquenta)"""
     palco(T,g,'azul');c=T.c;z=1+.05*r(t,0,d);c.save();c.translate(W/2,600);c.scale(z,z);c.translate(-W/2,-600);ab=entra(r(t,.75,1.15));cela(c,1330,960,640,760,'r_ursa',620,'1',ab,g);p=ator('kfkat',d,KU,[(.8,'y',-300)],semente=95)(t);desenha(c,p,560,1050,1.0)
     if t<.95:chave(c,mix(790,985,suave(r(t,.15,.6))),620,1.0,-90+90*r(t,.6,.8))
-    c.restore();ab>.5 and letreiro(c,'KATYA, LIVRE!' if 0 else 'A KATYA!',W/2,190,190,t=t-.95,rot=-2);vinheta(T.a,.3);corte(T,t,0,60,.1)
+    c.restore();ab>.5 and letreiro(c,'KATYA, LIVRE!' if 0 else 'A KATYA!',1430,185,150,t=t-.95,rot=-2);vinheta(T.a,.3);corte(T,t,0,60,.1)
 KZ=[(0,dict(NEUTRO,te='punho',td='aponta',mdx=170,mdy=-90,mdr=60,vira=.5,ox=.9,oy=-.3,luz=1,lampy=-40,se=-10,sd=-10,boca=.3)),(2.6,dict(NEUTRO,te='aberta',td='punho',mex=-140,mey=-60,mer=-40,vira=.2,ox=.3,luz=.8,lampy=-30,boca=.3)),(5.0,dict(NEUTRO,te='punho',td='punho',vira=.6,ox=.8,oy=.4,luz=.5)),(7.1,dict(NEUTRO,te='aberta',td='aberta',mex=-150,mey=-90,mer=-40,mdx=150,mdy=-90,mdr=40,vira=.5,ox=.8,se=-16,sd=-16,abe=1.3,abd=1.3,luz=1,lampy=-110,boca=.6)),(8.9,dict(NEUTRO,te='aberta',td='punho',mex=-140,mey=-60,mer=-40,vira=.3,ox=.4,luz=1,lampy=-30,boca=.4,crot=6))]
 ORD=[5,4,3,2,1,0] # a ursa sai primeiro; o papagaio, por último
 T0G=767.35-760.70 # hora do grito

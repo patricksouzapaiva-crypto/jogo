@@ -16,7 +16,7 @@ def x_expl(T,t,g,m,d):pass
 def x_espiao(T,t,g,m,d):selo_(T.c,'ESPIÃO',1330,880,t-.10,rot=-6,tam=230);bate(T,t,.2,14)
 def x_jornal(T,t,g,m,d):placa(T.c,'DISFARÇADO',560,960,130,t-.55,rot=-2,sem=5)
 def x_guerra(T,t,g,m,d):
-    motas(T.c,g,26,(210,200,190),a=.4,rmax=7);placa(T.c,'PRIMEIRA GUERRA',335,300,88,t-.25,rot=-2,sem=4);placa(T.c,'MENSAGEM NA PATA',1390,960,115,t-1.85,rot=2,sem=6)
+    motas(T.c,g,26,(210,200,190),a=.4,rmax=7);placa(T.c,'PRIMEIRA GUERRA',365,170,88,t-.25,rot=-2,sem=4);placa(T.c,'MENSAGEM NA PATA',1390,960,115,t-1.85,rot=2,sem=6)
 def x_data15(T,t,g,m,d):folhinha(T.c,'2015',430,520,1.2,t-.05,sub='ANO',rot=-4)
 def x_mesa(T,t,g,m,d):letreiro(T.c,'OUTRO POMBO SUSPEITO',W/2,975,150,t=t-.85,rot=-2)
 def x_raiox(T,t,g,m,d):
