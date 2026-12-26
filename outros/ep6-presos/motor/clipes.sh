@@ -10,3 +10,23 @@ c penka1 penka 26.6 4.6 "crop=468:263:104:0"
 c penka2 penka 60.6 2.6 "crop=468:263:92:0"
 c penkabrinco penka 68.7 2.6 "crop=468:263:100:0"
 c loros px379748 0 7
+# resto do episódio
+c penkadono penka 45.4 3 "crop=468:263:86:0"
+c penkapapel penka 54.6 4.2 "crop=440:247:60:20"
+c penkatuite penka 77 3 "crop=640:270:0:0"
+c penkaue penka 82.2 3.6 "crop=468:263:110:0"
+c penkafala penka 86.2 3 "crop=440:247:130:16"
+c penkariso penka 95.6 2.3 "crop=400:225:150:30"
+c penkapasto penka 98 7.8 "crop=468:263:130:0"
+c formcorda px83422 0 8
+c forminho px148178 2 10
+c formgrade px59699 0 8
+c formterra px151881 0 6
+# px43109 e px102693 foram cortados e guardados (corte_*.mp4)
+
+
+c ursomaca px172598 6 8 "crop=1080:608:0:420"
+c ursorosto px104041 0 9
+c pomborevoada px8623 9.4 3.8
+c pomboanda px144680 3 9
+for n in ursorio ursomolha ursosai pomboceu;do [ -s $V/$n.mp4 ]||cp $R/corte_$n.mp4 $V/$n.mp4;done
