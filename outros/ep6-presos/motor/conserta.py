@@ -169,3 +169,25 @@ if a is not None:
         if not(0<=int(y2)<960 and I2[int(y),int(x)] and I2[int(y2),int(x2)]):continue
         q=i%3;cor=[(24,44,82),(60,112,172),(14,24,46)][q];cv2.line(c,(int(x),int(y)),(int(x2),int(y2)),cor,[3,4,2][q],cv2.LINE_AA)
     a[R]=cv2.resize(c,(300,240),interpolation=cv2.INTER_AREA);cv2.imwrite(I+'u_piscina_ok.png',a)
+# refúgio: eram dois sóis -> a serra fica lisa na frente do sol grande
+a=cv2.imread(I+'u_novo.png')
+if a is not None:
+    P=lambda L:np.int32([((560+x/6)*16,(210+y/6)*16) for x,y in L]);o=a.astype(np.float32)
+    A=[(145,212),(300,180),(420,146),(500,137),(620,142),(780,160),(780,304),(640,322),(525,345),(330,316),(110,280)];B=[(105,290),(330,325),(495,352),(300,398),(100,455)]
+    c0,c1=np.float32([212,176,196]),np.float32([200,160,176]);Yg=np.mgrid[:576,:1024][0].astype(np.float32)
+    for L,ca,cb in((A,(206,186,226),(200,152,176)),(B,(196,156,180),(206,170,206))):
+        m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[P(L)],255,cv2.LINE_AA,4);w=(m/255.)[...,None];t=np.clip((Yg-232)/34,0,1)[...,None];o=o*(1-w)+(np.float32(ca)*(1-t)+np.float32(cb)*t)*w
+    a=o.clip(0,255).astype(np.uint8)
+    for L in([(145,207),(300,176),(420,141),(500,131),(620,136),(780,156)],[(95,278),(330,320),(525,352)],[(100,462),(300,408),(525,355),(640,328),(780,304)]):cv2.polylines(a,[P(L)],False,(52,40,92),1,cv2.LINE_AA,4)
+    cv2.imwrite(I+'u_novo_ok.png',a)
+# saída da prisão: a jaula do caminhão estava sem grade atrás
+a=cv2.imread(I+'u_sai.png')
+if a is not None:
+    P=lambda x,y:(int((560+x/3.529)*16),int((100+(y-540)/3.529)*16))
+    for i in range(1,11):
+        t=i/11;p,q=P(185+t*(1000-185),696+t*46),P(228+t*(1068-228),1335+t*18);cv2.line(a,p,q,(24,16,18),5,cv2.LINE_AA,4);cv2.line(a,p,q,(126,104,112),2,cv2.LINE_AA,4)
+    p,q=P(190,1010),P(1040,1040);cv2.line(a,p,q,(24,16,18),5,cv2.LINE_AA,4);cv2.line(a,p,q,(140,116,122),2,cv2.LINE_AA,4);cv2.imwrite(I+'u_sai_ok.png',a)
+# ratos: a versão com os quatro policiais da narração
+a=cv2.imread(I+'i_juiz_2511.png')
+if a is not None:cv2.imwrite(I+'i_juiz_ok.png',a[5:568,7:1008])
+JA.add('i_juiz');olhos('i_juiz',[(739.5,91,1.9),(717,92,1.7),(336.8,110.6,1.3)])
