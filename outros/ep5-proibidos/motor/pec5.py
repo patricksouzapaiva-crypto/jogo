@@ -139,3 +139,43 @@ def img4(T,n,t,cx=.5,cy=.5,z0=1.05,z1=1.14,d=2.5,cx1=None,cy1=None,rot=0,**kw):
     k=suave(r(t,-.3*d,d*1.05));z=mix(z0,z1,k);x=mix(cx,cx1 if cx1 is not None else cx,k);y=mix(cy,cy1 if cy1 is not None else cy,k);a=abs(math.radians(rot))
     hx=.5/z*(1+a*9/16)+.006;hy=.5/z*(1+a*16/9)+.006;x=min(max(x,hx),1-hx) if hx<.5 else .5;y=min(max(y,hy),1-hy) if hy<.5 else .5
     return _img4v(T,n,t,x,y,z,z,d,rot=rot,**kw)
+# ---------------------------------------------------------------- episódio completo: créditos, foto real, palavras, cartões
+KM='The Secret Underworld, Union Pictures / Channel 4, 1997'
+for n in 'tunel nbosque nobra nacima nluva ncorredor nrena nrochafria nentrada nmaquina nperfura'.split():CR[n]='Into Eternity, Michael Madsen, 2010'
+for n,a in dict(finlago='danielp87',finmata='danielp87',piramides='Demisstuff',gatocara='Engin_Akyurt',gatoolho='Kmeel_com',redemar='HieuNghiaMini',redemar2='HieuNghiaMini',barcos='trilemedia',araras='Meditation_hypnosis',arara='robert_arangol',mamoeiro='u_cmdry2ea4b',pasto='JOHN_EGO',recife='TonyDias7',tartaruga='JancickaL',yakushima='Kanenori',tempestade='Kanenori',usina='adege').items():CR[n]=a+', Pixabay'
+for f_ in os.listdir('/dev/shm/ep5/v'):
+    n=f_[:-4]
+    if n[0]=='m' and n not in('mar','mata','mamoeiro'):CR[n]=KM
+FC=dict(okib='MLIT, governo do Japão',oki='MLIT, governo do Japão',okimar='Indiana jo, Wikimedia, CC BY-SA 4.0',okipint='Pintura do período Edo, Wikimedia',okisat='Copernicus Sentinel-2',rocas='Copernicus Sentinel-2',rocasb='Copernicus Sentinel-2',olki='Copernicus Sentinel-2',movsat='Copernicus Sentinel-2',tans2='Copernicus Sentinel-2',
+ atoba1='rvasconcellos, iNaturalist, CC BY',atoba2='jpdandretta, iNaturalist, CC BY',atoba3='emilianoesq, iNaturalist, CC BY',atoba4='emilianoesq, iNaturalist, CC BY',limao1='jpdandretta, iNaturalist, CC BY',limao2='johnwilliambailly, iNaturalist, CC BY',limao3='johnwilliambailly, iNaturalist, CC BY',limao4='michael_bommerer, iNaturalist, CC BY',limao5='davidroy, iNaturalist, CC0')
+for a_ in(1986,1994,2004,2011,2022,2025):FC[f'tan{a_}']='Landsat, USGS/NASA'
+for n in('brinco','brinco2','espelho','magatama','pulseira','tigela'):FC[n]='The Metropolitan Museum of Art'
+for n in('isa119_0','isa26_0','isa26_1','isa67_0','isa32_0'):FC[n]='Altair Algayer / Funai, relatório ISA'
+def fot(T,n,t,cx=.5,cy=.5,z0=1.04,z1=1.14,d=2.5,cx1=None,cy1=None,**k):
+    """foto real com crédito e com a janela presa dentro da foto"""
+    h,w=img(n).shape[:2];q=suave(r(t,-.35*d,d*1.05));z=mix(z0,z1,q);x=mix(cx,cx1 if cx1 is not None else cx,q);y=mix(cy,cy1 if cy1 is not None else cy,q);s=(min(w/W,h/H) if h/w<=H/W*1.02 else w/W)/z;hx,hy=W/2*s/w+.004,H/2*s/h+.004
+    x=min(max(x,hx),1-hx) if hx<.5 else .5;y=min(max(y,hy),1-hy) if hy<.5 else .5;m=foto(T,n,t,x,y,z,z,d,cred=False,dz=0,**k);credito(T.c,FC[n],t);return m
+def sat_px(n,lon,lat):
+    """lon,lat -> ponto 0..1 da imagem de satélite de Tanaru"""
+    if n=='tans2':h,w=img(n).shape[:2];return .5+(lon+61.381)*111.32*math.cos(math.radians(12.65))/27.,.5-(lat+12.633)*110.6/(27.*h/w)
+    return .5+(lon+61.365)*111.32*math.cos(math.radians(12.65))/42.,.5-(lat+12.654)*110.6/(42.*788/1400)
+def escuro(T,k):T.a[...,:3]=(T.a[...,:3]*(1-lim(k))).astype(np.uint8)
+def fecha_preto(T,t,a,b):t>a and escuro(T,suave(r(t,a,b)))
+def abre_preto(T,t,d=.35):t<d and escuro(T,1-suave(r(t,0,d)))
+def tabua(c,x,y,w,h,num,txt,t,rot=0,tam=110,cor=(196,140,82)):
+    """placa de madeira pendurada, com número e texto"""
+    if t<=0:return
+    k=volta(r(t,0,.30),1.5);b=rot+9*math.exp(-t*3)*math.cos(t*9);c.save();c.translate(x,mix(-h-120,y,k));c.rotate(b)
+    for s in(-1,1):c.drawLine(s*w*.36,-h/2-900,s*w*.36,-h/2+22,tin(ESC,1,20));c.drawLine(s*w*.36,-h/2-900,s*w*.36,-h/2+22,tin((206,176,120),1,9))
+    q=skia.Rect.MakeLTRB(-w/2,-h/2,w/2,h/2);s_=tin(ESC,.5);s_.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));c.drawRoundRect(q.makeOffset(12,20),22,22,s_);c.drawRoundRect(q.makeOutset(10,10),24,24,tin(ESC));c.drawRoundRect(q,16,16,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(0,-h/2),P2(0,h/2)],[skia.Color(*[min(255,int(v*1.14)) for v in cor]),skia.Color(*[int(v*.74) for v in cor])])));c.save();c.clipRRect(skia.RRect.MakeRectXY(q,16,16),True);rg=np.random.default_rng(int(w)+len(txt))
+    for i in range(9):
+        yy=-h/2+h*(i+.5)/9;p=skia.Path();p.moveTo(-w/2,yy);p.cubicTo(-w*.2,yy+rg.uniform(-14,14),w*.2,yy+rg.uniform(-14,14),w/2,yy+rg.uniform(-8,8));c.drawPath(p,tin((94,56,26),.38,rg.uniform(2,6)))
+    for i in range(2):a,b_=rg.uniform(-w*.4,w*.4),rg.uniform(-h*.3,h*.3);c.drawOval(skia.Rect.MakeXYWH(a,b_,46,20),tin((94,56,26),.35,5));c.drawOval(skia.Rect.MakeXYWH(a+12,b_+5,22,10),tin((94,56,26),.45))
+    c.restore()
+    for s in(-1,1):c.drawCircle(s*w*.36,-h/2+24,13,tin(ESC));c.drawCircle(s*w*.36-2,-h/2+22,8,tin((170,170,184)))
+    if num:letreiro(c,num,-w/2+95,tam*.95,tam*2.0,AMAR,rot=0,fundo=None);letreiro(c,txt,70,tam*.36,tam,BRA,rot=0,fundo=None)
+    else:letreiro(c,txt,0,tam*.36,tam,BRA,rot=0,fundo=None)
+    c.restore()
+def cartao(c,n,x,y,w,h,rot=0,cx=.5,cy=.5,z=1.,cor=(252,248,236)):
+    """foto em cartão com moldura clara"""
+    c.save();c.translate(x,y);c.rotate(rot);q=skia.Rect.MakeLTRB(-w/2,-h/2,w/2,h/2);s=tin(ESC,.5);s.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,18));c.drawRoundRect(q.makeOutset(20,20).makeOffset(10,20),16,16,s);c.drawRoundRect(q.makeOutset(28,28),20,20,tin(ESC));c.drawRoundRect(q.makeOutset(20,20),14,14,tin(cor));c.save();c.clipRect(q,True);foto_em(n,cx,cy,z)(c,q);c.restore();c.drawRect(q,tin(ESC,1,7));c.restore()
