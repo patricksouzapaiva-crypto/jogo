@@ -40,7 +40,7 @@ def u_fresta(T,t,g):# na fresta da palha, dois olhos: só dois pontos de luz
     for s in(-1,1):
         q=tin((255,240,200),.55*a);q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));c.drawCircle(x+s*26,y,15,q);c.drawCircle(x+s*26,y,5.5,tin((255,250,232),a))
     escuro(T,.18);t>3.5 and fecha_preto(T,t,3.55,3.98)
-FRESTA=(.5,.45)
+FRESTA=(.511,.47)
 def u_povo(T,t,g):# as luzes de uma aldeia se apagam uma a uma
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(8,10,24),skia.Color(20,26,34)])));rg=np.random.default_rng(3)
     for _ in range(90):c.drawCircle(float(rg.uniform(0,W)),float(rg.uniform(0,560)),float(rg.uniform(1,2.8)),tin(BRA,.25+.3*rg.random()))
@@ -111,9 +111,7 @@ def _pena(c,x,y,a,e,cor):
     for i in range(-10,12):c.drawLine(0,i*11+14,40,i*11-12,tin(es,.35,2.2));c.drawLine(0,i*11+14,-40,i*11-12,tin(es,.35,2.2))
     c.restore();c.drawLine(0,-112,0,146,tin((250,240,214),.9,4));c.restore()
 def u_penas(T,t,g):# coberto de penas de arara: só penas, caindo devagar, no silêncio
-    c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H*.42),1150,[skia.Color(40,30,34),skia.Color(8,6,12)])));halo(c,W/2,430,620,(255,200,130),.16);rg=np.random.default_rng(21);CO=(((230,50,44),(240,190,50)),((40,110,220),(70,190,220)),((240,186,40),(230,90,40)),((210,40,50),(50,110,210)))
-    for i in range(24):
-        x0,f,v,e,j=float(rg.uniform(60,W-60)),float(rg.uniform(0,6.28)),float(rg.uniform(92,130)),float(rg.uniform(.65,1.25)),int(rg.integers(0,4));y=float(rg.uniform(-560,860))+v*t;w=.9*t+f;_pena(c,x0+70*math.sin(w),y,62*math.cos(w)+90,e,CO[j])
+    img4(T,'t_penas',t,.5,.40,1.30,1.05,4.2,cx1=.5,cy1=.5);c=T.c;motas(c,g,46,(255,226,170),a=.6)
     vinheta(T.a,.6);a=suave(r(t,0,.5));T.a[...,:3]=(T.a[...,:3]*a).astype(np.uint8);fecha_preto(T,t,3.2,3.75)
 def u_nome(T,t,g):# ninguém nunca soube o nome dele, nem a língua: a fogueira apaga
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(8,10,22),skia.Color(24,20,28)])));rg=np.random.default_rng(3);[c.drawCircle(float(rg.uniform(0,W)),float(rg.uniform(0,600)),float(rg.uniform(1,3)),tin(BRA,.3+.3*rg.random())) for _ in range(110)]
