@@ -55,3 +55,4 @@ Sempre baixos e sem susto, por cima da cama de inverno:
 - Narração em /tmp/claude-0/contos5/narr. O conto 4 e o fecho foram gravados no flash-lite-tts, porque a cota do flash acabou.
 - REGRA DA VOZ: sempre o mesmo tom calmo, baixo e devagar; nunca mexer no tom.
 - Falta: as imagens (`PEDIDO_IMAGENS.md`), as animações e a montagem.
+- 26/12: as 44 imagens chegaram (Drive 1OdOeLsV5PfCkM36riiVkvi6AX-amoeQq), conferidas sem refazer nenhuma. `PEDIDO_ANIMACOES.md` tem 16 cenas.
