@@ -88,7 +88,7 @@ def c_43(T,t,g):# os dias passam: sol e lua giram, os riscos somam 43
     letreiro(c,'43 DIAS',430,985,220,t=t-.62,rot=-3);v=t-1.75
     if v>0:bonequinho(c,960,960,1.35,t=v);mulher(c,1110,960,.95*elast(v-.1,2.4,7));placa(c,'SEM CONTATO',1560,985,115,t-2.75,rot=2,sem=5)
     vinheta(T.a,.4);corte(T,t,0,60,.1)
-def c_farol(T,t,g):img4(T,'a_farol',t,.5,.6,1.05,1.3,2.8,cx1=.5,cy1=.35);placa(T.c,'TODO DIA',400,950,140,t-.35,rot=-3,sem=5)
+def c_farol(T,t,g):img4(T,'a_farol',t,.5,.6,1.03,1.22,2.8,cx1=.5,cy1=.30);placa(T.c,'TODO DIA',400,950,140,t-.35,rot=-3,sem=5)
 def _bino(T,t):
     c=T.c;q=skia.Path();q.addRect(skia.Rect.MakeLTRB(-10,-10,W+10,H+10));o=une(oval(660,540,520,500),oval(1260,540,520,500));q=skia.Op(q,o,skia.PathOp.kDifference_PathOp);c.drawPath(q,tin((6,5,10)));c.drawPath(o,tin(ESC,1,26))
 def c_bino(T,t,g):filme(T,'redemar',t,1.,2.6,1.,1.35,1.5,.45,.55);_bino(T,t);placa(T.c,'BARCO PESCANDO',W/2,955,130,t-1.45,rot=-2,sem=4)
@@ -118,10 +118,10 @@ def c_calada(T,t,g):
     m=img4(T,'a_calada',t,.5,.5,1.04,1.18,2.9);c=T.c
     for i in range(3):
         u=t-.55-i*.22
-        if u>0:q=elast(u,3,8);c.drawCircle(860+i*100,930,40*q,tin(ESC));c.drawCircle(860+i*100,930,29*q,tin(BRA))
+        if u>0:q=elast(u,3,8);c.drawCircle(1330+i*110,250,44*q,tin(ESC));c.drawCircle(1330+i*110,250,32*q,tin(BRA))
 def c_nadar(T,t,g):palco(T,g,'azul');c=T.c;radio(c,W/2-70,470,1.9,(255,190,80) if (g*2)%1<.5 else (120,80,40));letreiro(c,'NADA.',W/2,960,280,BRA,t=t-.05,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def c_pesc(T,t,g):img4(T,'a_pescadores',t,.5,.5,1.05,1.26,2.2,cy1=.42);placa(T.c,'OUVINDO TUDO',420,975,120,t-.85,rot=-2,sem=4)
-def c_volta(T,t,g):img4(T,'a_volta',t,.45,.55,1.3,1.08,1.9,cx1=.52,cy1=.48);letreiro(T.c,'FORAM EMBORA!',W/2,975,210,t=t-.10,rot=-2)
+def c_volta(T,t,g):img4(T,'a_volta',t,.5,.55,1.13,1.03,1.9,cx1=.5,cy1=.5);letreiro(T.c,'FORAM EMBORA!',W/2,975,210,t=t-.10,rot=-2)
 def _navio(c,x,y,e,a):
     q=skia.Path();q.moveTo(-430,0);q.lineTo(-400,-70);q.lineTo(-250,-70);q.lineTo(-250,-150);q.lineTo(-150,-150);q.lineTo(-150,-230);q.lineTo(-60,-230);q.lineTo(-60,-330);q.lineTo(-30,-330);q.lineTo(-30,-230);q.lineTo(60,-230);q.lineTo(60,-150);q.lineTo(170,-150);q.lineTo(170,-84);q.lineTo(230,-84);q.lineTo(236,-110);q.lineTo(330,-122);q.lineTo(332,-112);q.lineTo(270,-100);q.lineTo(272,-78);q.lineTo(460,-92);q.lineTo(410,0);q.close();c.save();c.translate(x,y);c.scale(e,e)
     for w_,co in((18,ESC),(9,BRA)):p=tin(co,a,w_);p.setPathEffect(skia.DashPathEffect.Make([34,22],0));c.drawPath(q,p)
@@ -129,10 +129,10 @@ def _navio(c,x,y,e,a):
 def c_nenhuma(T,t,g):# não tinha Marinha nenhuma: o contorno do navio some, fica só o mar
     c=T.c;ceu_(c,(96,180,232),(224,244,250),700);[c.drawPath(une(oval(x+((g*8)%60),y,110,30),oval(x+50+((g*8)%60),y-24,70,34)),tin(BRA,.8)) for x,y in((300,170),(1450,250),(980,120))];c.drawRect(skia.Rect.MakeLTRB(0,700,W,H),tin((40,130,180)));c.drawLine(0,700,W,700,tin(ESC,1,10));a=1-r(t,1.0,1.4);a>0 and _navio(c,W/2,800+6*math.sin(g*2),1.5,a);agua(c,800,g,(44,150,196),(12,70,120),13);t<2.2 and letreiro(c,'NÃO TINHA MARINHA NENHUMA',W/2,1005,165,BRA,t=t-.10,rot=-2,some=r(t,1.9,2.2));vinheta(T.a,.3);corte(T,t,0,60,.1)
 def c_serio(T,t,g):filme(T,'barcos',t,1.,2.,1.,1.04,1.16,.5,.5);placa(T.c,'NEM SEMPRE FOI ENGRAÇADO',W/2,950,120,t-.38,rot=-1,sem=4)
-def c_arma(T,t,g):img4(T,'a_arma',t,.62,.5,1.12,1.34,2.4,cx1=.68,cy1=.45)
+def c_arma(T,t,g):img4(T,'a_arma',t,.5,.5,1.02,1.14,2.4,cx1=.5,cy1=.47)
 def c_rede(T,t,g):filme(T,'redemar2',t,4.,1.5,1.,1.1,1.24,.55,.5);letreiro(T.c,'TIRAVA REDE',W/2,975,200,t=t-.06,rot=-2)
 def c_solta(T,t,g):img4(T,'a_rede',t,.5,.5,1.05,1.2,1.4);letreiro(T.c,'SOLTAVA BICHO',W/2,975,200,BRA,t=t-.0,rot=-2)
-def c_semarma(T,t,g):img4(T,'a_sobe',t,.5,.52,1.05,1.24,2.5,cx1=.5,cy1=.45);letreiro(T.c,'SEM ARMA NENHUMA',W/2,1005,170,t=t-.85,rot=-2)
+def c_semarma(T,t,g):img4(T,'a_sobe',t,.5,.46,1.03,1.14,2.5,cx1=.5,cy1=.40);letreiro(T.c,'SEM ARMA NENHUMA',W/2,1005,170,t=t-.85,rot=-2)
 def _galinha(c,x,y,e,g,s=0):
     c.save();c.translate(x,y-8*abs(math.sin(g*8+s)));c.scale(e,e);b=une(oval(0,-50,62,46),oval(46,-104,27,29),grosso(seg((40,-60),(46,-100)),34));q=skia.Path();q.addPoly([P2(-44,-70),P2(-100,-112),P2(-92,-64),P2(-104,-40),P2(-46,-34)],True);b=une(b,q);[c.drawPath(seg((k,-10),(k,22),(k+16,22)),tin(ESC,1,9)) for k in(-12,16)];cr=une(oval(34,-138,10,12),oval(50,-142,11,14),oval(64,-134,9,10));c.drawPath(cr,tin(ESC,1,12));c.drawPath(cr,tin((230,50,60)));c.drawPath(b,tin(ESC,1,15));c.drawPath(b,tin((180,104,56)));c.drawPath(seg((-30,-62),(0,-40),(26,-56)),tin(ESC,.6,8));q=skia.Path();q.addPoly([P2(70,-108),P2(96,-98),P2(70,-90)],True);c.drawPath(q,tin(ESC,1,9));c.drawPath(q,tin(AMAR));c.drawCircle(54,-108,6,tin(ESC));c.restore()
 def c_humor(T,t,g):# "vou lá e fico com a mulher, com os filhos e com as galinhas"
@@ -150,12 +150,12 @@ def c_humor(T,t,g):# "vou lá e fico com a mulher, com os filhos e com as galinh
             letreiro(c,nm,X,420,80,ESC,cor2=ESC,borda=BRA,fundo=None,t=v-.05,rot=0)
     letreiro(c,'NO HUMOR',1250,560,200,t=t-.95,rot=-3) if t<1.85 else None;vinheta(T.a,.3);corte(T,t,0,60,.1)
 def c_riam(T,t,g):img4(T,'a_galinhas',t,.5,.5,1.05,1.2,1.4)
-def c_choro(T,t,g):m=img4(T,'a_choro',t,.5,.5,1.04,1.34,5.,cy1=.55)
+def c_choro(T,t,g):m=img4(T,'a_choro',t,.5,.45,1.02,1.24,5.,cy1=.42)
 def c_voltava(T,t,g):img4(T,'a_manha',t,.5,.55,1.24,1.05,2.1,cx1=.5,cy1=.5);letreiro(T.c,'E VOLTAVA',440,250,190,BRA,t=t-.1,rot=-2)
 def c_trinta(T,t,g):
-    i=min(2,int(t/.86));n,x,y=(('atoba1',.5,.42),('atoba3',.4,.4),('atoba2',.5,.6))[i];fot(T,n,t-i*.86,x,y,1.1,1.25,.9);t>.1 and letreiro(T.c,'MAIS DE',W/2,790,130,BRA,t=t-.1,rot=-2);letreiro(T.c,'30 ANOS',W/2,985,250,t=t-.75,rot=-2)
+    i=min(2,int(t/.86));n,x,y=(('atoba1',.5,.42),('atoba3',.4,.2),('atoba2',.5,.6))[i];fot(T,n,t-i*.86,x,y,1.1,1.25,.9);t>.1 and letreiro(T.c,'MAIS DE',W/2,790,130,BRA,t=t-.1,rot=-2);letreiro(T.c,'30 ANOS',W/2,985,250,t=t-.75,rot=-2)
 def c_xerife(T,t,g):
-    if t<1.95:img4(T,'a_farol',t,.5,.35,1.7,1.45,2.);return
+    if t<1.95:img4(T,'a_farol',t,.42,.28,1.55,1.4,2.);return
     u=t-1.95;palco(T,g,'azul');c=T.c;raios(c,W/2,480,20,(120,220,255),.16,g*6,1500,0);k=elast(u-.02,2.0,6);c.save();c.translate(W/2,430);c.rotate(-12*(1-min(1,u*2))+2*math.sin(g*1.5));c.scale(k,k)
     def est(R,ri):q=skia.Path();q.addPoly([P2(math.sin(i*math.pi/6)*(R if i%2==0 else ri),-math.cos(i*math.pi/6)*(R if i%2==0 else ri)) for i in range(12)],True);return q
     e=une(est(330,196),*[oval(math.sin(i*math.pi/3)*330,-math.cos(i*math.pi/3)*330,34,34) for i in range(6)]);c.drawPath(e,tin(ESC,1,34));c.drawPath(e,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(-300,-300),P2(300,300)],[skia.Color(255,236,140),skia.Color(232,160,30)])));c.drawCircle(0,0,170,tin(ESC));c.drawCircle(0,0,158,tin((30,120,180)));c.save();q=skia.Path();q.addCircle(0,0,158);c.clipPath(q,True)

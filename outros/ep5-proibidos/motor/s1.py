@@ -42,7 +42,7 @@ def u_fresta(T,t,g):# na fresta da palha, dois olhos: só dois pontos de luz
     escuro(T,.18);t>3.5 and fecha_preto(T,t,3.55,3.98)
 FRESTA=(.511,.47)
 def u_povo(T,t,g):# as luzes de uma aldeia se apagam uma a uma
-    c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(8,10,24),skia.Color(20,26,34)])));rg=np.random.default_rng(3)
+    c=T.c;c.save();z=1.0+.17*suave(r(t,0,4.4));c.translate(960,980);c.scale(z,z);c.translate(-960,-980);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,0),P2(0,H)],[skia.Color(8,10,24),skia.Color(20,26,34)])));rg=np.random.default_rng(3)
     for _ in range(90):c.drawCircle(float(rg.uniform(0,W)),float(rg.uniform(0,560)),float(rg.uniform(1,2.8)),tin(BRA,.25+.3*rg.random()))
     q=skia.Path();q.moveTo(-10,H);q.lineTo(-10,640)
     for x in range(-10,W+60,50):q.quadTo(x+25,560+60*math.sin(x*.013)+rg.uniform(-50,20),x+50,640+30*math.sin(x*.01))
@@ -52,7 +52,7 @@ def u_povo(T,t,g):# as luzes de uma aldeia se apagam uma a uma
         k=1-suave(r(t,q0,q0+.35));e=1.0 if y<900 else 1.35;c.save();c.translate(x,y);c.scale(e,e);h=skia.Path();h.moveTo(-120,20);h.quadTo(-60,-110,0,-130);h.quadTo(60,-110,120,20);h.close();c.drawPath(h,tin((30,24,18)));c.drawPath(h,tin((70,54,34),1,5));d=skia.Path();d.addPoly([P2(-26,20),P2(-20,-44),P2(20,-44),P2(26,20)],True)
         if k>0:halo(c,0,0,170,(255,170,70),.6*k*(.9+.1*math.sin(g*9+x)));c.drawPath(d,tin((255,190,90),k))
         c.restore()
-    T_(c,'O ÚLTIMO',290,t-1.95,200);vinheta(T.a,.5);corte(T,t,0,60,.1)
+    c.restore();T_(c,'O ÚLTIMO',290,t-1.95,200);vinheta(T.a,.5);corte(T,t,0,60,.1)
 def u_tenta(T,t,g):img4(T,'t_vizinhos',t,.5,.5,1.04,1.24,5.)
 def u_nada(T,t,g):# ele não disse uma palavra: mata quieta
     filme(T,'riachomata',t,1.,1.8,1.,1.05,1.12,.5,.5,brilho=.8);T_(T.c,'NEM UMA PALAVRA',985,t-.35,130)
@@ -60,7 +60,7 @@ def u_flecha(T,t,g):img4(T,'t_flecha',t,.4,.5,1.3,1.1,2.2,cx1=.52,cy1=.5)
 def u_razao(T,t,g):# ele tinha razão de ter medo: a mata sumindo em volta (1986 -> 2011)
     N=('tan1986','tan1994','tan2004','tan2011');i=min(3,int(t/.92));m=fot(T,N[i],t,.5,.5,1.06,1.22,4.2,corta=False);T_(T.c,N[i][3:],985,9,200,AMAR);u=t-i*.92;u<.10 and T.a[...,:3].__setitem__(slice(None),cv2.addWeighted(T.a[...,:3],1,np.full_like(T.a[...,:3],255),.12*(1-u/.10),0))
 def u_desiste(T,t,g):# desistiu de falar com ele: as pegadas dão meia-volta
-    c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H/2),1200,[skia.Color(120,86,56),skia.Color(52,34,26)])));rg=np.random.default_rng(5)
+    c=T.c;c.save();z=1.03+.13*t/5.33;c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2+22*t/5.33,-H/2+30*t/5.33);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H/2),1200,[skia.Color(120,86,56),skia.Color(52,34,26)])));rg=np.random.default_rng(5)
     for _ in range(260):c.drawCircle(float(rg.uniform(0,W)),float(rg.uniform(0,H)),float(rg.uniform(2,9)),tin(ESC if rg.random()<.6 else (190,150,100),.16))
     for _ in range(26):
         x,y,a=float(rg.uniform(0,W)),float(rg.uniform(0,H)),float(rg.uniform(0,360));c.save();c.translate(x,y);c.rotate(a);f=skia.Path();f.moveTo(-34,0);f.quadTo(0,-20,34,0);f.quadTo(0,20,-34,0);c.drawPath(f,tin((70,96,48),.8));c.drawLine(-34,0,34,0,tin((34,50,28),.8,3));c.restore()
@@ -68,7 +68,10 @@ def u_desiste(T,t,g):# desistiu de falar com ele: as pegadas dão meia-volta
         c.save();c.translate(x,y);c.rotate(a);u=une(oval(0,-22,20,28),oval(0,30,15,17));c.drawPath(u,tin((34,22,18),.85*k));[c.drawLine(-14,-36+j*13,14,-36+j*13,tin((92,64,44),.7*k,4)) for j in range(3)];c.restore()
     for i in range(6):k=r(t,.10+i*.16,.24+i*.16);k>0 and pe(300+i*150,620+(34 if i%2 else -34),90,k)
     for i,(x,y,a) in enumerate(((1190,560,40),(1200,470,-30),(1110,400,-90),(960,330,-90),(810,390,-90),(660,330,-90),(510,390,-90),(360,330,-90))):k=r(t,1.35+i*.17,1.5+i*.17);k>0 and pe(x,y,a,k)
-    T_(c,'DEIXAR EM PAZ',985,t-1.5,170);vinheta(T.a,.55);corte(T,t,0,60,.1)
+    # luz da copa das árvores passeando pelo chão
+    for i in range(9):
+        x,y=(170+i*233)%1900+38*math.sin(g*.55+i*1.3),(230+i*397)%1000+24*math.cos(g*.45+i);q=tin((255,214,140),.11);q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,34));c.drawOval(skia.Rect.MakeXYWH(x-120,y-60,240,120),q)
+    c.restore();T_(c,'DEIXAR EM PAZ',985,t-1.5,170);vinheta(T.a,.55);corte(T,t,0,60,.1)
 def u_guardou(T,t,g):# 8 mil hectares: a linha se fecha em volta, como um abraço
     m=fot(T,'tans2',t,.5,.5,1.0,1.14,4.8);c=T.c;k=suave(r(t,.15,1.75));q=limite(c,m,k)
     f=r(t,1.6,2.2)

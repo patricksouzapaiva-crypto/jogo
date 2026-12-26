@@ -27,7 +27,7 @@ def _bote(c,x,y,e,g,vira=1,sem=0):
 def c_troca(T,t,g):# vai embora, e chega outro
     m=fot(T,'okimar',t,.5,.42,1.02,1.08,2.);c=T.c;x,y=m(.55,.44)
     _bote(c,mix(700,-380,suave(r(t,-.35,1.25))),800,1.0,g,-1,0);t>.45 and _bote(c,mix(2300,1120,sai(r(t,.45,1.75))),900,1.15,g,-1,2)
-    letreiro(c,'TROCA DE TURNO',W/2,215,160,BRA,t=t-.55,rot=-2)
+    letreiro(c,'TROCA DE TURNO',W/2,300,160,BRA,t=t-.55,rot=-2)
 def c_regras(T,t,g):# e as regras são estas
     filme(T,'tempestade',t,2.,1.1,1.,1.05,1.12,.6,.5,brilho=.72);tabua(T.c,W/2,520,1150,430,'','AS REGRAS',t-.02,tam=250)
 def c_antes(T,t,g):# primeira: antes de pisar

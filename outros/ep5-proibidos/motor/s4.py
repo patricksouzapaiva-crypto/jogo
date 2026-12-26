@@ -109,7 +109,7 @@ def c_nada(T,t,g):# ali dentro não devia ter nada vivo
 def c_bicho(T,t,g):# silêncio: o primeiro bicho de verdade
     filme(T,'mtransp',t,2.05,1.7,1.,1.02,1.22,.5,.5,brilho=1.05)
 def c_mundo(T,t,g):# tem um mundo inteiro : a lanterna acende e os contornos aparecem
-    c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H*.55),1200,[skia.Color(40,28,44),skia.Color(6,4,12)])));L_=[('mescorp',3.,330,300,150,.42,.5,1.5),('maranhasem',1.,1560,270,160,.5,.5,1.1),('mtatu',4.,300,760,150,.5,.5,1.15),('mescorpnada',2.0,1620,720,150,.58,.52,1.9),('mcentopeia2',8.0,960,200,140,.42,.58,1.05)]
+    c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,H*.55),1200,[skia.Color(40,28,44),skia.Color(6,4,12)])));L_=[('mescorp',3.,270,330,150,.42,.5,1.5),('maranhasem',1.,1560,270,160,.5,.5,1.1),('mtatu',4.,300,760,150,.5,.5,1.15),('mescorpnada',2.0,1620,720,150,.58,.52,1.9),('mcentopeia2',8.0,700,230,140,.42,.58,1.05)]
     for i,(n,s,x,y,R,cx,cy,z) in enumerate(L_):
         k=elast(t-.10-i*.13,2.8,8)
         if k>.02:bicho(c,n,s,x+8*math.sin(g*2+i),y+8*math.cos(g*1.7+i),R*k,cx,cy,z,rot=6*math.sin(g*1.5+i))
@@ -209,17 +209,17 @@ def c_cadeia(T,t,g):# é uma cadeia alimentar inteira que não precisa do sol
         letreiro(c,L_[i][0],x,790,92,BRA,t=u-.1,rot=-2)
     v=t-1.55
     if v>0:
-        k=elast(v,2.6,7);c.save();c.translate(W/2,190);c.scale(k*.72,k*.72);_sol(c,g);c.restore()
+        k=elast(v,2.6,7);c.save();c.translate(W/2-200,190);c.scale(k*.72,k*.72);_sol(c,g);c.restore()
         for j,(a,b,cc,dd) in enumerate(((-1,-1,1,1),(1,-1,-1,1))):
             f=sai(r(v,.28+j*.08,.38+j*.08))
             if f>0:
-                for w,co in((52,ESC),(32,(255,54,60))):p=tin(co,1,w);p.setStrokeCap(skia.Paint.kRound_Cap);c.drawLine(W/2+a*120,190+b*120,W/2+a*120+(cc-a)*120*f,190+b*120+(dd-b)*120*f,p)
+                for w,co in((52,ESC),(32,(255,54,60))):p=tin(co,1,w);p.setStrokeCap(skia.Paint.kRound_Cap);c.drawLine(W/2-200+a*120,190+b*120,W/2-200+a*120+(cc-a)*120*f,190+b*120+(dd-b)*120*f,p)
         letreiro(c,'SEM PRECISAR DO SOL',W/2,985,160,t=v-.2,rot=-2)
     credito(c,KM,t);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def c_apaga(T,t,g):# se ele apagasse amanhã
     m=img4(T,'r_sol',t,.5,.5,1.05,1.20,1.9);t<.5 and flash(T.a,.8*(1-t/.5),(255,200,90));letreiro(T.c,'E SE APAGASSE?',W/2,975,190,BRA,t=t-.30,rot=-2)
 def c_sabendo(T,t,g):# esse pessoal ia demorar pra ficar sabendo
-    filme(T,'mcentopeia2',t,1.9,2.6,.8,1.03,1.08,.45,.4);c=T.c;balao(c,1340,560,780,270,(760,300),t-.30);letreiro(c,'APAGOU O QUÊ?',1340,602,130,ESC,cor2=ESC,borda=BRA,fundo=None,t=t-.45,rot=0)
+    filme(T,'mcentopeia2',t,1.9,2.6,.8,1.03,1.08,.45,.4);c=T.c;q=[4*float(np.interp(t,[.33,.67,1,1.33,1.67,2,2.33,2.6],v)) for v in([190,186,176,190,142,110,106,104],[62,54,54,64,84,116,132,140])];balao(c,1340,560,780,270,tuple(q),t-.30);letreiro(c,'APAGOU O QUÊ?',1340,602,130,ESC,cor2=ESC,borda=BRA,fundo=None,t=t-.45,rot=0)
 def c_fechada(T,t,g):# por isso a caverna continua fechada
     filme(T,'mtunel',t,.2,2.4,.9,1.05,1.12,.5,.5,brilho=mix(1.2,.7,r(t,1.0,1.5)));tranca(T.c,t-.92,g);s=max(0,1-(t-1.34)/.25) if t>1.34 else 0;treme5(T,int(17*s*math.sin(t*80)),0)
 def c_trinta(T,t,g):# em 2013, só umas 30 pessoas tinham entrado ali
@@ -227,7 +227,7 @@ def c_trinta(T,t,g):# em 2013, só umas 30 pessoas tinham entrado ali
     for i in range(30):bonequinho(c,560+(i%10)*132,300+(i//10)*220,1.0,t=t-.9-i*.028)
     letreiro(c,'30 PESSOAS',W/2,985,210,t=t-1.42,rot=-2)
 def c_espaco(T,t,g):# naquela altura, muito mais gente já tinha ido pro espaço
-    m=img4(T,'r_astronauta',t,.5,.5,1.04,1.22,3.2,rot=1.6*math.sin(g*.9));n=int(500*suave(r(t,1.05,2.0)));t>1.02 and letreiro(T.c,f'ESPAÇO: MAIS DE {max(1,n)}',W/2,975,160,t=9,rot=-2)
+    m=img4(T,'r_astronauta',t,.5,.42,1.03,1.14,3.2,cy1=.36,rot=1.6*math.sin(g*.9));n=int(500*suave(r(t,1.05,2.0)));t>1.02 and letreiro(T.c,f'ESPAÇO: MAIS DE {max(1,n)}',W/2,975,160,t=9,rot=-2)
 def c_desce(T,t,g):# ponte: o poço continua descendo e vira um túnel de concreto
     c=T.c;k=r(t,0,1.8);p0=t*3.2+4*entra(k);i0=int(p0);f0=p0-i0;ang=np.linspace(0,2*math.pi,29)[:-1]
     def anel(id_):

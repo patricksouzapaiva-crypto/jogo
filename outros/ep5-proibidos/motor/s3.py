@@ -124,7 +124,7 @@ LP=[('ESTE NÃO É',.30,150,1.80),('UM LUGAR DE HONRA.',.425,112,3.10),('NADA DE
 def c_pedra(T,t,g):m=img4(T,'n_pedra',t,.5,.52,1.04,1.42,4.6,cx1=.5,cy1=.45);grava_pedra(T.c,m,LP,t)
 def c_pedra2(T,t,g):m=img4(T,'n_pedra',t,.5,.56,1.62,1.85,2.6,cx1=.5,cy1=.56,corta=False);grava_pedra(T.c,m,LP,t+4.36)
 def c_tesouro(T,t,g):
-    k=t>=2.45;m=img4(T,'n_cavador',t if not k else t-2.45,.5,.5,1.04 if not k else 1.4,1.14 if not k else 1.5,2.5 if not k else 2.1,cx1=.5,cy1=.5 if not k else .45,corta=not k);letreiro(T.c,'SE TIVESSE UM',W/2,800,140,BRA,t=t-2.0,rot=-2);letreiro(T.c,'TESOURO!',W/2,985,220,t=t-3.12,rot=-2)
+    k=t>=2.45;m=img4(T,'n_cavador',t if not k else t-2.45,.5,.5,1.04 if not k else 1.4,1.14 if not k else 1.5,2.5 if not k else 2.1,cx1=.5,cy1=.5 if not k else .40,corta=not k);letreiro(T.c,'SE TIVESSE UM',W/2,800,140,BRA,t=t-2.0,rot=-2);letreiro(T.c,'TESOURO!',W/2,985,220,t=t-3.12,rot=-2)
 def c_espinhos(T,t,g):m=img4(T,'n_espinhos',t,.5,.35,1.35,1.06,3.9,cx1=.5,cy1=.55);letreiro(T.c,'PRA DAR MEDO',W/2,985,190,(255,84,70),(180,14,30),t=t-2.42,rot=-2)
 def c_religiao(T,t,g):m=img4(T,'n_sacerdotes',t,.5,.55,1.04,1.24,3.3,cx1=.5,cy1=.5);halo(T.c,*m(.5,.56),260,(255,206,110),.35+.12*math.sin(g*5));letreiro(T.c,'UMA RELIGIÃO',W/2,975,190,t=t-1.75,rot=-2)
 def _monge(c,x,y,e,luz=0.):
@@ -157,7 +157,7 @@ def c_lendas(T,t,g):# músicas e lendas : o livro abre e as notas sobem
     letreiro(c,'MÚSICAS E LENDAS',W/2,1005,170,t=t-1.25,rot=-2);vinheta(T.a,.35);corte(T,t,0,60,.1)
 def c_mudou(T,t,g):# se o gato mudou de cor...
     k=suave(r(t,.62,.95));co=tuple(int(mix(a,b,k)) for a,b in zip((246,150,54),(120,236,80)));palco(T,g,'roxo');c=T.c;k and halo(c,520,620,520,(140,255,90),.5*k);gato(c,520,1010,1.75*elast(t,2.4,7) if t<1 else 1.75,g,co);letreiro(c,'SE O GATO',1390,420,200,BRA,t=t-.12,rot=-3);letreiro(c,'MUDOU DE COR...',1390,640,150,(170,255,100),(40,150,40),t=t-.72,rot=-3);vinheta(T.a,.35);corte(T,t,0,60,.1)
-def c_corre(T,t,g):m=img4(T,'n_corre',t,.55,.5,1.06,1.22,1.2,cx1=.42,cy1=.5);letreiro(T.c,'CORRE!',W/2,960,300,(255,84,70),(180,14,30),t=t-.02,rot=-3);treme5(T,int(9*math.sin(t*60)),0)
+def c_corre(T,t,g):m=img4(T,'n_corre',t,.5,.5,1.02,1.12,1.2,cx1=.5,cy1=.46);letreiro(T.c,'CORRE!',W/2,960,300,(255,84,70),(180,14,30),t=t-.02,rot=-3);treme5(T,int(9*math.sin(t*60)),0)
 def c_juro(T,t,g):
     P0=dict(NEUTRO,te='aberta',td='aberta',mex=118,mey=-10,mer=60,mdx=215,mdy=-215,abe=1.,abd=1.);fala(T,t,g,'azul','c_juro',[(0,dict(P0,mdy=0)),(.25,P0),(1.0,dict(P0,tomba=4,crot=5,boca=.25))],[(.3,'y',-160)],470,1060,1.12,linhas=[('EU JURO',1330,430,250,AMAR,.24,-3),('QUE EXISTE',1330,680,200,BRA,.66,-3)],sem=38,dur=1.8)
 def c_musica(T,t,g):# cantam os dois e ficam verdes
