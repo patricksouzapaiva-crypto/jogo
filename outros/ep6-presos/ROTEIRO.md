@@ -49,7 +49,7 @@ Seis bichos fichados como criminosos. A cada caso, um carimbo de INOCENTE e uma 
 >
 > Era um papagaio.
 >
-> A dona foi presa. O marido foi preso. E o papagaio foi junto.
+> O marido da dona foi preso. A dona, por falta de prova, não foi. Já o papagaio... foi.
 >
 > Um policial explicou que ele devia ter sido treinado, porque foi só a equipe se aproximar que ele começou a gritar.
 >

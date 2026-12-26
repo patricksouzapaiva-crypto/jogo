@@ -131,3 +131,6 @@ Nenhuma ilustração entra no vídeo sem ser aberta em tamanho grande e passar p
 10. **Remendos:** borda rasgada, mancha de retoque, letra falsa, moldura sobrando.
 11. **Personagem:** sentado usa a pose `senta` (o ponto dado é a beirada do assento); mão no joelho ou no objeto; pegar objeto = mão chega antes do objeto sair do lugar.
 Depois de animar, conferir de novo em tamanho grande um quadro do começo, um do meio e um do fim de cada cena.
+
+## Fluxo combinado com o dono (26/12/2026)
+Roteiro aprovado = produzir a prévia (abertura + primeiro caso) na hora, sem pedir outra autorização. Só perguntar de novo se for custar dinheiro.
