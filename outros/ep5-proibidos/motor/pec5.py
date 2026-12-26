@@ -133,3 +133,9 @@ def treme5(T,dy,dx):
     """tremor de câmera sem dar a volta na imagem: amplia o bastante para a borda nunca aparecer"""
     import cv2
     e=1+2*max(abs(dy),abs(dx))/540;M=np.float32([[e,0,W/2*(1-e)+dx],[0,e,H/2*(1-e)+dy]]);T.a[...,:3]=cv2.warpAffine(T.a[...,:3].copy(),M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+_img4v=img4
+def img4(T,n,t,cx=.5,cy=.5,z0=1.05,z1=1.14,d=2.5,cx1=None,cy1=None,rot=0,**kw):
+    """igual ao img4, mas a janela da câmera nunca sai do desenho (nem com a rotação): sem borda espelhada"""
+    k=suave(r(t,-.3*d,d*1.05));z=mix(z0,z1,k);x=mix(cx,cx1 if cx1 is not None else cx,k);y=mix(cy,cy1 if cy1 is not None else cy,k);a=abs(math.radians(rot))
+    hx=.5/z*(1+a*9/16)+.006;hy=.5/z*(1+a*16/9)+.006;x=min(max(x,hx),1-hx) if hx<.5 else .5;y=min(max(y,hy),1-hy) if hy<.5 else .5
+    return _img4v(T,n,t,x,y,z,z,d,rot=rot,**kw)

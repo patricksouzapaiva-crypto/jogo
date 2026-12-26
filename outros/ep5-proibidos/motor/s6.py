@@ -64,7 +64,7 @@ def c_quinze(T,t,g):# quinze minutos depois
     for i in range(12):b=math.radians(i*30);c.drawLine(math.cos(b)*(R-34),math.sin(b)*(R-34),math.cos(b)*(R-10),math.sin(b)*(R-10),tin(ESC,1,14 if i%3==0 else 7))
     b=math.radians(-90+90*suave(r(t,.12,.8)));c.drawLine(0,0,math.cos(b)*(R-46),math.sin(b)*(R-46),tin(ESC,1,18));c.drawCircle(0,0,20,tin(ESC));c.restore();letreiro(c,'15 MINUTOS DEPOIS',W/2,960,170,t=t-.18,rot=-2);vinheta(T.a,.4)
 def c_foge(T,t,g):# o vulcão expulsou os três
-    s=.4+.6*math.exp(-t*2);m=img4(T,'foge',t,.56,.5,1.10,1.22,2.1,cx1=.42,cy1=.52,dx=-.3);treme5(T,int(8*s*math.sin(t*57)),int(8*s*math.cos(t*71)));letreiro(T.c,'EXPULSOS!',W/2,965,200,(255,84,60),(170,14,30),t=t-.38,rot=-3)
+    s=.4+.6*math.exp(-t*2);m=img4(T,'foge',t,.56,.5,1.10,1.22,2.1,cx1=.42,cy1=.52,dx=-.3);treme5(T,int(8*s*math.sin(t*57)),int(8*s*math.cos(t*71)));letreiro(T.c,'EXPULSOS!',385,235,155,(255,84,60),(170,14,30),t=t-.38,rot=-3)
 def c_cient(T,t,g):# os cientistas perceberam uma coisa rara
     filme(T,'praia',t,1.75,2.2,1.1,1.05,1.18,.5,.6)
 def c_zerado(T,t,g):# um pedaço do planeta zerado
@@ -108,8 +108,8 @@ def c_pensa(T,t,g):# quando acharam uma planta que ninguém conseguia explicar :
     for i,(x,y,e,ro) in enumerate(((1330,420,220,-10),(1540,560,300,8),(1770,420,210,14))):letreiro(c,'?',x,y+18*math.sin(g*2+i),e,t=t-1.25-i*.20,rot=ro)
 def c_especialista(T,t,g):# chamaram especialista. ele olhou, olhou
     if t<1.50:m=img4(T,'especialista',t,.5,.5,1.03,1.14,1.6);placa(T.c,'O ESPECIALISTA',430,945,120,t-.30,rot=-2,sem=5)
-    elif t<2.18:m=img4(T,'especialista',t,.50,.42,1.75,1.85,2.2,corta=False)
-    else:m=img4(T,'especialista',t,.50,.42,2.55,2.75,3.4,corta=False)
+    elif t<2.18:m=img4(T,'especialista',t,.487,.46,1.75,1.85,2.2,corta=False)
+    else:m=img4(T,'especialista',t,.485,.47,2.75,3.0,3.4,corta=False)
     u=t-1.50 if t<2.18 else t-2.18;t>1.5 and corte(T,u,0,40,.07)
 def c_tomate(T,t,g):# era um pé de tomate
     m=img4(T,'tomateiro',t,.5,.45,1.30,1.08,1.9,cx1=.5,cy1=.5,corta=False);c=T.c;letreiro(c,'UM PÉ DE TOMATE!',W/2,960,205,(255,96,70),(190,20,20),t=t-.42,rot=-2,passo=.02);pisca_(T,t,.8,.14)
@@ -162,15 +162,15 @@ def _nota(c,x,y,e,ro,u):
 ROCHA=dict(topo=(.5,.535),pedra=[(0.3369, 0.8767), (0.3252, 0.816), (0.3252, 0.7639), (0.3369, 0.7031), (0.3564, 0.651), (0.3857, 0.6042), (0.4199, 0.5642), (0.457, 0.5417), (0.4785, 0.5312), (0.5352, 0.533), (0.5664, 0.5486), (0.5957, 0.5729), (0.625, 0.6111), (0.6465, 0.6562), (0.6621, 0.7031), (0.6709, 0.7552), (0.6738, 0.8073), (0.6562, 0.8507), (0.6396, 0.8767)])
 def c_saco(T,t,g):# o especialista botou tudo num saco plástico
     m=img4(T,'saco',t,.5,.5,1.05,1.24,2.4,rot=.8*math.sin(g*1.7));placa(T.c,'PROVA DO CRIME',440,950,120,t-1.05,rot=-3,sem=4)
-def c_embora(T,t,g):m=img4(T,'segredo',t,.5,.5,1.04,1.12,3.4)
+def c_embora(T,t,g):m=img4(T,'segredo',t,.5,.5,1.04,1.24,4.8,cx1=.505,cy1=.47)
 def c_45(T,t,g):# e só contou essa história 45 anos depois
-    m=img4(T,'segredo',t+.95,.5,.5,1.04,1.30,4.8,cx1=.55,cy1=.55,corta=False,brilho=mix(1,.55,r(t,.7,1.2)));c=T.c
+    m=img4(T,'segredo',t+.95,.5,.5,1.04,1.24,4.8,cx1=.505,cy1=.47,corta=False,brilho=mix(1,.72,r(t,.7,1.2)));c=T.c
     if t>.85:
-        k=suave(r(t,.92,2.35));a=int(round(1969+45*k));z=1+.12*math.exp(-max(0,t-2.35)*8)*(t>2.35);c.save();c.translate(W/2,560);c.scale(z,z);letreiro(c,str(a),0,70,370,t=9,rot=-2,cor=BRA);c.restore();letreiro(c,'45 ANOS CALADO',W/2,930,180,t=t-2.42,rot=-3)
+        k=suave(r(t,.92,2.35));a=int(round(1969+45*k));z=1+.12*math.exp(-max(0,t-2.35)*8)*(t>2.35);c.save();c.translate(W/2,270);c.scale(z,z);letreiro(c,str(a),0,60,330,t=9,rot=-2,cor=BRA);c.restore();letreiro(c,'45 ANOS CALADO',W/2,930,180,t=t-2.42,rot=-3)
 def c_nao_so(T,t,g):# e não foi só ele
     fala(T,t,g,'verm','c_nao_so',[(0,dict(NEUTRO,abe=.7,abd=.7,se=0,sd=0,td='aponta',mdx=100,mdy=-120,mdr=0,te='punho',mex=-90,mey=90)),(.5,dict(NEUTRO,abe=.55,abd=1.25,se=6,sd=-26,sad=-10,td='aponta',mdx=112,mdy=-170,mdr=0,te='punho',mex=-90,mey=90,crot=-10,tomba=-3,enrola=.5,luz=.6))],[(.42,'y',-160)],W/2-420,1060,1.16,linhas=[('NÃO FOI',1330,400,230,BRA,.12,-3),('SÓ ELE',1330,730,290,AMAR,.42,-3)],sem=3,dur=1.3)
 def c_batata(T,t,g):# os garotos da ilha vizinha também foram remando até lá
-    m=img4(T,'batata',t,.5,.62,1.06,1.28,2.6,cx1=.5,cy1=.52,rot=1.6*math.sin(g*2.1));placa(T.c,'CARGA SUSPEITA',460,945,120,t-.45,rot=-3,sem=5)
+    m=img4(T,'batata',t,.5,.55,1.10,1.28,2.6,cx1=.5,cy1=.52,rot=1.3*math.sin(g*2.1));placa(T.c,'CARGA SUSPEITA',460,945,120,t-.45,rot=-3,sem=5)
 def _batatinha(c,x,y,e,ro,cara=False):
     c.save();c.translate(x,y);c.rotate(ro);c.scale(e,e);p=skia.Path();p.moveTo(-86,6);p.cubicTo(-92,-56,-30,-66,14,-60);p.cubicTo(76,-54,98,-14,86,22);p.cubicTo(72,66,14,64,-24,60);p.cubicTo(-60,56,-82,42,-86,6);p.close();c.drawPath(p,tin(ESC,1,18));c.drawPath(p,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(P2(-24,-26),130,[skia.Color(236,196,126),skia.Color(170,116,60)])))
     for a,b in((-46,-10),(30,-30),(46,20),(-8,34),(-20,-40)):c.drawOval(skia.Rect.MakeXYWH(a-8,b-4,16,8),tin((116,74,36),.9))

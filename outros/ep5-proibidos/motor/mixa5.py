@@ -89,4 +89,4 @@ f=int((1.2 if os.environ.get('AMOSTRA') else .5)*SR);mu[-f:]*=(np.linspace(1,0,f
 [np.save(f'/dev/shm/ep5/{n}-8k.npy',a[:len(a)//6*6].mean(1).reshape(-1,6).mean(1).astype(np.float16)) for n,a in(('voz',v),('mu',mu),('fx',fx))]
 s=np.sqrt(sosfilt(butter(1,5/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));fx*=(1-.5*(s/db(-22)).clip(0,1))[:,None]
 o=np.tanh((v+mu+fx)*1.05)/1.05
-p=sp.Popen(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14.5:TP=-2:LRA=11:linear=true,aresample=192000,alimiter=limit=.78:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_s16le',sys.argv[3]],stdin=sp.PIPE);p.communicate(o.astype(np.float32).tobytes());print('ok')
+p=sp.Popen(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-13.9:TP=-2:LRA=11:linear=true,aresample=192000,alimiter=limit=.78:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_s16le',sys.argv[3]],stdin=sp.PIPE);p.communicate(o.astype(np.float32).tobytes());print('ok')
