@@ -16,13 +16,15 @@ def farol(c,x,y,e,luz=0.):
     c.save();c.translate(x,y);c.scale(e,e);q=skia.Path();q.addPoly([P2(-46,0),P2(46,0),P2(30,-300),P2(-30,-300)],True);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin((244,240,232)))
     for a in(-250,-150,-50):w=30+16*(300+a)/300;c.drawRect(skia.Rect.MakeLTRB(-w,a-22,w,a+22),tin((214,84,70)))
     c.drawPath(q,tin(ESC,1,7));r_=skia.Rect.MakeLTRB(-46,-318,46,-300);c.drawRect(r_.makeOutset(6,6),tin(ESC));c.drawRect(r_,tin((120,120,140)));r_=skia.Rect.MakeLTRB(-24,-366,24,-318);c.drawRect(r_.makeOutset(6,6),tin(ESC));c.drawRect(r_,tin((255,236,150)));q=skia.Path();q.addPoly([P2(-38,-366),P2(38,-366),P2(0,-408)],True);c.drawPath(q,tin(ESC,1,14));c.drawPath(q,tin((214,84,70)));luz and halo(c,0,-342,150,(255,236,160),luz);c.restore()
+def _rabo():# rabo de cavalo: gota que cai atrás da nuca
+    q=skia.Path();q.moveTo(-14,-272);q.cubicTo(-46,-282,-62,-258,-60,-228);q.cubicTo(-58,-204,-66,-188,-72,-178);q.cubicTo(-46,-186,-36,-208,-34,-230);q.cubicTo(-33,-244,-26,-248,-18,-246);q.close();return q
 def mulher(c,x,y,e,cor=(20,16,32),braco=0.):
     """silhueta em pé, de costas, com rabo de cavalo; (x,y) = pés"""
-    c.save();c.translate(x,y);c.scale(e,e);u=une(grosso(seg((-13,-90),(-15,0)),24),grosso(seg((13,-90),(15,0)),24),grosso(seg((0,-190),(0,-100)),54),grosso(seg((-24,-200),(-44,-140),(-40,-96)),17),grosso(seg((24,-200),(44,-140-60*braco),(40+20*braco,-96-130*braco)),17),oval(0,-248,28,32),grosso(seg((-16,-268),(-52,-270),(-72,-236)),17),grosso(seg((-72,-240),(-74,-200)),10));c.drawPath(u,tin(cor));c.restore()
+    c.save();c.translate(x,y);c.scale(e,e);u=une(grosso(seg((-13,-90),(-15,0)),24),grosso(seg((13,-90),(15,0)),24),grosso(seg((0,-190),(0,-100)),54),grosso(seg((-24,-200),(-44,-140),(-40,-96)),17),grosso(seg((24,-200),(44,-140-60*braco),(40+20*braco,-96-130*braco)),17),oval(0,-248,28,32),_rabo());c.drawPath(u,tin(cor));c.restore()
 def barco(c,x,y,e,g=0.,cor=(226,90,60),vira=1,pesc=0,rede=False):
     """barco de pesca de lado; (x,y) = linha d'água"""
     c.save();c.translate(x,y);c.rotate(2.2*math.sin(g*2+x*.01));c.scale(e*vira,e);cb=skia.Path();cb.addRoundRect(skia.Rect.MakeLTRB(-100,-170,10,-60),10,10);c.drawPath(cb,tin(ESC,1,16));c.drawPath(cb,tin((246,242,232)));c.drawRoundRect(skia.Rect.MakeLTRB(-84,-148,-46,-108),6,6,tin((120,190,220)));c.drawRoundRect(skia.Rect.MakeLTRB(-34,-148,-4,-108),6,6,tin((120,190,220)));c.drawRect(skia.Rect.MakeLTRB(-116,-186,26,-166),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-110,-182,20,-170),tin(cor));c.drawLine(-45,-184,-45,-290,tin(ESC,1,14));c.drawLine(-45,-286,120,-70,tin(ESC,1,5))
-    for i in range(pesc):xx=44+i*44;c.drawPath(une(grosso(seg((xx,-110),(xx,-70)),34),oval(xx,-140,17,19)),tin(ESC,1,12));c.drawPath(grosso(seg((xx,-110),(xx,-70)),34),tin(((60,150,190),(240,180,60),(120,170,90))[i%3]));c.drawPath(oval(xx,-140,17,19),tin((206,150,110)));c.drawPath(seg((xx-20,-150),(xx+24,-150)),tin((250,230,180),1,9))
+    for i in range(pesc):xx=40+i*52;c.drawPath(une(grosso(seg((xx,-110),(xx,-70)),34),oval(xx,-140,17,19)),tin(ESC,1,12));c.drawPath(grosso(seg((xx,-110),(xx,-70)),34),tin(((60,150,190),(240,180,60),(120,170,90))[i%3]));c.drawPath(oval(xx,-140,17,19),tin((206,150,110)));c.drawPath(une(oval(xx,-152,20,5),oval(xx,-157,13,9)),tin(ESC,1,7));c.drawPath(une(oval(xx,-152,20,5),oval(xx,-157,13,9)),tin((250,230,180)))
     h=skia.Path();h.moveTo(-190,-74);h.lineTo(210,-86);h.cubicTo(190,-20,150,26,120,30);h.lineTo(-150,30);h.cubicTo(-176,10,-188,-30,-190,-74);h.close();c.drawPath(h,tin(ESC,1,18));c.drawPath(h,tin(cor));c.save();c.clipPath(h,True);c.drawRect(skia.Rect.MakeLTRB(-200,-60,220,-44),tin(BRA));c.restore();c.restore()
 def radio(c,x,y,e,luz=(120,255,120),fio=True):
     c.save();c.translate(x,y);c.scale(e,e);q=skia.Path();q.addRoundRect(skia.Rect.MakeLTRB(-200,-110,200,110),22,22);c.drawPath(q,tin(ESC,1,22));c.drawPath(q,tin((112,120,140)));c.drawRoundRect(skia.Rect.MakeLTRB(-170,-80,30,-6),10,10,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-162,-72,22,-14),8,8,tin((60,120,90)));texto(c,'CANAL 16',-70,-30,34,(190,255,190),'Outfit');[c.drawLine(-160+i*26,20,-160+i*26,86,tin(ESC,1,12)) for i in range(8)]
@@ -112,7 +114,7 @@ def c_radios(T,t,g):palco(T,g,'roxo');c=T.c;[radio(c,x-60,520+10*math.sin(g*3+i)
 def c_pesq(T,t,g):img4(T,'a_radio',t,.5,.55,1.04,1.24,3.5,cx1=.5,cy1=.45);placa(T.c,'SOTAQUE CARIOCA',W/2,955,130,t-2.1,rot=-2,sem=4)
 def c_chama(T,t,g):
     m=img4(T,'a_radio',t,.5,.42,1.45,1.62,4.);c=T.c
-    if t<2.22:balao(c,960,900,1500,230,m(.5,.52),t-.04);letreiro(c,'ATOL DAS ROCAS...',W/2,935,120,ESC,cor2=ESC,borda=BRA,fundo=None,t=t-.10,rot=0,passo=.02) if t<1.12 else letreiro(c,'ATOL DAS ROCAS...',W/2,935,120,(180,30,60),cor2=(180,30,60),borda=BRA,fundo=None,t=t-1.16,rot=0,passo=.02)
+    if t<2.22:balao(c,960,900,1500,230,m(.5,.52),t-.04);letreiro(c,'ATOL DAS ROCAS...',W/2,935,120,ESC,cor2=ESC,borda=BRA,fundo=None,t=t-.10,rot=0,passo=.02) if t<1.12 else letreiro(c,'ATOL DAS ROCAS...',W/2,935,120,(180,30,60),cor2=(180,30,60),borda=BRA,fundo=None,t=t-1.06,rot=0,passo=0)
     else:balao(c,960,900,1700,230,m(.5,.52),9);letreiro(c,'AQUI É A MARINHA DO BRASIL!',W/2,935,124,ESC,cor2=ESC,borda=BRA,fundo=None,t=t-2.26,rot=0,passo=.018)
 def c_calada(T,t,g):
     m=img4(T,'a_calada',t,.5,.5,1.04,1.18,2.9);c=T.c

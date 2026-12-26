@@ -140,9 +140,9 @@ def c_melhor(T,t,g):
     P0=dict(NEUTRO,te='punho',td='punho',mex=-40,mey=-60,mdx=40,mdy=-60,abe=1.2,abd=1.2,se=-14,sd=-14,boca=.3,luz=1);fala(T,t,g,'roxo','c_melhor',[(0,dict(P0,luz=0)),(.35,P0),(.8,dict(P0,te='aberta',td='aberta',mex=-190,mdx=190,mer=-30,mdr=30,boca=.6))],[(.4,'y',-240),(.8,'y',-200)],470,1060,1.12,linhas=[('A MELHOR',1330,430,240,AMAR,.36,-3),('DE TODAS',1330,680,220,BRA,.76,-3)],sem=37,dur=2.1)
 def c_gatos(T,t,g):filme(T,'gatoolho',t,.3,1.7,1.,1.08,1.3,.5,.45);letreiro(T.c,'GATOS',W/2,960,330,t=t-.20,rot=-2)
 def c_muda(T,t,g):# o gato em cima do barril muda de cor
-    tv=1.72;m=img4(T,'n_gatov',t,.5,.55,1.05,1.24,3.5,cx1=.5,cy1=.48)
+    tv=1.72;m=img4(T,'n_gatov',t,.5,.46,1.02,1.2,3.5,cx1=.5,cy1=.42)
     if t<tv+.6:
-        v=T.a.copy();m=img4(T,'n_gato',t,.5,.55,1.05,1.24,3.5,cx1=.5,cy1=.48);k=suave(r(t,tv,tv+.55))
+        v=T.a.copy();m=img4(T,'n_gato',t,.5,.46,1.02,1.2,3.5,cx1=.5,cy1=.42);k=suave(r(t,tv,tv+.55))
         if k>0:x,y=m(.5,.45);yy,xx=np.mgrid[0:H:4,0:W:4];M=cv2.resize(np.clip((k*1500-np.hypot(xx-x,yy-y))/90,0,1).astype(np.float32),(W,H))[...,None];T.a[...,:3]=(T.a[...,:3]*(1-M)+v[...,:3]*M).astype(np.uint8)
     pul=(.5+.5*math.sin(g*7))*r(t,tv,tv+.4);halo(T.c,*m(.5,.45),420,(120,255,90),.32*pul);letreiro(T.c,'MUDAM DE COR',W/2,975,190,(170,255,100),(40,150,40),t=t-1.42,rot=-2);placa(T.c,'PERTO DE RADIAÇÃO',1440,170,96,t-2.2,rot=2,sem=5)
 def c_lendas(T,t,g):# músicas e lendas : o livro abre e as notas sobem
