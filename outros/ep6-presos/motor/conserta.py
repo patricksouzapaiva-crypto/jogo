@@ -126,3 +126,46 @@ if a is not None:
 # dono: o homem saía da moldura e sobrava uma tira branca à esquerda
 a=cv2.imread(I+'v_dono.png')
 if a is not None:cv2.imwrite(I+'v_dono_ok.png',a[21:553,27:1001])
+# exames: fundo branco vazio -> verde com raios e retícula, só na área ligada à borda
+a=cv2.imread(I+'v_exames.png')
+if a is not None:
+    h,w0=a.shape[:2];w=(cv2.erode(a,np.ones((2,2))).min(2)>236).astype(np.uint8);f=np.zeros((h+2,w0+2),np.uint8)
+    for x,y in[(5,5),(w0//2,6),(w0-5,5),(8,300),(w0-5,300),(5,h-5),(w0-5,h-5),(697,265),(703,272)]:
+        if w[y,x]:cv2.floodFill(w,f,(x,y),0,flags=4|cv2.FLOODFILL_MASK_ONLY|(255<<8))
+    m=cv2.dilate(f[1:-1,1:-1],np.ones((3,3)));Yg,Xg=np.mgrid[:h,:w0].astype(np.float32);d=np.hypot(Xg-430,Yg-300);an=np.arctan2(Yg-300,Xg-430)
+    g=np.float32([120,205,150])*(1.08-.42*np.clip(d/620,0,1))[...,None]*np.where(np.sin(an*18)>0,1.,.90)[...,None];p=np.hypot((Xg+Yg)%14-7,(Xg-Yg)%14-7)<np.clip((d-260)/62,0,5.6);g=np.where(p[...,None],g*.80,g)
+    J=np.zeros_like(m);Q=lambda L:cv2.fillPoly(J,[np.int32([((660+x/4)*16,(130+y/4)*16) for x,y in L])],255,cv2.LINE_AA,4)
+    Q([(205,435),(222,440),(262,480),(288,508),(225,570),(165,625),(115,625),(115,540),(150,480)]);Q([(712,262),(730,262),(790,340),(822,430),(850,530),(838,610),(800,622),(796,520),(800,450),(770,350)]);m=np.where(J>127,np.where(a.min(2)>120,255,m),m).astype(np.uint8)
+    m=(m/255.)[...,None];a=(a*(1-m)+a/255.*g.clip(0,255)*m).clip(0,255).astype(np.uint8);cv2.imwrite(I+'v_exames_ok.png',a)
+# caminhão do circo: tinha uma cabine em cada ponta
+a=cv2.imread(I+'u_circo.png')
+if a is not None:
+    o=a.copy();y0,y1=228,324
+    s=o[y0:y1,572:606].astype(np.float32)
+    f=cv2.resize(np.hstack([s[:,::-1],s])[:,4:],(39,y1-y0),interpolation=cv2.INTER_CUBIC);a[y0:y1,606:645]=f.clip(0,255)
+    a[y0:y1,663:670]=np.repeat(cv2.GaussianBlur(s,(1,5),0).mean(1,keepdims=True),7,1).clip(0,255);cv2.line(a,(669,236),(669,290),(20,18,30),1,cv2.LINE_AA);cv2.imwrite(I+'u_circo_ok.png',a)
+# portão da prisão: a jaula entrava pela cabine do caminhão -> cabine fechada na frente dela
+a=cv2.imread(I+'u_portao.png')
+if a is not None:
+    S=4;y0,y1,x0,x1=280,540,180,610;c=cv2.resize(a[y0:y1,x0:x1],None,fx=S,fy=S,interpolation=cv2.INTER_CUBIC);kx,ky=430/1000*S,260/500*S
+    P=lambda *L:np.int32([(x*kx,(y-500)*ky) for x,y in L]);K=(22,26,24);ol,oe,oc=(96,122,112),(70,92,84),(124,150,138);vi=(214,190,150)
+    def pol(L,cor,e=6):cv2.fillPoly(c,[P(*L)],cor,cv2.LINE_AA);e and cv2.polylines(c,[P(*L)],True,K,e,cv2.LINE_AA)
+    pol([(330,668),(345,652),(440,650),(520,656),(532,668),(534,752),(330,742)],ol);pol([(334,656),(345,652),(440,650),(520,656),(530,667),(440,664),(334,668)],oc,4)
+    pol([(326,676),(430,675),(448,738),(326,740)],vi,0);cv2.line(c,tuple(P((430,675))[0]),tuple(P((448,738))[0]),K,5,cv2.LINE_AA);cv2.line(c,tuple(P((330,675))[0]),tuple(P((430,675))[0]),K,5,cv2.LINE_AA);cv2.line(c,tuple(P((326,741))[0]),tuple(P((448,740))[0]),K,5,cv2.LINE_AA)
+    pol([(462,678),(516,680),(518,734),(474,734)],(186,160,122));pol([(470,684),(488,684),(480,726),(476,726)],(232,214,184),0);pol([(350,682),(372,682),(356,732),(334,732)],(240,224,196),0);pol([(520,672),(532,672),(533,748),(521,748)],oe,0)
+    pol([(322,670),(334,670),(331,742),(318,742)],ol,4)
+    cv2.line(c,tuple(P((488,756))[0]),tuple(P((508,756))[0]),K,6,cv2.LINE_AA);a[y0:y1,x0:x1]=cv2.resize(c,(x1-x0,y1-y0),interpolation=cv2.INTER_AREA);cv2.imwrite(I+'u_portao_ok.png',a)
+olhos('u_mao',[(790,230,5),(561,231,5)])
+# ursa na piscina: peito com cara de gente -> pelo por cima
+a=cv2.imread(I+'u_piscina.png')
+if a is not None:
+    S=4;R=(slice(190,430),slice(440,740));c=cv2.resize(a[R],None,fx=S,fy=S,interpolation=cv2.INTER_CUBIC)
+    L=np.int32([(300,265),(420,320),(470,325),(560,300),(665,285),(690,385),(702,470),(712,560),(690,600),(600,725),(510,800),(478,870),(470,950),(320,950),(290,860),(265,740),(268,640),(285,575),(262,520),(262,440),(285,350)])
+    m=np.zeros(c.shape[:2],np.uint8);cv2.fillPoly(m,[L],255);w=cv2.GaussianBlur(m/255.,(0,0),5)[...,None]
+    yy,xx=np.mgrid[:960,:1200].astype(np.float32);k=np.clip(1-np.hypot((xx-450)/210,(yy-560)/360),0,1)[...,None]
+    b=np.float32([44,84,142])*(1-k)+np.float32([82,146,206])*k;c=c*(1-w)+b*w;c=c.clip(0,255).astype(np.uint8);rg=np.random.default_rng(9);I2=cv2.erode(m,np.ones((13,13)))
+    for i in range(520):
+        x,y=rg.uniform(265,710),rg.uniform(270,945);l=rg.uniform(16,38);dx=(x-460)*.05+rg.uniform(-4,4);x2,y2=x+dx,y+l
+        if not(0<=int(y2)<960 and I2[int(y),int(x)] and I2[int(y2),int(x2)]):continue
+        q=i%3;cor=[(24,44,82),(60,112,172),(14,24,46)][q];cv2.line(c,(int(x),int(y)),(int(x2),int(y2)),cor,[3,4,2][q],cv2.LINE_AA)
+    a[R]=cv2.resize(c,(300,240),interpolation=cv2.INTER_AREA);cv2.imwrite(I+'u_piscina_ok.png',a)
