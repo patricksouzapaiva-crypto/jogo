@@ -85,6 +85,9 @@ fx=fx[:N]
 v=np.zeros((N,2),np.float32);q=corta(le(sys.argv[1],1),75)[:,0];m=min(N,len(q));at=np.abs(q)>db(-40);v[:m]=(q[:m]*db(-18)/rms(q[at]))[:,None]
 b=np.sqrt(sosfilt(butter(1,12/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));v*=np.where(b>db(-17),(b/db(-17))**-.35,1.)[:,None]
 mu=le(sys.argv[2],2)[:N];mu=np.vstack([mu,np.zeros((N-len(mu),2),np.float32)]);med=corta(mu,900,3800);mu-=.4*med;del med;mu*=db(float(os.environ.get('NIVEL','-29.5')))/rms(mu)
+# nível parelho entre as faixas (sem sobe e desce): ganho lento, que não reage aos silêncios de propósito
+_h=SR//2;_e=np.array([rms(mu[i:i+_h]) for i in range(0,len(mu)-_h,_h)]);_ok=_e>db(-42);_n=np.arange(len(_e));_l=np.interp(_n,_n[_ok],20*np.log10(_e[_ok]));_k=np.hanning(27);_k/=_k.sum();_l=np.convolve(np.pad(_l,13,mode='edge'),_k,'valid')
+_g=np.clip((float(os.environ.get('NIVEL','-29.5'))-1-_l)*.85,-9,5);mu*=db(np.interp(np.arange(len(mu)),(_n+.5)*_h,_g)).astype(np.float32)[:,None]
 f=int((1.2 if os.environ.get('AMOSTRA') else .5)*SR);mu[-f:]*=(np.linspace(1,0,f)[:,None]**1.3).astype(np.float32)
 [np.save(f'/dev/shm/ep6/{n}-8k.npy',a[:len(a)//6*6].mean(1).reshape(-1,6).mean(1).astype(np.float16)) for n,a in(('voz',v),('mu',mu),('fx',fx))]
 s=np.sqrt(sosfilt(butter(1,5/(SR/2),output='sos'),v[:,0]**2).clip(1e-9));fx*=(1-.5*(s/db(-22)).clip(0,1))[:,None]

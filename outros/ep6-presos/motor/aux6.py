@@ -23,6 +23,9 @@ def pal(nome,fx,esq='roxo',v=.4):
     """cena desenhada no palco de cor"""
     def fn(T,t,g,d):palco(T,g,esq) if esq else None;fx(T,t,g,d);vinheta(T.a,v);corte(T,t,0,60,.1)
     return _f(nome,fn)
+def com_lento(f):
+    def h(T,t,g,d):f(T,t,g,d);lento(T,t,d)
+    return h
 def fecha(L):
     o=[]
     for i,(a,f) in enumerate(L[:-1]):f.d=L[i+1][0]-a;o.append((a,L[i+1][0],f))
@@ -34,10 +37,15 @@ def bate(T,t,t0,f=16):
     s=max(0,1-(t-t0)/.3) if t>t0 else 0;s and treme5(T,int(f*s*math.sin(t*80)),int(f*.4*s*math.cos(t*67)))
 def ponto(c,x,y,g,cor=(255,84,50)):
     p=.5+.5*math.sin(g*9);c.drawCircle(x,y,34+26*p,tin(AMAR,.6*(1-p),8));c.drawCircle(x,y,20,tin(ESC));c.drawCircle(x,y,13,tin(cor))
+def lento(T,t,d,t0=.9,z=.055,ax=W/2,ay=H/2):
+    """aproximação bem lenta por cima da cena pronta, para nada ficar parado"""
+    if t<=t0:return
+    k=1+z*(t-t0)/max(d-t0,.1);b=np.ascontiguousarray(np.asarray(T.a)).copy();T.a[...]=cv2.warpAffine(b,np.float32([[k,0,ax*(1-k)],[0,k,ay*(1-k)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def mapa_(nome,p0,p1,R0,R1,dest,pt,rot,sub=None,lx=440,ly=860,tam=150):
     def fn(T,t,g,d):
         on=mapa(T,t,p0,p1,R0,R1,dest,ini=.0,dur=1.0);x,y,z=on(*pt);c=T.c
         if t>.55:ponto(c,x,y,t-.55);ly_=min(ly,1010-tam*1.22) if sub else ly;placa(c,rot,lx,ly_,tam,t-.60,rot=-3,sem=5,alvo=(x+(-18 if lx<x else 18),y+(14 if ly_>y else -14)),sub=sub)
+        lento(T,t,d,ax=60,ay=1000)
     return _f(nome,fn)
 def quieto_(T,t,g,m,d):pass
 # ---------------------------------------------------------------- gente em silhueta
