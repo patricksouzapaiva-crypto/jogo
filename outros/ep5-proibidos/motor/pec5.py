@@ -8,7 +8,7 @@ from mais import mapa,folhinha,ficha
 base.C='/dev/shm/ep5/c/';mais.VV='/dev/shm/ep5/v/';V.clear()
 KN='Surtur fer sunnan, Ósvaldur Knudsen, 1964'
 for n in 'lavamar lavario lavafonte lava4 lava5 porto coluna fundo1 fundo2 aviao aviao2 jato espia bote bote2 praia cone jato2 jato3 negra duna sozinho paredao areia ilha vapor mar aerea'.split():CR[n]=KN
-CR['tunel']='Into Eternity, Michael Madsen, 2010';CR['mata']='Drone_Aventura, Pixabay'
+CR['amanhece']='haruudu, Pixabay';CR['mataverde']='Kililla, Pixabay';CR['tunel']='Into Eternity, Michael Madsen, 2010';CR['mata']='Drone_Aventura, Pixabay'
 KOKI='National Land Image Information (Japão)'
 def filme(T,n,t,ss=0.,d=2.,vel=1.,z0=1.05,z1=1.14,cx=.5,cy=.5,**k):return lento(T,n,t,ss,vel,z0=z0,z1=z1,d=d,cx=cx,cy=cy,**k)
 def fumo(c,x,y,t,n=12,sem=1,R=90,cor=(236,232,244),a=.55,sobe=260,abre=150,larg_=60):
@@ -145,7 +145,7 @@ for n in 'tunel nbosque nobra nacima nluva ncorredor nrena nrochafria nentrada n
 for n,a in dict(finlago='danielp87',finmata='danielp87',piramides='Demisstuff',gatocara='Engin_Akyurt',gatoolho='Kmeel_com',redemar='HieuNghiaMini',redemar2='HieuNghiaMini',barcos='trilemedia',araras='Meditation_hypnosis',arara='robert_arangol',mamoeiro='u_cmdry2ea4b',pasto='JOHN_EGO',recife='TonyDias7',tartaruga='JancickaL',yakushima='Kanenori',tempestade='Kanenori',usina='adege').items():CR[n]=a+', Pixabay'
 for f_ in os.listdir('/dev/shm/ep5/v'):
     n=f_[:-4]
-    if n[0]=='m' and n not in('mar','mata','mamoeiro'):CR[n]=KM
+    if n[0]=='m' and n not in('mar','mata','mataverde','mamoeiro'):CR[n]=KM
 FC=dict(okib='MLIT, governo do Japão',oki='MLIT, governo do Japão',okimar='Indiana jo, Wikimedia, CC BY-SA 4.0',okipint='Pintura do período Edo, Wikimedia',okisat='Copernicus Sentinel-2',rocas='Copernicus Sentinel-2',rocasb='Copernicus Sentinel-2',olki='Copernicus Sentinel-2',movsat='Copernicus Sentinel-2',tans2='Copernicus Sentinel-2',
  atoba1='rvasconcellos, iNaturalist, CC BY',atoba2='jpdandretta, iNaturalist, CC BY',atoba3='emilianoesq, iNaturalist, CC BY',atoba4='emilianoesq, iNaturalist, CC BY',limao1='jpdandretta, iNaturalist, CC BY',limao2='johnwilliambailly, iNaturalist, CC BY',limao3='johnwilliambailly, iNaturalist, CC BY',limao4='michael_bommerer, iNaturalist, CC BY',limao5='davidroy, iNaturalist, CC0')
 for a_ in(1986,1994,2004,2011,2022,2025):FC[f'tan{a_}']='Landsat, USGS/NASA'

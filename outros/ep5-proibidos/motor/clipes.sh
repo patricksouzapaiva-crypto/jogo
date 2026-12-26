@@ -108,3 +108,4 @@ done <<'L'
 214942 tempestade 0 18
 29413 usina 0 6
 L
+# caso 1 (Pixabay): amanhece = 210305 (haruudu) 1-8 s; mataverde = 76937 (Kililla) 3-10 s; riachomata = o mesmo do ep. 4
