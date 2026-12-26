@@ -68,3 +68,43 @@ if a is not None:
     Z=lambda L:np.int32([((x-1200)/8*16,y/8*16) for x,y in L]);cv2.fillPoly(a,[Z([(1850,200),(2160,235),(2160,325),(1850,280)])],tuple(int(v) for v in a[27,68]),cv2.LINE_AA,4)
     for x,y,c in((2000,262,0),):cv2.fillPoly(a,[Z([(x-14,y-40),(x+14,y-37),(x+14,y+43),(x-14,y+40)])],(70,140,50),cv2.LINE_AA,4);cv2.fillPoly(a,[Z([(x-42,y-18),(x+42,y-8),(x+42,y+20),(x-42,y+10)])],(70,140,50),cv2.LINE_AA,4)
     cv2.imwrite(I+'o_hospital_ok.png',a)
+# depósito: a luz saía do cotovelo -> sem facho e sem a mão sobrando
+a=cv2.imread(I+'i_deposito.png')
+if a is not None:
+    Z=lambda L:np.int32([((380+x/5)*16,(160+y/5)*16) for x,y in L]);cor=np.median(a[312:332,520:600].reshape(-1,3),0);f=np.minimum(a.astype(np.float32),cor+np.random.default_rng(3).normal(0,1.5,a.shape[:2])[...,None])
+    m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[Z([(330,330),(1232,322),(1232,790),(400,560),(385,520),(414,505),(414,385)])],255,cv2.LINE_AA,4);w=(m/255.)[...,None];b=a*(1-w)+f*w
+    m[:]=0;cv2.fillPoly(m,[Z([(306,392),(318,372),(350,374),(400,385),(424,400),(424,470),(392,522),(383,505),(368,470),(345,432)])],255,cv2.LINE_AA,4);w=(m/255.)[...,None];b=b*(1-w)+cor*w;cv2.imwrite(I+'i_deposito_ok.png',b.clip(0,255).astype(np.uint8))
+# rato do queijo: tinha cinco patas -> tira a de trás; rato do tribunal: faltava um pé
+a=cv2.imread(I+'i_nojo.png')
+if a is not None:
+    S=5*1.01;Z=lambda L:np.int32([((180+x*1.01/5)*16,(400+y*1.01/5)*16) for x,y in L]);cv2.fillPoly(a,[Z([(1195,300),(1240,262),(1330,228),(1420,205),(1510,190),(1600,195),(1705,262),(1705,300),(1640,332),(1500,335),(1380,325),(1210,318)])],(255,255,255),cv2.LINE_AA,4)
+    cv2.fillPoly(a,[Z([(1180,318),(1190,290),(1290,240),(1385,212),(1340,262),(1400,300),(1330,322),(1420,345),(1180,345)])],(10,8,8),cv2.LINE_AA,4)
+    for i,y in enumerate(range(286,346,9)):cv2.line(a,tuple(int(v) for v in Z([(1340-(i%3)*20,y)])[0]),tuple(int(v) for v in Z([(1690+(i*37)%60,y-6)])[0]),(20,16,16),1,cv2.LINE_AA,4)
+    cv2.imwrite(I+'i_nojo_ok.png',a)
+a=cv2.imread(I+'i_tribunal.png')
+if a is not None:
+    Z=lambda x,y:(400+(x-1883)*1.01/5.833,400+y*1.01/5.833);P=np.float32([Z(x,y) for x,y in((2240,112),(2290,140),(2330,190),(2350,250),(2340,340),(2310,430),(2260,530),(2210,566),(2160,562),(2125,520),(2114,430),(2114,300),(2140,200),(2180,140))])
+    M=np.float32([[-1,0,458+806],[0,1,2]]);m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[np.int32(P*16)],255,cv2.LINE_AA,4);b=cv2.warpAffine(a,M,(1024,576));w=cv2.warpAffine(m,M,(1024,576));k=cv2.dilate(w,np.ones((5,5)));a=(a*(1-k[...,None]/255.)).astype(np.float32);w=w[...,None]/255.
+    cv2.imwrite(I+'i_tribunal_ok.png',(a*(1-w)+b*w).astype(np.uint8))
+# parede: linha branca de quadrinho nas bordas -> escurece; frade: pupila do olho claro
+a=cv2.imread(I+'a_parede.png')
+if a is not None:
+    w=a.astype(np.float32).min(2);m=np.zeros(a.shape[:2],np.uint8);m[284:304]=(w[284:304]>150).astype(np.uint8)*255;m[:,0:12]=(w[:,0:12]>200)*255;m[:,1012:]=(w[:,1012:]>200)*255;m[:284,16:1010]=0;m=cv2.dilate(m,np.ones((3,3)));a[284:304][m[284:304]>0]=(10,8,8);a=cv2.resize(a[3:573,11:1012],(1024,576),interpolation=cv2.INTER_CUBIC);cv2.imwrite(I+'a_parede_ok.png',a)
+def olhos(n,L):
+    a=cv2.imread(I+n+('_ok' if n in JA else '')+'.png')
+    if a is None:return
+    for x,y,r in L:cv2.circle(a,(int(x*16),int(y*16)),int(r*16),(12,10,12),-1,cv2.LINE_AA,4)
+    JA.add(n);cv2.imwrite(I+n+'_ok.png',a)
+JA=set()
+olhos('a_frades',[(443,163.6,2.5),(465.3,168.8,2.)])
+olhos('a_acusa',[(632.4,97.6,1.9),(604.2,102.2,1.4)])
+a=cv2.imread(I+'a_acusa_ok.png')
+if a is not None:# formiga da esquerda com seis patas e duas antenas
+    F=lambda L:np.int32([((330+(x*1.01-1000)/7.27)*16,(440+y*1.01/7.27)*16) for x,y in L])
+    for L in([(1405,372),(1300,500),(1262,632),(1235,640)],[(1425,365),(1395,480),(1412,640),(1435,648)]):cv2.polylines(a,[F(L)],False,(14,10,24),2,cv2.LINE_AA,4);cv2.polylines(a,[F(L)],False,(30,36,110),1,cv2.LINE_AA,4)
+    cv2.polylines(a,[F([(1545,165),(1530,100),(1560,45),(1600,25)])],False,(12,10,16),1,cv2.LINE_AA,4);cv2.imwrite(I+'a_acusa_ok.png',a)
+a=cv2.imread(I+'a_defensor.png')
+if a is not None:# gravata moderna -> peitilho branco de advogado antigo
+    G=lambda L:np.int32([((430+x/7.5)*16,(40+y/7.5)*16) for x,y in L])
+    for L in([(470,1235),(530,1250),(530,1500),(420,1480)],[(530,1250),(600,1240),(655,1490),(535,1502)]):cv2.fillPoly(a,[G(L)],(236,244,250),cv2.LINE_AA,4);cv2.polylines(a,[G(L)],True,(14,12,14),1,cv2.LINE_AA,4)
+    cv2.imwrite(I+'a_defensor_ok.png',a)

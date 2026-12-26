@@ -13,7 +13,7 @@ def moldura(a):
             v=lin[i]
             if np.mean(v>235)>.75 or np.mean(v<45)>.75:n=i+1;viu=True
             elif viu:break
-        return n+3 if n else 0
+        return n+3 if 0<n<30 else 0
     t,b,l,r=corta(g),corta(g[::-1]),corta(g.T),corta(g.T[::-1]);return a[t:h-b,l:w-r],(t,b,l,r)
 RAP=os.environ.get('RAPIDO')=='1'# prévia sem ampliador nem profundidade
 mod=None
