@@ -1,0 +1,27 @@
+{
+ "fim": 110.54,
+ "troca": 1.4,
+ "musicas": [
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3",
+   "de": 0,
+   "ate": 35.6,
+   "inicio": 0,
+   "db": 4
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep2-humanos/Crypto.mp3",
+   "de": 35.6,
+   "ate": 104.2,
+   "inicio": 0,
+   "db": 0
+  },
+  {
+   "arq": "/tmp/claude-0/outros/ep5-proibidos/Lightless_Dawn.mp3",
+   "de": 104.2,
+   "ate": 110.54,
+   "inicio": 20,
+   "db": 2
+  }
+ ]
+}
