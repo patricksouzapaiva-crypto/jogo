@@ -137,8 +137,8 @@ class Regiao:
         elif s.tipo in ("chama", "brilho"):
             j = s.e.get("ritmo", 1.0)
             fl = 1 + (0.09 if s.tipo == "chama" else 0.05) * s.f * (0.6 * math.sin(k * 11 * j) + 0.4 * math.sin(k * 17 * j + 1.3))
-            dx = (2.0 * s.f * amostra(s.n2, s.gx * 0.6, s.gy * 0.6 + 256 * t / T * 8)) if s.tipo == "chama" else 0
-            v = cv2.remap(sub0, s.gx + dx, s.gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) if s.tipo == "chama" else sub0
+            dx = (2.0 * amostra(s.n2, s.gx * 0.6, s.gy * 0.6 + 256 * t / T * 8)) if s.e.get("tremor") else 0   # só chama de vela de verdade
+            v = cv2.remap(sub0, s.gx + dx, s.gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) if s.e.get("tremor") else sub0
             out[:] = out * (1 - s.m) + (v * fl) * s.m
             if s.tipo == "chama":    # halo quente que respira
                 halo = suave(s.m[..., 0], 30)[..., None] * s.jan
@@ -194,6 +194,12 @@ class Vivo:
         im = cv2.resize(im, (int(round(w * sc)), int(round(h * sc))), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LANCZOS4)
         y0, x0 = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
         s.base = im[y0:y0 + H, x0:x0 + W].astype(np.float32)
+        s.orig = s.base.copy()
+        # PROTEÇÃO: pessoas, personagens e objetos-chave ficam idênticos à gravura (nem chuva, nem água, nem fogo)
+        P = np.zeros((H, W), np.float32)
+        for x0p, y0p, x1p, y1p in cfg.get("protege", []):
+            P[int(y0p / 100 * H):int(y1p / 100 * H), int(x0p / 100 * W):int(x1p / 100 * W)] = 1
+        s.P = suave(P, 10)[..., None] if P.any() else None
         s.chuva = float(cfg.get("chuva", 0))
         s.gota = None
         if s.chuva:
@@ -205,7 +211,7 @@ class Vivo:
                 # iguais aos da pintura e o laço fecha (ciclos inteiros por clipe)
                 s.base = limpa; s.th = math.radians(theta)
                 s.camada = camada * float(cfg.get("brilho_chuva", 1.0)) * s.chuva
-                s.dens = np.clip(0.25 + 1.2 * dens, 0, 1)[..., None].astype(np.float32)
+                s.dens = np.clip(1.4 * dens - 0.1, 0, 1)[..., None].astype(np.float32)   # só onde a chuva estava pintada
                 s.ciclo_c = DUR / round(DUR / 0.4); s.passo = 300.0
                 s.gota = True
                 s.cgx, s.cgy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
@@ -221,6 +227,7 @@ class Vivo:
                 d = s.passo * (p - 0.5)
                 acc = acc + w * cv2.remap(s.camada, s.cgx - fx * d, s.cgy - fy * d, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
             fr = fr + acc * s.dens
+        if s.P is not None: fr = fr * (1 - s.P) + s.orig * s.P
         return fr
 
 

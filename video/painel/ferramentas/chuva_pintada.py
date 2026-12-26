@@ -51,7 +51,7 @@ def separa(img, theta=None):
     gr = gr - cv2.GaussianBlur(gr, (0, 0), 1.5)
     limpa = limpa + gr * cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1)[..., None]
     camada = np.clip(img.astype(np.float32) - limpa, 0, None) * cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)[..., None]
-    dens = cv2.GaussianBlur(traco.astype(np.float32), (0, 0), 45)
+    dens = cv2.GaussianBlur(traco.astype(np.float32), (0, 0), 22)
     dens = np.clip(dens / (np.percentile(dens, 99) + 1e-6), 0, 1)
     return limpa, camada, dens, theta
 
