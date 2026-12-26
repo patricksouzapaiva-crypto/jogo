@@ -2,7 +2,7 @@
 from pec6 import *
 def _zoom(T,z,cx,cy):T.a[...,:3]=cv2.warpAffine(np.ascontiguousarray(T.a[...,:3]),np.float32([[z,0,cx-z*cx],[0,z,cy-z*cy]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def g_foto(T,t,g):# 0 -> 2.95 : esse gato foi preso. (a foto real, limpa)
-    fot(T,'gato',t,.50,.30,1.0,1.14,3.0,.48,.30,vin=.35,corta=False)
+    fot(T,'gato',t,.56,.10,2.15,1.0,2.7,.5,.5,vin=.35,corta=False)
 def g_carimbo(T,t,g):# 2.95 -> 5.42 : e eu não estou brincando : o delegado bate o carimbo na mesa
     palco(T,g,'roxo');c=T.c;tq=.98;b=max(0,t-tq)
     K=[(0,dict(NEUTRO,te='punho',td='segura',mex=-120,mey=40,mer=200,mdx=150,mdy=-40,mdr=30,abe=.8,abd=.8,se=4,sd=4,sae=-15,sad=-15,ox=.2)),(.42,dict(NEUTRO,te='punho',td='segura',mex=-130,mey=30,mer=200,mdx=176,mdy=-196,mdr=20,crot=-5,tomba=-4,abe=.85,abd=.85,se=5,sd=5,sae=-18,sad=-18,ox=.3)),(.90,dict(NEUTRO,te='punho',td='segura',mex=-130,mey=40,mer=200,mdx=196,mdy=128,mdr=60,crot=6,tomba=5,abe=.75,abd=.75,se=8,sd=8,sae=-20,sad=-20,ox=.3,oy=.5)),(1.5,dict(NEUTRO,te='punho',td='segura',mex=-130,mey=40,mer=200,mdx=196,mdy=126,mdr=60,crot=2,tomba=2,abe=.72,abd=.72,se=8,sd=8,sae=-20,sad=-20,ox=0,oy=0))]
@@ -26,7 +26,7 @@ def g_serras(T,t,g):# 8.02 -> 9.25 : com quatro serras
         a,b=m(x,.60);u=t-.10-i*.15
         if u>0:k=elast(u,3,8);c.save();c.translate(a,b);c.scale(k,k);c.drawCircle(5,8,52,tin(ESC,.6));c.drawCircle(0,0,50,tin(ESC));c.drawCircle(0,0,41,tin(AMAR));texto(c,str(i+1),0,27,76,ESC,'Bangers');c.restore()
 def g_corpo(T,t,g):# 9.25 -> 10.60 : coladas no corpo
-    m=fot(T,'gato',t,.46,.70,1.75,2.05,1.4,.46,.74,vin=.5);x,y=m(.455,.76);laco(T.c,x,y,330,300,t-.16);letreiro(T.c,'COLADAS NO CORPO',W/2,985,150,BRA,t=t-.22,rot=-2)
+    m=fot(T,'gato',t,.46,.70,1.75,2.05,1.4,.46,.74,vin=.5);x,y=m(.455,.76);laco(T.c,x,y,330,300,t-.16);letreiro(T.c,'COLADAS NO CORPO',W/2,190,160,BRA,t=t-.22,rot=-2)
 def g_fila(T,t,g):# 10.60 -> 15.50 : e ele não é o único com passagem pela polícia. hoje eu trouxe seis
     c=T.c;z=1+.05*r(t,0,4.9);c.save();c.translate(W/2,560);c.scale(z,z);c.translate(-W/2,-560);TL=3.12
     fila(c,g,lambda i:t-.12-i*.34,lambda i:0 if i==5 else lim((t-TL-i*.17)/.05)*(1-.35*math.exp(-max(0,t-TL-i*.17)*14)*(math.sin(t*90)>0)));c.restore()

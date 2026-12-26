@@ -59,7 +59,7 @@ def _quadro(c,x,y,w,h,nome,t,quem,foco=1.,rot=0):
 def c_tres(T,t,g):# 52.58 -> 59.02 : o marido foi preso. a dona, por falta de prova, não foi. já o papagaio...
     palco(T,g,'roxo');c=T.c;k=suave(r(t,5.35,6.30));z=mix(1+.02*t/5,1.55,k);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-mix(W/2,1500,k),-mix(H/2,560,k));fo=1-.75*r(t,5.35,5.7)
     _quadro(c,420,500,440,600,'O MARIDO',t-.06,lambda c,q:_homem(c,q),fo,-2);_quadro(c,960,500,440,600,'A DONA',t-2.30,lambda c,q:_homem(c,q,True),fo,1);_quadro(c,1500,500,440,600,'O PAPAGAIO',t-5.50,lambda c,q:bicho(c,'r_papagaio',q.centerX(),q.bottom()+8,400),1,2)
-    selo_(c,'PRESO',420,560,t-1.26,rot=-12,tam=150);t>3.0 and selo_(c,'SEM PROVA',960,430,t-3.10,cor=(90,90,120),rot=-6,tam=100);selo_(c,'LIVRE',960,610,t-4.10,cor=(30,150,84),rot=9,tam=150);c.restore();vinheta(T.a,.4);corte(T,t,0,60,.1)
+    selo_(c,'PRESO',420,500,t-1.26,rot=-12,tam=150);t>3.0 and selo_(c,'SEM PROVA',960,350,t-3.10,cor=(90,90,120),rot=-6,tam=100);selo_(c,'LIVRE',960,540,t-4.10,cor=(30,150,84),rot=9,tam=150);c.restore();vinheta(T.a,.4);corte(T,t,0,60,.1)
 def c_foi(T,t,g):# 59.02 -> 61.0 : ...foi. (preso, de cinto, no banco de trás)
     img4(T,'p_viatura',t,.5,.5,1.30,1.06,1.6,rot=.4*math.sin(g*2.2));giroflex(T,g,.24);treme5(T,int(3*math.sin(g*17)),int(3*math.sin(g*23)));selo_(T.c,'PRESO',1500,890,t-.10,rot=-8,tam=200)
 def c_papel(T,t,g):# 61.0 -> 62.55 : um policial explicou que ele devia ter sido
@@ -128,7 +128,7 @@ def aves(c,m,t):
         f=math.sin(t*(9.5+i)+i*2.1);v=.014+.004*i;px,py=m(x+v*t+.004*math.sin(t*1.3+i),y-(.010+.005*(i==1))*t-.006*f);e=(m(w,0)[0]-m(0,0)[0])/im.width()*(1-.035*t);c.save();c.translate(px,py);c.rotate(2.5*math.sin(t*1.7+i));c.scale(e,e*(.80+.22*f));c.drawImage(im,-im.width()/2,-im.height()*.62,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear));c.restore()
     c.restore()
 def c_preso(T,t,g):# 104.45 -> 110.54 : preso, ele já era. muito antes da polícia chegar
-    m=img4(T,'p_gaiola',t,.52,.5,1.02,1.30,6.2,cx1=.40,cy1=.58);aves(T.c,m,t);motas(T.c,g,34,(255,240,190),a=.55);abre_preto(T,t,.5)
+    m=img4(T,'p_gaiola',t,.52,.5,1.02,1.30,6.2,cx1=.414,cy1=.58);aves(T.c,m,t);motas(T.c,g,34,(255,240,190),a=.55);abre_preto(T,t,.5)
     k=entra(r(t,5.20,5.50))
     if k>0:grades(T.c,k);s=max(0,1-(t-5.5)/.3) if t>5.5 else 0;treme5(T,int(18*s*math.sin(t*80)),0)
 _T=[(35.70,c_titulo),(37.55,c_mapa),(39.0,c_data),(41.15,c_viatura),(42.85,c_casa),(44.40,c_silencio),(46.0,c_dentro),(48.05,c_grito),(50.50,c_era),(51.45,c_real),(52.58,c_tres),(59.02,c_foi),(61.0,c_papel),(62.55,c_aula),(65.0,c_vigia),(66.75,c_alarme),(68.35,c_melhor),(70.65,c_interro),(72.85,c_fechou),(75.25,c_visitas),(78.45,c_nada),(80.05,c_encara),(83.0,c_famoso),(86.32,c_ficha),(92.0,c_zoo),(94.30,c_plano),(97.25,c_solto),(99.0,c_boletim),(104.45,c_preso),(110.54,None)]

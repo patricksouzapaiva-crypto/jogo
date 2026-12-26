@@ -11,6 +11,8 @@ FC.update(gato=KG,serras=KG,mn2=KL,mn3=KL,lorocasal='Bruno Luka Bambirra Silveir
 BIC=['r_papagaio','r_gato','r_pombo','r_formiga','r_vaca','r_ursa']
 def macio(cor,a,s,larg=0):p=tin(cor,a,larg);p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s));return p
 # ---------------------------------------------------------------- quepe de delegado, pousado na lâmpada
+import pec5 as _P5
+_fot5=_P5.fot
 def quepe(c,P,X,Y,S,sobe=0.,gira=0.):
     """mesmo referencial da cabeça do personagem; o quepe acompanha a lâmpada que flutua"""
     t=math.radians(P.tomba);comp=196-P.agacha*18;qy=-20 if P.senta>.5 else -165+P.agacha*95;nx,ny=math.sin(t)*comp,qy-math.cos(t)*comp
@@ -90,11 +92,28 @@ def retrato_de(n,alt=430,dy=0.,flip=False):
         for i in range(9):y=q.bottom()-30-i*56;c.drawLine(q.left(),y,q.right(),y,tin((70,52,120),.65 if i%2==0 else .3,4))
         bicho(c,n,q.centerX(),q.bottom()+dy,alt,0,flip=flip);c.restore()
     return f
+def _vane():
+    """contorno da pena: larga em cima, com fendas nas barbas e cálamo comprido"""
+    E=lambda v:(-20*math.sin(v*math.pi*.9),150-300*v);L=[];R=[]
+    for i in range(41):
+        v=i/40;x,y=E(v);lg=54*(math.sin(math.pi*min(1,v*.92+.05))**.55);L.append((x-lg*1.05,y-34*(1-v)*.6-10));R.append((x+lg*.78,y-34*(1-v)*.6-10))
+    for K,ks in((L,(9,17,26)),(R,(12,22,31))):
+        for k in ks:x,y=E(k/40);K[k]=(mix(K[k][0],x,.62),K[k][1]+20)
+    p=skia.Path();p.addPoly([P2(*q) for q in [E(0)]+L+[(E(1)[0]+4,-176)]+R[::-1]],True);return p,E
 def pena(c,x,y,e,rot,cor=(70,200,90)):
-    c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);p=skia.Path();p.moveTo(0,120);p.cubicTo(-52,70,-58,-40,0,-150);p.cubicTo(58,-50,50,66,0,120);p.close();c.drawPath(p,tin(ESC,1,18));c.drawPath(p,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([P2(-40,-120),P2(40,110)],[skia.Color(*[min(255,int(v*1.2+20)) for v in cor]),skia.Color(*[int(v*.62) for v in cor])])))
-    for s in(-1,1):
-        for i in range(6):yy=80-i*34;c.drawLine(0,yy,s*(36-abs(i-2)*5),yy-30,tin(ESC,.35,4))
-    c.drawLine(0,176,0,-130,tin(ESC,1,12));c.drawLine(0,172,0,-126,tin((250,240,210),1,5));c.restore()
+    c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);p,E=_vane();c.drawPath(p,tin(ESC,1,16));sh=skia.GradientShader.MakeLinear([P2(0,-170),P2(0,150)],[skia.Color(40,120,190),skia.Color(66,190,84),skia.Color(40,140,60),skia.Color(236,240,214)],[0.,.28,.74,1.]);c.drawPath(p,skia.Paint(AntiAlias=True,Shader=sh));c.save();c.clipPath(p,True)
+    for i in range(34):
+        x0,y0=E(i/34)
+        for s in(-1,1):c.drawLine(x0,y0,x0+s*70,y0-46,tin((10,60,36),.42 if i%3 else .8,2.5))
+    c.restore();q=skia.Path();q.moveTo(26,236);q.quadTo(6,190,*E(0))
+    for i in range(1,20):q.lineTo(*E(i/20))
+    c.drawPath(q,tin(ESC,1,13));c.drawPath(q,tin((252,246,226),1,6));c.restore()
+def fot(T,n,t,cx=.5,cy=.5,z0=1.04,z1=1.14,d=2.5,cx1=None,cy1=None,**k):
+    """igual ao fot do ep. 5; na foto do gato o crédito vai para baixo, à esquerda, para não tampar o rosto"""
+    if n!='gato':return _fot5(T,n,t,cx,cy,z0,z1,d,cx1,cy1,**k)
+    g_=_P5.credito;_P5.credito=lambda c,s,t=1.:g_(c,s,t,x=40+base.larg('Imagens: '+s,30,'Outfit',0)+36,y=1040)
+    try:return _fot5(T,n,t,cx,cy,z0,z1,d,cx1,cy1,**k)
+    finally:_P5.credito=g_
 def mesa(c,y=0):
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,430),1300,[skia.Color(150,94,58),skia.Color(66,34,34)])))
     for i in range(9):
