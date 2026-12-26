@@ -108,3 +108,21 @@ if a is not None:# gravata moderna -> peitilho branco de advogado antigo
     G=lambda L:np.int32([((430+x/7.5)*16,(40+y/7.5)*16) for x,y in L])
     for L in([(470,1235),(530,1250),(530,1500),(420,1480)],[(530,1250),(600,1240),(655,1490),(535,1502)]):cv2.fillPoly(a,[G(L)],(236,244,250),cv2.LINE_AA,4);cv2.polylines(a,[G(L)],True,(14,12,14),1,cv2.LINE_AA,4)
     cv2.imwrite(I+'a_defensor_ok.png',a)
+# frades dormindo: sem o quarto frade fantasma nem a corda que amarrava todos -> moita na frente
+a=cv2.imread(I+'a_dormem.png')
+if a is not None:
+    o=a.copy();m=np.zeros(a.shape[:2],np.uint8);cv2.rectangle(m,(606,254),(634,270),255,-1);cv2.rectangle(m,(494,250),(502,264),0,-1);w=cv2.GaussianBlur(m/255.,(0,0),1.)[...,None];a=(a*(1-w)+np.float32([18,26,38])*w).astype(np.uint8)
+    cv2.rectangle(a,(751,262),(758,274),(16,24,36),-1);a=cv2.resize(a[122:526,38:756],(1024,576),interpolation=cv2.INTER_LANCZOS4);cv2.imwrite(I+'a_dormem_ok.png',a)# recorte: o quarto frade fica fora
+# vaca da volta: tinha cinco pernas e um papel preso nas costas
+a=cv2.imread(I+'v_volta.png')
+if a is not None:
+    X=lambda x:190+x/4.6;Y=lambda y:370+y/4.6;Z=lambda L:np.int32([(X(x)*16,Y(y)*16) for x,y in L]);o=a.copy()
+    x0,x1=int(X(592)),int(X(668));d0,d1=int(X(655)),int(X(906));f=o.copy();f[:,d0:d1]=cv2.resize(o[:,x0:x1][:,::-1],(d1-d0,o.shape[0]),interpolation=cv2.INTER_CUBIC)
+    m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[Z([(706,215),(790,190),(850,185),(903,200),(903,300),(895,470),(898,600),(870,690),(830,752),(760,775),(700,745),(662,640),(680,540),(712,480),(712,370),(706,290)])],255,cv2.LINE_AA,4);w=(m/255.)[...,None];a=a*(1-w)+f*w
+    m[:]=0;cv2.fillPoly(m,[Z([(722,190),(800,182),(905,178),(905,232),(820,246),(735,232)])],255,cv2.LINE_AA,4);w=(m/255.)[...,None];a=a*(1-w)+np.float32([12,8,10])*w
+    P=lambda L:np.int32([((490+(x-1426)/6.317)*16,(110+y/6.32)*16) for x,y in L]);m[:]=0;cv2.fillPoly(m,[P([(1560,262),(1890,118),(1955,112),(2032,240),(2000,312),(1865,335),(1808,650),(1628,650),(1590,440),(1572,330)])],255,cv2.LINE_AA,4);w=(m/255.)[...,None]
+    s=np.repeat(cv2.GaussianBlur(o[:,592:600].astype(np.float32).mean(1,keepdims=True),(1,9),0),a.shape[1],1);a=a*(1-w)+s*w;a=a.clip(0,255).astype(np.uint8)
+    B=[(1645,700),(1628,610),(1655,585),(1680,590),(1700,560),(1735,566),(1760,545),(1790,560),(1812,556),(1830,590),(1850,640),(1840,700)];cv2.fillPoly(a,[P(B)],tuple(int(v) for v in np.median(o[215:222,526:545].reshape(-1,3),0)),cv2.LINE_AA,4);cv2.polylines(a,[P(B[1:-1])],False,(16,20,14),1,cv2.LINE_AA,4);cv2.imwrite(I+'v_volta_ok.png',a)
+# dono: o homem saía da moldura e sobrava uma tira branca à esquerda
+a=cv2.imread(I+'v_dono.png')
+if a is not None:cv2.imwrite(I+'v_dono_ok.png',a[21:553,27:1001])
