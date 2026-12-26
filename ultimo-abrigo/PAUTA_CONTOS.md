@@ -48,3 +48,10 @@ Sempre baixos e sem susto, por cima da cama de inverno:
 - Pingente de gelo: `contos/gelo_estalando`, `contos/pingente_gelo_caindo`
 - Jizō: `contos/passos_neve_lentos`, `contos/pedra_arrastando_leve` (as estátuas andando)
 - Mãe: `contos/passos_neve_lentos`, `contos/chaleira_ferro_fogo`
+
+## #5 — As Coisas Esquecidas · DOM 03/01 → EM PRODUÇÃO (`contos-05/`)
+- Roteiro aprovado (26/12).
+- Trilha e voz aprovadas (26/12: "aprovado trilha e voz, sempre mantendo esse tom calmo"): `trilha_c5.py`, com a chuva gravada do #2 e o braseiro.
+- Narração em /tmp/claude-0/contos5/narr. O conto 4 e o fecho foram gravados no flash-lite-tts, porque a cota do flash acabou.
+- REGRA DA VOZ: sempre o mesmo tom calmo, baixo e devagar; nunca mexer no tom.
+- Falta: as imagens (`PEDIDO_IMAGENS.md`), as animações e a montagem.
