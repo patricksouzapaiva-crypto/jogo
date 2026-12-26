@@ -74,7 +74,15 @@ class Regiao:
         s.n1, s.n2, s.n3 = ruido(256, 22, seed), ruido(256, 22, seed + 1), ruido(256, 9, seed + 2)
         # campo de fluxo parado (pixels por ciclo), com variação suave para não andar em bloco
         var = 0.65 + 0.35 * amostra(s.n1, s.gx * 0.35, s.gy * 0.35)
-        if s.tipo == "fogo": s.F, s.ciclo = (np.float32(0) * var, -34 * s.f * var), 1.5
+        if s.tipo == "fogo":
+            s.F, s.ciclo = None, 2.0
+            # peso das pontas: pouca chama acima = ponta (mexe muito); base e miolo mexem pouco
+            mm = s.m[..., 0]
+            acima = cv2.filter2D(mm, -1, np.vstack([np.ones((90, 1)), np.zeros((89, 1))]) / 90.0, borderType=cv2.BORDER_CONSTANT)
+            s.pont = (0.35 + 0.65 * np.clip(1 - acima, 0, 1)) * mm
+            # coluna de ar quente logo acima das chamas
+            cal = cv2.filter2D(mm, -1, np.vstack([np.zeros((150, 1)), np.ones((151, 1))]) / 151.0, borderType=cv2.BORDER_CONSTANT)
+            s.calor = suave(np.clip(cal * 2.5, 0, 1) * (1 - mm), 12)
         elif s.tipo == "fumaca": s.F, s.ciclo = (6 * s.f * var, -42 * s.f * var), 4.0
         elif s.tipo == "agua":
             d = e.get("dir", [1, 0])
@@ -82,8 +90,8 @@ class Regiao:
         else: s.F, s.ciclo = None, 2.0
         s.ciclo = DUR / max(1, round(DUR / s.ciclo))   # período que divide a duração
         r = np.random.default_rng(seed + 9)
-        if s.tipo in ("goteira", "poca", "faiscas"):
-            q = int(e.get("n", {"goteira": 26, "poca": 14, "faiscas": 18}[s.tipo]))
+        if s.tipo in ("goteira", "poca", "faiscas", "poeira"):
+            q = int(e.get("n", {"goteira": 26, "poca": 14, "faiscas": 18, "poeira": 60}[s.tipo]))
             s.px, s.ph = r.uniform(0, 1, q), r.uniform(0, 1, q)
             s.per = r.choice([DUR / 4, DUR / 3, DUR / 6], q)
 
@@ -101,15 +109,26 @@ class Regiao:
             p1 = (t / s.ciclo) % 1; p2 = (p1 + 0.5) % 1
             w1 = math.sin(math.pi * p1) ** 2
             v = s.eul(sub0, p1) * w1 + s.eul(sub0, p2) * (1 - w1)
-            if s.tipo == "fogo":     # tremor turbulento por cima do fluxo, e a luz pulsando
-                dx = 5 * s.f * amostra(s.n2, s.gx + 40 * math.cos(k * 4), s.gy + 256 * t / T * 6)
-                v = cv2.remap(v, s.gx + dx, s.gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-                lum = 1 + 0.10 * s.f * amostra(s.n3, s.gx * 0.5 + 30 * math.sin(k * 3), s.gy * 0.5 + 256 * t / T * 4)[..., None]
-                v = v * lum
             if s.tipo == "agua":     # brilho dos reflexos cintilando
                 lum = 1 + 0.07 * s.f * amostra(s.n3, s.gx * 0.8 + 256 * t / T * 3, s.gy * 2)[..., None]
                 v = v * lum
             out[:] = out * (1 - s.m) + v * s.m
+        elif s.tipo == "fogo":
+            # (Synfig, shaders de fogo): ruído que SOBE usado como deslocamento, preso à forma da chama;
+            # ruído periódico com deslocamento inteiro por clipe -> laço perfeito, sem fantasma de mistura
+            A = 9.0 * s.f; u = 256 * t / T
+            dx = A * s.pont * amostra(s.n1, s.gx * 0.35, s.gy * 0.35 + u * 1)
+            dy = A * 0.8 * s.pont * amostra(s.n2, s.gx * 0.30, s.gy * 0.30 + u * 2)
+            hx = 2.2 * s.f * s.calor * amostra(s.n3, s.gx * 0.9, s.gy * 0.9 + u * 3)      # ar quente tremendo
+            v = cv2.remap(sub0, s.gx + dx + hx, s.gy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            quente = amostra(s.n3, s.gx * 0.45, s.gy * 0.45 + u * 3)                      # pontos quentes subindo
+            geral = 0.05 * math.sin(k * 7) + 0.03 * math.sin(k * 13 + 1)
+            lum = 1 + s.f * (0.16 * quente * s.pont + geral)
+            v = v * lum[..., None]
+            al = np.clip(s.m[..., 0] + s.calor, 0, 1)[..., None]
+            out[:] = out * (1 - al) + v * al
+            luz = suave(s.m[..., 0], 45)[..., None] * s.jan * (geral + 0.04 * quente.mean())  # a luz do fogo no entorno
+            out[:] += luz * np.array([30, 110, 230], np.float32) * 2.2 * s.f
         elif s.tipo == "nevoa":      # névoa transparente que passa POR CIMA (não entorta o desenho)
             h, w = out.shape[:2]
             a = amostra(s.n1, s.gx * 0.25 + 256 * t / T, s.gy * 0.6) * 0.6 + amostra(s.n2, s.gx * 0.5 - 256 * t / T * 2, s.gy) * 0.4
@@ -145,6 +164,17 @@ class Regiao:
                 cv2.ellipse(cam, (cx, cy), (int(4 + 26 * u), int(2 + 8 * u)), 0, 0, 360, (1 - u) ** 1.5, 1, cv2.LINE_AA)
             cam = suave(cam, 0.7)[..., None] * 0.45 * s.f * s.m
             out[:] = out * (1 - cam) + np.array([215, 215, 205], np.float32) * cam
+        elif s.tipo == "poeira":     # poeira boiando devagar na luz (laço: cada grão dá voltas inteiras)
+            h, w = out.shape[:2]
+            cam = np.zeros((h, w), np.float32)
+            for j, (x, ph) in enumerate(zip(s.px, s.ph)):
+                ang = 2 * math.pi * (t / T + ph); n = 1 + j % 2
+                xx = 40 + x * (w - 80) + 30 * math.sin(ang * n)
+                yy = 40 + ((ph * 5.7) % 1) * (h - 80) + 22 * math.sin(ang * n * 0.5 + x * 6) * 1.0
+                br = 0.5 + 0.5 * math.sin(ang * 2 + j)
+                cv2.circle(cam, (int(xx), int(yy)), 1 + j % 2, br, -1, cv2.LINE_AA)
+            cam = suave(cam, 0.9)[..., None] * 0.5 * s.f * s.jan
+            out[:] += cam * np.array([150, 200, 235], np.float32)
         elif s.tipo == "faiscas":    # faíscas subindo do fogo
             h, w = out.shape[:2]
             cam = np.zeros((h, w), np.float32)
@@ -164,27 +194,33 @@ class Vivo:
         im = cv2.resize(im, (int(round(w * sc)), int(round(h * sc))), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LANCZOS4)
         y0, x0 = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
         s.base = im[y0:y0 + H, x0:x0 + W].astype(np.float32)
-        s.reg = [Regiao(s.base, e, seed + 10 * i) for i, e in enumerate(cfg.get("efeitos", []))]
         s.chuva = float(cfg.get("chuva", 0))
-        r = np.random.default_rng(seed)
-        q = int(420 * s.chuva)
-        # chuva fina e inclinada; cada gota volta ao mesmo lugar no fim do clipe (voltas inteiras por clipe)
-        s.cx, s.cy = r.uniform(0, W + 200, q), r.uniform(0, H, q)
-        s.cv = r.choice([5, 6, 7, 8], q)            # quedas da tela inteira por clipe
-        s.cl, s.ca = r.uniform(18, 40, q), r.uniform(0.10, 0.28, q)
+        s.gota = None
+        if s.chuva:
+            import chuva_pintada
+            limpa, camada, dens, theta = chuva_pintada.separa(s.base, cfg.get("angulo_chuva"))
+            if theta is not None:
+                # a PRÓPRIA chuva da gravura cai: a camada dos traços pintados anda no ângulo deles; duas cópias
+                # defasadas meio ciclo se alternam (pesos sen²/cos², soma 1), então a densidade e o brilho ficam
+                # iguais aos da pintura e o laço fecha (ciclos inteiros por clipe)
+                s.base = limpa; s.th = math.radians(theta)
+                s.camada = camada * float(cfg.get("brilho_chuva", 1.0)) * s.chuva
+                s.dens = np.clip(0.25 + 1.2 * dens, 0, 1)[..., None].astype(np.float32)
+                s.ciclo_c = DUR / round(DUR / 0.4); s.passo = 300.0
+                s.gota = True
+                s.cgx, s.cgy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+        s.reg = [Regiao(s.base, e, seed + 10 * i) for i, e in enumerate(cfg.get("efeitos", []))]
 
     def quadro(s, t):
         fr = s.base.copy()
         for g in s.reg: g.aplica(fr, s.base, t)
-        if s.chuva:
-            cam = np.zeros((H // 2, W // 2), np.float32)
-            u = t / DUR
-            y = (s.cy + u * s.cv * (H + 80)) % (H + 80) - 40
-            x = (s.cx - 0.12 * (y + 40)) % (W + 200) - 100
-            for xi, yi, li, ai in zip(x / 2, y / 2, s.cl / 2, s.ca):
-                cv2.line(cam, (int(xi), int(yi)), (int(xi - 0.12 * li), int(yi + li)), float(ai), 1, cv2.LINE_AA)
-            cam = cv2.resize(cam, (W, H))[..., None]
-            fr = fr * (1 - cam) + np.array([222, 218, 212], np.float32) * cam
+        if s.gota is not None:
+            fx, fy = -math.sin(s.th), math.cos(s.th)            # cai para baixo e para a esquerda ("/")
+            p1 = (t / s.ciclo_c) % 1; acc = 0
+            for p, w in ((p1, math.cos(math.pi * (p1 - 0.5)) ** 2), ((p1 + 0.5) % 1, math.sin(math.pi * (p1 - 0.5)) ** 2)):
+                d = s.passo * (p - 0.5)
+                acc = acc + w * cv2.remap(s.camada, s.cgx - fx * d, s.cgy - fy * d, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+            fr = fr + acc * s.dens
         return fr
 
 
