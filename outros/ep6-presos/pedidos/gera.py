@@ -34,3 +34,10 @@ so=sys.argv[2:] or list(D);L=[]
 for n in so:
     t,s=D[n];open(f'{P}/{n}.txt','w').write(t);L.append(f'{P}/{n}.pt {IMG}{n}.png {s} 1024 576')
 open(P+'/lote.txt','w').write('\n'.join(L)+'\n');print(len(L),'pedidos')
+# segunda leva: o papagaio tinha saído do lado de fora da gaiola
+D2=dict(p_gaiola2=(E+"Quiet sad scene. Foreground: a big round metal birdcage hangs in a dim simple kitchen next to an open window. The closed cage is much bigger than the bird. "+PAP[0].upper()+PAP[1:]+" is locked inside the cage and sits small on a wooden swing perch in the middle of the cage. All the thin vertical cage bars run in front of the bird. The bird looks to the right, out of the window, at a huge bright blue sky where three free green parrots fly far away. Dust in the sunbeam."+N,341),
+p_gaiola3=("Change only the birdcage: the parrot is now locked inside the closed birdcage, and thin vertical metal cage bars run in front of the whole parrot from the top of the cage to the bottom. The whole bird and its tail are inside the cage. Keep the comic style, the kitchen, the window and the flying parrots the same.",342))
+if len(sys.argv)<3:
+    L=[]
+    for n,(t,s) in D2.items():open(f'{P}/{n}.txt','w').write(t);L.append(f'{P}/{n}.pt {IMG}{n}.png {s} 1024 576'+(f' {IMG}p_gaiola.png' if n=='p_gaiola3' else ''))
+    open(P+'/lote2.txt','w').write('\n'.join(L)+'\n')

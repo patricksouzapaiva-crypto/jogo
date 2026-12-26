@@ -63,13 +63,13 @@ def fila(c,g,ent=lambda i:9.,luz=lambda i:0.,num=True,esc_=.62,vis=range(6)):
         n=BIC[i];k=lim(u/.42);x=mix(-240,XS[i],suave(k)) if k<1 else XS[i];pul=abs(math.sin(k*math.pi*3))*34*(1-k*.3) if k<1 else 0;b=1+(.05*math.exp(-(u-.42)*9)*math.sin((u-.42)*30) if u>.42 else 0);l=luz(i)
         c.drawOval(skia.Rect.MakeLTRB(x-120,CHAO+34,x+120,CHAO+66),macio((8,2,20),.7,10));bicho(c,n,x,CHAO+52-pul,ALT[n]*b,1-l,rot=6*math.sin(k*math.pi*3)*(k<1))
         if num and u>.42:
-            c.save();c.translate(x,CHAO+118);w=62;c.drawRoundRect(skia.Rect.MakeLTRB(-w-7,-41,w+7,41),14,14,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-w,-34,w,34),9,9,tin((34,24,60) if l<.5 else AMAR));texto(c,f'Nº {6-i}',0,20,56,BRA if l<.5 else ESC,'Bangers');c.restore()
+            c.save();c.translate(x,CHAO+118);w=62;c.drawRoundRect(skia.Rect.MakeLTRB(-w-7,-41,w+7,41),14,14,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-w,-34,w,34),9,9,tin((34,24,60) if l<.5 else AMAR));texto(c,f'{6-i}',0,25,72,BRA if l<.5 else ESC,'Bangers');c.restore()
 # ---------------------------------------------------------------- ficha criminal
 def carimbao(c,s,x,y,t,cor=(30,150,84),rot=-12,tam=150):selo_(c,s,x,y,t,cor=cor,rot=rot,tam=tam)
 def ficha6(c,x,y,num,linhas,retrato=None,rot=-2.,e=1.,culpado=0.,g=0.,traco=1.):
     """ficha criminal em papel. linhas: [(rótulo,texto,tempo)]; retrato(c,rect); culpado = tempo desde que a linha em branco apareceu"""
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);q=skia.Rect.MakeLTRB(-700,-400,700,400);c.drawRoundRect(q.makeOffset(16,30),18,18,macio(ESC,.6,24));f=skia.Rect.MakeLTRB(-716,-388,684,412);c.save();c.rotate(1.4);c.drawRoundRect(f.makeOutset(8,8),14,14,tin(ESC));c.drawRoundRect(f,8,8,tin((222,206,170)));c.restore();c.drawRoundRect(q.makeOutset(9,9),16,16,tin(ESC));c.drawRoundRect(q,8,8,tin((250,243,222)));c.save();c.clipRect(q,True);reticula(c,-700,250,560,170,(226,200,140),.5,20);c.drawRect(skia.Rect.MakeLTRB(-700,-400,700,-272),tin((58,30,120)));c.restore();c.drawLine(-700,-272,700,-272,tin(ESC,1,7))
-    texto(c,'FICHA CRIMINAL',-650,-300,104,BRA,'Bangers','e');texto(c,f'Nº {num}',650,-300,104,AMAR,'Bangers','d')
+    texto(c,'FICHA CRIMINAL',-650,-300,104,BRA,'Bangers','e');texto(c,f'CASO {num}',650,-300,104,AMAR,'Bangers','d')
     r_=skia.Rect.MakeLTRB(-640,-218,-250,262);c.save();c.rotate(-1.2);c.drawRect(r_.makeOutset(18,18).makeOffset(6,10),macio(ESC,.4,8));c.drawRect(r_.makeOutset(22,22),tin(ESC));c.drawRect(r_.makeOutset(16,16),tin(BRA));c.save();c.clipRect(r_,True)
     if retrato:retrato(c,r_)
     c.restore();c.drawRect(r_,tin(ESC,1,6))
