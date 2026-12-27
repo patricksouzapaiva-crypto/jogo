@@ -22,4 +22,10 @@ def volta():
     a=le(G+'v_volta_n_702.png');x0,y0,x1,y1=355,321,445,368;L,R=np.median(a[y0:y1,x0-8:x0],1)[:,None],np.median(a[y0:y1,x1:x1+8],1)[:,None];t=np.linspace(0,1,x1-x0)[None,:,None];a[y0:y1,x0:x1]=L*(1-t)+R*t;salva('v_volta',a)
 def direto():
     for n,o in dict(u_dorme='u_dorme_n_702',h_estatua='h_estatua_n_702',i_nojo='i_nojo_n_701',e_coletiva='e_coletiva_e_701').items():salva(n,le(G+o+'.png'))
+def rebanho():
+    # tira a marca que parece um brinco na anca: cobre com o pelo liso ao lado
+    a=le(G+'v_rebanho_n2_801.png');x0,y0,x1,y1=280,206,330,296;m=np.zeros(a.shape[:2],np.uint8);cv2.ellipse(m,(303,248),(22,42),0,0,360,255,-1)
+    b=a.copy();b[y0:y1,x0:x1]=a[y0+28:y1+28,x0+52:x1+52];w=cv2.GaussianBlur(m,(0,0),3)[...,None]/255.;salva('v_rebanho',np.clip(a*(1-w)+b*w,0,255).astype(np.uint8))
+def presos():salva('u_presos',le(G+'u_presos_n2_801.png'))
+def fundo():salva('a_partem',le(G+'a_fundo_e_801.png'))
 if __name__=='__main__':[globals()[n]() for n in sys.argv[1:]]

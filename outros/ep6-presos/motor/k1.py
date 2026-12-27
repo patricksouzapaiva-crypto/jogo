@@ -63,7 +63,7 @@ def c_nenhuma(T,t,g,d):
 def x_inesp(T,t,g,m,d):motas(T.c,g,24,(255,220,150),a=.45)
 def x_adot(T,t,g,m,d):motas(T.c,g,26,(255,220,150),a=.5);letreiro(T.c,'ADOTARAM A KATYA',W/2,975,180,t=t-.65,rot=-2)
 def x_maca(T,t,g,m,d):
-    motas(T.c,g,26,(255,220,150),a=.5);[placa(T.c,s,x,y,110,t-q,rot=ro,sem=4+i) for i,(s,x,y,q,ro) in enumerate((('MAÇÃ',360,200,.45,-3),('BISCOITO',360,370,1.0,2),('DOCE',360,540,1.45,-2)))]
+    motas(T.c,g,26,(255,220,150),a=.5);[placa(T.c,s,x,y,110,t-q,rot=ro,sem=4+i) for i,(s,x,y,q,ro) in enumerate((('MAÇÃ',1130,960,.45,-3),('BISCOITO',1500,850,1.0,2),('DOCE',1560,1000,1.45,-2)))]
 def x_cuida(T,t,g,m,d):motas(T.c,g,24,(255,220,150),a=.45)
 def x_pisc(T,t,g,m,d):placa(T.c,'PISCINA PRÓPRIA',W/2,960,125,t-1.3,rot=-2,sem=5)
 def x_dorme(T,t,g,m,d):
