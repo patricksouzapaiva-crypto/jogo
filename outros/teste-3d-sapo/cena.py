@@ -14,7 +14,7 @@ def mapa(pontos,f):   # pontos (quadro, tempo): trechos retos
     for (a,ta),(b,tb) in zip(pontos,pontos[1:]):
         if f<=b:return ta+(tb-ta)*(f-a)/(b-a),(tb-ta)/(b-a)
     return pontos[-1][1],1
-TEMPO={'A':[(0,12),(56,62)],'B':[(0,58),(36,69)],'C':[(0,68.6),(6,70.4),(42,77.2),(54,81),(76,104)]}[T]
+TEMPO={'A':[(0,12),(56,62)],'B':[(0,58),(36,69)],'C':[(0,68.6),(6,70.4),(42,77.2),(54,81),(66,93.55),(69,95.8),(72,97),(76,97.6)]}[T]
 def no(nt,tp,**k):
     n=nt.nodes.new(tp)
     for a,b in k.items():setattr(n,a,b)
