@@ -57,13 +57,13 @@ def pele(o,img,sub,rug,capa,sat,val,grao,verde=0):
     nt.links.new(olho(.75,0),b.inputs['Strength']);nt.links.new(olho(0,.04,r.outputs[0]),bs.inputs['Roughness']);nt.links.new(olho(capa,1),bs.inputs['Coat Weight']);nt.links.new(olho(.2,.02),bs.inputs['Coat Roughness']);nt.links.new(olho(sub,0),bs.inputs['Subsurface Weight'])
     if verde:   # só as partes verdes ficam mais verdes; boca, barriga e coxas não mudam
         sp=no(nt,'ShaderNodeSeparateColor');nt.links.new(t.outputs[0],sp.inputs[0]);d=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');d.inputs[1].default_value=-.80;nt.links.new(sp.outputs[0],d.inputs[0]);nt.links.new(sp.outputs[1],d.inputs[2]);d0=d;d=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');d.inputs[1].default_value=-.5;nt.links.new(sp.outputs[2],d.inputs[0]);nt.links.new(d0.outputs[0],d.inputs[2])
-        k=no(nt,'ShaderNodeMapRange');k.inputs[1].default_value=0;k.inputs[2].default_value=.03;nt.links.new(d.outputs[0],k.inputs[0]);k2=no(nt,'ShaderNodeMath',operation='MULTIPLY');nt.links.new(k.outputs[0],k2.inputs[0]);nt.links.new(olho(1,0),k2.inputs[1])
+        k=no(nt,'ShaderNodeMapRange');k.inputs[1].default_value=-.05;k.inputs[2].default_value=0;nt.links.new(d.outputs[0],k.inputs[0]);k2=no(nt,'ShaderNodeMath',operation='MULTIPLY');nt.links.new(k.outputs[0],k2.inputs[0]);nt.links.new(olho(1,0),k2.inputs[1])
         h2=no(nt,'ShaderNodeHueSaturation');h2.inputs['Hue'].default_value=.5+verde;h2.inputs['Saturation'].default_value=1.08;nt.links.new(h.outputs[0],h2.inputs['Color']);nt.links.new(k2.outputs[0],h2.inputs['Fac']);nt.links.new(h2.outputs[0],bs.inputs['Base Color'])
     o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));return m,bs
 c=np.empty(len(sapo.data.vertices)*3,'f');sapo.data.vertices.foreach_get('co',c);c=c.reshape(-1,3)   # olhos: medidos na malha em repouso
 ca=c[(c[:,0]<-.0205)&(c[:,2]>.010)];my=(ca[:,1].min()+ca[:,1].max())/2;ol=np.array((-.0194,-.0048,.0177));d=np.minimum(np.linalg.norm(c-ol,axis=1),np.linalg.norm(c-ol*(1,-1,1)-(0,2*my,0),axis=1))
 at=sapo.data.attributes.new('olho','FLOAT','POINT');at.data.foreach_set('value',np.clip((.00215-d)/.0003,0,1).astype('f'));print('meio da cabeça',my,'olho',int((d<.002).sum()))
-pele(sapo,R+'z/Material.002_baseColor.jpeg',.10,.46,.30,1.1,.92,44,.075);pele(ins,R+'z/Material_baseColor.jpeg',0,.5,.12,1.1,.55,60)
+pele(sapo,R+'z/Material.002_baseColor.jpeg',.10,.46,.30,1.1,.92,44,.06);pele(ins,R+'z/Material_baseColor.jpeg',0,.5,.12,1.1,.55,60)
 def pts(o):
     e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());me=e.to_mesh();c=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',c);e.to_mesh_clear();M=np.array(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world);return c.reshape(-1,3)@M[:3,:3].T+M[:3,3]
 def tempo(t):s.frame_set(int(math.floor(t)),subframe=t-math.floor(t))
@@ -81,7 +81,7 @@ def livre(x,y):   # 0 = área do sapo e do caminho do inseto (plana), 1 = resto
     a=max(0,math.hypot(x/1.05,y/1.12)-1);b=max(0,(math.hypot(max(0,-x-2.1,x+.9),y)-.24)/.6);return min(1,min(a*1.6,b))
 def alt(x,y):
     k=livre(x,y);d=math.hypot(x*.8,y);n=noise.noise(V((x*.55,y*.55,2)))*.42+noise.noise(V((x*1.7,y*1.7,5)))*.12
-    return k*n*.8+.010*noise.noise(V((x*6,y*6,1)))-.012-max(0,d-3.2)**1.6*.35
+    return k*n*.8+(.004+.02*k)*noise.noise(V((x*6,y*6,1)))+.017+.012*math.exp(-((x+.42)**2+(y-.43)**2)/.02)-.009*min(1,max(0,(x+.1)/.4))-max(0,d-3.2)**1.6*.35
 N=300;L=9;u=np.linspace(-1,1,N);u=np.sign(u)*np.abs(u)**1.5*L;vs=[(x-.4,y,alt(x-.4,y)) for y in u for x in u];fc=[(j*N+i,j*N+i+1,(j+1)*N+i+1,(j+1)*N+i) for j in range(N-1) for i in range(N-1)]
 def solo(nome,vs,fc,tex,e,val,rel,rug,sat=1):
     me=bpy.data.meshes.new(nome);me.from_pydata(vs,[],fc);me.polygons.foreach_set('use_smooth',[True]*len(fc));o=bpy.data.objects.new(nome,me);col.objects.link(o)
