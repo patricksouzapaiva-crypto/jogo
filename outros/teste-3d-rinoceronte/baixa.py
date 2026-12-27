@@ -10,9 +10,13 @@ for a in('dry_ground_rocks','gravelly_sand'):
     d=api(a)
     for k in('Diffuse','nor_gl','Rough','Displacement'):
         if k in d:F.append((d[k]['4k']['jpg']['url'],D+a+'/'+k+'.jpg'))
+# rinoceronte: cópia pública no conjunto Objaverse
+import gzip
+I='https://huggingface.co/datasets/allenai/objaverse/resolve/main/';C=json.loads(gzip.decompress(subprocess.check_output(['curl','-sSLf','-m','60',I+'object-paths.json.gz'])))
+F.append((I+next(v for k,v in C.items() if k.startswith('32abc12d4fe44bd0')),'/dev/shm/ob/glb/32abc12d.glb'))
 def g(x):
     os.makedirs(os.path.dirname(x[1]),exist_ok=True)
-    return x[1],subprocess.run(['curl','-sSf','-m','100','-o',x[1],x[0]]).returncode
+    return x[1],subprocess.run(['curl','-sSLf','-m','100','-o',x[1],x[0]]).returncode
 with T(6) as t:
     for p,r in t.map(g,F):
         if r:print('FALHOU',p)
