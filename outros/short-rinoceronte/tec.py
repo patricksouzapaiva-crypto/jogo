@@ -78,10 +78,10 @@ def mat_chifre():
     fora=mix(nt,rampa(nt,gr.outputs[0],(.35,(0,0,0)),(.68,(1,1,1))),mix(nt,fb.outputs[0],tuple(x*.45 for x in C_FORA),tuple(x*2.1 for x in C_FORA)),(.24,.17,.11))
     fi=rampa(nt,fb.outputs[0],(.30,(.34,.18,.07)),(.55,C_DENTRO),(.75,(.86,.60,.30)));mi=mix(nt,fb.outputs[0],C_MIOLO,(.17,.085,.045))
     # corte de través (z do uvq = 5): bolinhas = tubinhos
-    vo=no(nt,'ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=17;nt.links.new(uv.outputs['Vector'],vo.inputs['Vector']);bo=rampa(nt,vo.outputs['Distance'],(.08,(.10,.04,.012)),(.16,(.62,.36,.13)),(.40,(.50,.27,.09)),(.60,(.17,.075,.025)));eh=no(nt,'ShaderNodeMath',operation='GREATER_THAN');eh.inputs[1].default_value=2;nt.links.new(sx.outputs[2],eh.inputs[0])
+    vo=no(nt,'ShaderNodeTexVoronoi',voronoi_dimensions='2D');vo.inputs['Scale'].default_value=20;vo.inputs['Randomness'].default_value=.55;nt.links.new(uv.outputs['Vector'],vo.inputs['Vector']);bo=rampa(nt,vo.outputs['Distance'],(.09,(.10,.04,.012)),(.17,(.62,.36,.13)),(.42,(.52,.28,.10)),(.58,(.15,.065,.02)));eh=no(nt,'ShaderNodeMath',operation='GREATER_THAN');eh.inputs[1].default_value=2;nt.links.new(sx.outputs[2],eh.inputs[0])
     dm=no(nt,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');q=[i for i in dm.inputs if i.type=='RGBA'];dm.inputs[0].default_value=1;nt.links.new(bo,q[0]);nt.links.new(rampa(nt,nu.outputs['Fac'],(0,(1,1,1)),(1,(.34,.26,.22))),q[1])
     dentro=mix(nt,eh.outputs[0],mix(nt,nu.outputs['Fac'],fi,mi),[o for o in dm.outputs if o.type=='RGBA'][0])
-    nt.links.new(mix(nt,co.outputs['Fac'],fora,dentro),b.inputs['Base Color']);bp=no(nt,'ShaderNodeBump');bp.inputs['Strength'].default_value=.45;bp.inputs['Distance'].default_value=.006;nt.links.new(fb.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal'])
+    nt.links.new(mix(nt,co.outputs['Fac'],fora,dentro),b.inputs['Base Color']);bp=no(nt,'ShaderNodeBump');sf=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');sf.inputs[1].default_value=-.45;sf.inputs[2].default_value=.45;nt.links.new(eh.outputs[0],sf.inputs[0]);nt.links.new(sf.outputs[0],bp.inputs['Strength']);bp.inputs['Distance'].default_value=.006;nt.links.new(fb.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal'])
     b.inputs['Coat Weight'].default_value=.18;b.inputs['Coat Roughness'].default_value=.25;m['brilho']=1;return m
 def pecas(*n):
     with bpy.data.libraries.load(D+'pecas.blend') as (a,b):b.meshes=list(n)

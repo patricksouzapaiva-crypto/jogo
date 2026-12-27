@@ -75,7 +75,7 @@ elif T=='L':   # chifre e lápis, cortados ao meio: o miolo fica, o resto gasta
     for i in range(170):
         so=g.uniform(.35,.97);ph=g.uniform(-2.6,-.5);o=obj('la',lm);LA.append((o,g.uniform(150,214),so,ph,g.uniform(.004,.011),g.normal(0,1,3)))
     def quadro(f):
-        w=1-suave(f,146,226);ch.muda(w);la.muda(w);k=suave(f,72,112);la.o.location=(.34+1.0*(1-k),0,.0);u=vai(f,.3)
+        w=1-suave(f,146,226);ch.muda(w);la.muda(w);ch.o.rotation_euler=(0,0,.30+.30*math.sin(6.28319*f/170-1.1));la.o.rotation_euler=(0,0,.62+.26*math.sin(6.28319*f/170-1.9));k=suave(f,72,112);la.o.location=(.34+1.0*(1-k),0,.0);u=vai(f,.3)
         z=suave(f,60,120);mira(V((-.12-.05*u,-3.1,.62)).lerp(V((.06,-3.55,.62)),z),V((-.10,0,.50)).lerp(V((.05,0,.50)),z),60)
         for o,t0,so,ph,e,gi in LA:
             t=(f-t0)/FPS;o.hide_render=not 0<t<1.1
