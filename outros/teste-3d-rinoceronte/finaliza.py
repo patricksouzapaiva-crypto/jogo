@@ -26,7 +26,7 @@ for t,q,fase in TOM:
             f=q0+47.2*c-fase
             if -2<f<q-2:
                 i=int((t0+f/FPS)*SR);marcas.append(round(t0+f/FPS,2));g={'A':.8,'B':1.0,'C':1.15}[t]*rng.uniform(.85,1.1)*(1 if q0 in(28,4) else .8)
-                for x,v in((PAS[n%len(PAS)],.16),(bq,.30)):
+                for x,v in((PAS[n%len(PAS)],.11),(bq,.16)):
                     x=x/np.abs(x).max()*np.minimum(1,np.arange(len(x))[::-1]/(.08*SR));j=max(0,i);y=x[j-i:][:N-j];mix[j:j+len(y)]+=(y*v*g)[:,None]
                 n+=1
     t0+=q/FPS
