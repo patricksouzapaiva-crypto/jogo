@@ -6,7 +6,7 @@ from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter,sosfiltfilt
 P3,PT_,SAI=sys.argv[1:4];W=int(sys.argv[4]);H=W*16//9;MODO=sys.argv[5:];E=W/1080;FPS=30;SR=48000
-PRO='/tmp/claude-0/outros/short-rinoceronte/';S='/dev/shm/ob/som/';MUS='/tmp/claude-0/ep2-cache/mus/Half Mystery.mp3'
+PRO='/tmp/claude-0/outros/short-rinoceronte/';S='/tmp/claude-0/outros/short-rinoceronte/som/';MUS='/tmp/claude-0/ep2-cache/mus/Half Mystery.mp3'
 TOM=[('1',20,100),('2',0,123),('N',0,95),('B',0,88),('R',0,110),('H',0,93),('M',0,99),('L',0,261),('3',0,117),('V',0,273),('4',0,225)]
 INI={};a=0
 for t,f0,n in TOM:INI[t]=a;a+=n
