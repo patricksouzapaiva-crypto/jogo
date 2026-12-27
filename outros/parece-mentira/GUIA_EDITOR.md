@@ -130,6 +130,9 @@ Nenhuma ilustração entra no vídeo sem ser aberta em tamanho grande e passar p
 9. **Sentido:** a cena mostra o que a narração diz, sem nada que a contradiga.
 10. **Remendos:** borda rasgada, mancha de retoque, letra falsa, moldura sobrando.
 11. **Personagem:** sentado usa a pose `senta` (o ponto dado é a beirada do assento); mão no joelho ou no objeto; pegar objeto = mão chega antes do objeto sair do lugar.
+12. **Bichos, um por um, com recorte ampliado 3× (erro que passou no ep. 6: vaca com cinco patas, urso com orelha no pescoço):** contar em voz alta patas da frente, patas de trás, orelhas, chifres, rabo. Cada pata tem de sair do ombro ou do quadril e terminar no chão. Orelha só em cima da cabeça. Se uma pata está escondida, tem de dar para entender atrás de quê. Conferir também o vão entre as patas, onde sobra perna a mais, e olhar bicho pequeno em fila (formigas não podem grudar umas nas outras).
+13. **Sobras atrás do bicho:** calombo, casaco sem cabeça, pedaço de outro bicho. Tudo que aparece tem de ter dono.
+A lista vale para a imagem nova e de novo antes da entrega, em TODAS as ilustrações do episódio.
 Depois de animar, conferir de novo em tamanho grande um quadro do começo, um do meio e um do fim de cada cena.
 
 ## Fluxo combinado com o dono (26/12/2026)

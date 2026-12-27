@@ -1,0 +1,27 @@
+"""conserto.py PASTA -> pedidos para refazer as ilustrações com erro de corpo (patas, orelhas, sobras). *_n = desenho novo; *_e = edita o desenho pronto."""
+import sys,os
+P=sys.argv[1];os.makedirs(P,exist_ok=True)
+E="A finished comic book illustration drawn with crisp black ink outlines, fine ink hatching, dramatic cel shading and vivid saturated colors. ";N=" There is no writing anywhere."
+Q="A finished comic book illustration drawn with crisp black ink outlines, fine ink hatching and dramatic cel shading, set in the year 1713, warm golden and brown candle light palette. "
+VA="one dark brown cow with two short light horns, a big pink and grey nose and two plain yellow ear tags"
+K=" Keep the drawing style and everything else exactly the same."
+D=dict(
+v_rebanho_n=E+"Green hills in Bulgaria on a sunny morning. A herd of brown and white cows eats grass far in the background. In the foreground "+VA+" stands still on the grass in pure side view, facing right, with a curious happy face. Correct animal anatomy: two front legs under its chest and two hind legs under its hips, four straight legs standing on the grass."+N,
+v_rebanho_e="Change only the legs of the dark brown cow in the foreground. The cow has exactly four legs: two front legs and two hind legs. Remove the extra hind leg in the middle. Clean brown neck behind the ear, plain brown forehead."+K,
+v_volta_n=E+"Funny scene at a border checkpoint on a country road. A closed red and white barrier crosses the whole picture in the foreground. On the left side directly behind the barrier stands "+VA+", only its head, chest and back are visible above the barrier, it looks sad. On the right side one border guard in a green uniform and green cap stands and raises one flat hand toward the cow to stop it. Trees and hills behind."+N,
+v_volta_e="Change only the cow. The dark brown cow stands on the road on four healthy legs with four hooves on the ground, two front legs and two hind legs, all firmly connected to its body, with a yellow tag in each ear."+K,
+u_dorme_n=E+"Winter night. One large brown bear sleeps inside a small round stone den on yellow straw. The bear lies on its belly in side view, its head rests on its two front paws and points to the left, eyes closed, peaceful smile. Two small round ears sit side by side on top of its head. Snow falls outside the opening of the den, full moon, blue moonlight, warm light on the fur."+N,
+u_dorme_e="Change only the ears of the sleeping bear. Remove the round ear from its back and neck, only smooth brown fur there. The bear has two small round ears on top of its head close to each other."+K,
+u_portao_e="Change only the inside of the cage on the truck. Remove the brown round lump behind the hind leg of the bear, show only empty cage bars and the grey wall there."+K,
+u_recusa_e="Change only the bear in the cage. The bear sits upright with two front legs, a smooth round back and no lump behind it."+K,
+h_estatua_n=E+"Low angle side view of one golden painted statue of a brown bear on a wide grey concrete pedestal in the snow. The bear statue stands on four thick straight legs, two front legs and two hind legs, all four paws rest flat on the pedestal and are clearly visible one beside the other. Its head looks to the right. Behind it a tall grey prison wall with barbed wire and a pale winter sun."+N,
+h_estatua_e="Change only the legs of the golden bear statue. The bear stands on four complete golden legs, two front legs and two hind legs, and all four paws rest flat on the concrete pedestal."+K,
+u_presos_e="Change only the bear. The bear stands behind the bars with both front paws down on the ground and only stretches its head to the apple in the hand of the man. No raised arm, no raised paw."+K,
+u_presos_n=E+"Warm golden light in a snowy prison yard. One large brown bear stands on all four paws behind iron bars on the right and stretches its nose to one red apple in the open hand of one man on the left. The front paws of the bear are on the snowy ground. Behind the man three more men wait with apples and cookies. All men wear black jackets and black caps and are seen from behind."+N,
+i_nojo_e="Change only the paws of the grey mouse. The mouse has exactly two front paws and both hold the big yellow cheese on the right. Remove the third front paw."+K,
+i_nojo_n=E+"Funny laboratory scene. On a white table one grey mouse sits upright, turns its head away with a disgusted face from one small brown wrapped package on the left and hugs a big yellow piece of cheese on the right with its two front paws. Behind the table a scientist in a white coat writes on a clipboard."+N,
+e_coletiva_e="Remove the grey jacket and the person behind the cat. Behind the cat there is only the plain dark blue curtain."+K,
+a_partem_n=Q+"Golden sunset, seen from low on the ground. Seven separate reddish brown leafcutter ants walk away in one line, one behind the other, through an open wooden garden gate toward a green field and the sun. There is a clear empty gap of ground between each ant and the next. Every ant is complete with a round head, a small middle, a big oval abdomen and six thin legs."+N,
+a_partem_e="The ants walk in one line with a clear empty gap of ground between each ant and the next. Every ant is one complete separate ant with a round head, a big oval abdomen and six thin legs."+K,
+)
+for k,v in D.items():open(f'{P}/{k}.txt','w').write(v)
