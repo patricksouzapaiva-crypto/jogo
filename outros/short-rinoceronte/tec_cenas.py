@@ -19,7 +19,7 @@ elif T=='B':   # boi: capa do chifre por cima do osso
     estudio((0,0,0),1.0)
     def quadro(f):
         u=vai(f);fa.inputs[2].default_value=1-.95*suave(f,24,58);a=-.55+.38*u;z=suave(f,22,NF+4);p=V((math.sin(a)*3.1,-math.cos(a)*3.1,1.0)).lerp(V((-.75,-1.30,.50)),z);al=V((0,0,.02)).lerp(V((-.30,.02,.13)),z);mira(p,al,50)
-    PT={'osso':lambda f:V((-.36,.005,.155))}
+    Q=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',Q);Q=Q.reshape(-1,3);Q=Q[(Q[:,0]<-.33)&(Q[:,0]>-.40)&(Q[:,2]>0)].mean(0).tolist();PT={'osso':lambda f:V(Q)}
 elif T=='R':   # rinoceronte: o chifre só pousa em cima do nariz
     me,=pecas('cranio_rino');osso(me);o=obj('rino',me)
     ch=Chifre(L=.54,R=.125,curva=.42);c2=Chifre(L=.23,R=.085,curva=.30);estudio((-.1,0,.15),1.05)
@@ -67,6 +67,7 @@ elif T=='L':   # chifre e lápis, cortados ao meio: o miolo fica, o resto gasta
             z=k.z;cone=(k.L-z)*(.34+3.4*w**1.5)+.004+k.R*1.3*w;hexa=k.R*math.cos(math.pi/6)/np.cos((k.a+math.pi/6)%(math.pi/3)-math.pi/6);G=k.R*.30
             r=np.minimum(hexa[None],cone[:,None]);P=np.stack([r*np.cos(k.a),r*np.sin(k.a),np.broadcast_to(z[:,None],r.shape)],-1).reshape(-1,3);cor=np.where((r<hexa[None]-1e-5)[...,None],np.where((r<G)[...,None],(.11,.11,.125),(.66,.42,.21)),(.85,.42,.03)).reshape(-1,3)
             e=np.minimum(k.R,cone)[:,None]*k.u[None];P2=np.stack([e,0*e,np.broadcast_to(z[:,None],e.shape)],-1).reshape(-1,3);c2=np.where((np.abs(e)<G)[...,None],(.075,.075,.09),np.where((np.abs(e)>k.R*.955)[...,None],(.85,.42,.03),(.68,.44,.23))).reshape(-1,3)
+            zz=P[:,2:3];cor=np.where(zz<.085,(.80,.22,.20),np.where(zz<.165,(.50,.50,.52),cor));zz=P2[:,2:3];c2=np.where(zz<.085,(.86,.30,.27),np.where(zz<.165,(.42,.42,.44),c2))
             k.me.vertices.foreach_set('co',np.concatenate([P,P2]).astype('f').ravel());c=np.concatenate([cor,c2]);k.me.color_attributes['cor'].data.foreach_set('color',np.concatenate([c,np.ones((len(c),1))],1).astype('f').ravel());k.me.update()
     la=Lapis();la.o.rotation_euler=(0,0,.62);estudio((.05,0,.5),1.25)
     # lascas que caem enquanto gasta
@@ -106,5 +107,5 @@ elif T=='V':   # o corte, acima da raiz
             a,D_=FORMA[o_.name];o_.data.vertices.foreach_set('co',a+sum(w_*D_[k_] for k_,w_ in W.items()));o_.data.update()
         global DC;DC=V(sum(w_*FORMA['corpo'][1][k_].reshape(-1,3)[IC] for k_,w_ in W.items()).tolist());anel.location=DC
         bs.inputs['Emission Strength'].default_value=9*suave(f,62,78)*(1-suave(f,120,136));anel.hide_render=not 60<f<137;k=suave(f,112,160);ponta.location=EI*.55*k+U0*.15*k;ponta.rotation_euler=(0,0,.0);ponta.hide_render=k>.995
-        u=vai(f,.3);a=-.10+.34*u;d=(LF*math.cos(a)+FR*math.sin(a+.55)).normalized();mira(CA+d*(4.4-.5*u)+U0*.12,CA-FR*.10+U0*(.10+.16*suave(f,150,200)),80)
+        u=vai(f,.3);a=-.10+.34*u;d=(LF*math.cos(a)+FR*math.sin(a+.55)).normalized();z=suave(f,128,190);mira(CA+d*(4.4-.5*u+.75*z)+U0*.12,CA-FR*.10+U0*(.10-.17*z),80)
     PT={'corte':lambda f:CO+DC,'raiz':lambda f:CO+DC-EI*.10}
