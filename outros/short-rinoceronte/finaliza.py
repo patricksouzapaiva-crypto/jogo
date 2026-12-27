@@ -152,7 +152,9 @@ if MODO[:1]==['foto']:
     for t in MODO[1].split(','):Image.fromarray(quadro(int(float(t)*FPS))).save(f'{SAI}_{float(t):05.2f}.png')
 elif MODO[:1]==['so_som']:som(WAV)
 else:
-    i,n=(int(MODO[1]),int(MODO[2])) if MODO[:1]==['parte'] else (0,1);a,b=TOTAL*i//n,TOTAL*(i+1)//n;o=f'{SAI}.p{i}.mp4'
+    i,n=(int(MODO[1]),int(MODO[2])) if MODO[:1]==['parte'] else (0,1);a,b=TOTAL*i//n,TOTAL*(i+1)//n
+    if MODO[:1]==['faixa']:i,a,b=(int(x) for x in MODO[1:4])
+    o=f'{SAI}.p{i}.mp4'
     p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-threads','2','-crf',os.environ.get('CRF','18'),'-preset','medium','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',o],stdin=subprocess.PIPE)
     for k in range(a,b):p.stdin.write(quadro(k).tobytes())
     p.stdin.close();assert p.wait()==0;print(o,b-a,'quadros de',TOTAL)
