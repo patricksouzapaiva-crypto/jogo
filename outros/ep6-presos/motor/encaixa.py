@@ -12,11 +12,11 @@ for a,b,p in cenas:
     else:B.append([x,y,[(a,b,p)]])
 print('trechos',[(x,y,round((y-x)/F,1)) for x,y,_ in B],'segundos trocados',sum(y-x for x,y,_ in B)/F,flush=True)
 def le(p,ini,n):
-    cmd=['ffmpeg','-nostdin','-v','error']+(['-ss',f'{max(0,ini-.5)/F:.5f}'] if ini else [])+['-i',p,'-frames:v',str(n),'-f','rawvideo','-pix_fmt','yuv420p','-threads','2','-'];return S.Popen(cmd,stdout=S.PIPE,bufsize=1<<22)
+    cmd=['ffmpeg','-nostdin','-v','error']+(['-ss',f'{max(0,ini-.5)/F:.5f}'] if ini else [])+['-i',p,'-fps_mode','passthrough','-frames:v',str(n),'-f','rawvideo','-pix_fmt','yuv420p','-threads','2','-'];return S.Popen(cmd,stdout=S.PIPE,bufsize=1<<22)
 N=W*H*3//2
 def faz(b):
-    x,y,cs=b;s=T+f'n{x:05d}.264'
-    e=S.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt yuv420p -s {W}x{H} -r {F} -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -i - -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -threads 2 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -f h264 {s}'.split(),stdin=S.PIPE)
+    x,y,cs=b;s=T+f'n{x:05d}.ts'
+    e=S.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt yuv420p -s {W}x{H} -r {F} -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -i - -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -threads 2 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -f mpegts {s}'.split(),stdin=S.PIPE)
     velho=le(V,x,y-x);novo={a:(le(p,0,c-a),c) for a,c,p in cs};at=None
     for i in range(x,y):
         q=velho.stdout.read(N);assert len(q)==N,(i,'velho')
@@ -28,12 +28,12 @@ R=ThreadPool(2).map(faz,B)
 L=[];p=0
 for x,y,s in R+[(TOT,TOT,None)]:
     if x>p:
-        o=T+f'v{p:05d}.264';S.run(['ffmpeg','-nostdin','-y','-v','error']+(['-ss',f'{(p+.4)/F:.5f}'] if p else [])+['-i',V,'-map','0:v','-c','copy','-frames:v',str(x-p),'-bsf:v','h264_mp4toannexb','-f','h264',o],check=True);L.append((o,x-p))
+        o=T+f'v{p:05d}.ts';S.run(['ffmpeg','-nostdin','-y','-v','error']+(['-ss',f'{(p+.4)/F:.5f}'] if p else [])+['-i',V,'-map','0:v','-c','copy','-frames:v',str(x-p),'-bsf:v','h264_mp4toannexb','-f','mpegts',o],check=True);L.append((o,x-p))
     if s:L.append((s,y-x))
     p=y
 for o,n in L:
-    m=int(S.check_output(f"ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 {o}",shell=True));assert m==n,(o,m,n)
-with open(T+'tudo.264','wb') as f:
-    for o,_ in L:f.write(open(o,'rb').read());os.remove(o)
-S.run(['ffmpeg','-nostdin','-y','-v','error','-r',str(F),'-f','h264','-i',T+'tudo.264','-i',V,'-map','0:v','-map','1:a','-c','copy','-video_track_timescale','12288','-movflags','+faststart',O],check=True);os.remove(T+'tudo.264')
+    m=int(S.check_output(f"ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 {o}",shell=True).split()[0]);assert m==n,(o,m,n)
+open(T+'lista.txt','w').write(''.join(f"file '{o}'\nduration {n/F:.9f}\n" for o,n in L))
+S.run(['ffmpeg','-nostdin','-y','-v','error','-f','concat','-safe','0','-i',T+'lista.txt','-i',V,'-map','0:v','-map','1:a','-c','copy','-video_track_timescale','12288','-movflags','+faststart',O],check=True)
+for o,_ in L:os.remove(o)
 print('PRONTO',O,os.path.getsize(O),flush=True)

@@ -58,7 +58,7 @@ def g_homens(T,t,g):# 26.30 -> 28.86 : no meio de setecentos homens : 700 silhue
     if u>0:holo=min(1,u*4);c.drawOval(skia.Rect.MakeLTRB(W/2-330,300,W/2+330,900),macio((255,220,110),.85*holo,60));k=elast(u,2.4,6);bicho(c,'r_ursa',W/2,850,500*k)
     c.restore();letreiro(c,'700 HOMENS',W/2,1010,190,t=t-.50,rot=-2);vinheta(T.a,.5);corte(T,t,0,60,.1)
 def g_estatua(T,t,g):# 28.86 -> 30.90 : ela ganhou até estátua
-    m=img4(T,'h_estatua',t,.52,.56,1.16,1.04,2.1,cx1=.5,cy1=.47);neveca(T.c,t+1,60,120,30,sem=8);c=T.c;x,y=m(.5,.38);a=.5*math.exp(-((t-.75)/.3)**2);halo(c,x-200+900*(t-.4),y,420,(255,236,150),a)
+    m=img4(T,'h_estatua',t,.52,.50,1.12,1.04,2.1,cx1=.5,cy1=.47);neveca(T.c,t+1,60,120,30,sem=8);c=T.c;x,y=m(.5,.38);a=.5*math.exp(-((t-.75)/.3)**2);halo(c,x-200+900*(t-.4),y,420,(255,236,150),a)
 def g_guarda(T,t,g):# 30.90 -> 33.20 : guarda essa, ela é a número um
     c=T.c;k=suave(r(t,.55,1.35));z=mix(1.0,1.45,k);c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-mix(W/2,1255,k),-mix(H/2,560,k));lu=lambda i:(1-k) if i<5 else .0;fila(c,g,luz=lu,num=True);
     if k>.3:q=skia.Path();q.addPoly([P2(1664,-20),P2(1756,-20),P2(1930,CHAO+30),P2(1490,CHAO+30)],True);a=r(k,.3,1);c.drawPath(q,macio((255,236,150),.26*a,22));bicho(c,'r_ursa',1710,CHAO+52,ALT['r_ursa'],1);p=.5+.5*math.sin(g*6);texto(c,'?',1710,700,260,AMAR,'Bangers',a=a*(.75+.25*p))

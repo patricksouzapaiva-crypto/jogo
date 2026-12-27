@@ -60,12 +60,12 @@ def fila(T,t,g,m,v=.75):
     """três filas de formigas andando para o portão: cada uma inteira, com vão entre elas, encolhendo com a distância e sumindo no capim"""
     c=T.c;yh=.35;q=.70;x0,ya=m(.5,.45);x1,yb=m(.5,.95);S=(yb-ya)/.5
     for i in range(9,-1,-1):
-        for j in(-1,0,1):
-            w=.78*q**(i-(v*(g%40)+.33*j)%1);y=yh+w
-            if y>1.12 or w<.24:continue
-            op=min(1,(w-.24)/.09);alt=S*w*.215;x,yy=m(.505+.29*j*w+.004*math.sin(g*7+i*2+j),y);f=i*1.7+j*2.3
-            c.save();c.translate(x,yy);c.rotate(-j*13*w/.7);c.scale(1,.74);k=2.2*math.sin(g*15+f)
-            bicho(c,'r_formigav',alt*.07,alt*.10,alt,1,rot=k,op=.34*op);bicho(c,'r_formigav',0,0,alt,0,rot=k,op=op);c.restore()
+        for j in(-1.5,-.5,.5,1.5):
+            w=.92*q**(i-(v*(g%40)+.37*(j+1.5))%1);y=yh+w
+            if y>1.2 or w<.27:continue
+            op=min(1,(w-.27)/.08);alt=S*w*.31;x,yy=m(.505+.205*j*w+.003*math.sin(g*7+i*2+j),y);f=i*1.7+j*2.3
+            c.save();c.translate(x,yy);c.rotate(-j*9*w/.7);c.scale(1,.72);k=2.*math.sin(g*15+f)
+            bicho(c,'r_formigav',alt*.05,alt*.08,alt,1,rot=k,op=.34*op);bicho(c,'r_formigav',0,0,alt,0,rot=k,op=op);c.restore()
 def x_fila(T,t,g,m,d):fila(T,t,g,m);motas(T.c,g,18,(255,236,170),a=.4)
 def c_lenda(T,t,g,d):
     """423.00 -> 424.95 : só que essa parte é lenda (o livro fecha com força)"""

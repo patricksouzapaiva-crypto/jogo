@@ -38,7 +38,7 @@ def c_sobre(T,t,g,d):
 def x_perig(T,t,g,m,d):_frio(T,1);selo_(T.c,'PERIGOSA',W/2,890,t-1.35,rot=-5,tam=230);bate(T,t,1.45,18)
 def x_zoo(T,t,g,m,d):
     n=0
-    for i,q in enumerate((2.3,2.85,3.4)):selo_(T.c,'NÃO',[330,700,1040][i],[300,520,250][i],t-q,rot=(-8,5,-4)[i],tam=190);bate(T,t,q+.1,9)
+    for i,q in enumerate((2.3,2.85,3.4)):selo_(T.c,'NÃO',[330,770,1060][i],[270,460,220][i],t-q,rot=(-8,5,-4)[i],tam=190);bate(T,t,q+.1,9)
 def x_unico(T,t,g,m,d):neveca(T.c,g,70,110,.5);_frio(T,.7)
 def c_presidio(T,t,g,d):
     """625.35 -> 632.20 : um presídio de segurança máxima. de gente. (2 s de silêncio)"""

@@ -25,7 +25,24 @@ def direto():
 def rebanho():
     # tira a marca que parece um brinco na anca: cobre com o pelo liso ao lado
     a=le(G+'v_rebanho_n2_801.png');x0,y0,x1,y1=280,206,330,296;m=np.zeros(a.shape[:2],np.uint8);cv2.ellipse(m,(303,248),(22,42),0,0,360,255,-1)
-    b=a.copy();b[y0:y1,x0:x1]=a[y0+28:y1+28,x0+52:x1+52];w=cv2.GaussianBlur(m,(0,0),3)[...,None]/255.;salva('v_rebanho',np.clip(a*(1-w)+b*w,0,255).astype(np.uint8))
+    b=a.copy();b[y0:y1,x0:x1]=a[y0+28:y1+28,x0+52:x1+52];w=cv2.GaussianBlur(m,(0,0),3)[...,None]/255.;a=np.clip(a*(1-w)+b*w,0,255).astype(np.uint8)
+    # rebanho do fundo: a vaca da esquerda tinha cinco patas e um penduricalho; a da direita, um calombo branco atrás
+    e=lambda x0,y0,k:(lambda L:[(x0+x/k,y0+y/k) for x,y in L]);q=e(30,190,950/245);v=e(800,190,4.5)
+    def mancha(poli,cor):
+        z=4;x,y,W,H=cv2.boundingRect(np.int32(poli));x-=4;y-=4;W+=8;H+=8;r=cv2.resize(a[y:y+H,x:x+W],None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC);cv2.fillPoly(r,[np.int32([((X-x)*z,(Y-y)*z) for X,Y in poli])],cor,cv2.LINE_AA);a[y:y+H,x:x+W]=cv2.resize(r,(W,H),interpolation=cv2.INTER_AREA)
+    def traco(L,esp):
+        z=4;P=np.int32([(X*z,Y*z) for X,Y in L]);x,y,W,H=cv2.boundingRect(P);x=x//z-4;y=y//z-4;W=W//z+9;H=H//z+9;r=cv2.resize(a[y:y+H,x:x+W],None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC);cv2.polylines(r,[P-np.int32([x*z,y*z])],False,(12,12,12),esp,cv2.LINE_AA);a[y:y+H,x:x+W]=cv2.resize(r,(W,H),interpolation=cv2.INTER_AREA)
+    vd=tuple(int(k) for k in np.median(a[265:274,113:126].reshape(-1,3),0));print('verde',vd)
+    mancha(q([(1330-950,276),(1386-950,268),(1392-950,330),(1378-950,352),(1330-950,352)]),vd);mancha(q([(1330-950,350),(1385-950,348),(1392-950,372),(1335-950,366)]),(14,26,14))
+    mancha(q([(1172-950,262),(1202-950,268),(1200-950,308),(1176-950,308)]),vd)
+    vv=tuple(int(k) for k in np.median(a[232:246,980:1000].reshape(-1,3),0));mancha(v([(622,76),(720,62),(806,110),(806,262),(780,300),(716,166),(676,106)]),vv);traco(v([(560,97),(630,98),(676,112),(712,160),(742,236),(784,318)]),9)
+    c=(770+186/6,130+192/6);cv2.circle(a,(int(c[0]*16),int(c[1]*16)),int(4.6*16),(16,14,12),-1,cv2.LINE_AA,4);cv2.circle(a,(int((c[0]-1.4)*16),int((c[1]-1.5)*16)),int(1.5*16),(250,250,250),-1,cv2.LINE_AA,4)
+    salva('v_rebanho',a)
 def presos():salva('u_presos',le(G+'u_presos_n2_801.png'))
 def fundo():salva('a_partem',le(G+'a_fundo_e_801.png'))
+def formiga():
+    # o gerador deu oito patas: apaga o par de cima, ficam as seis
+    a=le(G+'r_formigav_n_802.png');E=[(205,175),(262,175),(300,235),(329,290),(329,322),(322,324),(296,306),(272,290),(262,262),(246,240),(205,215)]
+    for L in(E,[(766.5-x,y) for x,y in E]):cv2.fillPoly(a,[np.int32(L)],(255,255,255),cv2.LINE_AA)
+    salva('r_formigav',a)
 if __name__=='__main__':[globals()[n]() for n in sys.argv[1:]]

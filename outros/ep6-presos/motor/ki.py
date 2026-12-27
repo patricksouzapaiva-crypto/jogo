@@ -14,7 +14,7 @@ def x_foram(T,t,g,m,d):letreiro(T.c,'FORAM OS RATOS',W/2,215,180,t=t-.05,rot=-2)
 def x_comeram(T,t,g,m,d):
     s=math.exp(-t*3);treme5(T,int(7*s*math.sin(t*80)),0);letreiro(T.c,'ELES COMERAM!',W/2,985,190,VERM,(150,10,30),t=t-.05,rot=-2)
 def x_nojo(T,t,g,m,d):
-    c=T.c;t>2.3 and selo_(c,'NÃO É COMIDA',560,890,t-2.35,cor=(214,40,60),rot=-6,tam=130)
+    c=T.c;t>2.3 and selo_(c,'NÃO É COMIDA',360,560,t-2.35,cor=(214,40,60),rot=-6,tam=112)
 def x_morto(T,t,g,m,d):
     x,y=m(.80,.42);placa(T.c,'RATOS MORTOS: 0',W/2,960,150,t-1.15,rot=-2,sem=5)
 def c_oito(T,t,g,d):
