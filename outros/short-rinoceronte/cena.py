@@ -140,6 +140,14 @@ class Tufo:
         return np.stack([np.stack([x-gx,y-gy,z],2),np.stack([x+gx,y+gy,z],2)],2).reshape(-1,3).astype('f')
     def vento(k,f):k.me.vertices.foreach_set('co',k.geo(f).ravel());k.me.update()
 ALTO=[Tufo(230,.35,1.12,.19,.0031,.40,i,MC[i%2],.35) for i in range(8)];MED=[Tufo(150,.10,.44,.15,.0028,.70,20+i,MC[i%2],.15) for i in range(8)];BAI=[Tufo(60,.05,.17,.07,.0026,.9,40+i,MC[i%2]) for i in range(5)]
+# de longe: menos folhas e mais largas (mesma cobertura), para nenhuma ficar mais fina que um ponto da tela e piscar
+LG='fino' not in os.environ.get('CORTA','')
+ALTO2=[Tufo(110,.35,1.12,.19,.0065,.40,i,MC[i%2],.25) for i in range(8)];ALTO3=[Tufo(50,.35,1.12,.19,.0145,.40,i,MC[i%2]) for i in range(8)];ALTO4=[Tufo(28,.35,1.12,.19,.0255,.40,i,MC[i%2]) for i in range(8)];MED2=[Tufo(75,.10,.44,.15,.0056,.70,20+i,MC[i%2],.1) for i in range(8)];BAI2=[Tufo(30,.05,.17,.07,.0052,.9,40+i,MC[i%2]) for i in range(5)]
+def nivelde(lista,d):
+    if not LG:return lista
+    if lista is ALTO:return ALTO if d<13 else ALTO2 if d<38 else ALTO3 if d<80 else ALTO4
+    if lista is MED:return MED if d<12 else MED2
+    return BAI if d<9 else BAI2
 camera(0);C0=cam.location.copy();camera(NF-1);C1=cam.location.copy()
 def poe(me,x,y,e,rz=None,inc=0,z=None):
     o=bpy.data.objects.new('i',me);o.location=(x,y,nivel(x,y,alt(x,y))-.012 if z is None else z);o.scale=(e,)*3;o.rotation_euler=(rng.normal(0,.06)+inc,rng.normal(0,.06),rng.uniform(0,6.28) if rz is None else rz);col.objects.link(o);return o
@@ -165,10 +173,10 @@ def semeia(lista,n,dmin,dmax,ab,emin,emax,alto,pot=1.0,agr=.0):
         d=dmin+(dmax-dmin)*rng.random()**pot;a=rng.uniform(-ab,ab);p=V((C0.x,C0.y,0))+FR*d*math.cos(a)+LD*d*math.sin(a);k+=1
         if agr and noise.noise(V((p.x*.16,p.y*.16,1.3)))<agr-.25*min(1,d/50):continue
         if not livre(p.x,p.y,alto):continue
-        poe(lista[int(rng.integers(len(lista)))].me,p.x,p.y,rng.uniform(emin,emax))
+        poe(nivelde(lista,d)[int(rng.integers(len(lista)))].me,p.x,p.y,rng.uniform(emin,emax))
         if alto and d<32:
             for _ in range(2):
-                q=p+V((rng.normal(0,.22),rng.normal(0,.22),0));poe(MED[int(rng.integers(8))].me,q.x,q.y,rng.uniform(.6,1.1))
+                q=p+V((rng.normal(0,.22),rng.normal(0,.22),0));poe(nivelde(MED,d)[int(rng.integers(8))].me,q.x,q.y,rng.uniform(.6,1.1))
 semeia(ALTO,2600,5,34,.75,.75,1.25,True,.75,-.02);semeia(ALTO,5200,30,135,.55,.9,1.5,True,.8,-.25);semeia(MED,2600,1.5,30,.8,.7,1.3,False,.8,-.12);semeia(BAI,9000,.7,20,.9,.7,1.5,False,.8,-.35)
 # tufos desfocados bem na frente, só nos cantos
 for k in range({'1':9,'2':0,'3':0,'4':10}[T]):
@@ -188,7 +196,16 @@ def carrega(a,sat=1,val=1,tinta=None):
             bruma(m)
     for o in nv:bpy.data.objects.remove(o)
     return ms
-ped=carrega('namaqualand_stones_01',.9,.5);gal=carrega('dry_branches_medium_01',.8,.9);arb=carrega('searsia_lucida',.75,.7,(1.25,1.0,.6));roi=carrega('wild_rooibos_bush',.8,1.0);roc=carrega('namaqualand_boulder_04',1,.75);
+ped=carrega('namaqualand_stones_01',.8,.75,(1.3,1.0,.72));gal=carrega('dry_branches_medium_01',.8,.9);arb=carrega('searsia_lucida',.75,.7,(1.25,1.0,.6));roi=carrega('wild_rooibos_bush',.8,1.0);roc=carrega('namaqualand_boulder_04',1,.75);
+# as pedras vêm de um conjunto espalhado: cada uma vai para o próprio centro, com a base enterrada, sem brilho de metal
+for me in {m.name:m for m in ped+gal+roc}.values():
+    q=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',q);q=q.reshape(-1,3);mn,mx=q.min(0),q.max(0);print('peça',me.name,(mx-mn).round(2),'centro',((mn+mx)/2).round(2));q-=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,mn[2]+(.22*(mx[2]-mn[2]) if me in ped else .05*(mx[2]-mn[2]))];me.vertices.foreach_set('co',q.ravel());me.update()
+    for m in me.materials:
+        b=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+        if b:
+            for e,v in(('Metallic',0),('Roughness',.92),('Specular IOR Level',.2)):
+                for l in list(b.inputs[e].links):m.node_tree.links.remove(l)
+                b.inputs[e].default_value=v
 with bpy.data.libraries.load(PH+'arvore.blend') as (de,pa):pa.meshes=['arvore_leve']
 arv=[pa.meshes[0]]
 for m in arv[0].materials:
@@ -292,7 +309,7 @@ os.makedirs(SAI,exist_ok=True)
 for f in L:
     p=f'{SAI}/{T}{f:04d}.png'
     if os.path.exists(p):continue
-    t=time.time();s.frame_set(f)
-    for tf in ALTO+MED+BAI:
+    t=time.time();s.frame_set(f);c.seed=f+int(os.environ.get('SEMENTE','0'))   # chuvisco diferente a cada quadro: a limpeza no tempo (firma.py) consegue tirar
+    for tf in ALTO+MED+BAI+(ALTO2+ALTO3+ALTO4+MED2+BAI2 if LG else []):
         if "vento" not in X:tf.vento(f*K)
     poeira(f);r.filepath=p;bpy.ops.render.render(write_still=True);print('quadro',T,f,round(time.time()-t,1),'s',flush=True)

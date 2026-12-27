@@ -15,7 +15,17 @@ elif T=='B':   # boi: capa do chifre por cima do osso
     c=me.copy();import bmesh
     bm=bmesh.new();bm.from_mesh(c);bmesh.ops.delete(bm,geom=[v for v in bm.verts if abs(v.co.x)<.205 or v.co.z<.0],context='VERTS');bm.to_mesh(c);bm.free();capa=obj('capa',c);c.materials.clear()
     d=capa.modifiers.new('s','SMOOTH');d.iterations=25;d.factor=.8;d=capa.modifiers.new('d','DISPLACE');d.strength=.020;d.mid_level=0
+    vg=capa.vertex_groups.new(name='base');d.vertex_group='base'   # na raiz a capa encosta no osso, sem degrau
+    for v in c.vertices:vg.add([v.index],.12+.88*suave(abs(v.co.x),.205,.33),'REPLACE')
     m=mat('capa',(.55,.27,.08),.28,Coat_Weight=.5);nt=m.node_tree;bs=nt.nodes['Principled BSDF'];out=nt.nodes['Material Output'];tr=no(nt,'ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(1,.90,.74,1);mx=no(nt,'ShaderNodeMixShader');lw=no(nt,'ShaderNodeLayerWeight');lw.inputs[0].default_value=.35;fa=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');nt.links.new(lw.outputs['Facing'],fa.inputs[0]);fa.inputs[1].default_value=.30;fa.inputs[2].default_value=1;fa.use_clamp=True;nt.links.new(fa.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(bs.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],out.inputs[0]);c.materials.append(m)
+    # chifre de verdade: creme na raiz, escuro na ponta, com fibras no comprimento e anéis leves perto da raiz
+    tc=no(nt,'ShaderNodeTexCoord');sx=no(nt,'ShaderNodeSeparateXYZ');nt.links.new(tc.outputs['Object'],sx.inputs[0]);ab=no(nt,'ShaderNodeMath',operation='ABSOLUTE');nt.links.new(sx.outputs[0],ab.inputs[0])
+    mp=no(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(9,95,95);nt.links.new(tc.outputs['Object'],mp.inputs[0]);n1=no(nt,'ShaderNodeTexNoise');n1.inputs['Scale'].default_value=1;n1.inputs['Detail'].default_value=6;nt.links.new(mp.outputs[0],n1.inputs['Vector'])
+    n2=no(nt,'ShaderNodeTexNoise');n2.inputs['Scale'].default_value=11;n2.inputs['Detail'].default_value=4;nt.links.new(tc.outputs['Object'],n2.inputs['Vector'])
+    q=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');nt.links.new(n2.outputs[0],q.inputs[0]);q.inputs[1].default_value=.16;nt.links.new(ab.outputs[0],q.inputs[2]);q2=no(nt,'ShaderNodeMapRange');nt.links.new(q.outputs[0],q2.inputs[0]);q2.inputs[1].default_value=.28;q2.inputs[2].default_value=.60
+    cr=rampa(nt,q2.outputs[0],(0,(.40,.29,.17)),(.35,(.30,.20,.11)),(.68,(.12,.075,.045)),(1,(.030,.022,.018)));fb=rampa(nt,n1.outputs[0],(.30,(.45,.45,.45)),(.72,(1.25,1.25,1.25)))
+    ml=no(nt,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');e=[i for i in ml.inputs if i.type=='RGBA'];ml.inputs[0].default_value=.85;nt.links.new(cr,e[0]);nt.links.new(fb,e[1]);nt.links.new([o for o in ml.outputs if o.type=='RGBA'][0],bs.inputs['Base Color'])
+    bs.inputs['Roughness'].default_value=.48;bs.inputs['Coat Weight'].default_value=.12;bp=no(nt,'ShaderNodeBump');bp.inputs['Strength'].default_value=.35;bp.inputs['Distance'].default_value=.004;nt.links.new(n1.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],bs.inputs['Normal'])
     estudio((0,0,0),1.0)
     def quadro(f):
         u=vai(f);fa.inputs[2].default_value=1-.95*suave(f,24,58);a=-.55+.38*u;z=suave(f,22,NF+4);p=V((math.sin(a)*3.1,-math.cos(a)*3.1,1.0)).lerp(V((-.75,-1.30,.50)),z);al=V((0,0,.02)).lerp(V((-.30,.02,.13)),z);mira(p,al,50)
