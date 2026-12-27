@@ -89,7 +89,7 @@ cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam'));col.objects.link(cam
 def treme(f,k):return V((noise.noise(V((f*.035,k,0))),noise.noise(V((f*.035,k,5))),noise.noise(V((f*.035,k,9)))))
 def camera(f):
     p=pos(f)
-    if T=='A':c=V((2.3+.010*f,7.6-.006*f,.62));al=p+RUMO*.55+V((0,0,.92));ln=46;fs=5.0;foco=p+RUMO*1.6+V((0,0,1.0))
+    if T=='A':c=V((2.3+.010*f,7.6-.006*f,.62));al=p+RUMO*.55+V((0,0,.92));ln=54;fs=5.0;foco=p+RUMO*1.6+V((0,0,1.0))
     elif T=='B':h=p+RUMO*1.75;c=h+V((.55+.004*f,4.4,1.02));al=h+V((0,0,.98-.0006*f))-RUMO*.12;ln=105;fs=3.2;foco=h+V((0,.25,1.0))
     else:c=V((.35,7.9,.42));al=p+RUMO*.9+V((-.05,0,.86));ln=78;fs=3.5;foco=p+RUMO*1.9+V((0,0,.8))
     c=c+treme(f,1)*.03;al=al+treme(f,2)*.03;cam.location=c;cam.rotation_euler=(al-c).to_track_quat('-Z','Y').to_euler();cam.data.lens=ln;cam.data.dof.aperture_fstop=fs;cam.data.dof.focus_distance=(foco-c).length
