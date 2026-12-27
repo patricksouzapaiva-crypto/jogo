@@ -51,7 +51,7 @@ def rotulos(im,cena,fq,t):
     d=ImageDraw.Draw(im)
     for c,p,tx,i,f,(dx,dy) in ROT:
         if c!=cena or not i<=t<f:continue
-        k=mola((t-i)/.28);al=int(255*min(1,(t-i)/.10,(f-t)/.12 if f<fimcena(c)-.02 else 1));x,y=PTS[c][fq][p];X,Y=x+dx,y+dy;fo=fonte(F_I,46);l=d.textlength(tx,font=fo)/E/2+30;X=min(1050-l,max(30+l,X));Y=max(150,Y);xe,ye=x+(X-x)*k,y+(Y-y)*k;ye_=ye+(40 if Y<y else -40)
+        k=mola((t-i)/.28);al=int(255*min(1,(t-i)/.10,(f-t)/.12 if f<fimcena(c)-.02 else 1));x,y=PTS[c][fq][p];X,Y=x+dx,y+dy;fo=fonte(F_I,46);l=d.textlength(tx,font=fo)/E/2+30;X=min(1050-l,max(30+l,X));Y=min(1330,max(150,Y));xe,ye=x+(X-x)*k,y+(Y-y)*k;ye_=ye+(40 if Y<y else -40)
         d.line((x*E,y*E,xe*E,ye_*E),fill=(*AMB,al),width=max(2,int(5*E)));r=11*E;d.ellipse((x*E-r,y*E-r,x*E+r,y*E+r),fill=(*AMB,al),outline=(10,12,16,al),width=max(1,int(3*E)))
         if k>.35:
             q=l*min(1,k);d.rounded_rectangle(((xe-q)*E,(ye-40)*E,(xe+q)*E,(ye+40)*E),14*E,fill=(12,16,23,int(al*.94)),outline=(*AMB,al),width=max(1,int(4*E)))
@@ -68,7 +68,7 @@ def grafico(im,t):
     q=suave((t-43.75)/.75);v=1-.78*q;lar=(x1-x0-190)
     for j,(n,va,co) in enumerate((('ANTES',suave((t-i-.1)/.5),(200,205,212)),('DEPOIS',suave((t-i-.35)/.5)*v,AMB))):
         yy=y+j*96;txt(d,(x0*E,(yy+36)*E),n,fonte(F_I,44),(225,228,232),0,'lm',al);d.rounded_rectangle(((x0+190)*E,yy*E,(x0+190+lar)*E,(yy+72)*E),10*E,fill=(255,255,255,int(al*.09)));d.rounded_rectangle(((x0+190)*E,yy*E,(x0+190+max(14,lar*va))*E,(yy+72)*E),10*E,fill=(*co,al))
-    if q>0:txt(d,((x0+190+lar*.62)*E,(y+96+34)*E),f'−{round(78*q)}%',fonte(F_A,104),(255,255,255),6,al=int(255*min(1,q*4)))
+    if q>.5:txt(d,((x0+190+lar*.62)*E,(y+96+35)*E),f'−{round(78*q)}%',fonte(F_A,82),(255,255,255),6,al=int(255*min(1,(q-.5)*5)))
     txt(d,(x0*E,(y+204)*E),'11 reservas, região do Kruger, África do Sul, 2017 a 2023',fonte(F_I,30),(185,192,202),0,'lm',al)
 # ------------------------------------------------------------ imagem
 _c={}
