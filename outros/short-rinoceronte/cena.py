@@ -257,6 +257,7 @@ if 'arbusto' in X:
         if o.type=='MESH' and o.data in arb+roi:o.hide_render=True
 if 'luz' in X:c.max_bounces=2;c.diffuse_bounces=1;c.glossy_bounces=1;c.transmission_bounces=1;c.transparent_max_bounces=6
 marca('pronto')
+if 'salva' in X:exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'salva_pose.py')).read());sys.exit()
 if 'fala' in X:
     UL=['']
     def diz(*k):
@@ -292,5 +293,6 @@ for f in L:
     p=f'{SAI}/{T}{f:04d}.png'
     if os.path.exists(p):continue
     t=time.time();s.frame_set(f)
-    for tf in ALTO+MED+BAI:tf.vento(f*K)
+    for tf in ALTO+MED+BAI:
+        if "vento" not in X:tf.vento(f*K)
     poeira(f);r.filepath=p;bpy.ops.render.render(write_still=True);print('quadro',T,f,round(time.time()-t,1),'s',flush=True)
