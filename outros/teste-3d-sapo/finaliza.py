@@ -15,7 +15,7 @@ def amb(f,g,lo,hi,ini=0):
     a=corta(ff(f),lo,hi)[int(ini*SR):][:N];a=a/np.sqrt((a**2).mean())*10**(g/20);mix[:len(a)]+=a
 def som(f,t,pico,lo,hi,dur=None,sobe=.004):
     a=corta(ff(f),lo,hi);a=a[:int(dur*SR)] if dur else a;a=a/np.abs(a).max()*pico;n=len(a);k=np.minimum(1,np.arange(n)/(sobe*SR))*np.minimum(1,np.arange(n)[::-1]/(.06*SR));i=int(t*SR);a=(a*k[:,None])[:N-i];mix[i:i+len(a)]+=a
-amb('riacho',-31,120,6000,.5);amb('mata',-34,250,9000)
+amb('riacho',-33,120,4200,.5);amb('mata',-34,250,9000)
 C0=(56+36)/FPS                                    # começo da câmera lenta
 som('molhado2',C0+.30,.07,150,3800,.9,.05)        # a boca abre e a língua sai
 som('gruda',C0+1.05,.30,90,5200)                  # gruda no inseto
