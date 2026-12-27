@@ -1,15 +1,17 @@
 # As cenas em si (executado por tec.py). Cada uma define quadro(f) e PT.
 if T=='N':     # a unha e o chifre
-    me,=pecas('mao');P=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',P);P=P.reshape(-1,3);Nr=np.empty(len(P)*3,'f');me.vertices.foreach_get('normal',Nr);Nr=Nr.reshape(-1,3)
-    import bmesh
-    bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.x>0],context='VERTS');bm.to_mesh(me);bm.free()
-    P=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',P);P=P.reshape(-1,3);k=int(P[:,2].argmax());PX=P[k].copy();me.materials.clear()
-    m=mat('pele',(.70,.42,.30),.45,Subsurface_Weight=.25);b=m.node_tree.nodes['Principled BSDF'];b.inputs['Subsurface Radius'].default_value=(.03,.012,.006);me.materials.append(m);mao=obj('mao',me);print('ponta',PX)
-    ch=Chifre(L=.55,R=.105,curva=-.42);ch.o.location=(.13,0,.12);estudio((0,0,.25),.8)
-    mao.location=(.02,0,-.28)
+    with bpy.data.libraries.load(D+'mao3.blend') as (a,b):b.meshes=['mao3']
+    me=b.meshes[0];me.materials.clear();m=mat('pele',(.6,.32,.2),.5,Subsurface_Weight=.22);nt=m.node_tree;bs=nt.nodes['Principled BSDF'];bs.inputs['Subsurface Radius'].default_value=(1,.35,.18);bs.inputs['Subsurface Scale'].default_value=.012;bs.inputs['Specular IOR Level'].default_value=.45
+    tc=no(nt,'ShaderNodeTexCoord');sx=no(nt,'ShaderNodeSeparateXYZ');cx=no(nt,'ShaderNodeCombineXYZ');nt.links.new(tc.outputs['Object'],sx.inputs[0]);nt.links.new(sx.outputs[0],cx.inputs[0]);nt.links.new(sx.outputs[2],cx.inputs[1]);mp=no(nt,'ShaderNodeMapping');mp.inputs['Location'].default_value=(.24/.48,-.54/.48,0);mp.inputs['Scale'].default_value=(1/.48,1/.48,1);nt.links.new(cx.outputs[0],mp.inputs[0])
+    for f,e,cs in(('mao_cor.png','Base Color','sRGB'),('mao_uni.png','Roughness','Non-Color')):
+        im=no(nt,'ShaderNodeTexImage',extension='EXTEND',interpolation='Cubic');im.image=bpy.data.images.load(D+f);im.image.colorspace_settings.name=cs;nt.links.new(mp.outputs[0],im.inputs[0]);nt.links.new(im.outputs[0],bs.inputs[e])
+        if e=='Roughness':ru=im.outputs[0]
+    vz=no(nt,'ShaderNodeTexVoronoi');vz.inputs['Scale'].default_value=330;nt.links.new(tc.outputs['Object'],vz.inputs['Vector']);pr=no(nt,'ShaderNodeMapRange');nt.links.new(ru,pr.inputs[0]);pr.inputs[1].default_value=.3;pr.inputs[2].default_value=.5;pr.inputs[4].default_value=.16;bp=no(nt,'ShaderNodeBump');bp.inputs['Distance'].default_value=.0009;nt.links.new(pr.outputs[0],bp.inputs['Strength']);nt.links.new(vz.outputs['Distance'],bp.inputs['Height']);nt.links.new(bp.outputs[0],bs.inputs['Normal'])
+    me.materials.append(m);mao=obj('mao',me);E=1.42;mao.scale=(E,)*3;mao.rotation_euler=(.10,.10,.12);PX=V((.040,-.03,.972))
+    ch=Chifre(L=.55,R=.105,curva=-.42);ch.o.location=(.14,0,.14);estudio((0,0,.25),.8)
     def quadro(f):
-        u=vai(f);mao.location=(.07,0,-.33+.05*suave(f/40));ch.o.rotation_euler=(0,0,.5*u-.25);mira((-.25+.35*u,-2.5+.25*u,.30),(.01,0,.27),58)
-    PT={'unha':lambda f:mao.matrix_world@V(PX),'chifre':lambda f:ch.o.matrix_world@V((-.05,-.05,.30))}
+        u=vai(f);mao.location=(-.215,.02,-1.36+.05*suave(f/40));ch.o.rotation_euler=(0,0,.5*u-.25);mira((-.25+.35*u,-2.5+.25*u,.30),(.01,0,.27),58)
+    PT={'unha':lambda f:mao.matrix_world@PX,'chifre':lambda f:ch.o.matrix_world@V((-.05,-.05,.30))}
 elif T=='B':   # boi: capa do chifre por cima do osso
     me,=pecas('cranio_boi');o=obj('boi',me);b=next(n for n in me.materials[0].node_tree.nodes if n.type=='BSDF_PRINCIPLED') if any(n.type=='BSDF_PRINCIPLED' for n in me.materials[0].node_tree.nodes) else None
     c=me.copy();import bmesh
@@ -39,30 +41,42 @@ elif T=='R':   # rinoceronte: o chifre só pousa em cima do nariz
         a=-.42+.30*u;mira((math.sin(a)*2.7-.08,-math.cos(a)*2.7,.42),(-.03-.10*u,0,.20),46+8*u)
     PT={'chifre':lambda f:ch.o.matrix_world@V((.06,-.06,.30)),'nariz':lambda f:V((-.40,-.06,.19))}
 elif T=='H':   # corta a ponta e mergulha no corte
-    N=170;baixo=Chifre(L=1,R=.19,s1=.40,tampa=N-1);cima=Chifre(L=1,R=.19,s0=.40);sc=baixo.centro(np.array([.40]))[0];ei=baixo.eixo(np.array([.40]))[0][0];estudio((.15,0,.5),1.2)
+    N=170;baixo=Chifre(L=1,R=.19,s1=.40,tampa=N-1);cima=Chifre(L=1,R=.19,s0=.40,tampa=0);sc=baixo.centro(np.array([.40]))[0];ei=baixo.eixo(np.array([.40]))[0][0];estudio((.15,0,.5),1.2)
     def quadro(f):
         k=suave(f,30,62);cima.o.location=V(ei)*.42*k+V((.05,.10,0))*k;cima.o.rotation_euler=(0,.35*k,0);e=suave(f,38,NF+6);a=-.35+.25*f/NF
         p0=V((math.sin(a)*3.0+.15,-math.cos(a)*3.0,1.05));p1=V(sc)+V(ei)*.62+V((-.08,-.30,.06));mira(p0.lerp(p1,e),V((.15,0,.47)).lerp(V(sc),suave(f,20,70)),60)
     PT={'corte':lambda f:V(sc)}
 elif T=='M':   # milhares de tubinhos
-    # feixe de tubinhos encostados: topo cortado com anéis, lados com fibra
+    # como no microscópio: cada tubinho é um rolo de lâminas finas em volta de um canal, e a queratina preenche os vãos
+    CO=((.40,.205,.072),(.31,.145,.048),(.49,.275,.105))
+    def altura(x,y):return .95*noise.noise(V((x*.21,y*.21,0)))
     def tubo(k):
-        n=28;a=np.linspace(0,2*np.pi,n,endpoint=False);an=[(.50,-3.5),(.50,-.02),(.485,0),(.45,.006),(.38,.008),(.31,.004),(.27,-.01),(.26,-.05),(.26,-1.9)];P=[(R*math.cos(t),R*math.sin(t),z) for R,z in an for t in a];F=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(len(an)-1) for j in range(n)];m=bpy.data.meshes.new('t');m.from_pydata(P,[],F);m.polygons.foreach_set('use_smooth',[False if 1<=q//n<=5 else True for q in range(len(F))]);m.materials.append(MT[k]);return m
+        n=72;a=np.linspace(0,2*np.pi,n,endpoint=False);p1,p2,p3=g.uniform(0,6.28,3);ir=1+.045*np.sin(2*a+p1)+.035*np.sin(3*a+p2)+.018*np.sin(5*a+p3);fu=g.uniform(.17,.225)
+        an=[(.52,-3.5),(.52,-1.6),(.518,-.045),(.512,-.018),(.498,-.003)]+[(q,.004+.0035*math.sin(q*140+k)+.02*(.5-q)) for q in np.linspace(.475,fu+.03,16)]+[(fu+.012,.004),(fu,-.014),(fu*.96,-.06),(fu*.94,-1.6),(.001,-1.62)]
+        P=[(R*i*math.cos(t),R*i*math.sin(t),z) for R,z in an for t,i in zip(a,ir)];F=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(len(an)-1) for j in range(n)];m=bpy.data.meshes.new('t');m.from_pydata(P,[],F);m.polygons.foreach_set('use_smooth',[True]*len(F));m.materials.append(MT[k%3]);return m
     MT=[]
-    for c in((.50,.24,.07),(.42,.18,.05),(.58,.30,.10)):
-        m=mat('tubo',c,.5);nt=m.node_tree;b=nt.nodes['Principled BSDF'];tc=no(nt,'ShaderNodeTexCoord');sx=no(nt,'ShaderNodeSeparateXYZ');nt.links.new(tc.outputs['Object'],sx.inputs[0]);oi=no(nt,'ShaderNodeObjectInfo')
-        cx=no(nt,'ShaderNodeCombineXYZ');nt.links.new(sx.outputs[0],cx.inputs[0]);nt.links.new(sx.outputs[1],cx.inputs[1]);le=no(nt,'ShaderNodeVectorMath',operation='LENGTH');nt.links.new(cx.outputs[0],le.inputs[0])
-        nz=no(nt,'ShaderNodeTexNoise');nz.inputs['Scale'].default_value=6;nz.inputs['Detail'].default_value=5;av=no(nt,'ShaderNodeVectorMath',operation='ADD');nt.links.new(tc.outputs['Object'],av.inputs[0]);nt.links.new(oi.outputs['Location'],av.inputs[1]);nt.links.new(av.outputs[0],nz.inputs['Vector'])
-        an=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');an.inputs[1].default_value=60;nt.links.new(le.outputs['Value'],an.inputs[0]);q=no(nt,'ShaderNodeMath',operation='MULTIPLY');q.inputs[1].default_value=9;nt.links.new(nz.outputs[0],q.inputs[0]);nt.links.new(q.outputs[0],an.inputs[2]);se=no(nt,'ShaderNodeMath',operation='SINE');nt.links.new(an.outputs[0],se.inputs[0]);aa=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');aa.inputs[1].default_value=.5;aa.inputs[2].default_value=.5;nt.links.new(se.outputs[0],aa.inputs[0])
-        topo=mix(nt,aa.outputs[0],tuple(x*1.0 for x in c),tuple(min(1,x*1.35) for x in c));topo=mix(nt,rampa(nt,le.outputs['Value'],(.24,(1,1,1)),(.30,(0,0,0))),topo,(.05,.018,.006))
-        mp=no(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(9,9,.25);nt.links.new(av.outputs[0],mp.inputs[0]);fb=no(nt,'ShaderNodeTexNoise');fb.inputs['Scale'].default_value=2;fb.inputs['Detail'].default_value=6;nt.links.new(mp.outputs[0],fb.inputs['Vector']);lado=mix(nt,fb.outputs[0],tuple(x*.62 for x in c),tuple(x*1.15 for x in c))
-        ma=no(nt,'ShaderNodeMapRange');ma.inputs[1].default_value=-2.2;ma.inputs[2].default_value=-.05;nt.links.new(sx.outputs[2],ma.inputs[0]);lado=mix(nt,ma.outputs[0],(.02,.007,.002),lado);et=no(nt,'ShaderNodeMath',operation='GREATER_THAN');et.inputs[1].default_value=-.021;nt.links.new(sx.outputs[2],et.inputs[0]);nt.links.new(mix(nt,et.outputs[0],lado,topo),b.inputs['Base Color'])
-        bp=no(nt,'ShaderNodeBump');bp.inputs['Strength'].default_value=.5;bp.inputs['Distance'].default_value=.02;nt.links.new(fb.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal']);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=.10;b.inputs['Subsurface Weight'].default_value=.35;b.inputs['Subsurface Radius'].default_value=(.30,.12,.04);b.inputs['Coat Weight'].default_value=.35;b.inputs['Coat Roughness'].default_value=.2;MT.append(m)
-    V3=[tubo(k) for k in range(3)]
+    for c in CO+((.115,.058,.026),):
+        massa=len(MT)==3;m=mat('tubo',c,.58);nt=m.node_tree;b=nt.nodes['Principled BSDF'];tc=no(nt,'ShaderNodeTexCoord');sx=no(nt,'ShaderNodeSeparateXYZ');nt.links.new(tc.outputs['Object'],sx.inputs[0]);oi=no(nt,'ShaderNodeObjectInfo');M=lambda op,x,y:mth(nt,op,x,y)
+        cx=no(nt,'ShaderNodeCombineXYZ');nt.links.new(sx.outputs[0],cx.inputs[0]);nt.links.new(sx.outputs[1],cx.inputs[1]);le=no(nt,'ShaderNodeVectorMath',operation='LENGTH');nt.links.new(cx.outputs[0],le.inputs[0]);av=no(nt,'ShaderNodeVectorMath',operation='ADD');nt.links.new(tc.outputs['Object'],av.inputs[0])
+        if not massa:nt.links.new(oi.outputs['Location'],av.inputs[1])
+        def ru(e,d,r=.6,z=1):
+            q=no(nt,'ShaderNodeMapping');q.inputs['Scale'].default_value=(1,1,z);nt.links.new(av.outputs[0],q.inputs[0]);n=no(nt,'ShaderNodeTexNoise');n.inputs['Scale'].default_value=e;n.inputs['Detail'].default_value=d;n.inputs['Roughness'].default_value=r;nt.links.new(q.outputs[0],n.inputs['Vector']);return n.outputs[0]
+        n1,n2,fb=ru(3.2,4),ru(26,6,.7),ru(16,6,.65,.08)
+        if massa:h=n2;cor=mix(nt,n1,tuple(x*.55 for x in c),tuple(x*1.7 for x in c));cor=mult(nt,cor,rampa(nt,n2,(.35,(.6,.6,.6)),(.65,(1.35,1.3,1.2))))
+        else:
+            fa=M('ADD',M('MULTIPLY',le.outputs['Value'],105),M('MULTIPLY',n1,17));an=M('ADD',M('MULTIPLY',M('SINE',fa,0),.5),.5);finas=M('ADD',M('MULTIPLY',M('SINE',M('MULTIPLY',fa,2.7),0),.5),.5)
+            topo=mix(nt,an,tuple(x*.80 for x in c),tuple(x*1.28 for x in c));topo=mult(nt,topo,rampa(nt,finas,(0,(.80,.78,.76)),(1,(1.12,1.12,1.1))));topo=mult(nt,topo,rampa(nt,n2,(.30,(.62,.60,.58)),(.68,(1.25,1.22,1.18))));topo=mult(nt,topo,rampa(nt,le.outputs['Value'],(.16,(.45,.34,.26)),(.27,(1.08,1.05,1)),(.44,(1,1,1)),(.53,(.60,.52,.45))))
+            va=no(nt,'ShaderNodeMapRange');va.inputs[3].default_value=.78;va.inputs[4].default_value=1.25;nt.links.new(oi.outputs['Random'],va.inputs[0]);vc=no(nt,'ShaderNodeCombineXYZ')
+            for i in range(3):nt.links.new(va.outputs[0],vc.inputs[i])
+            lado=mix(nt,rampa(nt,fb,(.36,(0,0,0)),(.62,(1,1,1))),tuple(x*.38 for x in c),tuple(x*1.15 for x in c));ma=no(nt,'ShaderNodeMapRange');ma.inputs[1].default_value=-1.2;ma.inputs[2].default_value=-.05;nt.links.new(sx.outputs[2],ma.inputs[0]);lado=mix(nt,ma.outputs[0],(.012,.005,.002),lado);et=M('GREATER_THAN',sx.outputs[2],-.035);cor=mult(nt,mix(nt,et,lado,topo),vc.outputs[0]);cor=mix(nt,M('MULTIPLY',M('LESS_THAN',le.outputs['Value'],.30),M('LESS_THAN',sx.outputs[2],-.5)),cor,(.012,.005,.002));h=M('ADD',M('MULTIPLY',an,.16),M('ADD',M('MULTIPLY',finas,.06),M('MULTIPLY',n2,.75)))
+        nt.links.new(cor,b.inputs['Base Color']);bp=no(nt,'ShaderNodeBump');bp.inputs['Strength'].default_value=.55;bp.inputs['Distance'].default_value=.030;nt.links.new(h,bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal']);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=.05;b.inputs['Subsurface Weight'].default_value=.35;b.inputs['Subsurface Radius'].default_value=(.28,.11,.04);b.inputs['Coat Weight'].default_value=.16;b.inputs['Coat Roughness'].default_value=.32;MT.append(m)
+    V3=[tubo(k) for k in range(12)]
     for i in range(-34,35):
         for j in range(-16,58):
-            x=i+.5*(j%2);y=j*.866;z=.95*noise.noise(V((x*.21,y*.21,0)))+g.normal(0,.10)+(g.uniform(.3,.8) if g.random()<.05 else 0);o=bpy.data.objects.new('t',V3[int(g.integers(3))]);o.location=(x+g.normal(0,.012),y+g.normal(0,.012),z);o.rotation_euler=(g.normal(0,.012),g.normal(0,.012),g.uniform(0,6.28));e=g.uniform(.93,1.02);o.scale=(e,e,1);col.objects.link(o)
-    ch=bpy.data.meshes.new('massa');ch.from_pydata([(-40,-20,-1.1),(40,-20,-1.1),(40,60,-1.1),(-40,60,-1.1)],[],[(0,1,2,3)]);mm=mat('massa',(.26,.12,.04),.6);ch.materials.append(mm);obj('massa',ch)
+            x=i+.5*(j%2);y=j*.866;z=altura(x,y)+g.normal(0,.10)+(g.uniform(.3,.8) if g.random()<.05 else 0);o=bpy.data.objects.new('t',V3[int(g.integers(12))]);o.location=(x+g.normal(0,.03),y+g.normal(0,.03),z);o.rotation_euler=(g.normal(0,.02),g.normal(0,.02),g.uniform(0,6.28));e=g.uniform(.93,1.03);o.scale=(e,e,1);col.objects.link(o)
+    A=[(x*.5,y*.5) for y in range(-34,102) for x in range(-70,71)];ch=bpy.data.meshes.new('massa');ch.from_pydata([(x,y,altura(x,y)-.52+.10*noise.noise(V((x*1.3,y*1.3,7)))) for x,y in A],[],[(r*141+q,r*141+q+1,(r+1)*141+q+1,(r+1)*141+q) for r in range(135) for q in range(140)]);ch.polygons.foreach_set('use_smooth',[True]*len(ch.polygons));ch.materials.append(MT[3])
+    # a massa não pode tapar os canais: fica só fora dos tubinhos (recortada pelo próprio material)
+    nt=MT[3].node_tree;out=nt.nodes['Material Output'];obj('massa',ch)
     luz((-9,16,7),(0,6,0),5,3600,(1,.72,.42));luz((10,12,6),(0,6,0),4,2100,(.55,.75,1));luz((-3,-6,9),(0,3,0),6,520,(1,.88,.72));w.node_tree.nodes['Background'].inputs[1].default_value=.25
     def quadro(f):
         u=vai(f,.8);mira(V((.4,-1.6,8.2)).lerp(V((-1.8,-.6,3.6)),u),V((.2,1.4,0)).lerp(V((-.7,4.0,.1)),u),30,.45+.25*u,V((.2,1.6,.2)).lerp(V((-1.2,3.0,.2)),u))

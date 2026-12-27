@@ -61,8 +61,8 @@ class Chifre:
     def eixo(k,s):t=np.stack([2*k.cv*k.L*s*.8,0*s,k.L*(1-.28*s)],-1);t/=np.linalg.norm(t,axis=-1,keepdims=True);return t,np.stack([t[...,2],0*s,-t[...,0]],-1)
     def geo(k,w):
         s=k.s;c=k.centro(s);t,n=k.eixo(s);r=k.raio(s,w);b=np.array([0,1.,0]);ph=k.ph
-        rug=1+.012*np.sin(ph*17+1)[None]*(1-s)[:,None]+.010*np.sin(s*95)[:,None]*(1-s)[:,None]**2
-        P=c[:,None]+(r[:,None]*rug)[...,None]*(np.cos(ph)[None,:,None]*n[:,None]+np.sin(ph)[None,:,None]*b);A=[P.reshape(-1,3)];U=[np.stack([np.broadcast_to(ph/6.2832,P.shape[:2]),np.broadcast_to(s[:,None],P.shape[:2]),0*P[...,0]],-1).reshape(-1,3)];Nn=[np.zeros(P.shape[0]*P.shape[1])];Co=[np.zeros(P.shape[0]*P.shape[1])]
+        g1=np.sin(ph*5+1.3)*.4+np.sin(ph*13+.4)*.35+np.sin(ph*31+2.1)*.25;fr=np.exp(-s*26)[:,None]*g1[None];S_=s[:,None];p_=ph[None];rug=1+(.010*np.sin(p_*17+1+2.2*np.sin(S_*4))+.007*np.sin(p_*41+3*np.sin(S_*7)))*(1-S_)+.0055*(np.sin(S_*61+1.4*np.sin(S_*23)+.7*np.sin(p_*3))+.6*np.sin(S_*137+1.1*np.sin(p_*2)))*(1-S_)**2+.018*fr
+        P=c[:,None]+(r[:,None]*rug)[...,None]*(np.cos(ph)[None,:,None]*n[:,None]+np.sin(ph)[None,:,None]*b)-(k.R*.075*fr)[...,None]*t[:,None];A=[P.reshape(-1,3)];U=[np.stack([np.broadcast_to(ph/6.2832,P.shape[:2]),np.broadcast_to(s[:,None],P.shape[:2]),0*P[...,0]],-1).reshape(-1,3)];Nn=[np.zeros(P.shape[0]*P.shape[1])];Co=[np.zeros(P.shape[0]*P.shape[1])]
         if k.meia:
             u=k.uc;P=c[:,None]+(r[:,None]*u[None])[...,None]*n[:,None];A.append(P.reshape(-1,3));x=r[:,None]*u[None]/k.R;U.append(np.stack([x,np.broadcast_to(s[:,None],x.shape),0*x],-1).reshape(-1,3));Nn.append(np.clip((k.nuc(s)[:,None]/k.R-np.abs(x))/.05+.5,0,1).ravel());Co.append(np.ones(x.size))
         if k.tampa is not None:
@@ -70,19 +70,35 @@ class Chifre:
         return np.concatenate(A).astype('f'),np.concatenate(U).astype('f'),np.concatenate(Nn).astype('f'),np.concatenate(Co).astype('f')
     def muda(k,w):
         P,U,N,C=k.geo(w);k.me.vertices.foreach_set('co',P.ravel());a=k.me.attributes;a['uvq'].data.foreach_set('vector',U.ravel());a['nuc'].data.foreach_set('value',N);a['corte'].data.foreach_set('value',C);k.me.update()
+def mth(nt,op,a,b):
+    n=no(nt,'ShaderNodeMath',operation=op)
+    for i,v in enumerate((a,b)):
+        if hasattr(v,'node'):nt.links.new(v,n.inputs[i])
+        else:n.inputs[i].default_value=v
+    return n.outputs[0]
+def mult(nt,a,b,f=1):
+    x=no(nt,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');q=[i for i in x.inputs if i.type=='RGBA'];x.inputs[0].default_value=f;nt.links.new(a,q[0]);nt.links.new(b,q[1]);return [o for o in x.outputs if o.type=='RGBA'][0]
 def mat_chifre():
     m=mat('chifre',rug=.42);nt=m.node_tree;b=nt.nodes['Principled BSDF'];A=lambda n:no(nt,'ShaderNodeAttribute',attribute_name=n)
     uv=A('uvq');nu=A('nuc');co=A('corte');sx=no(nt,'ShaderNodeSeparateXYZ');nt.links.new(uv.outputs['Vector'],sx.inputs[0])
     mp=no(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(70,3.2,1);nt.links.new(uv.outputs['Vector'],mp.inputs[0]);fb=no(nt,'ShaderNodeTexNoise');fb.inputs['Scale'].default_value=1;fb.inputs['Detail'].default_value=5;nt.links.new(mp.outputs[0],fb.inputs['Vector'])
     gr=no(nt,'ShaderNodeTexNoise');gr.inputs['Scale'].default_value=5;gr.inputs['Detail'].default_value=6;tc=no(nt,'ShaderNodeTexCoord');nt.links.new(tc.outputs['Object'],gr.inputs['Vector'])
-    fora=mix(nt,rampa(nt,gr.outputs[0],(.35,(0,0,0)),(.68,(1,1,1))),mix(nt,fb.outputs[0],tuple(x*.45 for x in C_FORA),tuple(x*2.1 for x in C_FORA)),(.24,.17,.11))
+    # por fora: fibras de queratina (coladas ao redor do chifre, sem emenda), rachaduras finas, poeira na base, fosco
+    an=no(nt,'ShaderNodeMath',operation='MULTIPLY');an.inputs[1].default_value=2*math.pi;nt.links.new(sx.outputs[0],an.inputs[0]);cs=no(nt,'ShaderNodeMath',operation='COSINE');sn=no(nt,'ShaderNodeMath',operation='SINE');nt.links.new(an.outputs[0],cs.inputs[0]);nt.links.new(an.outputs[0],sn.inputs[0]);cc=no(nt,'ShaderNodeCombineXYZ');nt.links.new(cs.outputs[0],cc.inputs[0]);nt.links.new(sn.outputs[0],cc.inputs[1]);nt.links.new(sx.outputs[1],cc.inputs[2])
+    def fibra(r,z,d,ru=.6):
+        q=no(nt,'ShaderNodeMapping');q.inputs['Scale'].default_value=(r,r,z);nt.links.new(cc.outputs[0],q.inputs[0]);n=no(nt,'ShaderNodeTexNoise');n.inputs['Scale'].default_value=1;n.inputs['Detail'].default_value=d;n.inputs['Roughness'].default_value=ru;nt.links.new(q.outputs[0],n.inputs['Vector']);return n.outputs[0]
+    f1,f2,f3=fibra(15,2.6,6),fibra(48,5,5),fibra(6.5,1.5,5);ra=rampa(nt,f3,(.455,(1,1,1)),(.487,(.10,.10,.10)),(.497,(.10,.10,.10)),(.53,(1,1,1)));mu=lambda a,b,f=1:mult(nt,a,b,f)
+    cor=rampa(nt,f1,(.30,(.085,.063,.047)),(.47,(.205,.157,.115)),(.60,(.33,.26,.185)),(.76,(.47,.38,.27)));cor=mu(cor,rampa(nt,f2,(.32,(.50,.48,.46)),(.66,(1.28,1.26,1.22))),.9);cor=mu(cor,ra,.75)
+    cor=mu(cor,rampa(nt,sx.outputs[1],(.45,(1,1,1)),(1,(.50,.44,.40))));po=no(nt,'ShaderNodeMath',operation='MULTIPLY');nt.links.new(rampa(nt,gr.outputs[0],(.40,(0,0,0)),(.66,(.55,.55,.55))),po.inputs[0]);nt.links.new(rampa(nt,sx.outputs[1],(0,(1,1,1)),(.45,(.12,.12,.12))),po.inputs[1]);fora=mix(nt,po.outputs[0],cor,(.33,.235,.155))
+    al=mu(mix(nt,.42,f1,f2),ra,.6)
     fi=rampa(nt,fb.outputs[0],(.30,(.34,.18,.07)),(.55,C_DENTRO),(.75,(.86,.60,.30)));mi=mix(nt,fb.outputs[0],C_MIOLO,(.17,.085,.045))
     # corte de través (z do uvq = 5): bolinhas = tubinhos
     vo=no(nt,'ShaderNodeTexVoronoi',voronoi_dimensions='2D');vo.inputs['Scale'].default_value=20;vo.inputs['Randomness'].default_value=.55;nt.links.new(uv.outputs['Vector'],vo.inputs['Vector']);bo=rampa(nt,vo.outputs['Distance'],(.09,(.10,.04,.012)),(.17,(.62,.36,.13)),(.42,(.52,.28,.10)),(.58,(.15,.065,.02)));eh=no(nt,'ShaderNodeMath',operation='GREATER_THAN');eh.inputs[1].default_value=2;nt.links.new(sx.outputs[2],eh.inputs[0])
     dm=no(nt,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');q=[i for i in dm.inputs if i.type=='RGBA'];dm.inputs[0].default_value=1;nt.links.new(bo,q[0]);nt.links.new(rampa(nt,nu.outputs['Fac'],(0,(1,1,1)),(1,(.34,.26,.22))),q[1])
     dentro=mix(nt,eh.outputs[0],mix(nt,nu.outputs['Fac'],fi,mi),[o for o in dm.outputs if o.type=='RGBA'][0])
-    nt.links.new(mix(nt,co.outputs['Fac'],fora,dentro),b.inputs['Base Color']);bp=no(nt,'ShaderNodeBump');sf=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');sf.inputs[1].default_value=-.45;sf.inputs[2].default_value=.45;nt.links.new(eh.outputs[0],sf.inputs[0]);nt.links.new(sf.outputs[0],bp.inputs['Strength']);bp.inputs['Distance'].default_value=.006;nt.links.new(fb.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal'])
-    b.inputs['Coat Weight'].default_value=.18;b.inputs['Coat Roughness'].default_value=.25;m['brilho']=1;return m
+    nt.links.new(mix(nt,co.outputs['Fac'],fora,dentro),b.inputs['Base Color']);bp=no(nt,'ShaderNodeBump');sf=no(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');sf.inputs[1].default_value=-.45;sf.inputs[2].default_value=.45;nt.links.new(eh.outputs[0],sf.inputs[0]);st=no(nt,'ShaderNodeMix');nt.links.new(co.outputs['Fac'],st.inputs[0]);st.inputs[2].default_value=.95;nt.links.new(sf.outputs[0],st.inputs[3]);nt.links.new(st.outputs[0],bp.inputs['Strength']);bp.inputs['Distance'].default_value=.012;nt.links.new(mix(nt,co.outputs['Fac'],al,fb.outputs[0]),bp.inputs['Height'])
+    rg=no(nt,'ShaderNodeMix');nt.links.new(co.outputs['Fac'],rg.inputs[0]);rg.inputs[2].default_value=.72;rg.inputs[3].default_value=.42;nt.links.new(rg.outputs[0],b.inputs['Roughness']);cw=no(nt,'ShaderNodeMath',operation='MULTIPLY');cw.inputs[1].default_value=.18;nt.links.new(co.outputs['Fac'],cw.inputs[0]);nt.links.new(cw.outputs[0],b.inputs['Coat Weight']);nt.links.new(bp.outputs[0],b.inputs['Normal'])
+    b.inputs['Coat Roughness'].default_value=.25;m['brilho']=1;return m
 def pecas(*n):
     with bpy.data.libraries.load(D+'pecas.blend') as (a,b):b.meshes=list(n)
     return b.meshes

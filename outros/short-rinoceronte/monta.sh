@@ -7,6 +7,7 @@ python3 -I $O/short-rinoceronte/baixa.py &
 wait; echo "baixado $(date -u +%T)"
 [ -f ph/rino.blend ] || $P -I $O/teste-3d-rinoceronte/prepara.py rino 2>&1 | tail -1 &
 [ -f ph/arvore.blend ] || $P -I $O/teste-3d-rinoceronte/prepara.py arvore 2>&1 | tail -1 &
+[ -f tec/mao3.blend ] || { $P -I $O/short-rinoceronte/prepara_mao.py 2>&1 | grep mao2; $P -I $O/short-rinoceronte/pinta_mao.py 2>&1 | tail -1; } &
 [ -f tec/pecas.blend ] || $P -I $O/short-rinoceronte/prepara_tec.py 2>&1 | tail -1 &
 wait; $P -I $O/teste-3d-rinoceronte/prepara.py ceu 2>&1 | tail -1
 [ -f tec/rino_pose.blend ] || CORTA=salva $P -I -u $O/short-rinoceronte/cena.py 3 0 /tmp 20 1 4 2>&1 | grep -E "salvo|rror"
