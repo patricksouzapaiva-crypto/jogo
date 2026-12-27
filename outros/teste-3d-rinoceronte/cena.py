@@ -92,7 +92,7 @@ def camera(f):
     if T=='A':c=V((2.3+.010*f,7.6-.006*f,.62));al=p+RUMO*.55+V((0,0,.92));ln=54;fs=5.0;foco=p+RUMO*1.6+V((0,0,1.0))
     elif T=='B':h=p+RUMO*1.75;c=h+V((.55+.004*f,4.4,1.02));al=h+V((0,0,.98-.0006*f))-RUMO*.12;ln=105;fs=3.2;foco=h+V((0,.25,1.0))
     else:c=V((.35,7.9,.42));al=p+RUMO*.9+V((-.05,0,.86));ln=78;fs=3.5;foco=p+RUMO*1.9+V((0,0,.8))
-    c=c+treme(f,1)*.03;al=al+treme(f,2)*.03;cam.location=c;cam.rotation_euler=(al-c).to_track_quat('-Z','Y').to_euler();cam.data.lens=ln;cam.data.dof.aperture_fstop=fs;cam.data.dof.focus_distance=(foco-c).length
+    c=c+treme(f,1)*.03;al=al+treme(f,2)*.03;cam.location=c;cam.rotation_euler=(al-c).to_track_quat('-Z','Y').to_euler('XYZ',cam.rotation_euler);cam.data.lens=ln;cam.data.dof.aperture_fstop=fs;cam.data.dof.focus_distance=(foco-c).length
 # ---------------------------------------------------------------- chão
 N=260;L=150;u=np.linspace(-1,1,N);u=np.sign(u)*np.abs(u)**2.1*L;vs=[(x,y,alt(x,y)-.25*max(0,.55-0)*0) for y in u for x in u]
 # a trilha fica nivelada: as patas tocam z=0
@@ -201,7 +201,7 @@ for k in range(26):
     if trilha(p.x,p.y)>3:poe((arb[:5]+roi[:2])[k%7],p.x,p.y,rng.uniform(.8,1.5))
 for d,l,e in {'A':((24,-.27,1.35),(58,.30,1.5),(75,-.05,1.4)),'B':((30,.16,1.4),(60,-.1,1.5)),'C':((26,.21,1.35),(48,-.24,1.5),(80,.08,1.5))}[T]:
     p=V((C0.x,C0.y,0))+FR*d+LD*d*l;poe(arv[0],p.x,p.y,e)
-for d,l,e in {'A':((15,.37,.55),),'B':(),'C':((13,-.26,.5),)}[T]:
+for d,l,e in {'A':((15,.37,.55),),'B':(),'C':()}[T]:
     p=V((C0.x,C0.y,0))+FR*d+LD*d*l;poe(roc[0],p.x,p.y,e)
 marca('arvores')
 # ---------------------------------------------------------------- poeira das patas
@@ -277,6 +277,10 @@ if 'mede' in X:
     for o in s.objects:
         if o.type=='MESH' and o.data.name.startswith('tufo'):o.hide_render=True
     v('+sem capim');sys.exit()
+ang=[]
+for f in range(0,60):
+    s.frame_set(f+FASE);ang.append(tuple(cam.rotation_euler))
+pulo=max(abs(a-b) for u,v in zip(ang,ang[1:]) for a,b in zip(u,v));print('maior giro da câmera entre quadros (graus)',round(math.degrees(pulo),3),flush=True);assert pulo<.02
 L=[]
 for q in QS.split(','):
     q,_,z=q.partition('/');a,_,b=q.partition('-');L+=range(int(a),int(b or a)+1,int(z or 1))
