@@ -25,3 +25,15 @@ a_partem_n=Q+"Golden sunset, seen from low on the ground. Seven separate reddish
 a_partem_e="The ants walk in one line with a clear empty gap of ground between each ant and the next. Every ant is one complete separate ant with a round head, a big oval abdomen and six thin legs."+K,
 )
 for k,v in D.items():open(f'{P}/{k}.txt','w').write(v)
+# ---- segunda leva
+R="A finished comic book character illustration drawn with thick crisp black ink outlines, cel shading and vivid colors, isolated on a plain pure white background, nothing else in the picture. "
+D2=dict(
+a_fundo_e="Remove all the ants and their shadows. The dirt path in front of the open gate is empty, plain brown earth with small stones."+K,
+r_formigav_n=R+"One reddish brown leafcutter ant seen from directly above, pointing up: small round head with two antennae at the top, small narrow middle body, big striped oval abdomen at the bottom, exactly six thin bent legs, three on the left side and three on the right side.",
+a_partem_n2=Q+"Golden sunset in a garden, wide view from the side. Five reddish brown leafcutter ants walk to the right on a dirt path, far apart from each other, each one a complete separate ant in side view with a round head, narrow middle, big oval abdomen and six legs. On the right a wooden garden gate stands open toward a green field and the setting sun."+N,
+u_presos_n2=E+"Warm golden light in a snowy prison yard. On the right a cage with a high grey concrete wall at the bottom and iron bars above it. One large brown bear looks out over the concrete wall between the bars, only its head and shoulders are visible, no paws are visible. On the left one man seen from behind in a black jacket and a black cap holds one red apple in his open hand close to the nose of the bear. Three more men in black jackets and black caps wait in the background with apples and cookies."+N,
+u_presos_n3=E+"Warm golden light. Close view of the head of one large happy brown bear on the right behind iron bars, it sniffs one red apple in the open hand of a man on the left. The man is seen from behind, he wears a black jacket and a black cap. Only the head and the neck of the bear are visible. Behind him three men in black jackets and black caps stand in a snowy prison yard and hold apples and cookies."+N,
+v_rebanho_n2=E+"Green hills in Bulgaria on a sunny morning. A herd of brown and white cows eats grass far in the background. On the right in the foreground "+VA+" stands still on the short grass in side view, facing right, and looks curious and happy. Smooth plain dark brown fur on neck and shoulder. Four straight legs on the ground, two in front and two behind, a small pink udder, a thin tail."+N,
+)
+if len(sys.argv)>2:
+    for k,v in D2.items():open(f'{P}/{k}.txt','w').write(v)
