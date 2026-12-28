@@ -18,7 +18,7 @@ F_A='/home/user/jogo/video/painel/fontes/Anton-400-latin.ttf';F_I='/usr/share/fo
 def fonte(p,t):
     k=(p,int(t*E));_f.setdefault(k,ImageFont.truetype(p,k[1]));return _f[k]
 # ------------------------------------------------------------ legenda: blocos curtos, palavra da vez em destaque
-LEG="""Esse chifre não|tem nenhum osso|por dentro.|Um rinoceronte branco|passa fácil de|duas toneladas.|E a arma dele|é feita do|mesmo material|da sua unha,|queratina.|Olha a diferença.|O chifre do boi|tem o osso|por dentro.|O do rinoceronte não.|Ele só fica|apoiado em cima|do nariz.|E também não é|cabelo grudado|como muita|gente fala.|São milhares|de tubinhos|de queratina|colados uns|nos outros.|No meio tem|um reforço|de cálcio e|melanina.|Funciona igual|a um lápis.|O miolo é duro|e a parte de fora|gasta primeiro.|É assim que|ele fica pontudo.|E ele cresce|a vida toda.|Uns cinco|centímetros|por ano.|Por isso,|na África do Sul,|veterinários|sedam o bicho|e cortam|o chifre.|Como quem|corta a unha?|Nas reservas|que fizeram isso,|a matança caiu|78%.|Ou seja,|matam um animal|de duas toneladas|por uma coisa|que você corta|e joga no lixo."""
+LEG="""Esse chifre não|tem nenhum osso|por dentro.|Um rinoceronte branco|passa fácil de|duas toneladas.|E a arma dele|é feita do|mesmo material|da sua unha,|queratina.|Olha a diferença.|O chifre do boi|tem o osso|por dentro.|O do rinoceronte não.|Ele só fica|apoiado em cima|do nariz.|E também não é|cabelo grudado|como muita|gente fala.|São milhares|de tubinhos|de queratina|colados uns|nos outros.|No meio tem|um reforço|de cálcio e|melanina.|Funciona igual|a um lápis.|O miolo é duro|e a parte de fora|gasta primeiro.|É assim que|ele fica pontudo.|E ele cresce|a vida toda.|Uns cinco|centímetros|por ano.|Por isso,|na África do Sul,|veterinários|sedam o bicho|e cortam|o chifre,|como quem|corta a unha.|Nas reservas|que fizeram isso,|a matança caiu|78%.|Ou seja,|matam um animal|de duas toneladas|por uma coisa|que você corta|e joga no lixo."""
 def blocos():
     B=[];k=0
     for l in LEG.split('|'):
@@ -51,7 +51,7 @@ def rotulos(im,cena,fq,t):
     d=ImageDraw.Draw(im)
     for c,p,tx,i,f,(dx,dy) in ROT:
         if c!=cena or not i<=t<f:continue
-        k=mola((t-i)/.28);al=int(255*min(1,(t-i)/.10,(f-t)/.12 if f<fimcena(c)-.02 else 1));x,y=PTS[c][fq][p];X,Y=x+dx,y+dy;fo=fonte(F_I,46);l=d.textlength(tx,font=fo)/E/2+30;X=min(1050-l,max(30+l,X));Y=min(1330,max(150,Y));xe,ye=x+(X-x)*k,y+(Y-y)*k;ye_=ye+(40 if Y<y else -40)
+        k=mola((t-i)/.28);al=int(255*min(1,(t-i)/.10,(f-t)/.12 if f<fimcena(c)-.02 else 1));x,y=PTS[c][fq][p];X,Y=x+dx,y+dy;x,y=(x+15,y+30) if p=='unha' else (x,y);fo=fonte(F_I,46);l=d.textlength(tx,font=fo)/E/2+30;X=min(1050-l,max(30+l,X));Y=min(1330,max(150,Y));xe,ye=x+(X-x)*k,y+(Y-y)*k;ye_=ye+(40 if Y<y else -40)
         d.line((x*E,y*E,xe*E,ye_*E),fill=(*AMB,al),width=max(2,int(5*E)));r=11*E;d.ellipse((x*E-r,y*E-r,x*E+r,y*E+r),fill=(*AMB,al),outline=(10,12,16,al),width=max(1,int(3*E)))
         if k>.35:
             q=l*min(1,k);d.rounded_rectangle(((xe-q)*E,(ye-40)*E,(xe+q)*E,(ye+40)*E),14*E,fill=(12,16,23,int(al*.94)),outline=(*AMB,al),width=max(1,int(4*E)))
