@@ -54,7 +54,7 @@ def _fecha(T,t,g,d):# mas, se a água fica ruim, ele fecha. na hora
     c=T.c;k=suave(r(t,.35,1.2));_aq(c,g,k);bolhas_(c,g);tf=2.52;k and fumo(c,1500,620,t+2,n=12,sem=5,R=180,cor=(96,74,34),a=.55*k,sobe=-60,abre=900,larg_=700);a=.85*(1-entra(r(t,tf,tf+.08)));p=math.exp(-max(0,t-tf)*8)*math.sin(max(0,t-tf)*50)*(t>tf);c.save();c.translate(W/2,910);c.scale(2.1*(1+.05*p),2.1*(1-.06*p));mexilhao(c,0,0,1.,a,g,ox=.8*k,pisca=1. if t>tf else 0.);c.restore()
     letreiro(c,'ÁGUA RUIM',W/2,190,180,(214,190,90),t=t-.75,rot=-2) if t<tf else letreiro(c,'FECHOU!',W/2,240,240,t=t-tf,rot=-3);bate(T,t,tf,16)
 def _reun(T,t,g,m,d):
-    c=T.c;selo_(c,'SEM REUNIÃO',560,300,t-.10,rot=-6,tam=150);selo_(c,'SEM RELATÓRIO',1280,840,t-.95,rot=4,tam=150);bate(T,t,.2,12);bate(T,t,1.05,12)
+    c=T.c;selo_(c,'SEM REUNIÃO',1090,215,t-.10,rot=-5,tam=125);selo_(c,'SEM RELATÓRIO',1280,840,t-.95,rot=4,tam=150);bate(T,t,.2,12);bate(T,t,1.05,12)
 def _sensor(T,t,g,d):# um sensor lê se está aberta ou fechada
     c=T.c;fundo_rx(c,g);a=.5+.5*math.sin((t-.3)*3.4);ab=.1+.85*a;c.save();c.translate(620,800);c.scale(1.7,1.7);mexilhao(c,0,0,1.,ab,g);c.save();c.translate(-165,-96);c.rotate(-26*ab);c.drawOval(skia.Rect.MakeLTRB(155,-138,235,-94),tin(ESC));c.drawOval(skia.Rect.MakeLTRB(163,-131,227,-101),tin((236,70,70)));c.drawOval(skia.Rect.MakeLTRB(195,-131,227,-101),tin((226,232,246)));c.restore();c.restore()
     # sensor em cima

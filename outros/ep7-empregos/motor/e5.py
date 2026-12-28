@@ -34,7 +34,7 @@ def _anosf(num,txt,n0,n1,q=.1):
     def fx(T,t,g,d):
         c=T.c;n=mix(n0,n1,suave(r(t,.05,.7)));z=1+.05*r(t,0,d);c.save();zoomc(c,z,W/2,1000);sombra(c,560,985,220);pilha(c,560,985,n,1.35,sem=8,bal=.5);sombra(c,900,985,200);pilha(c,900,985,mix(max(0,round(n0*.7-4)),round(n1*.7-4),suave(r(t,.1,.75))),1.25,sem=9,bal=.4);c.restore();letreiro(c,str(num),1420,650,560,VERM,(150,10,40),t=t-q,rot=-4);letreiro(c,txt,1420,850,190,BRA,t=t-q-.1,rot=-2)
     return fx
-def _2025(T,t,g,m,d):folhinha(T.c,'2025',330,330,1.25,t-.30,sub='ANO',rot=-5)
+def _2025(T,t,g,m,d):folhinha(T.c,'2025',1580,330,1.25,t-.30,sub='ANO',rot=-5)
 def _zero(T,t,g,d):
     c=T.c;raios(c,560,560,12,AMAR,.12,g*.2);bicho(c,'r_castor',540,1010,840*volta(r(t,0,.26),1.4)+8*math.sin(g*3),0);k=volta(r(t,.16,.46),1.3);c.save();c.translate(mix(2500,1330,k),520);c.rotate(3+1.3*math.sin(g*2));q=skia.Rect.MakeLTRB(-370,-300,370,300);c.drawRect(q.makeOffset(12,22),macio(ESC,.5,18));c.drawRect(q.makeOutset(9,9),tin(ESC));c.drawRect(q,tin((252,248,232)));c.drawRect(skia.Rect.MakeLTRB(-370,-300,370,-160),tin((74,38,140)));texto(c,'ORÇAMENTO',0,-186,116,BRA,'Bangers');texto(c,'TOTAL',-320,130,110,ESC,'Bangers','e');texto(c,'0',320,150,240,(30,150,84),'Bangers','d');c.drawLine(-320,-70,320,-70,tin(ESC,.5,5));c.drawLine(-320,-20,200,-20,tin(ESC,.5,5));c.restore()
 FR=['“OS CASTORES SEMPRE SABEM','O QUE É MELHOR.”'];FR=['OS CASTORES SEMPRE SABEM','O QUE É MELHOR.']
@@ -100,7 +100,7 @@ _T=[(172.42,pal('titulo5',_tit,None,.3)),(174.15,_f('mapa5',_map)),(175.88,vid('
 (222.96,pal('mundo',_mundo,'azul')),(225.10,pal('manchete',_manc,'roxo')),(227.0,des('noite','g_noite',(.45,.5,1.25,1.06),B('NUMA NOITE',.15,190,(190,220,255)))),(228.45,pal('manc7',_manc7,'roxo')),(230.44,pal('naobem',_nao,'verm')),
 (232.62,func('lupa',[(0,P_(**COMUM)),(.2,dict(MOSTRA)),(1.1,dict(PENSA))],[(.2,'y',-240)],x=470,e=1.05,esq='azul',sem=102,dur=2.3,frente=_lupa)),
 (234.84,pal('c2020',_c2020,'azul')),(236.20,vid('v2020','dwnada',.05,(1.04,1.14,.5,.45),FO('2020',330,760,1.05,.05))),(237.48,pal('c2021',_c2021,'azul')),(239.86,pal('riodiq',_riodiq,None)),(243.68,pal('c2025',_c2025,'azul')),
-(244.84,des('naonoite','g_noite',(.5,.5,1.06,1.18),SE('NÃO FOI NUMA NOITE',W/2,560,.45,rot=-5,tam=190))),
+(244.84,des('naonoite','g_noite',(.5,.5,1.06,1.18),SE('NÃO FOI NUMA NOITE',W/2,900,.45,rot=-5,tam=190))),
 (246.54,func('pior',[(0,P_(**COMUM)),(.12,dict(OPA,boca=.4))],[(.1,'y',-360)],x=520,e=1.08,esq='verm',linhas=[('FOI PIOR',1340,600,260,.10,BRA)],sem=103,dur=1.5)),
 (247.97,des('lado','g_lado',(.5,.5,1.04,1.20,.62,.5),_4anos)),(250.20,vid('tronco','dwcaido',.1,(1.03,1.14,.5,.5))),(251.55,des('poeira5','g_lado',(.28,.45,1.9,2.2,.26,.42),B('A PAPELADA PARADA',.25,180))),
 (253.72,pal('cofre',_cofre,'azul')),(255.48,des('voltou','g_brejo',(.5,.5,1.16,1.02),junta(B('O BREJO VOLTOU',.10,190),MO()))),(256.92,des('multa','g_multa',(.4,.45,1.3,1.12,.45,.5))),(258.10,des('multa2','g_multa',(.74,.45,1.75,1.95,.75,.42))),

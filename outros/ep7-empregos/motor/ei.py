@@ -21,7 +21,7 @@ def _sete(T,t,g,m,d):# sete silhuetas de terno saem com caixa de papelão; o gat
         u=t-.45-i*.34
         if u<=0:continue
         n+=1;k=r(u,0,1.15);e=mix(.55,1.5,k);s=-1 if i%2 else 1;x=x0+s*1300*k**1.5;y=y0+260*k;b=14*abs(math.sin(u*10));c.save();c.translate(x,y-b);c.scale(e,e);co=tin((14,8,30));q=skia.Path();q.addOval(skia.Rect.MakeLTRB(-32,-420,32,-342));p=skia.Path();p.moveTo(-76,-330);p.cubicTo(-40,-346,40,-346,76,-330);p.lineTo(62,-120);p.lineTo(-62,-120);p.close();w=24*math.sin(u*10);[c.drawLine(sx*28,-130,sx*28+sx*w,0,tin((14,8,30),1,44)) for sx in(-1,1)];c.drawPath(une(q,p),tin((255,232,170),.5,12));c.drawPath(une(q,p),co);c.drawRect(skia.Rect.MakeLTRB(-70,-270,70,-168),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-62,-262,62,-176),tin((206,150,92)));c.drawLine(-62,-222,62,-222,tin((160,106,60),1,7));c.restore()
-    letreiro(c,f'{n} PRIMEIRO'+('S' if n>1 else '')+'-MINISTRO'+('S' if n>1 else ''),W/2,1010,150,t=9 if n else -1,rot=-2)
+    letreiro(c,f'{n} PRIMEIRO'+('S' if n>1 else '')+'-MINISTRO'+('S' if n>1 else ''),W/2,185,150,t=9 if n else -1,rot=-2)
 def _segue(T,t,g,m,d):letreiro(T.c,'SEGUE NO CARGO',W/2,985,190,t=t-.15,rot=-2)
 def rato_(c,x,y,alt,g,flip=False):c.drawOval(skia.Rect.MakeLTRB(x-alt*.9,y-8,x+alt*.9,y+12),macio((8,2,20),.5,8));corre(c,'r_ratinho',x,y+4,alt,g,amp=.05,freq=4.,flip=flip)
 def _passa(T,t,g,m,d):# um ratinho passa na frente do larry; a câmera segue e o chão vira terra vermelha
@@ -35,7 +35,7 @@ def _capim(i):
     return p
 _T=[(365.68,func('mauex',[(0,P_(**COMUM)),(.1,dict(APONTA)),(1.4,P_(te='aberta',td='punho',mex=20,mey=70,mer=30,mdx=90,mdy=90,crot=8,vira=.3,ox=.6,boca=.35))],[(.1,'y',-320)],x=520,e=1.05,esq='roxo',sem=121,dur=3.4,frente=_exemplo)),
 (369.05,vid('londres','larfach',.2,(1.02,1.10,.5,.5),_map)),(370.46,vid('casa','larporta',.2,(1.02,1.16,.45,.5),_10)),(372.94,des('entrev','l_entrevista',(.5,.5,1.05,1.24,.35,.5),PL('2011',330,190,170,.10,-4))),(375.10,vid('larry1','larpreta',.2,(1.02,1.12,.4,.45),PL('LARRY',1430,560,210,.02,-3))),(376.86,pal('cargo',_cargo,'azul')),
-(380.70,pal('site',_site,'azul')),(384.20,vid('recebe','larfoto',.2,(1.02,1.12,.55,.5),B('RECEBE CONVIDADOS',.10,170))),(385.90,vid('seguranca','larpol',.8,(1.02,1.12,.5,.45),B('CHECA A SEGURANÇA',.10,170))),(387.86,des('movel','l_movel',(.5,.5,1.05,1.22,.5,.52),B('TESTA OS MÓVEIS',.15,175))),(389.80,vid('cochilo','larsono',.3,(1.02,1.14,.5,.6),B('TESTE DO COCHILO',.60,170))),
-(391.86,des('eosratos','l_ratos',(.5,.5,1.05,1.20,.5,.55),L('E OS RATOS?',W/2,190,180,.45))),(393.70,des('tatico','l_tatico',(.5,.4,1.35,1.08,.5,.45),_tat)),
+(380.70,pal('site',_site,'azul')),(384.20,vid('recebe','larfoto',.2,(1.02,1.12,.55,.5),B('RECEBE CONVIDADOS',.10,170))),(385.90,vid('seguranca','larpol',.8,(1.02,1.12,.5,.45),B('CHECA A SEGURANÇA',.10,170))),(387.86,des('movel','l_movel',(.5,.5,1.05,1.22,.5,.52),B('TESTA OS MÓVEIS',.15,175,y=205))),(389.80,vid('cochilo','larsono',.3,(1.02,1.14,.5,.6),B('TESTE DO COCHILO',.60,170))),
+(391.86,des('eosratos','l_ratos',(.5,.5,1.05,1.20,.5,.55),L('E OS RATOS?',W/2,190,180,.45))),(393.70,des('tatico','l_tatico',(.5,.42,1.35,1.15,.5,.565),_tat)),
 (399.10,des('sete','l_porta',(.5,.5,1.0,1.05),_sete)),(402.95,vid('segue','larcara',.1,(1.02,1.16,.5,.45),_segue)),(405.0,des('passa','l_porta',(.5,.70,1.3,1.38,.5,.74),_passa)),(407.22,None)]
 CENAS=fecha(_T)

@@ -36,9 +36,9 @@ def _apitos(T,t,g,d):# o número de apitos dizia qual alavanca puxar
         if a>0:pos[k-1]=mix(-1,1,volta(r(a,0,.16),1.5))*(1 if a<.75 or k==3 else 1-0)
     alav(c,1010,990,1.5,pos,sel=n-1 if n else None);
     if n:letreiro(c,'PIUÍ! '*1 if 0 else ('1 APITO' if n==1 else f'{n} APITOS'),420,240,170,t=t-[q for q,k in P if k==n][0],rot=-3);letreiro(c,f'ALAVANCA {n}',1270,240,170,BRA,t=t-[q for q,k in P if k==n][0]-n*.26,rot=-2)
-def _comprou(T,t,g,m,d):selo_(T.c,'COMPROU',W/2,600,t-.05,cor=VERDE_,rot=-8,tam=270);bate(T,t,.15,18)
+def _comprou(T,t,g,m,d):selo_(T.c,'COMPROU',W/2,175,t-.05,cor=VERDE_,rot=-3,tam=175);bate(T,t,.15,18)
 def _eele(T,t,g,m,d):
-    x,y=m(.5,.45);laco(T.c,x,y,330,330,t-.70);letreiro(T.c,'É ELE!',W/2,985,220,t=t-1.05,rot=-2)
+    x,y=m(.475,.66);laco(T.c,x,y,330,330,t-.70);letreiro(T.c,'É ELE!',420,250,220,t=t-1.05,rot=-2)
 def _teste(T,t,g,d):# um apito atrás do outro, rápido, para ver se ele se confundia
     c=T.c;grad(c,(255,196,110),(150,70,70));c.drawRect(skia.Rect.MakeLTRB(-10,930,W+10,H+10),tin((70,34,40)));S=(2,1,3,1,2,3,3,1,2,1,3);tt=[.15,.75,1.25,1.7,2.1,2.45,2.78,3.08,3.36,3.62,3.88];i=max([k for k,q in enumerate(tt) if t>q],default=-1);u=t-tt[i] if i>=0 else 9
     pos=[-1.]*3
@@ -62,7 +62,7 @@ _T=[(519.35,pal('titulo2',_tit,None,.3)),(520.95,fto('lembra','jack',(.30,.62,2.
 (526.35,vid('trem','tremalto',.5,(1.04,1.16,.5,.5),B('JAMES WIDE',.25,190))),(528.30,des('vagao','j_vagao',(.4,.5,1.10,1.30,.55,.42),None)),(530.85,des('pulador','j_vagao',(.55,.42,1.55,1.42,.55,.42),_apel)),
 (533.10,pal('errou',_errou,None)),(536.80,des('janela','j_janela',(.5,.5,1.04,1.16,.55,.45),MO())),(538.90,des('pernas','j_pernas',(.5,.5,1.05,1.24,.5,.5),PL('ELE MESMO FEZ',560,170,130,.15))),(540.20,des('pedido','j_pedido',(.5,.45,1.05,1.22,.4,.42),None)),
 (541.95,des('cabine','j_cabine',(.5,.5,1.05,1.24,.45,.5),B('CABINE DE SINAIS',.75,180))),(544.10,pal('apitos',_apitos,None)),
-(548.30,des('caminho','j_caminho',(.5,.5,1.30,1.05,.5,.5),None)),(552.05,vid('trem2','tremverde',.6,(1.03,1.12,.5,.5),FO('1881',420,420,1.45,.55))),(554.60,des('feira','j_feira',(.5,.5,1.04,1.30,.5,.5),None)),(558.75,des('eele','j_feira',(.5,.45,1.65,1.85,.5,.45),_eele)),(561.42,des('comprou','j_feira',(.5,.45,1.85,1.9,.5,.45),_comprou)),
+(548.30,des('caminho','j_caminho',(.5,.5,1.30,1.05,.5,.5),None)),(552.05,vid('trem2','tremverde',.6,(1.03,1.12,.5,.5),FO('1881',420,420,1.45,.55))),(554.60,des('feira','j_feira',(.5,.5,1.04,1.30,.5,.5),None)),(558.75,des('eele','j_feira',(.475,.62,1.65,1.85,.475,.66),_eele)),(561.42,des('comprou','j_feira',(.475,.66,1.85,1.9,.475,.66),_comprou)),
 (562.70,des('carrinho','j_carrinho',(.4,.5,1.08,1.22,.6,.5),B('EMPURRA O CARRINHO',.95,165))),(566.10,des('chave2','j_chave',(.5,.5,1.05,1.28,.5,.48),B('BUSCA A CHAVE',.75,185))),
 (569.15,des('olha','j_olha',(.5,.5,1.04,1.16,.5,.5),None)),(571.35,des('olha2','j_olha',(.62,.55,1.6,1.8,.62,.5),B('SÓ OLHANDO',.45,180))),(573.72,des('puxa','j_puxa',(.5,.5,1.05,1.20,.5,.45),None)),(576.38,des('certa','j_puxa',(.5,.4,1.55,1.75,.5,.38),B('A ALAVANCA CERTA',.12,180))),
 (578.70,vid('trem3','tremverde',6.,(1.10,1.22,.5,.5),None)),(580.10,des('passag','j_passageira',(.5,.45,1.05,1.35,.5,.42),None)),(581.92,des('viu','j_puxa',(.5,.42,1.9,2.2,.5,.36),None)),(583.78,des('viu2','j_passageira',(.5,.42,1.7,2.05,.5,.38),None)),
