@@ -69,6 +69,17 @@ def j_cabine(c):# a cabine estava sobre rodas: ganha base de tábuas
 def n_aposenta(c):# a concha desenhada saiu feia: entra o nosso mexilhão, deitado na cadeira
     sys.path.insert(0,B0+'/../motor');import pec7
     c.save();c.translate(442,456);c.rotate(-3);pec7.mexilhao(c,0,0,.88,.7,0.,.5);c.restore()
+def _placa(c,q,t,cor,tam,tx,ty,ang):# tábua limpa e letreiro legível no lugar das letras embaralhadas
+    c.drawPath(_pol(q),P(cor));c.save();c.translate(tx,ty);c.rotate(ang);f=skia.Font(skia.Typeface('DejaVu Serif Condensed',skia.FontStyle.Bold()),tam);c.drawString(t,-f.measureText(t)/2,0,f,skia.Paint(AntiAlias=True,Color=skia.Color(40,24,14)));c.restore()
+def j_contrato(c):
+    _placa(c,[(25,75),(50,79),(166,98.5),(166,134),(25,113.5)],'BILHETES',(214,176,124),21,95,111,9)
+    _placa(c,[(797,50),(999,26.5),(999,63.5),(797,83)],'ESTAÇÃO',(221,184,130),27,898,68,-5)
+def j_reclama(c):# o objeto na mesa parecia um celular: vira um tinteiro
+    _enche(c,'j_reclama',[[(528,344),(560,345),(598,354),(596,362),(576,368),(548,364),(528,358)]],70)
+    c.drawOval(skia.Rect.MakeLTRB(548,358,590,365),P((70,44,24),.45));q=_pol([(552,360),(552,349),(558,344),(574,344),(580,349),(580,360),(574,363),(558,363)]);c.drawPath(q,P((46,34,30)));c.drawPath(_pol([(555,350),(558,348),(558,360),(555,359)]),P((150,120,90)));c.drawPath(q,P((14,8,5),1.6));r=skia.Rect.MakeLTRB(559,338,573,345);c.drawRect(r,P((120,84,50)));c.drawRect(r,P((14,8,5),1.4))
+    c.drawLine(566,340,583,316,P((14,8,5),3.4));c.drawLine(566,340,583,316,P((236,214,170),1.6))
+def b_1847(c):# mão sem dono no ombro
+    c.drawPath(_pol([(415,221),(421,216),(430,221),(432,231),(434,240),(424,240),(416,232)]),P((190,137,78)));g=skia.Path();g.moveTo(414,219);g.quadTo(426,221,433,229);g.quadTo(436,236,438,246);c.drawPath(g,P((14,8,5),1.7))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
