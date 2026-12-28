@@ -54,18 +54,22 @@ def sala(c,senha=None,g=0.,esc_=0.):
     if senha is not None:
         for a_,s_ in((.55,14),(1,0)):p=tin((255,70,50),a_);s_ and p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s_));f=fonte(150,'Bangers');b=str(senha);c.drawString(b,870-f.measureText(b)/2,296,f,p)
     if esc_:c.drawRect(skia.Rect.MakeLTRB(-300,-200,W+300,H+300),tin((14,6,40),esc_))
-CAND=['r_furao','r_castor','r_mexilhao','r_rato','r_babuino']
-ALTC=dict(r_furao=440,r_castor=470,r_mexilhao=330,r_rato=470,r_babuino=600);XC=[215,545,865,1165,1470]
+CAND=['r_furao','r_castor','mexilhao','r_rato','r_babuino']
+ALTC=dict(r_furao=440,r_castor=470,mexilhao=330,r_rato=470,r_babuino=600);XC=[215,545,865,1165,1470]
 def luzteto(c,x,k,R=180):
     if k<=0:return
     q=skia.Path();q.addPoly([P2(x-50,-120),P2(x+50,-120),P2(x+R,PISO+40),P2(x-R,PISO+40)],True);c.drawPath(q,macio((255,240,170),.36*k,24));c.drawOval(skia.Rect.MakeLTRB(x-R,PISO+4,x+R,PISO+84),macio((255,240,170),.55*k,16))
+def _cand(c,n,x,y,alt,esc_,rot,g):
+    if n!='mexilhao':return bicho(c,n,x,y,alt,esc_,rot=rot)
+    p=skia.Paint(ColorFilter=skia.ColorFilters.Blend(skia.Color(18,10,40),skia.BlendMode.kSrcIn)) if esc_>.5 else None
+    c.saveLayer(paint=p) if p else c.save();c.drawRoundRect(skia.Rect.MakeLTRB(x-120,y-150,x+120,y),10,10,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(x-111,y-141,x+111,y),6,6,tin((196,122,66)));[c.drawLine(x-111,y-i*47,x+111,y-i*47,tin(ESC,.6,5)) for i in(1,2)];mexilhao(c,x,y-146,.92,.55+.35*math.sin(g*3),g);c.restore()
 def candidatos(c,ent=lambda i:9.,luz=lambda i:1.,vis=range(5),num=True,g=0.):
     for i in vis:luzteto(c,XC[i],luz(i),150)
     for i in vis:
         u=ent(i)
         if u<=0:continue
         k=lim(u/.42);n=CAND[i];x=mix(-300,XC[i],suave(k)) if k<1 else XC[i];pul=abs(math.sin(k*math.pi*3))*36*(1-k*.3) if k<1 else 0;b=1+(.05*math.exp(-(u-.42)*9)*math.sin((u-.42)*30) if u>.42 else 0)+.010*math.sin(g*3+i*1.7);l=luz(i)
-        c.drawOval(skia.Rect.MakeLTRB(x-125,PISO+34,x+125,PISO+70),macio((8,2,20),.62,10));bicho(c,n,x,PISO+54-pul,ALTC[n]*b,1-l,rot=6*math.sin(k*math.pi*3)*(k<1))
+        c.drawOval(skia.Rect.MakeLTRB(x-125,PISO+34,x+125,PISO+70),macio((8,2,20),.62,10));_cand(c,n,x,PISO+54-pul,ALTC[n]*b,1-l,6*math.sin(k*math.pi*3)*(k<1),g)
         if num and u>.42:c.save();c.translate(x,PISO+124);c.drawRoundRect(skia.Rect.MakeLTRB(-69,-44,69,44),14,14,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-61,-36,61,36),9,9,tin(AMAR if l>.5 else (44,30,76)));texto(c,str(6-i),0,27,76,ESC if l>.5 else BRA,'Bangers');c.restore()
 # ---------------------------------------------------------------- cadeira de patrão, de costas
 def poltrona(c,x,y,e,gira=0.,barb=0.):
@@ -185,4 +189,25 @@ def televisor(c,x,y,e,n,g,z=1.):
     b=skia.Path();b.moveTo(-440,-300);b.quadTo(-140,-330,40,-300);b.lineTo(-120,-60);b.quadTo(-330,-90,-460,-40);b.close();c.drawPath(b,tin(BRA,.10));c.restore();c.drawPath(p,tin(ESC,1,9))
     for i,yy in enumerate((-220,-60)):c.drawCircle(430,yy,56,tin(ESC));c.drawCircle(430,yy,46,tin((250,236,206)));a=math.radians(40+i*70+(math.sin(g*2)*10 if i else 0));c.drawLine(430,yy,430+math.cos(a)*34,yy+math.sin(a)*34,tin(ESC,1,11))
     for i in range(6):c.drawLine(370,70+i*34,490,70+i*34,tin(ESC,.9,12))
+    c.restore()
+
+# ---------------------------------------------------------------- mexilhão que abre a boca (desenhado)
+def mexilhao(c,x,y,e,abre=.5,g=0.,ox=0.,pisca=0.):
+    """(x,y) = base. concha deitada, de perfil; a metade de cima levanta e mostra o bicho com dois olhos"""
+    c.save();c.translate(x,y);c.scale(e,e);G=skia.GradientShader.MakeLinear;a=-26*abre
+    def casca(cima):
+        p=skia.Path();s=-1 if cima else 1;p.moveTo(-165,0);p.cubicTo(-150,s*70,-70,s*112,30,s*104);p.cubicTo(118,s*96,172,s*52,176,0);p.cubicTo(110,s*14,-90,s*14,-165,0);p.close();return p
+    def pinta(cima):
+        p=casca(cima);s=-1 if cima else 1;c.drawPath(p,tin(ESC,1,20));c.drawPath(p,skia.Paint(AntiAlias=True,Shader=G([P2(0,s*110),P2(0,0)],[skia.Color(72,60,44) if cima else skia.Color(48,40,34),skia.Color(150,142,70)])));c.save();c.clipPath(p,True)
+        for i in range(1,6):q=skia.Path();f=i/6;q.moveTo(-165,0);q.cubicTo(-150+40*(1-f),s*70*f,-70,s*112*f,30,s*104*f);q.cubicTo(118*(.6+.4*f),s*96*f,176*(.7+.3*f),s*52*f,176*(.72+.28*f),0);c.drawPath(q,tin((40,34,24),.55,5));q.offset(0,-s*5);c.drawPath(q,tin((206,200,130),.35,3))
+        c.restore();c.drawPath(p,tin(ESC,1,6))
+    c.translate(0,-96)
+    m=skia.Path();m.moveTo(-150,2);m.cubicTo(-90,-60*abre-14,60,-120*abre-16,168,-66*abre-4);m.lineTo(172,6);m.cubicTo(90,20,-80,20,-150,2);m.close();c.drawPath(m,tin(ESC,1,16));c.drawPath(m,tin((60,24,44)));c.save();c.clipPath(m,True);l=skia.Path();l.moveTo(-140,16)
+    for i in range(12):xx=-140+i*28;l.quadTo(xx+7,-20-26*abre*math.sin(math.pi*min(1,(i+1)/10))-6*math.sin(g*4+i),xx+28,-6-24*abre*math.sin(math.pi*min(1,(i+1)/10)))
+    l.lineTo(200,30);l.lineTo(-140,30);l.close();c.drawPath(l,tin((250,176,150)));c.drawPath(l,tin(ESC,1,5));c.restore()
+    pinta(False);c.save();c.translate(-165,0);c.rotate(a);c.translate(165,0);pinta(True);c.restore()
+    for sx in(48,118):# olhos na abertura
+        yy=-30-46*abre;r_=25;c.drawCircle(sx,yy,r_+7,tin(ESC));c.drawCircle(sx,yy,r_,tin(BRA))
+        if pisca>.5:c.drawCircle(sx,yy,r_,tin((250,176,150)));c.drawLine(sx-r_,yy,sx+r_,yy,tin(ESC,1,6))
+        else:c.drawCircle(sx+9*ox,yy+3,11,tin(ESC));c.drawCircle(sx+9*ox-4,yy-2,4,tin(BRA))
     c.restore()

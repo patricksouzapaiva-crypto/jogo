@@ -63,11 +63,11 @@ def h_fralda(T,t,g):# 22.95 -> 24.72 : usando fralda
 def _mesinha(c,x,y,e):
     c.save();c.translate(x,y);c.scale(e,e);[(c.drawLine(s*118,0,s*118,150,tin(ESC,1,30)),c.drawLine(s*118,0,s*118,150,tin((150,88,50),1,15))) for s in(-1,1)];q=skia.Rect.MakeLTRB(-165,-14,165,18);c.drawRoundRect(q.makeOutset(8,8),10,10,tin(ESC));c.drawRoundRect(q,6,6,tin((226,152,92)));c.restore()
 def h_oito(T,t,g):# 24.72 -> 26.62 : tem oito que passam o dia de boca aberta
-    c=T.c;grad(c,(60,190,196),(20,92,132));reticula(c,0,0,W,360,(150,240,236),.4,26);c.drawRect(skia.Rect.MakeLTRB(-20,900,W+20,H+20),tin((22,66,104)));c.drawLine(-20,900,W+20,900,tin(ESC,1,7))
+    c=T.c;grad(c,(60,190,196),(20,92,132));reticula(c,0,0,W,360,(150,240,236),.4,26);c.drawRect(skia.Rect.MakeLTRB(-20,600,W+20,H+20),tin((22,66,104)));c.drawLine(-20,600,W+20,600,tin(ESC,1,7))
     for i in range(8):
         f=i//4;j=i%4;x=300+j*440;y=520+f*400;u=t-.05-i*.085
         if u<=0:continue
-        k=elast(u,3,9);a=.5+.5*math.sin(g*5+i*1.3);c.drawOval(skia.Rect.MakeLTRB(x-170,y+118,x+170,y+158),macio((4,20,40),.45,10));bicho(c,'r_mexilhao',x,y-6,250*k*(1+.035*a),0);_mesinha(c,x,y,.86);c.save();c.translate(x+82,y-14);c.drawRect(skia.Rect.MakeLTRB(-34,-62,34,-6),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-27,-55,27,-13),tin((190,240,255) if a>.3 else (120,200,230)));c.drawRect(skia.Rect.MakeLTRB(-8,-8,8,4),tin(ESC));c.restore()
+        k=elast(u,3,9);a=.5+.5*math.sin(g*4.4+i*1.3);c.drawOval(skia.Rect.MakeLTRB(x-170,y+118,x+170,y+158),macio((4,20,40),.45,10));_mesinha(c,x,y,.95);mexilhao(c,x-34,y-14,.86*k,.25+.75*a,g+i,0,pisca=float((g+i*.37)%2.3<.10));c.save();c.translate(x+118,y-14);c.drawRect(skia.Rect.MakeLTRB(-34,-62,34,-6),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-27,-55,27,-13),tin((190,240,255) if a>.3 else (120,200,230)));c.drawRect(skia.Rect.MakeLTRB(-8,-8,8,4),tin(ESC));c.restore()
     letreiro(c,'8 DE BOCA ABERTA',W/2,190,190,t=t-.55,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def h_cidade(T,t,g):# 26.62 -> 29.45 : e uma cidade inteira agradece
     m=img4(T,'f_cidade',t,.5,.52,1.04,1.18,2.9,cx1=.5,cy1=.47);motas(T.c,g,22,(255,220,140),a=.5)
