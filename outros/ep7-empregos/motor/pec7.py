@@ -129,7 +129,7 @@ def corre(c,n,x,y,alt,g,amp=.10,rx=0.,flip=False,freq=2.6,vira=0.,op=1.):
         u=i/N;d=amp*h*math.sin(f+(u-1)*4.2)*(.55+.45*u)*-1-amp*h*.55*max(0,math.sin(f))
         for v in(0,1):pos.append(skia.Point((u-.5)*w*k,(v-1)*h+d));tex.append(skia.Point(u*w,v*h))
         if i<N:a=i*2;idx+=[a,a+1,a+2,a+1,a+3,a+2]
-    e=alt/h;c.save();c.translate(x,y);c.rotate(vira);c.scale(-e if flip else e,e);sh=s.makeShader(skia.TileMode.kDecal,skia.TileMode.kDecal,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear));vt=skia.Vertices(skia.Vertices.kTriangles_VertexMode,pos,tex,[],idx)
+    e=alt/h;c.save();c.translate(x,y);c.rotate(vira);c.scale(-e if flip else e,e);sh=s.makeShader(skia.TileMode.kDecal,skia.TileMode.kDecal,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear));vt=skia.Vertices(skia.Vertices.kTriangles_VertexMode,pos,tex,[skia.ColorWHITE]*len(pos),idx)
     if rx<1:c.drawVertices(vt,skia.Paint(AntiAlias=True,Shader=sh,Alphaf=op*(1-rx)))
     if rx>0:
         c.saveLayer(paint=skia.Paint(ImageFilter=skia.ImageFilters.Blur(18,18),BlendMode=skia.BlendMode.kScreen,Alphaf=.6*rx*op));c.drawVertices(vt,skia.Paint(Shader=sh,ColorFilter=_RX));c.restore();c.drawVertices(vt,skia.Paint(AntiAlias=True,Shader=sh,ColorFilter=_RX,Alphaf=rx*op))

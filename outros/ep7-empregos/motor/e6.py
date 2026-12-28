@@ -69,7 +69,7 @@ def _equip(T,t,g,d):# ela usava uma coleira, com um cordão amarrado
     c=T.c;fundo_rx(c,g);x,y=W/2+80,850;sz=520;cy=corre(c,'r_corre',x,y,sz,g*.35,amp=.03,rx=1.);cx,py=x+COL[0]*sz,cy-COL[1]*sz
     k=sai(r(t,1.30,1.9));k>0 and cordao(c,mix(cx,-60,k),cx,py,g,rx=True,larg_=12)
     laco(c,cx,py,86,110,t-.55);placa(c,'COLEIRA',1500,170,130,t-.65,rot=2,sem=4,alvo=(cx+40,py-86));placa(c,'CORDÃO',300,1000,130,t-1.55,rot=-2,sem=5,alvo=(300,py+16))
-COL=(.62,.60)
+COL=(.60,.70)
 def _corrida(T,t,g,d):# entrava por uma ponta e saía pela outra, uns cem metros depois
     c=T.c;fundo_rx(c,g);k=suave(r(t,.05,4.1));X=mix(-160,W+260,r(t,.15,1.9)) if 0 else mix(180,1390,suave(r(t,.1,3.0)));an=1500*suave(r(t,.4,3.4));q=[0]
     def dentro(c):q[0]=corre(c,'r_corre',X,650,300,g,rx=1.);cordao(c,-60,X+COL[0]*300,q[0]-COL[1]*300,g,rx=True,larg_=10)
@@ -100,7 +100,7 @@ def _frd(T,t,g,d):
 def _mais(T,t,g,m,d):motas(T.c,g,24,(200,240,255),a=.5);letreiro(T.c,'MAIS LIMPO',W/2,230,220,t=t-1.05,rot=-2)
 def _menos(T,t,g,d):
     c=T.c;k=.12*suave(r(t,.3,2));z=1.9+k;c.save();c.translate(W/2,540);c.scale(z,z);c.translate(-FACE[0],-FACE[1]);bicho(c,'r_fralda',W/2,920,660,0);c.restore();letreiro(c,'NÃO MENOS.',W/2,1000,200,BRA,t=t-.12,rot=-2)
-FACE=(1200,480)
+FACE=(900,392)
 # ---- fama
 def _fama(T,t,g,d):
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,500),1200,[skia.Color(120,30,70),skia.Color(26,8,34)])));q=skia.Path();q.addPoly([P2(760,560),P2(1160,560),P2(1660,H+20),P2(260,H+20)],True);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin((210,30,56)))

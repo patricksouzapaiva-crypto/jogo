@@ -2,7 +2,7 @@
 prepara.py nomes...  (le a pasta de imagens, grava /dev/shm/ep7/c/NOME.npy + NOME.d.npy; recortes NOME.rgba.npy)"""
 import sys,os,subprocess,numpy as np,cv2,torch
 from PIL import Image
-I,C='/tmp/claude-0/outros/ep7-empregos/imagens/','/dev/shm/ep7/c/';REC={'r_furao','r_castor','r_mexilhao','r_rato','r_babuino','r_corre','r_fralda'};LARG={}
+I,C='/tmp/claude-0/outros/ep7-empregos/imagens/','/dev/shm/ep7/c/';REC={'r_furao','r_castor','r_mexilhao','r_rato','r_babuino','r_corre','r_fralda'};LARG={};VIRA={'r_corre'}# desenhado olhando para a esquerda
 AMP=os.path.dirname(os.path.abspath(__file__))+'/../../estudio/imagem/amplia_rapido.py'
 def moldura(a):
     """tira a borda branca/preta de quadrinho que o gerador às vezes desenha"""
@@ -37,7 +37,7 @@ for n in sys.argv[1:]:
         al=cv2.erode(al,np.ones((3,3)),iterations=2);al=cv2.GaussianBlur(al,(0,0),1.3);
         if n=='camiseta':g=g.copy();g[...,1]=np.minimum(g[...,1],np.maximum(g[...,0],g[...,2]))# tira o reflexo verde
         ys,xs=np.where(al>20);k=(slice(max(0,ys.min()-8),ys.max()+8),slice(max(0,xs.min()-8),xs.max()+8));f=al[k][...,None]/255.
-        np.save(C+n+'.rgba.npy',np.dstack([(g[k]*f).astype(np.uint8),al[k]]));print(n,'recorte',al[k].shape);continue
+        o=np.dstack([(g[k]*f).astype(np.uint8),al[k]]);np.save(C+n+'.rgba.npy',o[:,::-1].copy() if n in VIRA else o);print(n,'recorte',al[k].shape);continue
     L=LARG.get(n,2688);g=cv2.resize(g,(L,round(L*g.shape[0]/g.shape[1])),interpolation=cv2.INTER_AREA);np.save(C+n+'.npy',g)
     if RAP:np.save(C+n+'.d.npy',np.full((g.shape[0]//3,g.shape[1]//3),.5,np.float32));print(n,'rapido');continue
     if mod is None:

@@ -22,7 +22,7 @@ def h_outro(T,t,g):# 6.98 -> 9.78 : é o outro. a câmera corre para o lado e ac
     if t>.40:laco(c,x,y,250*z*1.25,390*z*1.05,t-.40);
     if t>1.55:placa(c,'JACK',250,190,160,t-1.55,rot=-3,sem=5,alvo=(x-120*z,y-400*z))
 def h_funcao(T,t,g):# 9.78 -> 11.10 : ele tinha função
-    m=fot(T,'jack',t,.36,.66,2.05,2.25,1.5,.34,.64,vin=.45);x,y=m(.322,.578);placa(T.c,'CUIDAR DA ALAVANCA',1300,330,120,t-.20,rot=2,sem=4,alvo=(x,y))
+    m=fot(T,'jack',t,.36,.66,2.05,2.25,1.5,.34,.64,vin=.45);x,y=m(.322,.578);placa(T.c,'CUIDAR DA ALAVANCA',1330,250,120,t-.20,rot=2,sem=4,alvo=(x+30,y+30))
 def _balcao(c,y=770,x0=-60,x1=W+60):
     q=skia.Rect.MakeLTRB(x0,y,x1,H+80);G=skia.GradientShader.MakeLinear;c.drawRect(q.makeOffset(0,-14),macio(ESC,.4,16));c.drawRect(skia.Rect.MakeLTRB(x0,y+44,x1,H+80),skia.Paint(Shader=G([P2(0,y),P2(0,H)],[skia.Color(150,88,50),skia.Color(84,46,36)])))
     for x in range(int(x0)+40,int(x1),310):a=skia.Rect.MakeXYWH(x,y+96,270,190);c.drawRoundRect(a,10,10,tin((70,36,30)));c.drawRoundRect(a.makeInset(9,9).makeOffset(4,5),7,7,tin((166,100,58)))
@@ -84,14 +84,14 @@ def h_banana(T,t,g):# 31.32 -> 33.52 : e recebe em banana
 def h_um(T,t,g):# 33.52 -> 35.22 : mas o número um é diferente
     palco(T,g,'roxo');c=T.c;P=ator('h_um',1.9,[(0,dict(NEUTRO,te='punho',td='punho',mex=-90,mey=90,mdx=100,mdy=90)),(.18,dict(APONTA,crot=6,abe=1.15,abd=1.15,pisca=0,se=-10,sd=-10)),(1.05,dict(APONTA,crot=-5,vira=.3,abe=.8,abd=.8,pisca=0,se=4,sd=-14,sad=-10))],[(.2,'y',-320)],semente=72,pisca=False);chefe(c,P(t),560,1062,1.08);k=elast(t-.22,2.6,7);c.save();c.translate(1340,560);c.scale(k,k);estouro(c,14,18,390,ESC,18,5,t*10,lb=0);estouro(c,0,0,380,AMAR,18,5,t*10,lb=16);letreiro(c,'1',-6,180,520,VERM,(170,10,40),rot=-4,fundo=ESC);c.restore();vinheta(T.a,.4);corte(T,t,0,60,.1)
 def h_brasil(T,t,g):# 35.22 -> 36.42 : ele é brasileiro
-    filme(T,'laguna',t,3.02,1.3,1.,1.05,1.14,.4,.5);placa(T.c,'BRASIL',1450,950,170,t-.16,rot=-3,sem=5)
+    filme(T,'laguna',t,3.02,1.3,1.,1.05,1.14,.4,.5);placa(T.c,'BRASIL',330,960,160,t-.16,rot=-3,sem=5)
 def h_naofunc(T,t,g):# 36.42 -> 39.30 : e, nele, o bicho não é o funcionário
     palco(T,g,'azul');c=T.c;k=sai(r(t,0,.4));rt=9*math.exp(-t*2.2)*math.cos(t*6)-2
     def ret(c,q):
         c.drawRect(q,tin((40,92,140)));p=.5+.5*math.sin(g*5);texto(c,'?',q.centerX(),q.bottom()-90,430,AMAR,'Bangers',a=.7+.3*p)
     cracha(c,W/2,mix(-500,585,k),1,'????',[('CARGO','FUNCIONÁRIO',t-.55)],ret,rt,1.04,g)
     if t>1.72:
-        u=sai(r(t,1.72,1.98));c.save();c.translate(W/2,585);c.scale(1.04,1.04);c.translate(0,-470);c.rotate(rt);c.translate(0,470);[c.drawLine(-210,-20,mix(-210,230,u),mix(-20,-30,u),tin(co,1,w_)) for co,w_ in((ESC,30),(VERM,17))];c.restore();selo_(c,'NÃO!',1420,800,t-1.96,rot=-10,tam=200)
+        u=sai(r(t,1.72,1.98));c.save();c.translate(W/2,585);c.scale(1.04,1.04);c.translate(0,-470);c.rotate(rt);c.translate(0,470);[c.drawLine(-210,-20,mix(-206,196,u),mix(-20,-30,u),tin(co,1,w_)) for co,w_ in((ESC,30),(VERM,17))];c.restore();selo_(c,'NÃO!',1420,800,t-1.96,rot=-10,tam=200)
     bate(T,t,2.09,16);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def h_patrao(T,t,g):# 39.30 -> 40.86 : é o patrão : a poltrona de costas e a barbatana
     c=T.c;z=1.04+.10*suave(r(t,0,1.6));c.save();c.translate(W/2,560);c.scale(z,z);c.translate(-W/2,-560);sala(c,'01',g,.50);k=1.;q=skia.Path();q.addPoly([P2(880,-60),P2(1040,-60),P2(1390,1050),P2(530,1050)],True);c.drawPath(q,macio((255,240,170),.40,26));poltrona(c,W/2,1010,1.12,.5*math.sin(t*2.4)*math.exp(-t*.8),volta(r(t,.34,.72),1.2));c.restore();letreiro(c,'O PATRÃO',W/2,1010,230,t=t-.30,rot=-2);vinheta(T.a,.6);corte(T,t,0,60,.1)
