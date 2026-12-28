@@ -86,9 +86,11 @@ def tec(c,f):
 yy,xx=np.mgrid[0:H,0:W].astype('f4');rr=np.sqrt(((xx/W-.5)/.75)**2+((yy/H-.42)/.55)**2);FUN=np.clip(1-rr,0,1)[...,None]**1.4*np.array([58,44,32],'f4')/255+np.array([26,17,11],'f4')/255*(1-.35*(yy/H))[...,None]
 VIN=(1-.30*np.clip(((xx/W-.5)**2*1.2+(yy/H-.5)**2)*2.1,0,1)**1.2)[...,None];G=[np.random.default_rng(i).normal(0,1,(H//2,W//2)).astype('f4') for i in range(6)];PTS={}
 for c in 'NBRHMLV':PTS[c]=json.load(open(f'{PT_}/{c}.json')) if os.path.exists(f'{PT_}/{c}.json') else {}
+def laranja(a):  # segura a saturação dos amarelos-alaranjados (a faixa do campo ao fundo ficava chapada)
+    h=cv2.cvtColor(a,cv2.COLOR_BGR2HSV);s=h[...,1];k=np.clip((h[...,0]-24)/6,0,1);n=np.minimum(s,.56)+.16*(1-np.exp(-np.maximum(s-.56,0)/.16));h[...,1]=s+(n-s)*k;return cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
 def base(c,f):
     if c in '1234':
-        a=le(f'{P3}/{c}{f:04d}.png',False);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC),0,1);br=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);br=np.clip(br-.62,0,1)*1.4;br=cv2.resize(cv2.GaussianBlur(br,(0,0),W/140),(W,H))*np.array([.55,.8,1],'f4');a=1-(1-a)*(1-br*.55)
+        a=le(f'{P3}/{c}{f:04d}.png',False);a=np.clip(cv2.resize(laranja(a),(W,H),interpolation=cv2.INTER_CUBIC),0,1);br=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);br=np.clip(br-.62,0,1)*1.4;br=cv2.resize(cv2.GaussianBlur(br,(0,0),W/140),(W,H))*np.array([.55,.8,1],'f4');a=1-(1-a)*(1-br*.55)
     else:
         i=cv2.resize(tec(c,f),(W,H),interpolation=cv2.INTER_CUBIC);i=np.clip(i,0,1)
         if c=='V':z=np.clip((1640-440*suave((f-125)/60)-yy/E)/240,0,1)[...,None];i=i*(z*z*(3-2*z))
