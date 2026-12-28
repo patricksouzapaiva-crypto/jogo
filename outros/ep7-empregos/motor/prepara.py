@@ -7,13 +7,15 @@ AMP=os.path.dirname(os.path.abspath(__file__))+'/../../estudio/imagem/amplia_rap
 def moldura(a):
     """tira a borda branca/preta de quadrinho que o gerador às vezes desenha"""
     h,w=a.shape[:2];g=a.mean(2)
-    def corta(lin):# quantas linhas até sair do branco e do traço preto da moldura
-        n=0;viu=False
-        for i in range(min(len(lin),40)):
-            v=lin[i]
-            if np.mean(v>235)>.75 or np.mean(v<45)>.75:n=i+1;viu=True
-            elif viu:break
-        return n+3 if 0<n<30 else 0
+    def corta(lin):# quantas linhas até sair do papel claro (branco ou creme) e do traço preto da moldura
+        n=0;viu=False;br=0
+        for i in range(min(len(lin),60)):
+            v=lin[i][30:-30]
+            if np.mean(v>205)>.8 and br==i:br=i+1
+            if np.mean(v>205)>.8 or np.mean(v<60)>.75:n=i+1;viu=True
+            elif np.std(v)<9 and v.mean()>200:viu=True;n=i+1
+            elif viu and i-n>3:break
+        return n+3 if 0<n<52 else br+6 if 0<br<40 else 0
     t,b,l,r=corta(g),corta(g[::-1]),corta(g.T),corta(g.T[::-1]);return a[t:h-b,l:w-r],(t,b,l,r)
 RAP=os.environ.get('RAPIDO')=='1'# prévia sem ampliador nem profundidade
 mod=None

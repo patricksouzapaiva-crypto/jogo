@@ -79,7 +79,7 @@ def j_reclama(c):# o objeto na mesa parecia um celular: vira um tinteiro
     c.drawOval(skia.Rect.MakeLTRB(548,358,590,365),P((70,44,24),.45));q=_pol([(552,360),(552,349),(558,344),(574,344),(580,349),(580,360),(574,363),(558,363)]);c.drawPath(q,P((46,34,30)));c.drawPath(_pol([(555,350),(558,348),(558,360),(555,359)]),P((150,120,90)));c.drawPath(q,P((14,8,5),1.6));r=skia.Rect.MakeLTRB(559,338,573,345);c.drawRect(r,P((120,84,50)));c.drawRect(r,P((14,8,5),1.4))
     c.drawLine(566,340,583,316,P((14,8,5),3.4));c.drawLine(566,340,583,316,P((236,214,170),1.6))
 def b_1847(c):# mão sem dono no ombro
-    c.drawPath(_pol([(415,221),(421,216),(430,221),(432,231),(434,240),(424,240),(416,232)]),P((190,137,78)));g=skia.Path();g.moveTo(414,219);g.quadTo(426,221,433,229);g.quadTo(436,236,438,246);c.drawPath(g,P((14,8,5),1.7))
+    c.drawPath(_pol([(415,221),(421,216),(430,221),(432,231),(434,240),(424,240),(416,232)]),P((208,162,98)));g=skia.Path();g.moveTo(414,219);g.quadTo(426,221,433,229);g.quadTo(436,236,438,246);c.drawPath(g,P((14,8,5),1.7))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
