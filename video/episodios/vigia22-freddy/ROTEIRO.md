@@ -223,8 +223,10 @@ Eu sou o Vigia. Até o próximo turno.
 ---
 
 ## Notas de produção
-- **Vozes:** VIGIA = Algenib (a de sempre). AFTON = outra voz do Gemini, mais grave e respirada; testar Enceladus e Charon
-  na mesma frase e escolher (sem mudar tom; o "velho" vem só do filtro de fita).
+- **Vozes (APROVADAS 28/12):** VIGIA = Algenib (a de sempre). AFTON = **Orus**, gravada como a do Vigia: SÓ o texto,
+  nenhuma instrução de estilo (a instrução deixava a voz teatral, "de IA"); falas do Afton escritas como fala do dia a dia
+  ("tá", "pra", "fui eu que"), reticências e frases curtas. Filtro de fita leve (graves +5 dB em 120 Hz, passa-baixa 5,5 kHz,
+  eco curto de sala, chiado rosa baixo), tom nunca alterado. Teste aprovado: previas/vigia22/teste_voz/afton_Orus_natural.mp3.
 - **Selos:** CONFERIDO (verde apagado), FALSO (vermelho), OMITIDO (âmbar), carimbados com som de carimbo baixo.
 - **Fitas:** cada fita abre com o clique do gravador e a etiqueta escrita à mão ("FITA 4 — 03:00").
 - **Pedido de imagens:** ver PEDIDO_IMAGENS.md (a fazer depois da aprovação).
