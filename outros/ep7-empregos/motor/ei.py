@@ -15,12 +15,23 @@ def _site(T,t,g,d):# no site do governo está escrito o que ele faz
         if u>0:x=-250;y=20+i*84;c.drawRoundRect(skia.Rect.MakeLTRB(x,y-40,x+44,y+4),6,6,tin(ESC,1,6));p=skia.Path();p.moveTo(x+8,y-18);p.lineTo(x+20,y-6);p.lineTo(x+42,y-44);c.drawPath(p,tin(VERDE_,1,9));texto(c,s,x+66,y,50,ESC,'Outfit','e',a=min(1,u*6))
     c.restore();c.restore()
 def _tat(T,t,g,m,d):citacao(T.c,['EM FASE DE PLANEJAMENTO','TÁTICO.'],W/2,800,130,t-1.55,'Governo britânico',.045)
-def _sete(T,t,g,m,d):# sete silhuetas de terno saem com caixa de papelão; o gato nem abre o olho
-    c=T.c;x0,y0=m(.5,.80);n=0
+def _crach(c,x,y,e,rot,i,fora):# retrato em silhueta (ninguém de verdade): cabeça, cabelo, ombros de paletó, camisa e gravata
+    M=i in(1,3);c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);R=skia.Rect.MakeLTRB(-104,-132,104,132);c.drawRoundRect(R.makeOffset(8,14),18,18,macio(ESC,.6,12));c.drawRoundRect(R.makeOutset(7,7),22,22,tin(ESC));c.drawRoundRect(R,16,16,tin((250,248,240)));I=skia.Rect.MakeLTRB(-90,-118,90,118)
+    c.save();rr=skia.Path();rr.addRoundRect(I,10,10);c.clipPath(rr,skia.ClipOp.kIntersect,True);c.drawRect(I,tin((150,138,176) if fora else AMAR));co=tin((26,18,46));q=skia.Path();q.moveTo(-86,130);q.cubicTo(-84,62,-62,46,-24,34);q.lineTo(24,34);q.cubicTo(62,46,84,62,86,130);q.close();c.drawPath(q,co);c.drawRoundRect(skia.Rect.MakeLTRB(-17,0,17,48),8,8,co)
+    v=skia.Path();v.moveTo(-22,34);v.lineTo(0,96);v.lineTo(22,34);v.quadTo(0,48,-22,34);v.close();c.drawPath(v,tin((250,248,240)))
+    if not M:g_=skia.Path();g_.moveTo(-7,44);g_.lineTo(7,44);g_.lineTo(4,56);g_.lineTo(9,84);g_.lineTo(0,96);g_.lineTo(-9,84);g_.lineTo(-4,56);g_.close();c.drawPath(g_,tin((214,40,60)))
+    c.drawOval(skia.Rect.MakeLTRB(-35,-72,35,18),co);[c.drawOval(skia.Rect.MakeLTRB(o*35-7,-36,o*35+7,-12),co) for o in(-1,1)];h=skia.Path()
+    if M:h.moveTo(-40,10);h.cubicTo(-62,-50,-44,-90,0,-90);h.cubicTo(44,-90,62,-50,40,10);h.cubicTo(30,26,18,18,22,4);h.lineTo(-22,4);h.cubicTo(-18,18,-30,26,-40,10);h.close()
+    else:h.moveTo(-38,-30);h.cubicTo(-46,-74,-22,-88,4,-86);h.cubicTo(34,-86,44,-62,38,-30);h.lineTo(-38,-30);h.close()
+    c.drawPath(h,co);c.restore();c.restore()
+def _sete(T,t,g,m,d):# sete retratos entram, seis levam o carimbo de saída; o gato nem abre o olho
+    c=T.c;n=0
     for i in range(7):
-        u=t-.45-i*.34
+        u=t-.35-i*.30
         if u<=0:continue
-        n+=1;k=r(u,0,1.15);e=mix(.55,1.5,k);s=-1 if i%2 else 1;x=x0+s*1300*k**1.5;y=y0+260*k;b=14*abs(math.sin(u*10));c.save();c.translate(x,y-b);c.scale(e,e);co=tin((14,8,30));q=skia.Path();q.addOval(skia.Rect.MakeLTRB(-32,-420,32,-342));p=skia.Path();p.moveTo(-76,-330);p.cubicTo(-40,-346,40,-346,76,-330);p.lineTo(62,-120);p.lineTo(-62,-120);p.close();w=24*math.sin(u*10);[c.drawLine(sx*28,-130,sx*28+sx*w,0,tin((14,8,30),1,44)) for sx in(-1,1)];c.drawPath(une(q,p),tin((255,232,170),.5,12));c.drawPath(une(q,p),co);c.drawRect(skia.Rect.MakeLTRB(-70,-270,70,-168),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-62,-262,62,-176),tin((206,150,92)));c.drawLine(-62,-222,62,-222,tin((160,106,60),1,7));c.restore()
+        n+=1;k=volta(r(u,0,.26),1.5);x=W/2+(i-3)*236;y=mix(-200,455,k);f=0 if i==6 else r(u,.30,.40);_crach(c,x,y,1.06,(-2,1.5,-1,2,-1.5,1,-2)[i]+4*math.exp(-u*6)*math.sin(u*22),i,f>.5)
+        if f>0:
+            z=mix(1.9,1,f);c.save();c.translate(x,y);c.scale(z,z);[c.drawLine(-62,-62*o,62,62*o,tin(co_,f,w)) for co_,w in((ESC,34),((232,40,56),22)) for o in(1,-1)];c.restore()
     letreiro(c,f'{n} PRIMEIRO'+('S' if n>1 else '')+'-MINISTRO'+('S' if n>1 else ''),W/2,185,150,t=9 if n else -1,rot=-2)
 def _segue(T,t,g,m,d):letreiro(T.c,'SEGUE NO CARGO',W/2,985,190,t=t-.15,rot=-2)
 def rato_(c,x,y,alt,g,flip=False):c.drawOval(skia.Rect.MakeLTRB(x-alt*.9,y-8,x+alt*.9,y+12),macio((8,2,20),.5,8));corre(c,'r_ratinho',x,y+4,alt,g,amp=.05,freq=4.,flip=flip)

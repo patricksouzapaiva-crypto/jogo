@@ -54,7 +54,7 @@ def _fecha(T,t,g,d):# mas, se a água fica ruim, ele fecha. na hora
     c=T.c;k=suave(r(t,.35,1.2));_aq(c,g,k);bolhas_(c,g);tf=2.52;k and fumo(c,1500,620,t+2,n=12,sem=5,R=180,cor=(96,74,34),a=.55*k,sobe=-60,abre=900,larg_=700);a=.85*(1-entra(r(t,tf,tf+.08)));p=math.exp(-max(0,t-tf)*8)*math.sin(max(0,t-tf)*50)*(t>tf);c.save();c.translate(W/2,910);c.scale(2.1*(1+.05*p),2.1*(1-.06*p));mexilhao(c,0,0,1.,a,g,ox=.8*k,pisca=1. if t>tf else 0.);c.restore()
     letreiro(c,'ÁGUA RUIM',W/2,190,180,(214,190,90),t=t-.75,rot=-2) if t<tf else letreiro(c,'FECHOU!',W/2,240,240,t=t-tf,rot=-3);bate(T,t,tf,16)
 def _reun(T,t,g,m,d):
-    c=T.c;selo_(c,'SEM REUNIÃO',1090,215,t-.10,rot=-5,tam=125);selo_(c,'SEM RELATÓRIO',1280,840,t-.95,rot=4,tam=150);bate(T,t,.2,12);bate(T,t,1.05,12)
+    c=T.c;selo_(c,'SEM REUNIÃO',560,880,t-.10,rot=-5,tam=140);selo_(c,'SEM RELATÓRIO',1380,880,t-.95,rot=4,tam=140);bate(T,t,.2,12);bate(T,t,1.05,12)
 def _sensor(T,t,g,d):# um sensor lê se está aberta ou fechada
     c=T.c;fundo_rx(c,g);a=.5+.5*math.sin((t-.3)*3.4);ab=.1+.85*a;c.save();c.translate(620,800);c.scale(1.7,1.7);mexilhao(c,0,0,1.,ab,g);c.save();c.translate(-165,-96);c.rotate(-26*ab);c.drawOval(skia.Rect.MakeLTRB(155,-138,235,-94),tin(ESC));c.drawOval(skia.Rect.MakeLTRB(163,-131,227,-101),tin((236,70,70)));c.drawOval(skia.Rect.MakeLTRB(195,-131,227,-101),tin((226,232,246)));c.restore();c.restore()
     # sensor em cima
@@ -141,7 +141,7 @@ _T=[(262.56,pal('titulo4',_tit,None,.3)),(264.18,_f('mapa4',_map)),(266.02,vid('
 (292.34,des('ideia4','n_ideia',(.5,.45,1.05,1.3,.55,.42),junta(MO(),B('UMA IDEIA',.75,190)))),(294.25,des('ima','n_ima',(.5,.5,1.05,1.3,.5,.48),B('ÍMÃ NA CONCHA',.75,190))),(297.25,_f('sensor',_sensor)),(299.75,des('central','n_central',(.5,.5,1.04,1.18,.5,.42))),(301.45,pal('vigia',_vigia,None)),
 (304.14,pal('umf',_umf,None)),(306.38,pal('ruim',_ruim,None)),(308.02,pal('seis4',_seis,None)),(312.86,pal('alarme',_alarme,None,.3)),
 (313.98,pal('post',_post,'azul')),(316.55,des('seca','n_seca',(.4,.45,1.10,1.35,.35,.35),_filme)),(318.50,des('seca2','n_seca',(.65,.75,1.6,1.4,.6,.7),junta(_filme,L('SEM ÁGUA!',W/2,930,200,.35,VERM,c2=(150,10,40))))),(320.68,pal('mentira',_mentira,'verm')),
-(322.15,des('corre4','n_corre',(.4,.5,1.2,1.08,.55,.5),B('CHAMA GENTE',.45,200))),(323.95,des('colhe','n_colhe',(.5,.45,1.05,1.28,.52,.42),B('COLHE E TESTA',1.1,190))),(326.85,pal('valv',_valv,None)),
+(322.15,des('corre4','n_corre',(.4,.5,1.2,1.08,.55,.5),B('CHAMA GENTE',.45,200))),(323.95,des('colhe','n_colhe',(.5,.42,1.04,1.18,.52,.30),B('COLHE E TESTA',1.1,190))),(326.85,pal('valv',_valv,None)),
 (329.05,func('conta',[(0,P_(**COMUM)),(.2,P_(te='punho',td='aberta',mdx=70,mdy=-70,mdr=-20,mex=-90,mey=90,tomba=10,vira=.2,ox=0,crot=10,boca=.35,se=-12,sd=-12)),(1.2,_k(pisca=1))],[(.2,'y',-200)],x=620,e=1.25,y=1120,esq='azul',linhas=[('NINGUÉM CONTA',1420,560,140,.75)],sem=113,dur=2.5)),
 (331.58,pal('2009',_2009,None)),(333.72,pal('quantas',_quantas,None)),(337.04,pal('nenhuma',_nenhuma,'verm')),(338.85,pal('17anos',_17,None)),(341.62,des('tedio','n_tedio',(.5,.5,1.04,1.24,.5,.5),_nada)),
 (344.68,vid('mexreal2','mexmar',2.9,(1.10,1.02,.5,.5),junta(FO('3',420,400,1.3,.35,'MESES'),B('APOSENTADORIA',1.2,190)))),(347.70,func('premio',[(0,P_(**COMUM)),(.1,dict(APONTA,td='punho',crot=-8,pisca=0,abe=.8,abd=.8))],[],x=560,e=1.1,esq='roxo',linhas=[('NÃO É PRÊMIO',1330,600,190,.10,BRA)],sem=114,dur=1.6)),(349.08,pal('acost',_acost,None)),

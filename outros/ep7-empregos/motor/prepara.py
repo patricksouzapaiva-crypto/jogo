@@ -35,6 +35,11 @@ for n in sys.argv[1:]:
         for y in range(0,h,8):
             for x in(0,w-1):
                 if mk[y+1,x+1]==0 and g[y,x].min()>200:cv2.floodFill(q,mk,(x,y),0,(TO,)*3,(TO,)*3,FIX)
+        if n in('r_babuino',):# fundo branco preso entre as pernas
+            nn,lb,st,_=cv2.connectedComponentsWithStats(((g.min(-1)>236)&(mk[1:-1,1:-1]==0)).astype(np.uint8))
+            for i in range(1,nn):
+                if st[i,4]>2500:
+                    ys,xs=np.where(lb==i);j=len(ys)//2;cv2.floodFill(q,mk,(int(xs[j]),int(ys[j])),0,(TO,)*3,(TO,)*3,FIX)
         al=255-mk[1:-1,1:-1];nn,lb,st,_=cv2.connectedComponentsWithStats((al>0).astype(np.uint8));al[~np.isin(lb,[i for i in range(1,nn) if st[i,4]>.004*h*w])]=0
         al=cv2.erode(al,np.ones((3,3)),iterations=2);al=cv2.GaussianBlur(al,(0,0),1.3);
         if n=='camiseta':g=g.copy();g[...,1]=np.minimum(g[...,1],np.maximum(g[...,0],g[...,2]))# tira o reflexo verde

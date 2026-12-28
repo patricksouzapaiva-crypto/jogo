@@ -73,14 +73,14 @@ def _4x(T,t,g,d):# quem acerta a hora do boto pega quase quatro vezes mais tainh
 def _123(T,t,g,d):# mostra uma, duas, três vezes; o cara não joga; larga o peixe e vai embora
     c=T.c;grad(c,(255,214,140),(236,150,100));y0=560;onda(c,y0,g,((92,130,130),(26,60,70)));Q=(2.35,2.95,3.35);n=sum(t>q for q in Q);fora=t-6.75
     bicho(c,'r_pescador',1500,1090,760,0) if 0 else None
-    c.save();c.clipRect(skia.Rect.MakeLTRB(1100,0,W+10,y0+150));bicho(c,'r_pescador',1500,y0+470,900,0);c.restore();onda(c,y0+130,g+.6,((84,122,126),(20,52,64)),x0=1080)
+    c.save();c.clipRect(skia.Rect.MakeLTRB(1100,0,W+10,y0+240));bicho(c,'r_pescador',1500,y0+500,900,0);c.restore()
     if fora<0:
         u=max([-9]+[t-q for q in Q if t>q]);h=(math.sin(math.pi*min(1,u/.62)) if 0<u<.62 else 0) if n<3 else (1 if 0 else math.sin(math.pi*min(1,u/.62)) if u<.62 else 0);yb=y0+300-250*h;c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,1080,H));bicho(c,'r_boto',560,yb+30,440,0,rot=-26*h);peixe(c,760,yb-250,1.5,-70);c.restore()
-    else:k=suave(r(fora,.15,1.6));peixe(c,760+20*math.sin(t*5),mix(y0-60,H+80,entra(r(fora,0,1.1))),1.5,-70+160*r(fora,0,1.));barb(c,mix(520,-160,k),y0+20,1.5)
-    onda(c,y0+190,g+1.2,((72,112,120),(14,44,58)),x1=1100);
+    else:k=suave(r(fora,.15,1.6));peixe(c,760+20*math.sin(t*5),mix(y0-60,H+80,entra(r(fora,0,1.1))),1.5,-70+160*r(fora,0,1.));c.save();c.clipRect(skia.Rect.MakeLTRB(-400,0,W,y0+6));barb(c,mix(520,-160,k),y0+20,1.5);c.restore()
+    onda(c,y0+190,g+1.2,((72,112,120),(14,44,58)));
     if 0<n and t<4.3:letreiro(c,str(n),1010,330,300,t=t-Q[n-1],rot=-4)
     elif 4.45<t<6.6:
-        k=volta(r(t,4.5,4.8),1.3);c.save();c.translate(1150,250);c.scale(k,k);b=skia.Rect.MakeLTRB(-150,-110,150,80);c.drawRoundRect(b.makeOutset(10,10),50,50,tin(ESC));c.drawRoundRect(b,42,42,tin(BRA));texto(c,'...',0,30,170,ESC,'Bangers');c.restore()
+        k=volta(r(t,4.5,4.8),1.3);c.save();c.translate(1150,250);c.scale(k,k);b=skia.Path();b.addRoundRect(skia.Rect.MakeLTRB(-150,-95,130,75),50,50);r_=skia.Path();r_.addPoly([P2(70,40),P2(190,92),P2(120,-10)],True);b=une(b,r_);c.drawPath(b,tin(ESC,1,20));c.drawPath(b,tin(BRA));[c.drawCircle(-80+i*70,-10-10*max(0,math.sin(t*7-i*.8)),19,tin(ESC)) for i in range(3)];c.restore()
     elif fora>.15:letreiro(c,'FUI!',560,330,260,t=fora-.3,rot=-5)
     t<2.2 and letreiro(c,'O PEIXE TÁ AÍ',560,280,170,BRA,t=t-.9,rot=-3)
 def _confere(T,t,g,d):# prancheta com as três perguntas
@@ -93,7 +93,7 @@ def _confere(T,t,g,d):# prancheta com as três perguntas
 def _vira(T,t,g,d):# o crachá vira: a foto agora é a do pescador, e o patrão é o boto
     c=T.c;palco(T,g,'azul');k=sai(r(t,0,.3));v=r(t,1.0,1.42);lado=math.cos(math.pi*v);b=lado<0;c.save();c.translate(W/2,mix(-500,585,k));c.scale(max(.02,abs(lado)),1);c.translate(-W/2,0);f1=fotinha('r_boto',330,-60);f2=fotinha('r_pescador',520,30)
     cracha(c,W/2,0,1,'O PESCADOR' if b else '????',[('CARGO','FUNCIONÁRIO',9),('SALÁRIO','TAINHA',9)] if b else [('CARGO','FUNCIONÁRIO',t-.25)],f2 if b else f1,3*math.exp(-t*2)*math.cos(t*6)-1,1.08,g,patrao=t-1.5 if b else None)
-    if b and t>1.95:c.save();c.translate(0,0);selo_(c,'O BOTO',W/2+230,385,t-1.95,rot=-5,tam=150);c.restore()
+    if b and t>1.95:c.save();c.translate(0,0);selo_(c,'O BOTO',W/2+230,322,t-1.95,rot=-5,tam=150);c.restore()
     c.restore();bate(T,t,2.05,20)
 def _60(T,t,g,d):# vivem uns sessenta ali, e só uns vinte e cinco pescam com a gente
     c=T.c;grad(c,(150,206,220),(96,160,186));onda(c,300,g,((70,130,156),(16,50,86)),brilho=False);k=r(t,2.0,3.1)
@@ -140,9 +140,9 @@ def _anel(T,t,g,d):# a rede redonda na água vira a borda da lâmpada do persona
         halo(c,W/2,y,520*k,(255,250,200),.9*k);b=skia.Path();b.addCircle(W/2,y,R);n=skia.Path();n.addPoly([P2(W/2-90,y+R*.80),P2(W/2+90,y+R*.80),P2(W/2+80,y+R*1.36),P2(W/2-80,y+R*1.36)],True);q=une(b,n);c.drawPath(q,tin(ESC,k,34));c.drawPath(q,tin((255,226,70),k));c.drawCircle(W/2-R*.35,y-R*.35,R*.2,tin(BRA,.8*k));k>.5 and [(c.drawRoundRect(skia.Rect.MakeLTRB(W/2-100,y+R*1.32+j*36,W/2+100,y+R*1.32+j*36+30),12,12,tin(ESC,r(k,.5,1))),c.drawRoundRect(skia.Rect.MakeLTRB(W/2-90,y+R*1.32+j*36+6,W/2+90,y+R*1.32+j*36+25),8,8,tin((190,194,216),r(k,.5,1)))) for j in range(3)];z=skia.Path();z.moveTo(W/2-60,y+30);[z.lineTo(W/2-60+j*30,y+(-30 if j%2 else 30)) for j in range(1,5)];c.drawPath(z,tin((200,110,10),k,13))
 _T=[(649.33,pal('titulo1',_tit,None,.3)),(650.95,_f('mapa1',_map)),(652.95,vid('manha','bave',.05,(1.02,1.10,.5,.5))),(654.75,vid('cintura','bhom',.1,(1.02,1.14,.55,.5))),(657.20,vid('lado','baer6',.1,(1.02,1.12,.4,.5),B('UM DO LADO DO OUTRO',.25,165))),(658.62,vid('tarrafa','bprep',.1,(1.02,1.12,.5,.5),None)),(660.0,vid('ninguem','blin2',.1,(1.04,1.12,.5,.6),B('E NINGUÉM JOGA',.15,190))),
 (661.60,pal('cadeira',_chefe,None)),(664.55,des('boto1','b_chefe',(.5,.45,1.05,1.25,.5,.42),B('É UM BOTO!',.20,230))),(666.02,vid('selvagem','bpulo',.15,(1.02,1.10,.5,.5),B('SELVAGEM E LIVRE',.15,190))),(668.45,vid('naopr','bbot',.4,(1.02,1.14,.5,.55),_naoprende)),
-(670.95,des('turva','b_turva',(.5,.5,1.04,1.10,.5,.44),L('NÃO SE VÊ NADA',W/2,985,180,1.9))),(675.10,pal('sonar',_sonar,None)),(678.25,des('cardume','b_cardume',(.4,.5,1.12,1.02),None)),(679.95 if 0 else 679.70,pal('cerca',_cerca,None)),
+(670.95,des('turva','b_turva',(.5,.5,1.04,1.10,.5,.44),L('NÃO SE VÊ NADA',W/2,985,180,1.9))),(675.10,pal('sonar',_sonar,None)),(678.25,des('cardume','b_cardume',(.42,.5,1.14,1.05,.58,.5),None)),(679.95 if 0 else 679.70,pal('cerca',_cerca,None)),
 (683.95,vid('gesto','bsalto',.1,(1.02,1.12,.5,.5),B('UM GESTO',.25,190))),(685.95,vid('salto','bpulo',.1,(1.10,1.22,.5,.5),B('UM SALTO DIFERENTE',.15,170))),(687.52,des('cabeca','b_cabeca',(.5,.5,1.05,1.30,.45,.55),B('CABEÇADA NA ÁGUA',.15,175))),(689.45,des('olho','b_olho',(.5,.45,1.05,1.35,.52,.42),None)),(691.60,vid('agora','baerea',.25,(1.02,1.12,.5,.5),B('AGORA!',.10,270),1.0)),
-(693.38,pal('antes',_antes,None)),(697.20,pal('4x',_4x,None)),(701.15,des('ganha','b_ganha',(.35,.5,1.10,1.10,.45,.5),None)),(703.55,des('ganha2','b_ganha',(.62,.5,1.35,1.60,.70,.5),B('OS QUE SE PERDEM',.35,170))),
+(693.38,pal('antes',_antes,None)),(697.20,pal('4x',_4x,None)),(701.15,des('ganha','b_ganha',(.50,.5,1.04,1.12,.44,.5),None)),(703.55,des('ganha2','b_ganha',(.40,.5,1.35,1.62,.27,.52),B('OS QUE SE PERDEM',.35,170))),
 (706.25,func('relacao',[(0,P_(**COMUM)),(.1,dict(MOSTRA,boca=.3))],[(.1,'y',-240)],x=560,e=1.08,esq='azul',linhas=[('OLHA SÓ',1360,600,260,.20)],sem=141,dur=1.8)),(708.05,pal('123',_123,None)),(717.20,pal('confere',_confere,None)),(728.75,pal('vira',_vira,None)),
 (732.02,vid('ontem','banda',.0,(1.02,1.10,.5,.5),None)),(733.45,des('1847','b_1847',(.5,.5,1.05,1.12,.54,.5),FO('1847',1735,235,.82,.55,sub='REGISTRO DE',cor=(150,96,50)))),(736.45,des('pai','b_pai',(.5,.45,1.05,1.15,.5,.38),B('APRENDE COM O PAI',.45,170))),(738.55,des('mae','b_mae',(.5,.5,1.05,1.20,.52,.5),B('APRENDE COM A MÃE',.55,170))),
 (741.75,vid('nemtodo','bbot',2.2,(1.10,1.20,.5,.55),B('NEM TODO BOTO QUER',.20,165))),(743.45,pal('60',_60,None)),(747.35,des('turista','b_turista',(.5,.5,1.05,1.24,.5,.52),_vad)),(752.50,pal('nomes',_nomes,None)),

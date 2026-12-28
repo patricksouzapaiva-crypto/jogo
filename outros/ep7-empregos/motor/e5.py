@@ -29,7 +29,7 @@ def _donos(T,t,g,d):# o terreno era de um, o rio era de outro
     c=T.c;c.drawPaint(G_((0,0),(0,H),(150,200,96),(70,130,70)));reticula(c,0,0,W,H,(190,226,130),.35,30);p=skia.Path();p.moveTo(700,-40);p.cubicTo(1100,260,620,620,1010,1120);c.drawPath(p,tin(ESC,1,270));c.drawPath(p,tin((60,160,214),1,248));c.drawPath(p,tin((130,210,240),.8,120));[c.drawLine(700+90*math.sin(i*1.3)+i*18,((i*150+g*160)%1300)-100,712+90*math.sin(i*1.3)+i*18,((i*150+g*160)%1300)-30,tin(BRA,.6,8)) for i in range(9)]
     rg=np.random.default_rng(6)
     for i in range(16):x=float(rg.choice([rg.uniform(60,560),rg.uniform(1240,1880)]));y=float(rg.uniform(60,1040));R=float(rg.uniform(30,54));c.drawCircle(x+6,y+10,R,macio(ESC,.35,8));c.drawCircle(x,y,R+7,tin(ESC));c.drawCircle(x,y,R,tin((46,110,64)));c.drawCircle(x-R*.25,y-R*.3,R*.55,tin((84,154,80)))
-    for s,x,y,q,co in(('TERRENO: DONO A',420,430,.35,AMAR),('RIO: DONO B',1330,650,1.35,(130,226,255))):placa(c,s,x,y,112,t-q,cor=co,rot=-3,sem=5)
+    for s,x,y,q,co in(('TERRENO: DONO A',470,430,.35,AMAR),('RIO: DONO B',1330,650,1.35,(130,226,255))):placa(c,s,x,y,112,t-q,cor=co,rot=-3,sem=5)
 def _anosf(num,txt,n0,n1,q=.1):
     def fx(T,t,g,d):
         c=T.c;n=mix(n0,n1,suave(r(t,.05,.7)));z=1+.05*r(t,0,d);c.save();zoomc(c,z,W/2,1000);sombra(c,560,985,220);pilha(c,560,985,n,1.35,sem=8,bal=.5);sombra(c,900,985,200);pilha(c,900,985,mix(max(0,round(n0*.7-4)),round(n1*.7-4),suave(r(t,.1,.75))),1.25,sem=9,bal=.4);c.restore();letreiro(c,str(num),1420,650,560,VERM,(150,10,40),t=t-q,rot=-4);letreiro(c,txt,1420,850,190,BRA,t=t-q-.1,rot=-2)
@@ -47,7 +47,7 @@ def _mundo(T,t,g,d):# a notícia rodou o mundo
         if u>0:k=volta(r(u,0,.3),1.3);manchete(c,mix(960,x,k),mix(560,y,k),.40*k,ro+1.5*math.sin(g*2+i),'g_noite',MAN)
 def _manc(T,t,g,d):c=T.c;k=entra(r(t,0,.16));manchete(c,W/2,560,mix(1.9,1.10,k)*(1+.05*r(t,.2,d)),mix(9,-2,k),'g_noite',MAN);bate(T,t,.16,12)
 def _manc7(T,t,g,d):
-    c=T.c;z=mix(1.35,1.75,suave(r(t,0,d)));c.save();c.translate(W/2,560);c.scale(z,z);c.rotate(-2);c.translate(150,120);manchete(c,0,0,1.,0,'g_noite',MAN);u=suave(r(t,.75,1.25));u>0 and c.drawLine(-600,22,mix(-600,-150,u),18,tin(VERM,1,16));c.restore()
+    c=T.c;z=mix(1.28,1.50,suave(r(t,0,d)));c.save();c.translate(W/2,560);c.scale(z,z);c.rotate(-2);c.translate(20,120);manchete(c,0,0,1.,0,'g_noite',MAN);u=suave(r(t,.75,1.25));u>0 and c.drawLine(-600,6,mix(-600,-230,u),3,tin(VERM,1,14));c.restore()
 def _nao(T,t,g,d):c=T.c;manchete(c,W/2,560,1.10*(1.05+.05*r(t,0,d)),-2,'g_noite',MAN);selo_(c,'NÃO É BEM ASSIM',W/2,620,t-.35,rot=-8,tam=230);bate(T,t,.45,18)
 def _lupa(T,t,g,d):
     from e6 import lupa
@@ -61,7 +61,7 @@ def crono_(c,t,g,foco,vis,andou=1.):
         if not ac:texto(c,str(a),X(a),760,90,(190,170,226),'Bangers')
         else:
             i=ANOS.index(ac[0]);q=vis[i] if i<len(vis) else -1
-            letreiro(c,str(a),X(a),810,170,ac[0][2],t=9 if q>9 else q+.05,rot=0);q>0 and placa(c,ac[0][1],X(a),440,120,q,cor=ac[0][2],rot=-3,sem=4+i%3)
+            letreiro(c,str(a),X(a),810,170,ac[0][2],t=9 if q>9 else q+.05,rot=0);q>0 and placa(c,ac[0][1],X(a),440,102,q,cor=ac[0][2],rot=-3,sem=4+i%3)
     c.restore()
 def _c2020(T,t,g,d):crono_(T.c,t,g,mix(2018,2020,suave(r(t,.15,.95))),[9.5,t-.85]);t>.95 and bicho(T.c,'r_castor',W/2,1040+(1-volta(r(t,.95,1.2),1.3))*500 if 0 else 372+(1-volta(r(t,.95,1.2),1.3))*60,300*volta(r(t,.95,1.2),1.3),0)
 def _c2021(T,t,g,d):crono_(T.c,t,g,mix(2020,2021,suave(r(t,.1,.7))),[9.5,9.5,t-.65]);dique(T.c,W/2,1020,.72,r(t,.8,2.2))
