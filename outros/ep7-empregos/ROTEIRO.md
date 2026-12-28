@@ -154,7 +154,7 @@ Seis bichos com crachá, cargo e salário. Em cada crachá, uma linha: "PATRÃO"
 >
 > E os ratos? Segundo o governo britânico, a solução continua "em fase de planejamento tático".
 >
-> Quinze anos depois, a casa já está no sétimo primeiro-ministro. E o Larry segue no cargo.
+> Quinze anos depois, sete primeiros-ministros já passaram por aquela porta. E o Larry segue no cargo.
 
 **Tela:** [REAL] Larry na porta do número 10 · o trecho do site oficial em destaque, com tradução · [ANIM] sete silhuetas de terno saem pela porta, uma por uma, com caixa de papelão; o gato nem abre o olho.
 **Tom:** 30 segundos, corrido. É o respiro antes do caso tenso.
