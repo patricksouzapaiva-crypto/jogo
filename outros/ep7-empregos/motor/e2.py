@@ -21,7 +21,7 @@ def apito(c,x,y,e,k,g=0.):
     q=skia.Rect.MakeLTRB(-60,-250,60,-60);c.drawRoundRect(q.makeOutset(10,10),50,50,tin(ESC));c.drawRoundRect(q,44,44,G_((-60,0),(60,0),(255,226,110),(196,120,30)));c.drawRect(skia.Rect.MakeLTRB(-46,-140,46,-116),tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-90,-66,90,-26),10,10,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-80,-58,80,-34),8,8,tin((226,160,50)));c.drawLine(0,-30,0,30,tin(ESC,1,50));c.drawLine(0,-30,0,30,tin((226,160,50),1,28));c.restore()
 def _lembra(T,t,g,m,d):pass
 def _map(T,t,g,d):
-    on=mapa(T,t,(-10,-10),(24.5,-30),420,mix(1050,1750,suave(r(t,.6,1.7))),{'South Africa':1},ini=.0,dur=.9);x,y,z=on(25.6,-33.8);c=T.c;t>.7 and ponto(c,x,y,t);placa(c,'ÁFRICA DO SUL',560,820,150,t-.20,rot=-3,sem=5,alvo=(x-18,y+14) if t>.75 else None);folhinha(c,'1880',1600,420,1.2,t-1.55,sub='ANO',rot=5)
+    on=mapa(T,t,(-10,-10),(24.5,-30),420,mix(1050,1750,suave(r(t,.6,1.7)))*(1+.10*suave(r(t,1.3,4.4))),{'South Africa':1},ini=.0,dur=.9);x,y,z=on(25.6,-33.8);c=T.c;t>.7 and ponto(c,x,y,t);placa(c,'ÁFRICA DO SUL',560,820,150,t-.20,rot=-3,sem=5,alvo=(x-18,y+14) if t>.75 else None);folhinha(c,'1880',1600,420,1.2,t-1.55,sub='ANO',rot=5)
 def _apel(T,t,g,m,d):placa(T.c,'O PULADOR',W/2,950,190,t-.75,rot=-3,sem=5)
 def _errou(T,t,g,d):# um dia ele errou o pulo : só a tela escura e o chapéu; perdeu as duas pernas, com respeito
     c=T.c;k=r(t,.0,1.3);c.drawPaint(G_((0,0),(0,H),(66,30,56),(14,6,26)));x=mix(700,960,suave(k));y=mix(240,760,entra(r(t,.35,1.5)));ro=-20+200*suave(r(t,.3,1.5));u=max(0,t-1.5);y-=26*abs(math.sin(u*9))*math.exp(-u*5);sombra(c,960,808,150*r(t,.5,1.5),18,.7);c.drawLine(-10,816,W+10,816,tin((150,110,120),.6,7))
