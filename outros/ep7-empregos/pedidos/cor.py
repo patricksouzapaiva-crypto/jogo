@@ -26,4 +26,12 @@ def babuino():# verde demais : pelo castanho acinzentado
     olho=np.zeros_like(m);cv2.rectangle(olho,(272,126),(350,150),1,-1);m*=1-olho
     n=h.copy();n[...,0]=H-(H-15)*.72;n[...,1]*=.72;n[...,2]=np.clip(n[...,2]*1.12,0,255);n=cv2.cvtColor(n.clip(0,255).astype(np.uint8),cv2.COLOR_HSV2BGR).astype(np.float32)
     cv2.imwrite(D+'imagens/r_babuino.png',(i*(1-m[...,None])+n*m[...,None]).clip(0,255).astype(np.uint8))
+def implora():# a Felicia aqui saiu ruiva e sem coleira
+    i=cv2.imread(D+'bruto/f_implora.png');h=cv2.cvtColor(i,cv2.COLOR_BGR2HSV).astype(np.float32);z=np.zeros(i.shape[:2],np.float32)
+    cv2.fillPoly(z,[np.array([(215,160),(290,150),(330,175),(262,215),(275,262),(300,300),(300,480),(385,520),(370,545),(200,562),(60,540),(62,400),(110,320),(180,250)],np.int32)],1)
+    m=z*((h[...,0]<13)&(h[...,1]>95)&(h[...,2]<185)).astype(np.float32);m=cv2.GaussianBlur(m,(0,0),.7);n=h.copy();n[...,0]=n[...,0]*.6+6;n[...,1]*=.72;n[...,2]*=.74
+    n=cv2.cvtColor(n.clip(0,255).astype(np.uint8),cv2.COLOR_HSV2BGR).astype(np.float32);i=(i*(1-m[...,None])+n*m[...,None]).clip(0,255).astype(np.uint8)
+    j=cv2.resize(i,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC);u=np.linspace(0,1,40)[:,None];A,B,C=(np.array(p,float) for p in((194,245),(236,285),(296,265)));c=((1-u)**2*A+2*u*(1-u)*B+u*u*C)*4
+    for q,cor,w in((0,(12,8,10),46),(0,(38,34,196),34),(-7,(84,82,236),7)):cv2.polylines(j,[np.round((c+[0,q])*8).astype(np.int32)],False,cor,w,cv2.LINE_AA,3)
+    cv2.imwrite(D+'imagens/f_implora.png',cv2.resize(j,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA))
 for f in sys.argv[1:]:globals()[f]()

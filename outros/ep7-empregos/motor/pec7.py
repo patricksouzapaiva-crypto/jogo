@@ -108,13 +108,13 @@ def cracha(c,x,y,num,nome,linhas,retrato=None,rot=0.,e=1.,g=0.,cordao=True,cor=A
     while nome and base.larg(nome,tm,'Bangers',0)>860:tm-=4
     if nome:texto(c,nome,-196,-140,tm,(74,38,140),'Bangers','e')
     for i,(a,b,u) in enumerate(linhas):
-        yy=-60+i*132
+        yy=-76+i*146
         if u<=0:continue
         texto(c,a,-196,yy,46,(136,86,196),'Bangers','e',a=min(1,u*9));tm=88
         while base.larg(b,tm,'Bangers',0)>850:tm-=4
-        n=max(1,int(len(b)*min(1,u/.34)+.5));texto(c,b[:n],-196,yy+76,tm,ESC,'Bangers','e')
+        n=max(1,int(len(b)*min(1,u/.34)+.5));texto(c,b[:n],-196,yy+90,tm,ESC,'Bangers','e')
     if patrao is not None and patrao>0:
-        yy=-60+len(linhas)*132;texto(c,'PATRÃO',-196,yy,46,(210,30,60),'Bangers','e',a=min(1,patrao*9));c.drawLine(-196,yy+76,mix(-196,640,sai(r(patrao,.05,.5))),yy+76,tin(ESC,1,8))
+        yy=-76+len(linhas)*146;texto(c,'PATRÃO',-196,yy,46,(210,30,60),'Bangers','e',a=min(1,patrao*9));c.drawLine(-196,yy+76,mix(-196,640,sai(r(patrao,.05,.5))),yy+76,tin(ESC,1,8))
     c.restore()
 def fotinha(n,alt=430,dy=8.,cor=((150,214,226),(86,150,190))):
     def f(c,q):c.drawRect(q,skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,q.top()),P2(0,q.bottom())],[skia.Color(*cor[0]),skia.Color(*cor[1])])));bicho(c,n,q.centerX(),q.bottom()+dy,alt,0)

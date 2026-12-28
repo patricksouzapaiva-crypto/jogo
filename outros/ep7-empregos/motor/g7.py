@@ -103,6 +103,6 @@ def h_rola(T,t,g):# 40.86 -> 42.50 : o primeiro crachá cai e rola para dentro d
     for i in range(8):a=i*math.pi/4+.2;c.drawCircle(1500+math.cos(a)*172,640+math.sin(a)*172,10,tin(ESC))
     h=quica(t,.0,.24,.22);k=entra(r(t,.36,1.12));x=mix(520,1500,k);y=mix(846-150,640,suave(r(t,.80,1.12)))-700*h;e=mix(.62,.16,suave(r(t,.62,1.14)))
     if t<1.16:c.save();c.translate(x,y);c.rotate(-8+430*k);c.scale(e,e);c.translate(0,0);cracha(c,0,0,6,'FELICIA',[],fotinha('r_furao',430),0,.62,g,cordao=False);c.restore()
-    c.restore();0<t-.24<.6 and poeira(c,520,846,t-.24,12,300,(255,226,190),sem=3);t>1.40 and escuro(T,suave(r(t,1.40,1.62)));vinheta(T.a,.4);corte(T,t,0,60,.1)
+    c.restore();t>1.40 and escuro(T,suave(r(t,1.40,1.62)));vinheta(T.a,.4);corte(T,t,0,60,.1)
 _G=[(0,h_homem),(2.10,h_alav),(3.60,h_ferro),(5.60,h_nao),(6.98,h_outro),(9.78,h_funcao),(11.10,h_salario),(12.50,h_semana),(14.22,h_cerveja),(16.38,h_fila),(19.72,h_cano),(22.95,h_fralda),(24.72,h_oito),(26.62,h_cidade),(29.45,h_bomba),(31.32,h_banana),(33.52,h_um),(35.22,h_brasil),(36.42,h_naofunc),(39.30,h_patrao),(40.86,h_rola),(42.50,None)]
 CENAS_H=[(a,_G[i+1][0],f) for i,(a,f) in enumerate(_G[:-1])]
