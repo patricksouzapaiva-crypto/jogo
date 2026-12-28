@@ -1,0 +1,18 @@
+"""sons7.py : sons anotados pelas cenas + sons presos aos gestos -> /dev/shm/ep7/sons.json"""
+import json,glob
+N={'letreiro':('estampa',-4),'placa':('placa',-1),'selo_':('selo',1),'folhinha':('carta',0),'laco':('risca',-3)};Q=[];E=[];ult={}
+for f in glob.glob('/dev/shm/ep7/ev/*.json'):Q+=json.load(open(f))
+MUDO=[(136.0,140.44)]
+for t,n in sorted((t,n) for t,n,_ in Q if n in N):
+    if t-ult.get('x',-9)<.14 or t-ult.get(n,-9)<.35 or any(a<t<b for a,b in MUDO):continue
+    ult[n]=ult['x']=t;E.append([round(t+.02,3),*N[n],{}])
+# gancho
+B=[(.05,'camera',2),(2.1,'alavanca',-2),(3.6,'trem_',1),(5.74,'carimbo_mesa',3),(6.98,'susto_grave',-3),(7.4,'desliza',1),(9.9,'alavanca',3),(11.4,'papel',1),(11.85,'moedas',1),(12.55,'corta_quadro',-2),(13.3,'pop',2),(14.62,'garrafa_',4),(14.9,'garrafa_',-3)]
+B+=[(16.42+i*.24,'passos_c',0) for i in range(6)]+[(18.34+i*.13,'interruptor',1) for i in range(5)]+[(17.65,'desliza',1),(19.75,'patinhas_',2),(21.2,'patinhas_',0),(22.98,'boing',1)]+[(24.77+i*.085,'pop2',-3) for i in range(8)]+[(26.62,'abafado',-4),(27.87,'pop',0),(28.05,'pop',0),(28.21,'pop',0),(29.5,'terra',-1),(30.0,'proibido',2),(30.3,'coracao',1),(31.35,'pop',1),(31.62,'papel',1),(32.28,'carimbo_mesa',1)]
+B+=[(33.72,'lampada',1),(33.75,'batidao',-3),(35.25,'balde_',-2),(36.45,'corrente_',0),(38.14,'risca_giz',2),(38.38,'carimbo_mesa',3),(39.3,'susto_grave',2),(39.64,'desliza',0),(40.0,'batidao',0),(41.1,'soco' if 0 else 'baquinho',3),(41.3,'rolar',2),(41.65,'rolar',1),(41.98,'cano_bate',2),(42.1,'cano_longe',2)]
+# caso 6
+B+=[(42.55,'valendo',0),(43.1,'patinhas_',-3),(45.7,'desliza',0),(48.35,'pop2',1),(49.85,'abafado',-1),(50.9,'enche',-2),(52.55,'corrente_el',1),(53.4,'corrente_el',2),(54.2,'batidao',4),(55.1,'desliza',0),(57.5,'cano_longe',0),(59.0,'terra',-1),(60.8,'calmo',-1),(63.22,'lente',1),(63.98,'proibido',2),(66.6,'plim',-2),(68.3,'desliza',1),(71.5,'folha',-1),(72.4,'lampada',2),(74.7,'folha',0),(75.6,'patas_',-1),(78.2,'folha',0),(80.7,'abafado',-1),(82.72,'papel',1),(83.8,'miau_' if 0 else 'pop',0),(85.5,'pop2',2),(87.05,'pop',0),(87.22,'etiqueta',2),(88.0,'maquina',0),(89.05,'camera',1),(90.42,'coracao',-1)]
+B+=[(93.5,'lampada',2),(94.75,'raiox',2),(95.25,'pop',0),(96.05,'corda',1),(97.45,'patinhas_',2),(98.9,'patinhas_',1),(100.3,'patinhas_',-1),(100.85,'pop',1),(102.05,'pano',1),(102.8,'corda',1),(104.25,'arrasta',2),(105.2,'arrasta',0),(106.05,'pop',1),(106.2,'pop2',1),(106.35,'pop2',2),(107.5,'mordida',2),(108.4,'mordida',0),(110.65,'boing',-2),(112.95,'calmo',0),(115.4,'abafado',-2)]
+B+=[(117.6,'enche_povo',2)]+[(117.55+q,'camera',1) for q in(.25,.5,.8,1.0,1.3,1.5)]+[(119.98,'papel',2),(120.9,'corta_quadro',1),(121.66,'interruptor',3),(121.75,'baquinho',1),(123.65,'desliza',0),(124.25,'baquinho',0),(126.35,'susto_grave',-3),(126.4,'enche',0),(128.8,'corre_regua',0),(130.2,'abafado',1),(131.5,'coracao',0),(132.6,'coracao',1),(133.45,'coracao',2),(134.4,'coracao',2),(135.3,'coracao',3)]
+B+=[(140.5,'baquinho',1),(141.2,'mordida',-4),(143.5,'cano_longe',2),(144.0,'cano_longe',-2),(144.17,'erro',0),(144.47,'certo',0),(145.55,'patinhas_',1)]+[(145.65+i*.083,'pop2',-4) for i in range(12)]+[(147.8,'carimbo_leve',1),(149.3,'zumbe_',2),(151.0,'gira_',0),(152.9,'desliza',0),(153.7,'lampada',2),(155.12,'batidao',2),(155.1,'zumbe_',3),(158.95,'pop',0),(161.95,'zumbe_',0),(162.0,'enche_povo',2),(162.95,'carimbo_mesa',2),(164.9,'corrente_',0),(165.9,'folha',2),(166.02,'zumbe_',1)]+[(q,'maquina',1) for q in(166.6,167.3,168.0)]+[(170.0,'cano_longe',0)]
+E+=[[t,n,v,{}] for t,n,v in B];E.sort(key=lambda e:e[0]);json.dump(E,open('/dev/shm/ep7/sons.json','w'));print(len(E),'sons')

@@ -1,0 +1,7 @@
+{"fim":172.42,"troca":1.4,"musicas":[
+{"arq":"/tmp/claude-0/outros/ep2-humanos/Half Mystery.mp3","de":0,"ate":42.5,"inicio":0,"db":4},
+{"arq":"/tmp/claude-0/outros/ep2-humanos/Crypto.mp3","de":42.5,"ate":93.3,"inicio":0,"db":0},
+{"arq":"/tmp/claude-0/outros/ep2-humanos/Floating Cities.mp3","de":93.3,"ate":123.4,"inicio":60,"db":1.5},
+{"arq":"/tmp/claude-0/outros/ep5-proibidos/Lightless_Dawn.mp3","de":123.4,"ate":140.4,"inicio":20,"db":2},
+{"arq":"/tmp/claude-0/outros/ep2-humanos/Crypto.mp3","de":140.4,"ate":172.42,"inicio":60,"db":0}],
+"quedas":[[6.9,7.2,-14],[7.9,9.5,-8],[39.0,39.4,-14],[136.0,140.3,-60],[156.9,158.1,-10]]}
