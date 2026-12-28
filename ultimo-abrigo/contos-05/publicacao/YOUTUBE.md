@@ -47,4 +47,5 @@ histórias de terror para dormir, histórias de terror japonesas, terror japonê
 - Idioma: Português (Brasil). Legenda: subir `ContosDoAbrigo05.srt`. "Conteúdo alterado ou sintético": Sim.
 - Playlist "Contos do Abrigo", depois do #4. Tela final: o #4 + o vídeo mais visto.
 - Comentário fixado: "Oitenta velas no começo, setenta e cinco no fim. Antes de dormir, dá um obrigado baixinho pra alguma coisa velha aí do seu lado. Boa noite do Abrigo."
-- Os capítulos saem da linha do tempo (voz.py). Conferir no vídeo final antes de agendar.
+- Os capítulos saem da linha do tempo (voz.py); o vídeo final tem 24:50.
+- Rascunho vidIQ (28/12): postId cdf6638e-d9f5-482b-a89d-6b867565c6e8, canal Ultimo Abrigo, público, DOM 03/01 21h (Brasília), capa A. Aguarda o "pode" do usuário.
