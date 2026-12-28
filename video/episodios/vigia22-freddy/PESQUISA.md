@@ -18,3 +18,11 @@ Não explicar o jogo. Mostrar as coisas reais que existem por trás dele, e que 
    **REGRA:** a ligação com o jogo é TEORIA de fã, nunca confirmada por Cawthon. Sem detalhe gráfico, vítimas tratadas com respeito; o nome do assassino não aparece na tela.
 5. **O cemitério dos robôs.** Fechter ficou sozinho num galpão em Orlando com os robôs que sobraram; em set/2013 o galpão explodiu (cilindro/faísca; ninguém se feriu). Os fãs compram e restauram bandas (a primeira Rock-afire completa restaurada em 2023, St. Joseph, Missouri).
 6. **O fim.** Nov/2023: a Chuck E. Cheese anuncia a retirada das bandas animatrônicas; até dez/2024 fica uma só, em Northridge, Califórnia, "por nostalgia" (NPR, Fortune, NBC). Depois mais algumas lojas mantiveram (Daily Beast; conferir antes de citar). NPR: "eram para os pais".
+
+## v2 — falas do jogo conferidas (vault de lore no Obsidian; Fandom bloqueado aqui)
+- FNAF 1, noite 1: "They'll most likely see you as a metal endoskeleton without its costume on." / "forcefully stuff you inside a Freddy Fazbear suit" / "filled with crossbeams, wires, and animatronic devices" / "the only parts of you that would likely see the light of day again would be your eyeballs and teeth when they pop out the front of the mask." / "The Bite of '87".
+- FNAF 1, noite 5: sem o homem do telefone; uma voz distorcida e gritos.
+- FNAF 3, fita: "Please make sure the springlocks are fastened tight" / "Turning the crank will recoil and compress the animatronic parts" / "Remember to smile. You are the face of Freddy Fazbear's Pizza."
+- "I always come back": versão no trailer do FNAF 3; a fala no Pizzeria Simulator (2017); no filme de 2023 (KnowYourMeme).
+- Springtrap = William Afton, morto na fantasia de Spring Bonnie pelas travas de mola; 30 anos na sala segura; achado pela Fazbear's Fright; incêndio (wikis de fãs: conferir cada detalhe antes da narração).
+- Recortes de jornal (desaparecimentos, sujeito em fantasia de mascote, cheiro, "sangue e muco", ameaça de fechamento) e o discurso do Henry: o texto exato não pôde ser lido aqui (só imagem). Na narração entram como PARÁFRASE.
