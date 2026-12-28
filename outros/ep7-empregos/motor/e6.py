@@ -50,7 +50,7 @@ def _atomo(c,x,y,e,g,a=1.):
         c.save();c.rotate(i*60+g*12);q=skia.Rect.MakeLTRB(-170,-62,170,62);c.drawOval(q,tin(ESC,a,16));c.drawOval(q,tin((130,240,255),a,8));w=g*4+i*2;c.drawCircle(math.cos(w)*170,math.sin(w)*62,20,tin(ESC,a));c.drawCircle(math.cos(w)*170,math.sin(w)*62,13,tin(AMAR,a));c.restore()
     c.drawCircle(0,0,44,tin(ESC,a));c.drawCircle(0,0,34,tin(VERM,a));c.drawCircle(-10,-10,10,tin(BRA,.8*a));c.restore()
 def _entende(T,t,g,m,d):
-    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.335,.20);k and _atomo(T.c,x,y,.80*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
+    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.385,.165);k and _atomo(T.c,x,y,.62*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
 def _vass(T,t,g,m,d):
     x,y=m(*VASS);laco(T.c,x,y,92,372,t-1.05);letreiro(T.c,'DE CANO: NADA',760,985,170,t=t-1.35,rot=-2)
 VASS=(.938,.655)
