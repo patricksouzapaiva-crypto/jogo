@@ -11,11 +11,11 @@ def _map(T,t,g,d):
     if t<2.55:letreiro(c,'ESTADOS UNIDOS',560,960,150,BRA,t=t-.42,rot=-3)
     folhinha(c,'1971',1500,430,1.25,t-.80,sub='ANO',rot=4)
     if t>2.55:ponto(c,x,y,t);placa(c,'PERTO DE CHICAGO',500,900,130,t-2.75,rot=-3,sem=5,alvo=(x-18,y+14))
-ANEL=(.5,.56,.36,.17)
+ANEL=(.510,.602,.354,.179)
 def _anel(T,m,k,a=1.,cor=(120,240,255),larg_=16,u0=0.):
     """arco aceso por cima do anel da obra"""
     if k<=0 or a<=0:return
-    cx,cy=m(ANEL[0],ANEL[1]);rx=abs(m(ANEL[0]+ANEL[2],ANEL[1])[0]-cx);ry=abs(m(ANEL[0],ANEL[1]+ANEL[3])[1]-cy);q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry);p=skia.Path();p.addArc(q,-90+u0,359.9*min(1,k));c=T.c;b=tin(cor,.75*a,larg_*2.4);b.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));b.setBlendMode(skia.BlendMode.kScreen);c.drawPath(p,b);c.drawPath(p,tin((240,255,255),a,larg_*.5))
+    cx,cy=m(ANEL[0],ANEL[1]);rx=abs(m(ANEL[0]+ANEL[2],ANEL[1])[0]-cx);ry=abs(m(ANEL[0],ANEL[1]+ANEL[3])[1]-cy);q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry);p=skia.Path();p.addArc(q,-90+u0,359.9*min(1,k));c=T.c;c.save();a0,b0=m(.576,.20);a1,b1=m(.678,.62);c.clipRect(skia.Rect.MakeLTRB(a0,b0,a1,b1),skia.ClipOp.kDifference,True);b=tin(cor,.75*a,larg_*2.4);b.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));b.setBlendMode(skia.BlendMode.kScreen);c.drawPath(p,b);c.drawPath(p,tin((240,255,255),a,larg_*.5));c.restore()
 def _obra(T,t,g,m,d):_anel(T,m,suave(r(t,1.1,2.5)));letreiro(T.c,'MÁQUINA GIGANTE',W/2,975,190,t=t-1.42,rot=-2)
 def _colide(T,t,g,d):# para jogar partícula contra partícula
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,500),1200,[skia.Color(44,26,104),skia.Color(8,4,26)])));tb=1.72;cx,cy,rx,ry=W/2,520,720,290;q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry)
@@ -32,7 +32,7 @@ def _colide(T,t,g,d):# para jogar partícula contra partícula
     letreiro(c,'PARTÍCULA × PARTÍCULA',W/2,1010,150,BRA,t=t-.70,rot=-2)
 def _km(T,t,g,m,d):k=suave(r(t,.15,1.4));letreiro(T.c,f'{int(round(6*k))} KM DE CANO',W/2,970,200,t=9 if t>.12 else -1,rot=-2)
 def _suj(T,t,g,m,d):
-    c=T.c;x,y=m(.50,.86);laco(c,x,y,470,140,t-1.55);letreiro(c,'SUJEIRA!',W/2,230,220,t=t-1.70,rot=-3)
+    c=T.c;x,y=m(.50,.86);laco(c,x,y+10,640,215,t-1.55);letreiro(c,'SUJEIRA!',W/2,230,220,t=t-1.70,rot=-3)
 def _nada(T,t,g,m,d):
     motas(T.c,g,30,(200,240,255),a=.5);u=t-1.0;letreiro(T.c,'NÃO PODE TER NADA',W/2,960,180,BRA,t=t-.75,rot=-2)
 def lupa(c,x,y,R,rot=0):
@@ -50,12 +50,12 @@ def _atomo(c,x,y,e,g,a=1.):
         c.save();c.rotate(i*60+g*12);q=skia.Rect.MakeLTRB(-170,-62,170,62);c.drawOval(q,tin(ESC,a,16));c.drawOval(q,tin((130,240,255),a,8));w=g*4+i*2;c.drawCircle(math.cos(w)*170,math.sin(w)*62,20,tin(ESC,a));c.drawCircle(math.cos(w)*170,math.sin(w)*62,13,tin(AMAR,a));c.restore()
     c.drawCircle(0,0,44,tin(ESC,a));c.drawCircle(0,0,34,tin(VERM,a));c.drawCircle(-10,-10,10,tin(BRA,.8*a));c.restore()
 def _entende(T,t,g,m,d):
-    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.52,.17);k and _atomo(T.c,x,y,.95*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
+    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.335,.20);k and _atomo(T.c,x,y,.80*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
 def _vass(T,t,g,m,d):
-    x,y=m(*VASS);laco(T.c,x,y,170,330,t-1.05);letreiro(T.c,'DE CANO: NADA',760,985,170,t=t-1.35,rot=-2)
-VASS=(.93,.62)
+    x,y=m(*VASS);laco(T.c,x,y,92,372,t-1.05);letreiro(T.c,'DE CANO: NADA',760,985,170,t=t-1.35,rot=-2)
+VASS=(.938,.655)
 def _ideia(T,t,g,m,d):x,y=m(.5,.14);halo(T.c,x,y,360,(255,226,120),.55*r(t,1.0,1.3)*(.85+.15*math.sin(g*7)));letreiro(T.c,'DA TERRA DELE...',W/2,980,160,BRA,t=t-2.0,rot=-2)
-def _toca(T,t,g,m,d):placa(T.c,'INGLATERRA',420,150,120,t-.15,rot=-3,sem=5);letreiro(T.c,'CAÇADOR DE TOCA',W/2,985,180,t=t-1.95,rot=-2)
+def _toca(T,t,g,m,d):placa(T.c,'INGLATERRA',1120,130,120,t-.15,rot=-2,sem=5);letreiro(T.c,'CAÇADOR DE TOCA',1120,1015,150,t=t-1.95,rot=-2)
 def _qual(T,t,g,m,d):
     for i,(q,s) in enumerate(((.85,'COMPRIDO'),(1.65,'CURIOSO'))):letreiro(T.c,s,(520,1380)[i],(950,950)[i],180,t=t-q,rot=(-3,2)[i])
 def _furao(T,t,g,m,d):letreiro(T.c,'1 FURÃO',W/2,985,200,t=t-1.95,rot=-2)
@@ -163,8 +163,8 @@ def _saida(T,t,g,m,d):neveca(T.c,t+4,50,120,40,sem=6);fecha_preto(T,t,d-.75,d-.1
 P_=lambda **k:dict(NEUTRO,**k)
 _T=[(42.50,pal('titulo6',_tit,None,.3)),(45.62,_f('mapa',_map)),(49.78,des('obra','f_obra',(.5,.5,1.03,1.14),_obra)),(52.48,pal('colide',_colide,None,.3)),(55.06,des('kms','f_anel',(.5,.55,1.30,1.05,.5,.5),_km)),
 (57.48,des('sujo','f_sujo',(.5,.6,1.04,1.26,.5,.72),_suj)),(60.74,des('nada','f_sujo',(.5,.5,1.9,1.45,.5,.5),_nada,b=1.1)),(63.18,pal('farelo',_farelo,'azul')),
-(65.02,des('atomo','f_cientistas',(.52,.32,1.45,1.30,.52,.30),_entende)),(68.24,des('vassoura','f_cientistas',(.42,.52,1.10,1.36,.72,.56),_vass)),(71.42,des('ideia','f_ideia',(.5,.5,1.04,1.24,.5,.42),_ideia)),
-(74.66,des('toca','f_toca',(.5,.5,1.04,1.20,.45,.58),_toca)),(78.14,vid('real1','furaoreal',.4,(1.05,1.30,.5,.45),_qual)),(80.66,des('escuro','f_toca',(.42,.62,1.7,2.2,.42,.64),L('LOUCO POR TÚNEL',W/2,985,180,.12))),
+(65.02,des('atomo','f_cientistas',(.52,.32,1.45,1.30,.52,.30),_entende)),(68.24,des('vassoura','f_cientistas',(.5,.5,1.10,1.0,.5,.5),_vass)),(71.42,des('ideia','f_ideia',(.5,.5,1.04,1.24,.5,.42),_ideia)),
+(74.66,des('toca','f_toca',(.5,.44,1.10,1.0,.5,.5),_toca)),(78.14,vid('real1','furaoreal',.4,(1.05,1.30,.5,.45),_qual)),(80.66,des('escuro','f_toca',(.42,.62,1.7,2.2,.42,.64),L('LOUCO POR TÚNEL',1180,190,180,.12))),
 (82.68,des('caixa','f_caixa',(.5,.5,1.04,1.18,.5,.52),_furao)),(85.46,des('femea','f_caixa',(.5,.6,1.75,2.0,.5,.58),_femea)),(87.00,pal('preco',_preco,'verm')),(89.02,pal('nome',_nome,'roxo')),
 (93.30,func('como6',[(0,P_(te='punho',td='punho',mex=-90,mey=90,mdx=100,mdy=90)),(.22,dict(APONTA,pisca=1,crot=6))],[(.22,'y',-300)],x=520,e=1.08,esq='azul',linhas=[('COMO FUNCIONA',1300,600,190,.18)],sem=73,dur=1.6)),
 (94.72,_f('equip',_equip)),(97.40,_f('corrida',_corrida)),(101.98,des('pano','f_pano',(.5,.5,1.04,1.24),L('UM PANO NO CORDÃO',W/2,985,170,.75))),(104.24,pal('puxa',_puxa,None)),(105.94,pal('limpo',_limpo,None)),

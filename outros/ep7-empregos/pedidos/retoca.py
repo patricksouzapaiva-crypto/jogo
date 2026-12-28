@@ -20,6 +20,27 @@ def r_rato(c): # tinha dois rabos: sai o da esquerda
     a=skia.Path();a.moveTo(207,606);a.cubicTo(213,626,224,644,241,657);b=skia.Path(a);b.offset(5,-3);c.drawPath(b,P((104,62,54),7));c.drawPath(a,P((0,0,0),4))
 def f_robo(c): # mancha sem sentido no cilindro: puxa o brilho do lado, seguindo a inclinação
     import cv2;a=cv2.imread(B+'bruto/f_robo.png');b=a.copy();X,Y=np.meshgrid(np.arange(396,470),np.arange(283,322));k=(X-396)/74;xs=462+k*14;ys=Y-.08*(xs-X);n=cv2.remap(a,xs.astype(np.float32),ys.astype(np.float32),cv2.INTER_LINEAR);m=np.clip(np.minimum((X-396)/5,(Y-285+.08*(X-420))/2),0,1)*np.clip((321-Y)/3,0,1);b[283:322,396:470]=(b[283:322,396:470]*(1-m[...,None])+n*m[...,None]).astype(np.uint8);im=skia.Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGBA));c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()),skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+def _cv(c,b):
+    import cv2;im=skia.Image.fromarray(cv2.cvtColor(b,cv2.COLOR_BGR2RGBA));c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()),skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+def _pol(P_,ox=0,oy=0,e=1):p=skia.Path();p.addPoly([skia.Point(x/e+ox,y/e+oy) for x,y in P_],True);return p
+def f_cientistas(c): # mão a mais no careca; bigodudo sem pupilas
+    import cv2;a=cv2.imread(B+'bruto/f_cientistas.png');Q=[(466,176),(560,215),(705,400),(778,650),(775,765),(715,812),(650,775),(600,745),(530,700),(462,652),(478,600),(487,535),(508,500),(542,425),(542,380),(486,370),(484,300)]
+    m=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(m,[np.int32([(x/5+210,y/5+60) for x,y in Q])],255);r=a[180:200,372:392].reshape(-1,3).astype(float);rg=np.random.default_rng(3);n=np.clip(r.mean(0)+rg.normal(0,1,a.shape[:2])[...,None]*r.std(0).mean()*1.1,0,255);m=cv2.GaussianBlur(m,(0,0),.7)[...,None]/255.;_cv(c,(a*(1-m)+n*m).astype(np.uint8))
+    g=(214,232,216);l=skia.Path();l.moveTo(325.5,113);l.quadTo(322,127,314,137);c.drawPath(l,P(g,1.1));c.drawPath(_pol([(476,664),(560,705),(660,738),(762,768),(790,830),(715,830),(640,800),(545,725)],210,60,5),P((247,240,222)))
+    l=skia.Path();l.moveTo(210+462/5,60+650/5);l.cubicTo(210+540/5,60+690/5,210+650/5,60+715/5,210+768/5,60+772/5);c.drawPath(l,P((12,10,12),2.6))
+    c.drawLine(304.2,106,306.5,132,P((12,10,12),2.4));l=skia.Path();l.moveTo(306.5,160);l.quadTo(306,180,302.5,190);c.drawPath(l,P((12,10,12),2.2))
+    for x,y,rx in((701.6,150.6,6),(736.2,149.6,7.6)):c.save();o=skia.Path();o.addOval(skia.Rect.MakeLTRB(x-rx,y-4.6,x+rx,y+4.8));c.clipPath(o,True);c.drawCircle(x-1.8,y+.6,3.9,P((38,22,16)));c.drawCircle(x-3,y-.9,1.2,P((255,255,255)));c.restore()
+def _pompom(c,x,y,r):
+    B_=[(-.55,.25,.55),(-.35,-.4,.58),(.3,-.5,.55),(.62,.1,.52),(.2,.5,.55),(0,0,.7)]
+    for k,co in((2.2,(18,12,10)),(0,(250,240,220))):
+        for u,v,q in B_:c.drawCircle(x+u*r,y+v*r,q*r+k,P(co))
+    for a0,u,v in((30,.1,.1),(200,-.3,-.25)):l=skia.Path();l.addArc(skia.Rect.MakeLTRB(x+u*r-.45*r,y+v*r-.45*r,x+u*r+.45*r,y+v*r+.45*r),a0,85);c.drawPath(l,P((196,166,128),1.3))
+def f_toca(c): # coelho com rabo de raposa: vira pompom
+    import cv2;a=cv2.imread(B+'bruto/f_toca.png');m=np.zeros(a.shape[:2],np.uint8)
+    cv2.fillPoly(m,[np.int32([(x/3.3+820,y/3.3+270) for x,y in((462,250),(520,170),(560,45),(590,40),(612,70),(600,160),(560,230),(520,290),(490,262))])],255);b=cv2.inpaint(a,m,4,cv2.INPAINT_TELEA);G_=a[300:335,1003:1018];k=np.s_[283:326,975:1008];mm=cv2.GaussianBlur(m,(0,0),1)[k][...,None]/255.;b[k]=(b[k]*(1-mm)+cv2.GaussianBlur(cv2.resize(G_,(33,43)),(0,0),1.2)*mm).astype(np.uint8);_cv(c,b)
+    c.drawPath(_pol([(78,196),(100,150),(146,130),(150,150),(126,205),(104,226)],820,270,3.3),P((10,8,8)));_pompom(c,848,334,8);_pompom(c,971,345,10)
+def f_sujo(c): # pedra grudada na parede
+    import cv2;a=cv2.imread(B+'bruto/f_sujo.png');m=np.zeros(a.shape[:2],np.uint8);cv2.ellipse(m,(775,405),(18,24),20,0,360,255,-1);cv2.ellipse(m,(740,436),(18,14),0,0,360,255,-1);_cv(c,cv2.inpaint(a,m,5,cv2.INPAINT_TELEA))
 if __name__=='__main__':
     for n in sys.argv[1:]:
         im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print(n)
