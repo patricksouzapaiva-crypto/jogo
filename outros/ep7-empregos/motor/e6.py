@@ -10,7 +10,7 @@ def _map(T,t,g,d):
     on=mapa(T,t,(-60,-10),(-90,41),420,mix(900,1500,suave(r(t,2.5,3.7))),{'United States of America':1},ini=.0,dur=1.0);x,y,z=on(-88.26,41.83);c=T.c
     if t<2.55:letreiro(c,'ESTADOS UNIDOS',560,960,150,BRA,t=t-.42,rot=-3)
     folhinha(c,'1971',1500,430,1.25,t-.80,sub='ANO',rot=4)
-    if t>2.55:ponto(c,x,y,t);placa(c,'PERTO DE CHICAGO',500,900,130,t-2.75,rot=-3,sem=5,alvo=(x-18,y+14))
+    if t>2.55:ponto(c,x,y,t);placa(c,'PERTO DE CHICAGO',570,900,130,t-2.75,rot=-3,sem=5,alvo=(x-18,y+14))
 ANEL=(.510,.602,.354,.179)
 def _anel(T,m,k,a=1.,cor=(120,240,255),larg_=16,u0=0.):
     """arco aceso por cima do anel da obra"""
@@ -105,7 +105,7 @@ FACE=(900,392)
 def _fama(T,t,g,d):
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,500),1200,[skia.Color(120,30,70),skia.Color(26,8,34)])));q=skia.Path();q.addPoly([P2(760,560),P2(1160,560),P2(1660,H+20),P2(260,H+20)],True);c.drawPath(q,tin(ESC,1,16));c.drawPath(q,tin((210,30,56)))
     for s in(-1,1):p=skia.Path();p.addPoly([P2(W/2+s*900-60,-40),P2(W/2+s*900+60,-40),P2(W/2+260,980),P2(W/2-260,980)],True);c.drawPath(p,macio((255,240,180),.30,20))
-    bicho(c,'r_furao',W/2,980,780*volta(r(t,0,.3),1.3)+7*math.sin(g*3),0)
+    bicho(c,'r_furao',W/2,1010,690*volta(r(t,0,.3),1.3)+7*math.sin(g*3),0)
     for i,(x,y,q0) in enumerate(((230,330,.25),(1690,300,.5),(330,720,.8),(1600,740,1.0),(1500,200,1.3),(420,180,1.5))):
         u=t-q0
         if 0<u<.35:halo(c,x,y,420,(255,255,255),1-u/.35);_brilho(c,x,y,130,1-u/.35)
@@ -117,7 +117,7 @@ def _midia(T,t,g,d):# saiu em jornal, em revista, na televisão
     if t>2.18:televisor(c,1530,mix(1900,620,k(2.18)),.64,'felicia',g,1.2+.06*math.sin(g))
     credito(c,FC['felicia'],t)
 def _dia(T,t,g,d):
-    c=T.c;folhinha(c,'',1330,500,1.75,t-.80,sub='AGENDA',rot=5);u=elast(t-1.05,3,8) if t>1.05 else 0;c.save();c.translate(1326,590);c.rotate(5);c.scale(max(.001,u),max(.001,u));texto(c,'HOJE!',0,60,190,VERM,'Bangers');c.restore();letreiro(c,'O GRANDE DIA',W/2,1035,190,t=t-1.15,rot=-2)
+    c=T.c;folhinha(c,'',1330,500,1.75,t-.80,sub='AGENDA',rot=5);u=elast(t-1.05,3,8) if t>1.05 else 0;c.save();c.translate(1326,590);c.rotate(5);c.scale(max(.001,u),max(.001,u));texto(c,'HOJE!',0,60,190,VERM,'Bangers');c.restore();letreiro(c,'O GRANDE DIA',1230,1030,180,t=t-1.15,rot=-2)
 def _princ(T,t,g,m,d):_anel(T,m,suave(r(t,.0,.9)),cor=(255,214,80),larg_=22);p=.5+.5*math.sin(g*6);letreiro(T.c,'O ANEL PRINCIPAL',W/2,975,190,t=t-.42,rot=-2)
 def _barra(T,t,g,d):# seis quilômetros de túnel : a mesma régua para os dois
     c=T.c;fundo_rx(c,g);k=suave(r(t,.55,1.5));letreiro(c,'100 m',210,270,130,BRA,t=t-.05,rot=0,al='e');c.drawRoundRect(skia.Rect.MakeLTRB(200,310,230,400),6,6,tin(ESC,1,16));c.drawRoundRect(skia.Rect.MakeLTRB(200,310,228,400),6,6,tin((120,235,255)));x1=mix(200,1720,k)
@@ -145,7 +145,7 @@ def _furm(T,t,g,m,d):
     x,y=m(*ROBO);halo(T.c,x,y,420+30*math.sin(g*8),(255,170,60),.35);letreiro(T.c,'FURÃO MAGNÉTICO',W/2,975,200,t=t-.12,rot=-2);bate(T,t,.2,10)
 ROBO=(.45,.62)
 def _perdeu(T,t,g,d):
-    c=T.c;folhinha(c,'1971',520,520,1.75,t-.10,sub='ANO',rot=-5);raios(c,1350,560,12,AMAR,.08,g*.2);bicho(c,'r_furao',1350,1010+(1-volta(r(t,.7,1.0),1.3))*900,800+6*math.sin(g*3),0)
+    c=T.c;folhinha(c,'1971',520,520,1.75,t-1.22,sub='ANO',rot=-5);raios(c,1350,560,12,AMAR,.08,g*.2);h=math.sin(math.pi*r(t,2.75,3.05));bicho(c,'r_furao',mix(960,1350,suave(r(t,.95,1.35))),1010+(1-volta(r(t,.05,.35),1.3))*900-60*h,800+6*math.sin(g*3)+34*h,0)
 def _sub(T,t,g,m,d):selo_(T.c,'SUBSTITUÍDA',W/2-420,200,t-1.02,rot=-5,tam=170)
 def _cracha(T,t,g,d):# e o robô ainda ficou com o nome dela : a foto do crachá vira o robô
     c=T.c;k=sai(r(t,0,.38));rt=8*math.exp(-t*2.)*math.cos(t*6)-1.5;tv=1.05
@@ -166,11 +166,11 @@ _T=[(42.50,pal('titulo6',_tit,None,.3)),(45.62,_f('mapa',_map)),(49.78,des('obra
 (65.02,des('atomo','f_cientistas',(.52,.32,1.45,1.30,.52,.30),_entende)),(68.24,des('vassoura','f_cientistas',(.5,.5,1.10,1.0,.5,.5),_vass)),(71.42,des('ideia','f_ideia',(.5,.5,1.04,1.24,.5,.42),_ideia)),
 (74.66,des('toca','f_toca',(.5,.44,1.10,1.0,.5,.5),_toca)),(78.14,vid('real1','furaoreal',.4,(1.05,1.30,.5,.45),_qual)),(80.66,des('escuro','f_toca',(.42,.62,1.7,2.2,.42,.64),L('LOUCO POR TÚNEL',1180,190,180,.12))),
 (82.68,des('caixa','f_caixa',(.5,.5,1.04,1.18,.5,.52),_furao)),(85.46,des('femea','f_caixa',(.5,.6,1.75,2.0,.5,.58),_femea)),(87.00,pal('preco',_preco,'verm')),(89.02,pal('nome',_nome,'roxo')),
-(93.30,func('como6',[(0,P_(te='punho',td='punho',mex=-90,mey=90,mdx=100,mdy=90)),(.22,dict(APONTA,pisca=1,crot=6))],[(.22,'y',-300)],x=520,e=1.08,esq='azul',linhas=[('COMO FUNCIONA',1300,600,190,.18)],sem=73,dur=1.6)),
+(93.30,func('como6',[(0,P_(te='punho',td='punho',mex=-90,mey=90,mdx=100,mdy=90)),(.22,dict(APONTA,pisca=1,crot=6))],[(.22,'y',-300)],x=520,e=1.08,esq='azul',linhas=[('COMO FUNCIONA',1370,600,165,.18)],sem=73,dur=1.6)),
 (94.72,_f('equip',_equip)),(97.40,_f('corrida',_corrida)),(101.98,des('pano','f_pano',(.5,.5,1.04,1.24),L('UM PANO NO CORDÃO',W/2,985,170,.75))),(104.24,pal('puxa',_puxa,None)),(105.94,pal('limpo',_limpo,None)),
 (107.40,des('carne','f_carne',(.5,.5,1.05,1.24,.5,.46),_carne)),(110.60,pal('fralda6',_frd,'verm')),(112.90,des('mais','f_sujolimpo',(.5,.5,1.3,1.08),_mais,b=1.12)),(115.34,pal('menos',_menos,'verm')),
 (117.55,pal('fama',_fama,None)),(119.48,pal('midia',_midia,'roxo')),
-(123.42,func('dia',[(0,P_(te='punho',td='punho')),(.25,P_(te='aberta',td='punho',mex=20,mey=70,mer=30,crot=5,vira=.3,abe=1.1,abd=1.1)),(1.0,P_(te='punho',td='aponta',mdx=150,mdy=-40,mdr=70,mex=-90,mey=90,vira=.5,ox=.7,luz=1,lampy=-30))],[(.9,'y',-260)],x=540,y=1000,e=1.10,esq='azul',sem=74,dur=3.2,frente=_dia)),
+(123.42,func('dia',[(0,P_(te='punho',td='punho')),(.25,P_(te='aberta',td='punho',mex=20,mey=70,mer=30,crot=5,vira=.3,abe=1.1,abd=1.1)),(1.0,P_(te='punho',td='aponta',mdx=150,mdy=-40,mdr=70,mex=-90,mey=90,vira=.5,ox=.7,luz=1,lampy=-30))],[(.9,'y',-260)],x=540,y=1010,e=1.0,esq='azul',sem=74,dur=3.2,frente=_dia)),
 (126.30,des('princ','f_obra',(.5,.54,1.35,1.16),_princ)),(128.24,_f('barra',_barra)),(130.18,des('carreira','f_encara',(.5,.5,1.02,1.12),_carreira)),(133.42,des('olhou','f_encara',(.5,.62,1.5,1.95,.5,.60),_fog)),
 (136.12,des('recusa','f_recusa',(.5,.45,1.18,1.06,.5,.48),_pisca)),(138.62,des('silencio','f_encara',(.5,.5,1.10,1.06),_fog,b=.92)),(140.46,des('implora','f_implora',(.52,.5,1.04,1.11),_implora)),(143.42,pal('menores',_menores,'azul')),
 (145.48,pal('doze',_doze,None)),(147.02,des('rede','f_rede',(.5,.5,1.06,1.22),_apos)),(149.24,des('maquina','f_robo',(.5,.46,1.0,1.09,.5,.30),_maq)),

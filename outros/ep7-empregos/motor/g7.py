@@ -13,9 +13,9 @@ def h_homem(T,t,g):# 0 -> 2.10 : esse aqui é o jack (só o homem aparece)
 def h_alav(T,t,g):# 2.10 -> 3.60 : ele trabalhou nove anos
     fot(T,'jack',t,.86,.56,2.35,2.15,1.6,.84,.50,vin=.45);k=int(round(9*suave(r(t,.35,1.0))));t>.3 and letreiro(T.c,f'{k} ANO'+('S' if k!=1 else ''),500,930,210,t=9,rot=-4)
 def h_ferro(T,t,g):# 3.60 -> 5.60 : numa ferrovia
-    fot(T,'jack',t,.70,.42,1.55,1.68,2.2,.70,.40,vin=.4);placa(T.c,'NUMA FERROVIA',560,930,130,t-.16,rot=-2,sem=6)
+    fot(T,'jack',t,.70,.38,1.55,1.62,2.2,.70,.36,vin=.4);placa(T.c,'NUMA FERROVIA',560,930,130,t-.16,rot=-2,sem=6)
 def h_nao(T,t,g):# 5.60 -> 6.98 : não, não é o homem
-    fot(T,'jack',t,.70,.40,1.68,1.78,1.5,.70,.39,vin=.45,corta=False);selo_(T.c,'NÃO É ELE',560,850,t-.14,rot=-9,tam=200);bate(T,t,.27,14)
+    fot(T,'jack',t,.70,.36,1.62,1.68,1.5,.70,.35,vin=.45,corta=False);selo_(T.c,'NÃO É ELE',560,850,t-.14,rot=-9,tam=200);bate(T,t,.27,14)
 def h_outro(T,t,g):# 6.98 -> 9.78 : é o outro. a câmera corre para o lado e acha o jack
     k=suave(r(t,.0,.36));u=suave(r(t,1.0,2.7));m=foto(T,'jack',9,mix(.70,.30,k)+.20*u,mix(.39,.66,k)-.105*u,mix(1.78,1.85,k)-.85*u,mix(1.78,1.85,k)-.85*u,1.,dz=0,vin=.4,cred=False,corta=False);0<k<1 and borrao(T.a,150*math.sin(math.pi*k),0)
     c=T.c;credito(c,FC['jack'],9);x,y=m(.262,.725);z=mix(1,.55,u)
@@ -94,7 +94,7 @@ def h_naofunc(T,t,g):# 36.42 -> 39.30 : e, nele, o bicho não é o funcionário
         u=sai(r(t,1.72,1.98));c.save();c.translate(W/2,585);c.scale(1.04,1.04);c.translate(0,-470);c.rotate(rt);c.translate(0,470);[c.drawLine(-210,-20,mix(-206,196,u),mix(-20,-30,u),tin(co,1,w_)) for co,w_ in((ESC,30),(VERM,17))];c.restore();selo_(c,'NÃO!',1420,800,t-1.96,rot=-10,tam=200)
     bate(T,t,2.09,16);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def h_patrao(T,t,g):# 39.30 -> 40.86 : é o patrão : a poltrona de costas e a barbatana
-    c=T.c;z=1.04+.10*suave(r(t,0,1.6));c.save();c.translate(W/2,560);c.scale(z,z);c.translate(-W/2,-560);sala(c,'01',g,.50);k=1.;q=skia.Path();q.addPoly([P2(880,-60),P2(1040,-60),P2(1390,1050),P2(530,1050)],True);c.drawPath(q,macio((255,240,170),.40,26));poltrona(c,W/2,1010,1.12,.5*math.sin(t*2.4)*math.exp(-t*.8),volta(r(t,.34,.72),1.2));c.restore();letreiro(c,'O PATRÃO',W/2,1010,230,t=t-.30,rot=-2);vinheta(T.a,.6);corte(T,t,0,60,.1)
+    c=T.c;z=1.04+.10*suave(r(t,0,1.6));c.save();c.translate(W/2,430);c.scale(z,z);c.translate(-W/2,-430);sala(c,'01',g,.50);k=1.;q=skia.Path();q.addPoly([P2(880,-60),P2(1040,-60),P2(1390,1050),P2(530,1050)],True);c.drawPath(q,macio((255,240,170),.40,26));poltrona(c,W/2,1010,.93,.5*math.sin(t*2.4)*math.exp(-t*.8),volta(r(t,.34,.72),1.2));c.restore();letreiro(c,'O PATRÃO',W/2,1010,230,t=t-.30,rot=-2);vinheta(T.a,.6);corte(T,t,0,60,.1)
 def h_rola(T,t,g):# 40.86 -> 42.50 : o primeiro crachá cai e rola para dentro de um cano
     c=T.c;grad(c,(255,190,96),(214,96,60));reticula(c,0,0,W,420,(255,226,150),.5,26);z=1+2.6*entra(r(t,1.02,1.62));c.save();c.translate(1500,640);c.scale(z,z);c.translate(-1500,-640)
     c.drawRect(skia.Rect.MakeLTRB(-600,846,W+600,H+900),tin((112,44,48)));c.drawRect(skia.Rect.MakeLTRB(-600,846,W+600,866),tin((160,70,60)));c.drawLine(-600,846,W+600,846,tin(ESC,1,8))
