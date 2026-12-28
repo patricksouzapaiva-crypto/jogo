@@ -159,6 +159,13 @@ def j_vagao(c):# braço a mais e fumaça saindo do teto do vagão
     for x,y,r in f:u=skia.Op(u,skia.Path.Circle(x,y,r),skia.PathOp.kUnion_PathOp)
     c.clipPath(u,True);bola([(x-r*.3,y-r*.16,r*.93) for x,y,r in f],(243,209,157));c.restore()
     c.drawRect(skia.Rect.MakeLTRB(859,346,877,356),P((16,11,8)))
+def j_olha(c):# fumaça saindo do teto do vagão: vira só uma nuvem
+    q=Clone('j_olha',0,60,820,5.);q.cor([(138,597),(150,480),(163,396),(205,374),(230,383),(282,378),(303,398),(309,440),(306,478),(326,488),(300,508),(196,604),(176,609)],(253,243,212));q.poe(c)
+def j_pernas(c):# o formão da esquerda tinha duas lâminas
+    e=4.667;Q=[(488,222),(560,226),(700,262),(900,300),(1250,372),(1480,480),(1600,545),(1600,618),(1420,612),(1340,588),(1180,556),(1118,536),(1090,516),(980,452),(860,402),(700,328),(600,284),(560,280),(522,250)]
+    q=Clone('j_pernas',0,390,210,e);np=q.np;f=q.masc(Q,.6);h,w=q.a.shape[:2];x=np.arange(w,dtype=np.float32)[None,:,None];u=np.clip((x-318)/220,0,1)
+    r=np.random.default_rng(2).normal(0,1,(h,w));r=(r+q.v.GaussianBlur(r,(0,0),1.2)*3)[...,None]*2.2;q.a=q.a*(1-f)+(np.float32((92,154,202))*(1-u)+np.float32((72,124,170))*u+r)*f;q.poe(c)
+    for x0,y0,x1,y1 in((640,262,900,284),(980,330,1190,342),(1130,420,1390,432),(1180,470,1290,476),(860,352,960,362),(1300,520,1560,528)):c.drawLine(x0/e+210,y0/e+390,x1/e+210,y1/e+390,P((22,14,8),1.1))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
