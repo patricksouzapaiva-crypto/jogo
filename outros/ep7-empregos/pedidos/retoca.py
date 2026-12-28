@@ -41,6 +41,11 @@ def f_toca(c): # coelho com rabo de raposa: vira pompom
     c.drawPath(_pol([(78,196),(100,150),(146,130),(150,150),(126,205),(104,226)],820,270,3.3),P((10,8,8)));_pompom(c,848,334,8);_pompom(c,971,345,10)
 def f_sujo(c): # pedra grudada na parede
     import cv2;a=cv2.imread(B+'bruto/f_sujo.png');m=np.zeros(a.shape[:2],np.uint8);cv2.ellipse(m,(775,405),(18,24),20,0,360,255,-1);cv2.ellipse(m,(740,436),(18,14),0,0,360,255,-1);_cv(c,cv2.inpaint(a,m,5,cv2.INPAINT_TELEA))
+def f_ideia(c): # cartaz com letras sem sentido: vira desenho de círculos
+    import cv2;a=cv2.imread(B+'bruto/f_ideia.png');b=a.copy();k=a[232:252,262:300];rg=np.random.default_rng(1);z=np.s_[145:256,262:348];yy,xx=np.mgrid[145:256,262:348];M=(yy<262-(xx-262)*.23)[...,None];b[z]=np.where(M,np.clip(k.reshape(-1,3).mean(0)+rg.normal(0,5,(111,86,1)),0,255),b[z]).astype(np.uint8);_cv(c,b)
+    p=P((26,60,60),1.6);c.save();c.translate(305,196);c.rotate(3)
+    for q in(0,60,120):c.save();c.rotate(q);c.drawOval(skia.Rect.MakeLTRB(-36,-13,36,13),p);c.restore()
+    c.drawCircle(0,0,5,P((26,60,60)));c.restore()
 if __name__=='__main__':
     for n in sys.argv[1:]:
         im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print(n)
