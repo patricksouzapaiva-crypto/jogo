@@ -46,6 +46,16 @@ def f_ideia(c): # cartaz com letras sem sentido: vira desenho de círculos
     p=P((26,60,60),1.6);c.save();c.translate(305,196);c.rotate(3)
     for q in(0,60,120):c.save();c.rotate(q);c.drawOval(skia.Rect.MakeLTRB(-36,-13,36,13),p);c.restore()
     c.drawCircle(0,0,5,P((26,60,60)));c.restore()
+def r_castor(c): # duas caudas e dentes de vampiro: uma cauda chata, quadriculada, e dois dentões laranja
+    K=P((0,0,0),4)
+    c.drawPath(_pol([(70,420),(180,425),(226,452),(238,462),(233,500),(224,545),(219,590),(226,618),(236,634),(226,650),(70,640)]),P((255,255,255)))
+    c.drawPath(_pol([(545,462),(600,440),(680,440),(680,620),(550,622),(556,600),(560,560),(556,515),(549,480)]),P((255,255,255)))
+    q=skia.Path();q.moveTo(548,590);q.cubicTo(560,520,610,436,668,424);q.cubicTo(712,418,728,470,706,520);q.cubicTo(684,566,614,606,548,612);q.close();q=skia.Op(q,_pol([(300,460),(546,462),(549,480),(556,515),(560,560),(556,600),(550,622),(300,640)]),skia.PathOp.kDifference_PathOp)
+    c.drawPath(q,P((92,80,76)));c.save();c.clipPath(q,True)
+    for k in range(-20,40):c.drawLine(480+k*15,640,640+k*15,400,P((44,36,36),2));c.drawLine(480+k*15,440,680+k*15,640,P((44,36,36),2))
+    h=skia.Path();h.moveTo(556,585);h.cubicTo(580,520,620,456,668,440);c.drawPath(h,skia.Paint(AntiAlias=True,Color=skia.Color(255,236,214,60),Style=skia.Paint.kStroke_Style,StrokeWidth=22,StrokeCap=skia.Paint.kRound_Cap));c.restore();c.drawPath(q,K)
+    m=skia.Path();m.moveTo(361,235);m.quadTo(386,243,411,235);m.cubicTo(410,256,400,268,386,268);m.cubicTo(372,268,362,256,361,235);m.close();c.drawPath(m,P((58,18,20)));c.save();c.clipPath(m,True);c.drawOval(skia.Rect.MakeLTRB(368,256,404,280),P((206,84,84)));c.restore();c.drawPath(m,P((0,0,0),3))
+    for x in(373,386.5):b=skia.Path();b.addRoundRect(skia.Rect.MakeLTRB(x,238,x+13,260),3,3);c.drawPath(b,P((250,158,40)));c.drawPath(b,P((0,0,0),2.2));c.drawLine(x+3.5,242,x+3.5,252,P((255,212,140),2))
 if __name__=='__main__':
     for n in sys.argv[1:]:
         im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print(n)

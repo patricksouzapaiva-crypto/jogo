@@ -30,7 +30,7 @@ def _balcao(c,y=770,x0=-60,x1=W+60):
 def nota(c,x,y,rot=0,e=1.):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);q=skia.Rect.MakeLTRB(-130,-70,130,70);c.drawRoundRect(q.makeOutset(8,8),12,12,tin(ESC));c.drawRoundRect(q,7,7,tin((250,240,210)));v=skia.Path();v.moveTo(-130,-70);v.lineTo(0,20);v.lineTo(130,-70);c.drawPath(v,tin(ESC,1,7));c.drawCircle(0,14,24,tin(ESC));c.drawCircle(0,14,17,tin(VERM));c.restore()
 def h_salario(T,t,g):# 11.10 -> 12.50 : tinha salário : o envelope atravessa o balcão
-    c=T.c;sala(c,None,g);bicho(c,'r_babuino',1330,1010,820+8*math.sin(g*3),0);P=ator('h_sal',1.6,[(0,dict(NEUTRO,te='punho',td='aberta',mdx=60,mdy=40,mdr=100,mex=-100,mey=90,vira=.4,ox=.7)),(.22,dict(NEUTRO,te='punho',td='aberta',mdx=176,mdy=72,mdr=96,mex=-100,mey=90,tomba=6,vira=.6,ox=.9,pisca=1,luz=1,lampy=-20))],[],semente=71,pisca=False);chefe(c,P(t),520,1010,.98);_balcao(c)
+    c=T.c;sala(c,None,g,relogio=False);bicho(c,'r_babuino',1330,1010,820+8*math.sin(g*3),0);P=ator('h_sal',1.6,[(0,dict(NEUTRO,te='punho',td='aberta',mdx=60,mdy=40,mdr=100,mex=-100,mey=90,vira=.4,ox=.7)),(.22,dict(NEUTRO,te='punho',td='aberta',mdx=176,mdy=72,mdr=96,mex=-100,mey=90,tomba=6,vira=.6,ox=.9,pisca=1,luz=1,lampy=-20))],[],semente=71,pisca=False);chefe(c,P(t),520,1010,.98);_balcao(c)
     k=sai(r(t,.30,.75));nota(c,mix(760,1190,k),748,-4+5*math.sin(k*9),1.15);letreiro(c,'SALÁRIO',W/2,1010,190,t=t-.12,rot=-2);vinheta(T.a,.35);corte(T,t,0,60,.1)
 def garrafa(c,x,y,e,cheio=.5,g=0.,rot=0.):
     """(x,y) = base; garrafa de vidro com a cerveja balançando"""

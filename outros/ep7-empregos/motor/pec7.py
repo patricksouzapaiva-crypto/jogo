@@ -41,11 +41,11 @@ def _pinta_sala():
     # porta do RH
     q=skia.Rect.MakeXYWH(1450,130,330,PISO-130);c.drawRect(skia.Rect.MakeLTRB(1416,96,1814,PISO),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(1424,104,1806,PISO),tin((176,104,56)));c.drawRect(q,skia.Paint(Shader=g([P2(1450,0),P2(1780,0)],[skia.Color(214,136,76),skia.Color(170,98,52)])));c.drawRect(q,tin(ESC,1,7));v=skia.Rect.MakeXYWH(1500,190,230,270);c.drawRect(v.makeOutset(10,10),tin(ESC));c.drawRect(v,skia.Paint(Shader=g([P2(1500,190),P2(1730,460)],[skia.Color(226,246,246),skia.Color(166,206,214)])));texto(c,'RH',1615,372,150,(40,22,78),'Bangers');c.drawRoundRect(skia.Rect.MakeXYWH(1500,520,230,250),8,8,tin((148,82,42),1,8));c.drawCircle(1748,560,19,tin(ESC));c.drawCircle(1746,558,13,tin((255,214,80)))
     return s.makeImageSnapshot()
-def sala(c,senha=None,g=0.,esc_=0.):
+def sala(c,senha=None,g=0.,esc_=0.,relogio=True):
     if 'a' not in _SALA:_SALA['a']=_pinta_sala()
     c.drawImage(_SALA['a'],-200,-100)
     # relógio de parede
-    c.save();c.translate(1240,230);c.drawCircle(5,9,86,macio(ESC,.4,8));c.drawCircle(0,0,84,tin(ESC));c.drawCircle(0,0,74,tin((255,252,242)))
+    c.save();c.translate(1240 if relogio else 9000,230);c.drawCircle(5,9,86,macio(ESC,.4,8));c.drawCircle(0,0,84,tin(ESC));c.drawCircle(0,0,74,tin((255,252,242)))
     for i in range(12):a=math.radians(i*30);c.drawLine(math.sin(a)*56,-math.cos(a)*56,math.sin(a)*67,-math.cos(a)*67,tin(ESC,1,6))
     for a,l,w_ in((math.radians(300+g*2),34,10),(math.radians(20+g*14),52,7)):c.drawLine(0,0,math.sin(a)*l,-math.cos(a)*l,tin(ESC,1,w_))
     c.drawCircle(0,0,8,tin(VERM));c.restore()
