@@ -139,7 +139,7 @@ def _menores(T,t,g,d):# ela só aceitou os canos menores
     t>1.05 and bicho(c,'r_furao',1420,960+(1-volta(r(t,1.05,1.35),1.3))*400,330,0);letreiro(c,'SÓ OS MENORES',W/2,1050,170,t=t-.45,rot=-2) if 0 else letreiro(c,'SÓ OS MENORES',620,990,180,t=t-.70,rot=-2)
 def _doze(T,t,g,d):
     c=T.c;grad(c,(255,190,96),(214,96,60));reticula(c,0,0,W,420,(255,226,150),.5,26);X=(t*2300)%2700-380;cano(c,-40,W+40,560,170,g,dentro=lambda c:corre(c,'r_corre',X,722,300,g,freq=3.6),anda=t*300);n=int(round(12*r(t,.15,1.15)));letreiro(c,f'{n} CORRIDA'+('S' if n!=1 else ''),W/2,1000,210,t=9 if t>.12 else -1,rot=0)
-def _apos(T,t,g,m,d):selo_(T.c,'APOSENTADA',1330,900,t-.75,cor=(30,150,84),rot=-6,tam=190)
+def _apos(T,t,g,m,d):selo_(T.c,'APOSENTADA',470,880,t-.75,cor=(30,150,84),rot=-6,tam=190)
 def _maq(T,t,g,m,d):letreiro(T.c,'UMA MÁQUINA',W/2,985,200,t=t-1.75,rot=-2)
 def _furm(T,t,g,m,d):
     x,y=m(*ROBO);halo(T.c,x,y,420+30*math.sin(g*8),(255,170,60),.35);letreiro(T.c,'FURÃO MAGNÉTICO',W/2,975,200,t=t-.12,rot=-2);bate(T,t,.2,10)
