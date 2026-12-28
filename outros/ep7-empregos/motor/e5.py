@@ -96,13 +96,13 @@ _T=[(172.42,pal('titulo5',_tit,None,.3)),(174.15,_f('mapa5',_map)),(175.88,vid('
 (204.48,des('fiscais','g_fiscais',(.35,.45,1.35,1.18,.42,.5),_2025)),(206.95,vid('aerea5','dwaer',.8,(1.02,1.16,.5,.5),B('ESTÃO PRONTAS',.72,190))),(208.92,vid('olho5','dwcastor',.2,(1.05,1.12,.55,.45))),
 (210.14,des('equipe','g_equipe',(.5,.42,1.30,1.05,.5,.5),junta(B('FORAM OS CASTORES',.10,190),MO()))),
 (212.20,vid('semproj','dwcorte',.05,(1.04,1.14,.6,.45),SE('SEM PROJETO',620,800,.18,tam=180))),(213.66,des('semlic','g_planta',(.5,.45,1.2,1.06),SE('SEM LICENÇA',W/2,900,.18,rot=-5,tam=180))),(214.95,pal('semcob',_zero,'azul')),
-(216.12,vid('lugar','dwbarr2',.03,(1.03,1.15,.45,.5),B('NO LUGAR CERTO',.45,190))),(218.36,vid('cit5a','dwdique',.1,(1.04,1.10,.5,.45),_cit(0))),(220.62,vid('cit5b','dwcome',.1,(1.04,1.12,.55,.45),_cit(2.26))),
+(216.12,vid('lugar','dwbarr2',.03,(1.03,1.15,.45,.5),B('NO LUGAR CERTO',.45,190))),(218.36,vid('cit5a','dwdique',.1,(1.04,1.10,.5,.45),_cit(0))),(220.62,vid('cit5b','dwagua',.1,(1.08,1.18,.42,.62),_cit(2.26))),
 (222.96,pal('mundo',_mundo,'azul')),(225.10,pal('manchete',_manc,'roxo')),(227.0,des('noite','g_noite',(.45,.5,1.25,1.06),B('NUMA NOITE',.15,190,(190,220,255)))),(228.45,pal('manc7',_manc7,'roxo')),(230.44,pal('naobem',_nao,'verm')),
 (232.62,func('lupa',[(0,P_(**COMUM)),(.2,dict(MOSTRA)),(1.1,dict(PENSA))],[(.2,'y',-240)],x=470,e=1.05,esq='azul',sem=102,dur=2.3,frente=_lupa)),
-(234.84,pal('c2020',_c2020,'azul')),(236.20,vid('v2020','dwnada',.05,(1.04,1.14,.5,.45),FO('2020',330,760,1.05,.05))),(237.48,pal('c2021',_c2021,'azul')),(239.86,pal('riodiq',_riodiq,None)),(243.68,pal('c2025',_c2025,'azul')),
+(234.84,pal('c2020',_c2020,'azul')),(236.20,vid('v2020','dwnada',.05,(1.04,1.12,.45,.5),FO('2020',1590,740,1.05,.05))),(237.48,pal('c2021',_c2021,'azul')),(239.86,pal('riodiq',_riodiq,None)),(243.68,pal('c2025',_c2025,'azul')),
 (244.84,des('naonoite','g_noite',(.5,.5,1.06,1.18),SE('NÃO FOI NUMA NOITE',W/2,900,.45,rot=-5,tam=190))),
 (246.54,func('pior',[(0,P_(**COMUM)),(.12,dict(OPA,boca=.4))],[(.1,'y',-360)],x=520,e=1.08,esq='verm',linhas=[('FOI PIOR',1340,600,260,.10,BRA)],sem=103,dur=1.5)),
 (247.97,des('lado','g_lado',(.5,.5,1.04,1.20,.62,.5),_4anos)),(250.20,vid('tronco','dwcaido',.1,(1.03,1.14,.5,.5))),(251.55,des('poeira5','g_lado',(.28,.45,1.9,2.2,.26,.42),B('A PAPELADA PARADA',.25,180))),
-(253.72,pal('cofre',_cofre,'azul')),(255.48,des('voltou','g_brejo',(.5,.5,1.16,1.02),junta(B('O BREJO VOLTOU',.10,190),MO()))),(256.92,des('multa','g_multa',(.4,.45,1.3,1.12,.45,.5))),(258.10,des('multa2','g_multa',(.74,.45,1.75,1.95,.75,.42))),
+(253.72,pal('cofre',_cofre,'azul')),(255.48,des('voltou','g_brejo',(.5,.5,1.16,1.02),junta(B('O BREJO VOLTOU',.10,190),MO()))),(256.92,des('multa','g_multa',(.4,.45,1.3,1.12,.45,.5))),(258.10,des('multa2','g_multa',(.74,.32,1.62,1.78,.75,.30))),
 (259.20,pal('cracha5',_cra,'azul')),(261.58,pal('sobe5',_sobe,None)),(262.56,None)]
 CENAS=fecha(_T)

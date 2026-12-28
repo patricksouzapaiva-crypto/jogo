@@ -5,7 +5,7 @@ _k=dict
 from g7 import garrafa
 QUE=(255,214,140)
 def _tit(T,t,g,d):
-    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,190,960,.95,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5)) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800,560,0);titulo(T,t,2,'O SINALEIRO',tam=190)
+    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,140,960,.76,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5)) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800,560,0);titulo(T,t,2,'O SINALEIRO',tam=172)
 def alav(c,x,y,e,pos,sel=None,num=True):
     """fila de alavancas de ferro; pos = -1 (para trás) .. 1 (puxada)"""
     c.save();c.translate(x,y);c.scale(e,e);n=len(pos);L_=200
@@ -63,7 +63,7 @@ _T=[(519.35,pal('titulo2',_tit,None,.3)),(520.95,fto('lembra','jack',(.30,.62,2.
 (533.10,pal('errou',_errou,None)),(536.80,des('janela','j_janela',(.5,.5,1.04,1.16,.55,.45),MO())),(538.90,des('pernas','j_pernas',(.5,.5,1.05,1.24,.5,.5),PL('ELE MESMO FEZ',960,990,112,.15))),(540.20,des('pedido','j_pedido',(.5,.45,1.05,1.22,.4,.42),None)),
 (541.95,des('cabine','j_cabine',(.5,.5,1.05,1.24,.45,.5),B('CABINE DE SINAIS',.75,180))),(544.10,pal('apitos',_apitos,None)),
 (548.30,des('caminho','j_caminho',(.5,.5,1.30,1.05,.5,.5),None)),(552.05,vid('trem2','tremverde',.6,(1.03,1.12,.5,.5),FO('1881',420,420,1.45,.55))),(554.60,des('feira','j_feira',(.5,.5,1.04,1.30,.5,.5),None)),(558.75,des('eele','j_feira',(.475,.62,1.65,1.85,.475,.66),_eele)),(561.42,des('comprou','j_feira',(.475,.66,1.85,1.9,.475,.66),_comprou)),
-(562.70,des('carrinho','j_carrinho',(.45,.42,1.04,1.16,.55,.30),B('EMPURRA O CARRINHO',.95,165))),(566.10,des('chave2','j_chave',(.5,.5,1.05,1.28,.5,.48),B('BUSCA A CHAVE',.75,185))),
+(562.70,des('carrinho','j_carrinho',(.45,.0,1.02,1.10,.55,.0),B('EMPURRA O CARRINHO',.95,165))),(566.10,des('chave2','j_chave',(.5,.5,1.05,1.28,.5,.48),B('BUSCA A CHAVE',.75,185))),
 (569.15,des('olha','j_olha',(.5,.5,1.04,1.14,.5,.40),None)),(571.35,des('olha2','j_olha',(.62,.55,1.6,1.8,.62,.5),B('SÓ OLHANDO',.45,180))),(573.72,des('puxa','j_puxa',(.5,.5,1.05,1.20,.5,.45),None)),(576.38,des('certa','j_puxa',(.5,.4,1.55,1.75,.5,.38),B('A ALAVANCA CERTA',.12,180))),
 (578.70,vid('trem3','tremverde',6.,(1.10,1.22,.5,.5),None)),(580.10,des('passag','j_passageira',(.5,.45,1.05,1.35,.5,.42),None)),(581.92,des('viu','j_puxa',(.5,.33,1.75,2.0,.5,.25),None)),(583.78,des('viu2','j_passageira',(.5,.42,1.7,2.05,.5,.38),None)),
 (585.25,des('reclama','j_reclama',(.5,.5,1.05,1.24,.45,.45),SE('RECLAMAÇÃO',W/2,900,.10,rot=-4,tam=180))),(586.95 if 0 else 586.72,func('razao',[(0,P_(**COMUM)),(.1,dict(OPA,boca=.3,abe=1.,abd=1.,crot=8))],[(.1,'y',-220)],x=560,e=1.08,esq='roxo',linhas=[('COM RAZÃO',1360,600,210,.15,BRA)],sem=131,dur=2.)),

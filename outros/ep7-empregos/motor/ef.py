@@ -30,7 +30,7 @@ def _vai(T,t,g,d):# é o único que pode ir embora a hora que quiser ... e volta
     onda(c,740,g+1,((74,112,140),(20,48,84)));t<2.05 and letreiro(c,'VAI EMBORA...',W/2,960,190,BRA,t=t-.35,rot=-2);v>0 and letreiro(c,'E VOLTA!',W/2,960,240,t=v-.05,rot=-3)
 from e1 import barb
 def barb_(c,x,y,e,flip):c.save();c.translate(x,y);flip and c.scale(-1,1);barb(c,0,0,e);c.restore()
-def _170(T,t,g,m,d):letreiro(T.c,'HÁ MAIS DE 170 ANOS',W/2,985,175,t=t-.20,rot=-2)
+def _170(T,t,g,m,d):letreiro(T.c,'HÁ MAIS DE 170 ANOS',W/2,300,165,t=t-.20,rot=-2)
 def _qual(T,t,g,d):# qual deles você contratava amanhã? os seis em fila; as luzes passeiam
     from pec7 import sala
     c=T.c;z=1.02+.04*r(t,0,d);c.save();zoomc(c,z,W/2,700);sala(c,None,g,.45,relogio=False);f=(t*3.2)%6;B6=[('r_furao',330),('r_castor',370),(None,0),('r_rato',360),('r_babuino',470),('r_boto',300)]
