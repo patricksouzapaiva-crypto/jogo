@@ -166,6 +166,14 @@ def j_pernas(c):# o formão da esquerda tinha duas lâminas
     q=Clone('j_pernas',0,390,210,e);np=q.np;f=q.masc(Q,.6);h,w=q.a.shape[:2];x=np.arange(w,dtype=np.float32)[None,:,None];u=np.clip((x-318)/220,0,1)
     r=np.random.default_rng(2).normal(0,1,(h,w));r=(r+q.v.GaussianBlur(r,(0,0),1.2)*3)[...,None]*2.2;q.a=q.a*(1-f)+(np.float32((92,154,202))*(1-u)+np.float32((72,124,170))*u+r)*f;q.poe(c)
     for x0,y0,x1,y1 in((640,262,900,284),(980,330,1190,342),(1130,420,1390,432),(1180,470,1290,476),(860,352,960,362),(1300,520,1560,528)):c.drawLine(x0/e+210,y0/e+390,x1/e+210,y1/e+390,P((22,14,8),1.1))
+def j_sozinho(c):# o encosto do banco estava solto no ar
+    q=skia.Path();q.addPoly([P2(135,337),P2(149,335),P2(158,402),P2(143,405)],True);c.drawPath(q,P((132,84,58)));k=skia.Path();k.addPoly([P2(143,337),P2(149,335),P2(158,402),P2(150,404)],True);c.drawPath(k,P((86,50,46)));c.drawPath(q,P((14,8,10),2.6))
+    for a,b in((347,372),(380,396)):c.drawLine(139+(a-337)*.11,a,139+(b-337)*.11,b,P((20,12,12),.9))
+def b_ganha(c):# o peixe tinha um segundo rabo
+    e=4.115;q=Clone('b_ganha',0,230,90,e);np=q.np;f=q.masc([(418,432),(470,424),(500,404),(560,428),(628,484),(700,500),(748,512),(728,560),(768,624),(735,634),(650,586),(590,524),(510,482),(436,452)],.6);h,w=q.a.shape[:2]
+    x=np.arange(w,dtype=np.float32)[None,:,None];u=np.clip((x-195)/80,0,1);r=np.random.default_rng(4).normal(0,2.,(h,w,1));q.a=q.a*(1-f)+(np.float32((166,198,40))*(1-u)+np.float32((166,183,32))*u+r)*f;q.poe(c)
+    z=lambda x,y:(90+x/e,230+y/e);p=skia.Path();p.moveTo(*z(492,412));p.lineTo(*z(512,406));p.quadTo(*z(570,430),*z(636,484));p.lineTo(*z(612,484));p.quadTo(*z(560,446),*z(492,412));p.close();c.drawPath(p,P((74,150,104)))
+    p=skia.Path();p.moveTo(*z(486,412));p.quadTo(*z(560,440),*z(622,486));p.quadTo(*z(680,502),*z(760,520));c.drawPath(p,P((6,8,10),2.6))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
