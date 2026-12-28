@@ -98,6 +98,20 @@ def b_caroba(c):# a cauda atrás parecia uma segunda nadadeira nas costas: some 
     q=[((x-875)/5.385+140,y/5.385+330) for x,y in((1000,250),(1010,170),(1080,112),(1200,108),(1330,124),(1445,170),(1424,250),(1378,370),(1340,480),(1322,560),(1190,592),(1150,560),(1140,430),(1090,340),(1020,280))]
     a,o,f,m=_clona(c,'b_caroba',q,-92,2);co=np.zeros(m.shape,np.uint8);cv2.fillPoly(co,[np.array([((x-875)/5.385+140,y/5.385+330) for x,y in((1452,150),(1700,150),(1700,700),(1322,700),(1326,560),(1344,484),(1382,372),(1428,252))],np.float32).round().astype(np.int32)],255)
     f=f*(1-cv2.GaussianBlur(co,(0,0),.6).astype(np.float32)[...,None]/255);r=np.clip(a*(1-f)+o*f,0,255).astype(np.uint8);c.drawImageRect(skia.Image.fromarray(cv2.cvtColor(r,cv2.COLOR_BGR2RGBA)),skia.Rect.MakeWH(a.shape[1],a.shape[0]),skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+def m_grupo(c):# rabos a mais, saindo das patas da frente: ficam só os que estão deitados na mesa
+    import cv2,numpy as np
+    a=cv2.imread(B+'bruto/m_grupo.png').astype(np.float32);h,w=a.shape[:2];e=858/220.
+    def pol(o,X,Q):return np.array([((x-o)/e+X,y/e+425) for x,y in Q],np.float32).round().astype(np.int32)
+    def copia(q,dx,dy,b=.9):
+        nonlocal a
+        m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[q],255);r=cv2.warpAffine(a,np.float32([[1,0,-dx],[0,1,-dy]]),(w,h),borderMode=cv2.BORDER_REFLECT);f=cv2.GaussianBlur(m,(0,0),b).astype(np.float32)[...,None]/255;a=a*(1-f)+r*f
+    def preto(q):
+        nonlocal a
+        m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[q],255);f=cv2.GaussianBlur(m,(0,0),.6).astype(np.float32)[...,None]/255;a=a*(1-f)+1*f
+    copia(pol(0,110,[(150,98),(188,92),(212,132),(178,186),(120,186),(128,140)]),-24,0);preto(pol(0,110,[(116,192),(160,192),(160,318),(116,338)]))
+    copia(pol(859,540,[(1366,100),(1440,90),(1456,200),(1452,280),(1420,380),(1350,470),(1282,540),(1262,520),(1330,430),(1380,330),(1392,210),(1362,150)]),27,0);copia(pol(859,540,[(1310,52),(1424,52),(1450,96),(1440,128),(1310,128),(1300,90)]),-93,0)
+    copia(pol(1717,800,[(2028,112),(2062,96),(2092,130),(2098,188),(2028,188)]),22,0);preto(pol(1717,800,[(2030,193),(2090,193),(2090,300),(2075,360),(2045,392),(1992,356),(2046,320)]));copia(pol(1717,800,[(2000,362),(2076,372),(2082,400),(2040,452),(1990,420),(1986,380)]),19,10);preto(pol(1717,800,[(1940,500),(1988,428),(2032,456),(1990,500),(1956,528)]))
+    c.drawImageRect(skia.Image.fromarray(cv2.cvtColor(np.clip(a,0,255).astype(np.uint8),cv2.COLOR_BGR2RGBA)),skia.Rect.MakeWH(w,h),skia.SamplingOptions(skia.CubicResampler.Mitchell()))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
