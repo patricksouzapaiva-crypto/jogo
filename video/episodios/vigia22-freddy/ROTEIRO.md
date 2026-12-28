@@ -22,11 +22,11 @@
 `[LETREIRO: "As gravações a seguir são uma dramatização baseada nos jogos Five Nights at Freddy's."]`
 
 **AFTON (fita 1):**
-Se você está ouvindo isto, então alguém finalmente abriu a parede.
-Eu não sei quanto tempo passou. Aqui dentro não tem relógio. Só tem o cheiro… e o som das molas quando eu respiro.
-Vão dizer muita coisa sobre mim. Vão dizer que eu era um monstro.
+Se você tá ouvindo isso... então alguém finalmente abriu a parede.
+Eu não sei quanto tempo passou. Aqui dentro não tem relógio. Só tem o cheiro. E o barulho das molas, quando eu respiro.
+Vão falar muita coisa de mim. Vão dizer que eu era um monstro.
 Então eu vou contar do jeito que aconteceu. Do meu jeito.
-Meu nome é William. E eu construí o Freddy.
+Meu nome é William. E fui eu que construí o Freddy.
 
 `[corte seco. Silêncio de 1 s. Tela preta.]`
 
@@ -44,10 +44,10 @@ Você é o vigia do turno da noite. O seu turno começa agora. E termina às sei
 `[TELA: CAM 02 – PALCO. Relógio 01:00. Três silhuetas paradas num palco escuro.]`
 
 **AFTON (fita 2):**
-Eu e o meu sócio, Henry, abrimos um lugar pequeno. Uma lanchonete. Um urso amarelo e um coelho cantavam no palco.
-O Henry tinha o talento. Eu tinha as ideias.
-A melhor ideia foi a fantasia de mola. Um traje que era roupa e robô ao mesmo tempo.
-De dia, um funcionário entrava nela e brincava com as crianças. De noite, as travas se abriam, e ela cantava sozinha.
+Eu e o meu sócio, o Henry, a gente abriu um lugar pequeno. Uma lanchonete. Tinha um urso amarelo e um coelho cantando no palco.
+O Henry tinha o talento. As ideias eram minhas.
+E a melhor ideia foi a fantasia de mola. Uma roupa que era robô ao mesmo tempo.
+De dia, um funcionário entrava nela e brincava com as crianças. De noite, as travas abriam... e ela cantava sozinha.
 Era seguro. Desde que ninguém errasse.
 
 **VIGIA:**
@@ -70,11 +70,11 @@ Ele chamou isso de seguro.
 `[TELA: CAM 03 – SALA DE FESTAS. Relógio 02:00. Balões murchos, um chapéu de aniversário no chão.]`
 
 **AFTON (fita 3):**
-Eu tinha dois filhos e uma filha.
+Eu tinha dois filhos. E uma filha.
 O mais novo tinha medo dos robôs. Chorava toda vez que passava pelo palco.
-O irmão mais velho achava graça. Usava uma máscara do Foxy e se escondia para assustá-lo.
-Num aniversário, os meninos maiores levantaram o pequeno… para ele dar um beijo no urso.
-Foi uma brincadeira de criança. Ninguém teve culpa.
+O mais velho achava graça. Botava uma máscara de raposa e ficava escondido, pra assustar o irmão.
+Num aniversário, os meninos maiores levantaram o pequeno... pra ele dar um beijo no urso.
+Foi brincadeira de criança. Ninguém teve culpa.
 
 **VIGIA:**
 Essa cena é o final do quarto jogo. O jogador passa cinco noites no quarto de um menino que tem pavor de robôs.
@@ -97,10 +97,10 @@ Ele fala da própria criança do jeito que fala das fantasias. Como uma peça qu
 `[TELA: CAM 04 – CORREDOR DOS FUNDOS. Relógio 03:00. Uma porta com placa "SOMENTE FUNCIONÁRIOS". Ela está aberta.]`
 
 **AFTON (fita 4):**
-Depois veio a pizzaria grande. O Freddy Fazbear's. Mais robôs, mais palco, mais festa.
+Depois veio a pizzaria grande. O Freddy Fazbear's. Mais robô, mais palco, mais festa.
 E aí começaram os boatos.
-Umas crianças sumiram na cidade. Coisa que acontece. Mas a imprensa precisava de um culpado, e um lugar cheio de crianças
-é um culpado fácil. A pizzaria fechou por causa de fofoca.
+Umas crianças sumiram na cidade. Isso acontece. Mas a imprensa precisava de um culpado... e um lugar cheio de criança é um culpado fácil.
+A pizzaria fechou por causa de fofoca.
 Eu nunca toquei naquelas crianças.
 
 **VIGIA:**
@@ -128,9 +128,9 @@ Ele não disse que não sabia onde elas estavam.
 `[TELA: CAM 05 – CORREDOR LESTE. Relógio 04:00. Um vulto na ponta do corredor. A câmera pisca. Ele está mais perto.]`
 
 **AFTON (fita 5):**
-Quando a pizzaria fechou, deixaram os robôs lá. Ligados. Com um vigia noturno.
+Quando a pizzaria fechou, deixaram os robôs lá. Ligados. Com um vigia de noite.
 Eles andam à noite, é verdade. Um defeito no modo noturno. Os engenheiros nunca acharam a causa.
-São só máquinas. Máquinas não guardam rancor.
+São só máquinas. Máquina não guarda rancor.
 
 **VIGIA:**
 O homem do telefone, que treina o vigia no primeiro jogo, explica esse "defeito" com uma calma que dá mais medo do que o robô.
@@ -160,12 +160,12 @@ E todo adulto de uniforme no escuro, para eles, pode ser o homem de roxo.
 `[TELA: CAM 06 – SALA SEGURA (a mesma da abertura). Relógio 05:00. Chuva no telhado. Uma goteira.]`
 
 **AFTON (fita 6):**
-Anos depois, eu voltei. A pizzaria vazia, os robôs encostados, apodrecendo.
+Anos depois, eu voltei. A pizzaria vazia, os robôs encostados... apodrecendo.
 Eu vim desmontar. Era o certo a fazer. Peça por peça.
-Aí a sala ficou fria. E eu vi que não estava sozinho.
-Eu corri para a sala segura. A única sem câmera. E a fantasia velha do coelho estava lá, encostada na parede, sorrindo.
+Aí a sala ficou fria. E eu vi que eu não tava sozinho.
+Eu corri pra sala segura. A única que não tem câmera. E a fantasia velha do coelho tava lá, encostada na parede. Sorrindo.
 `[a voz dele ri baixinho]`
-Eu achei que podia me esconder dentro dela.
+Eu achei que dava pra me esconder dentro dela.
 
 **VIGIA:**
 É o final escondido do terceiro jogo. Ele desmonta os quatro robôs. Cinco crianças pálidas aparecem e o encurralam.
@@ -207,9 +207,9 @@ O William nunca diz o nome dela.
 
 **AFTON (fita 7):**
 Você terminou o seu turno.
-Achou que o fogo tinha resolvido. Que a parede ia segurar. Que o Henry tinha encerrado a história.
+Achou que o fogo tinha resolvido. Que a parede ia segurar. Que o Henry tinha acabado com a história.
 `[pausa]`
-Seis horas. Você pode ir para casa.
+Seis horas. Pode ir pra casa.
 Eu não vou a lugar nenhum.
 Eu sempre volto.
 
