@@ -80,6 +80,24 @@ def j_reclama(c):# o objeto na mesa parecia um celular: vira um tinteiro
     c.drawLine(566,340,583,316,P((14,8,5),3.4));c.drawLine(566,340,583,316,P((236,214,170),1.6))
 def b_1847(c):# mão sem dono no ombro
     c.drawPath(_pol([(415,221),(421,216),(430,221),(432,231),(434,240),(424,240),(416,232)]),P((208,162,98)));g=skia.Path();g.moveTo(414,219);g.quadTo(426,221,433,229);g.quadTo(436,236,438,246);c.drawPath(g,P((14,8,5),1.7))
+def b_sabe(c):# olhos sem íris
+    for q,x in(([(218,240),(236,212),(290,200),(330,212),(338,236),(320,258),(228,258)],292),([(728,244),(760,212),(820,200),(870,212),(890,236),(884,254),(740,256)],812)):
+        c.save();c.clipPath(_pol(_q(q,430,130,7)),True);c.drawCircle(430+x/7,130+226/7,4.6,P((58,32,18)));c.drawCircle(430+x/7,130+226/7,2.6,P((8,4,4)));c.drawCircle(428.8+x/7,128.8+222/7,.9,P((255,255,255)));c.restore()
+def b_turista(c):# a cauda tinha três pontas
+    q=lambda L:_pol(_q(L,700,180,4.375));c.drawPath(q([(560,440),(668,330),(664,372),(652,430),(638,490),(616,546),(588,584),(540,588)]),P((84,88,100)))
+    g=skia.Path();g.moveTo(700+688/4.375,180+250/4.375);g.cubicTo(700+690/4.375,180+350/4.375,700+660/4.375,180+520/4.375,700+592/4.375,180+590/4.375);c.save();b=skia.Path(g);b.lineTo(700+700/4.375,180+600/4.375);b.lineTo(700+720/4.375,180+250/4.375);b.close();c.clipPath(b,True);r=q([(610,440),(660,440),(660,574),(604,574)]);c.drawPath(r,P((84,214,234)));c.restore();c.drawPath(g,P((8,10,16),3.2))
+    for k in range(5):c.drawLine(700+(560+k*16)/4.375,180+(520-k*22)/4.375,700+(600+k*11)/4.375,180+(478-k*24)/4.375,P((30,32,42),.9))
+def _clona(c,n,q,dx,dy,p=5):
+    """cobre o polígono com o pedaço da própria imagem que está (dx,dy) ao lado, com borda macia"""
+    import cv2,numpy as np
+    a=cv2.imread(B+f'bruto/{n}.png').astype(np.float32);h,w=a.shape[:2];m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[np.array(q,np.float32).round().astype(np.int32)],255);o=cv2.warpAffine(a,np.float32([[1,0,-dx],[0,1,-dy]]),(w,h),borderMode=cv2.BORDER_REFLECT)
+    f=cv2.GaussianBlur(cv2.dilate(m,np.ones((p,p))),(0,0),p/2.5).astype(np.float32)[...,None]/255
+    return a,o,f,m
+def b_caroba(c):# a cauda atrás parecia uma segunda nadadeira nas costas: some na água
+    import cv2,numpy as np
+    q=[((x-875)/5.385+140,y/5.385+330) for x,y in((1000,250),(1010,170),(1080,112),(1200,108),(1330,124),(1445,170),(1424,250),(1378,370),(1340,480),(1322,560),(1190,592),(1150,560),(1140,430),(1090,340),(1020,280))]
+    a,o,f,m=_clona(c,'b_caroba',q,-92,2);co=np.zeros(m.shape,np.uint8);cv2.fillPoly(co,[np.array([((x-875)/5.385+140,y/5.385+330) for x,y in((1452,150),(1700,150),(1700,700),(1322,700),(1326,560),(1344,484),(1382,372),(1428,252))],np.float32).round().astype(np.int32)],255)
+    f=f*(1-cv2.GaussianBlur(co,(0,0),.6).astype(np.float32)[...,None]/255);r=np.clip(a*(1-f)+o*f,0,255).astype(np.uint8);c.drawImageRect(skia.Image.fromarray(cv2.cvtColor(r,cv2.COLOR_BGR2RGBA)),skia.Rect.MakeWH(a.shape[1],a.shape[0]),skia.SamplingOptions(skia.CubicResampler.Mitchell()))
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
