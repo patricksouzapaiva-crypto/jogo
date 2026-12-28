@@ -4,7 +4,13 @@ _A=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[_A,_A+'/../../ep6-pr
 from pec6 import *
 import pec6 as _P,base,mais
 base.C='/dev/shm/ep7/c/';mais.VV='/dev/shm/ep7/v/';V.clear();_P._SL.clear()
-CR.update(rato1='Radio Free Asia',furaoreal='ambquinn, Pixabay' if 0 else 'Pixabay',laguna='The Travel Show, BBC, 2026')
+CR.update(rato1='Radio Free Asia',furaoreal='Pixabay',laguna='The Travel Show, BBC, 2026')
+for _n in 'dwplano dwbar dwaer dwcastor dwcome dwbarr dwbarr2 dwriacho dwnada dwdique dwtronco dwcaido dwvale dwprojeto dwbrejo dwagua dwroi dwroi2 dwcorte'.split():CR[_n]='Focus on Europe, DW, 2025'
+for _n in 'larporta larpasso larsenta larfoto larpreta lartapete larcara'.split():CR[_n]='LRT, 2026'
+for _n in 'larmuro lardez larsono larpol larfach larnoite laranda'.split():CR[_n]='TVP Info, 2026'
+for _n in 'rfabraco rfadet rfaplaca rfalinha rfaarr rfabota rfarato'.split():CR[_n]='Radio Free Asia'
+for _n in 'bsobe baerea bpulo baves bave baer1 baer2 bfin bhom bhom2 bprep bbot blinha bperto blin2 brosto bbelo bsalto bfin3 bsplash baer3 bpuxa banda baer4 baer5 babre bdin baer6 banel bjoga brede bfin5 baer7'.split():CR[_n]='The Travel Show, BBC, 2026'
+for _n in 'mexmar varsovia vistula castorag castorneve tremalto tremverde babreal'.split():CR[_n]='Pixabay'
 FC.update(jack='domínio público, c. 1885',felicia='Tim Fielding, Fermilab')
 MAD=(196,122,66)
 # ---------------------------------------------------------------- gravata: desenhada depois do corpo e antes da cabeça

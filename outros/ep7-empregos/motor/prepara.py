@@ -2,7 +2,7 @@
 prepara.py nomes...  (le a pasta de imagens, grava /dev/shm/ep7/c/NOME.npy + NOME.d.npy; recortes NOME.rgba.npy)"""
 import sys,os,subprocess,numpy as np,cv2,torch
 from PIL import Image
-I,C='/tmp/claude-0/outros/ep7-empregos/imagens/','/dev/shm/ep7/c/';REC={'r_furao','r_castor','r_mexilhao','r_rato','r_babuino','r_corre','r_fralda'};LARG={};VIRA={'r_corre'}# desenhado olhando para a esquerda
+I,C='/tmp/claude-0/outros/ep7-empregos/imagens/','/dev/shm/ep7/c/';REC={'r_furao','r_castor','r_mexilhao','r_rato','r_babuino','r_corre','r_fralda','r_boto','r_larry','r_ratinho','r_pescador','r_oveiro'};LARG={};VIRA={'r_corre'}# desenhado olhando para a esquerda
 AMP=os.path.dirname(os.path.abspath(__file__))+'/../../estudio/imagem/amplia_rapido.py'
 def moldura(a):
     """tira a borda branca/preta de quadrinho que o gerador às vezes desenha"""
