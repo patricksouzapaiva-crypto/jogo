@@ -5,13 +5,13 @@ _k=dict
 from g7 import garrafa
 QUE=(255,214,140)
 def _tit(T,t,g,d):
-    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,430,960,1.1,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5)) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800,560,0);titulo(T,t,2,'O SINALEIRO',tam=190)
+    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,190,960,.95,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5)) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800,560,0);titulo(T,t,2,'O SINALEIRO',tam=190)
 def alav(c,x,y,e,pos,sel=None,num=True):
     """fila de alavancas de ferro; pos = -1 (para trás) .. 1 (puxada)"""
-    c.save();c.translate(x,y);c.scale(e,e);n=len(pos);L_=170
+    c.save();c.translate(x,y);c.scale(e,e);n=len(pos);L_=200
     q=skia.Rect.MakeLTRB(-110,-70,(n-1)*L_+110,20);c.drawRoundRect(q.makeOutset(9,9),14,14,tin(ESC));c.drawRoundRect(q,8,8,tin((96,92,126)))
     for i,p in enumerate(pos):
-        co=((226,60,60),(60,130,210),(255,206,20),(80,170,90),(230,230,240),(150,90,200))[i%6];c.save();c.translate(i*L_,-40);c.rotate(18*p);on=sel is not None and sel==i;on and c.drawCircle(0,-330,90,macio((255,240,170),.8,24));c.drawLine(0,0,0,-330,tin(ESC,1,38));c.drawLine(0,0,0,-330,tin((190,194,216),1,19));c.drawLine(0,-250,0,-350,tin(ESC,1,54));c.drawLine(0,-250,0,-350,tin(co,1,34));c.drawLine(-7,-262,-7,-344,tin(BRA,.5,6));c.restore();num and (c.drawCircle(i*L_,-26,34,tin(ESC)),c.drawCircle(i*L_,-26,27,tin(BRA)),texto(c,str(i+1),i*L_,-6,54,ESC,'Bangers'))
+        co=((226,60,60),(60,130,210),(255,206,20),(80,170,90),(230,230,240),(150,90,200))[i%6];c.save();c.translate(i*L_,-40);c.rotate(10.5*p);on=sel is not None and sel==i;on and c.drawCircle(0,-330,90,macio((255,240,170),.8,24));c.drawLine(0,0,0,-330,tin(ESC,1,38));c.drawLine(0,0,0,-330,tin((190,194,216),1,19));c.drawLine(0,-250,0,-350,tin(ESC,1,54));c.drawLine(0,-250,0,-350,tin(co,1,34));c.drawLine(-7,-262,-7,-344,tin(BRA,.5,6));c.restore();num and (c.drawCircle(i*L_,-26,34,tin(ESC)),c.drawCircle(i*L_,-26,27,tin(BRA)),texto(c,str(i+1),i*L_,-6,54,ESC,'Bangers'))
     c.restore()
 def apito(c,x,y,e,k,g=0.):
     """apito do trem com o vapor saindo (k = força)"""
@@ -43,14 +43,14 @@ def _teste(T,t,g,d):# um apito atrás do outro, rápido, para ver se ele se conf
     c=T.c;grad(c,(255,196,110),(150,70,70));c.drawRect(skia.Rect.MakeLTRB(-10,930,W+10,H+10),tin((70,34,40)));S=(2,1,3,1,2,3,3,1,2,1,3);tt=[.15,.75,1.25,1.7,2.1,2.45,2.78,3.08,3.36,3.62,3.88];i=max([k for k,q in enumerate(tt) if t>q],default=-1);u=t-tt[i] if i>=0 else 9
     pos=[-1.]*3
     if i>=0:pos[S[i]-1]=mix(-1,1,volta(r(u,.04,.14),1.5))
-    son=1 if i>=0 and (u%.11)<.07 and u<.11*S[i] else 0;apito(c,300,640,1.25,son,g);bicho(c,'r_babuino',930,1010+6*math.sin(t*20)*(u<.2),760,0,rot=(3 if i%2 else -3)*math.exp(-u*7) if i>=0 else 0);alav(c,1290,980,1.25,pos,sel=S[i]-1 if i>=0 else None)
+    son=1 if i>=0 and (u%.11)<.07 and u<.11*S[i] else 0;apito(c,300,640,1.25,son,g);bicho(c,'r_babuino',870,1010+6*math.sin(t*20)*(u<.2),760,0,rot=(3 if i%2 else -3)*math.exp(-u*7) if i>=0 else 0);alav(c,1250,980,1.2,pos,sel=S[i]-1 if i>=0 else None)
     if i>=0:letreiro(c,str(S[i]),300,960,250,t=u+.12,rot=-4)
     for k in range(i+1):x=560+k*104;certo_(c,x,150,.50*volta(r(t-tt[k],.12,.32),1.5))
 def _tudo(T,t,g,d):
-    c=T.c;raios(c,W/2,560,16,AMAR,.16,g*.3);bicho(c,'r_babuino',W/2,1060,900*volta(r(t,0,.25),1.3)+8*math.sin(g*4),0);letreiro(c,'ACERTOU TUDO',W/2,330,260,t=t-.18,rot=-3);bate(T,t,.25,14)
+    c=T.c;raios(c,W/2,560,16,AMAR,.16,g*.3);bicho(c,'r_babuino',W/2,1060,900*volta(r(t,0,.25),1.3)+8*math.sin(g*4),0);letreiro(c,'ACERTOU TUDO',W/2,995,250,t=t-.18,rot=-3);bate(T,t,.25,14)
 def _cra(T,t,g,d):
-    k=sai(r(t,0,.32));cracha(T.c,W/2,mix(-500,585,k),2,'JACK',[('CARGO','SINALEIRO',t-.18),('SALÁRIO','20 CENTAVOS POR DIA + CERVEJA',t-.60),('PATRÃO','A FERROVIA',t-2.9)],fotinha('r_babuino',470,60),7*math.exp(-t*2.)*math.cos(t*6)-1.5,1.08,g)
-    if t>1.95:e=volta(r(t,1.95,2.25),1.4);garrafa(T.c,1660,960,.62*e,.5,g,rot=6)
+    k=sai(r(t,0,.32));cracha(T.c,W/2,mix(-500,585,k),2,'JACK',[('CARGO','SINALEIRO',t-.18),('SALÁRIO','20 CENTAVOS + CERVEJA',t-.60),('PATRÃO','A FERROVIA',t-2.9)],fotinha('r_babuino',470,60),7*math.exp(-t*2.)*math.cos(t*6)-1.5,1.08,g)
+    if t>1.95:e=volta(r(t,1.95,2.25),1.4);garrafa(T.c,1640,985,.56*e,.5,g,rot=6)
 def _nunca(T,t,g,d):c=T.c;raios(c,W/2,560,14,AMAR,.12,g*.2);letreiro(c,'9 ANOS',W/2,430,260,BRA,t=t-.75,rot=-2);letreiro(c,'“NUNCA ERROU”',W/2,770,260,t=t-1.75,rot=-2)
 def _papel(T,t,g,d):# não achei nenhum documento da época que prove
     c=T.c

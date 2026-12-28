@@ -38,15 +38,15 @@ def homem_(c,x,y,e,cor=(236,206,120)):# pescador visto de cima: chapéu de palha
     c.save();c.translate(x,y);c.scale(e,e);c.drawOval(skia.Rect.MakeLTRB(-62,-30,62,34),tin(ESC));c.drawOval(skia.Rect.MakeLTRB(-53,-22,53,26),tin((60,96,130)));c.drawCircle(0,0,46,tin(ESC));c.drawCircle(0,0,38,tin(cor));c.drawCircle(0,0,20,tin(tuple(int(v*.84) for v in cor)));c.drawCircle(0,0,38,tin(ESC,.35,4));c.restore()
 def _cerca(T,t,g,d):# vista de cima : acha, cerca e empurra o cardume para a margem, onde estão os homens
     c=T.c;_agua(c,g,((120,140,86),(76,104,70)),.0);p=skia.Path();p.moveTo(-20,H+20);p.lineTo(-20,930);[p.lineTo(x,930+22*math.sin(x/190+.4)) for x in range(-20,W+60,40)];p.lineTo(W+20,H+20);p.close();c.drawPath(p,tin(ESC,1,16));c.drawPath(p,tin((236,206,146)))
-    k=suave(r(t,1.7,4.2));cx,cy=W/2+60,mix(330,620,k);ap=mix(1.25,.72,suave(r(t,.5,3.4)));cardume(c,cx,cy,30,g,(330*ap,150*ap),.72)
-    a=mix(-2.8,-.35,suave(r(t,.25,1.6))) if t<1.7 else -math.pi/2+1.15*math.sin((t-1.7)*2.6+1.55);Rx,Ry=560*ap+70,330*ap+50;bx,by=cx+Rx*math.cos(a),cy+Ry*math.sin(a);ang=math.degrees(math.atan2(cy-by,cx-bx));rast=skia.Path()
+    k=suave(r(t,1.7,4.2));cx,cy=W/2+60,mix(500,620,k);ap=mix(1.25,.72,suave(r(t,.5,3.4)));cardume(c,cx,cy,30,g,(330*ap,150*ap),.72)
+    a=mix(-2.8,-.35,suave(r(t,.25,1.6))) if t<1.7 else -math.pi/2+1.15*math.sin((t-1.7)*2.6+1.55);Rx,Ry=560*ap+70,250*ap+40;bx,by=cx+Rx*math.cos(a),cy+Ry*math.sin(a);ang=math.degrees(math.atan2(cy-by,cx-bx));rast=skia.Path()
     for i in range(16):
         b=a-.09*i*(1 if t<1.7 else math.copysign(1,math.cos((t-1.7)*2.6+1.55)));(rast.moveTo if i==0 else rast.lineTo)(cx+Rx*math.cos(b),cy+Ry*math.sin(b))
     c.drawPath(rast,tin(BRA,.35,26));botocima(c,bx,by,.95,ang if t>1.7 else math.degrees(a)+100,g)
     for i in range(5):homem_(c,300+i*330,880+12*math.sin(i*2+g*.7),1.15)
     if t>2.2:
         for i in range(3):u=(t*.9+i/3)%1;q=skia.Path();x,y=cx,cy+170*ap+30+130*u;q.moveTo(x-46,y);q.lineTo(x,y+36);q.lineTo(x+46,y);c.drawPath(q,tin(ESC,1-u,30));c.drawPath(q,tin(AMAR,1-u,15))
-    letreiro(c,'ACHA' if t<1.55 else ('CERCA' if t<2.35 else 'EMPURRA PRA MARGEM'),W/2,190,170,t=t-(.35 if t<1.55 else 1.55 if t<2.35 else 2.35),rot=-2)
+    letreiro(c,'ACHA' if t<1.55 else ('CERCA' if t<2.35 else 'EMPURRA PRA MARGEM'),W/2 if t>=2.35 else 270,170,170 if t>=2.35 else 150,t=t-(.35 if t<1.55 else 1.55 if t<2.35 else 2.35),rot=-2)
 def botocima(c,x,y,e,rot,g):# boto visto de cima, indo para +x
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);s=8*math.sin(g*7);f=skia.Path()
     f.moveTo(-10,0)
@@ -56,7 +56,7 @@ def botocima(c,x,y,e,rot,g):# boto visto de cima, indo para +x
     c.drawPath(f,tin(ESC,1,16));c.drawPath(b,tin(ESC,1,16));c.drawPath(f,tin((84,104,134)));c.drawPath(b,G_((0,-50),(0,50),(140,162,190),(84,104,134)));q=skia.Path();q.moveTo(20,0);q.lineTo(-50,-7);q.lineTo(-50,7);q.close();c.drawPath(q,tin(ESC));c.restore()
 def _gesto(T,t,g,m,d):pass
 def _antes(T,t,g,d):# jogou antes, não pega; jogou depois, não pega : três posições na mesma água
-    c=T.c;_agua(c,g,((120,140,86),(76,104,70)),.0);Q=1.72;f=t>Q;u=t-(Q if f else 0);cardume(c,mix(1700,1150,u/1.7) if not f else mix(860,150,u/1.7),470,18,g,(200,110),.72,flip=True);rede(c,960,470,min(1,u/.5),.95 if u>.02 else 0);letreiro(c,'DEPOIS' if f else 'ANTES',W/2,215,200,t=u-.05,rot=-2);u>.8 and selo_(c,'NÃO PEGA',W/2,880,u-.8,rot=-6,tam=190);homem_(c,960,790,1.4)
+    c=T.c;_agua(c,g,((120,140,86),(76,104,70)),.0);Q=1.72;f=t>Q;u=t-(Q if f else 0);cardume(c,mix(1700,1150,u/1.7) if not f else mix(860,150,u/1.7),560,18,g,(200,110),.72,flip=True);rede(c,960,560,min(1,u/.5),.95 if u>.02 else 0);letreiro(c,'DEPOIS' if f else 'ANTES',W/2,170,190,t=u-.05,rot=-2);u>.8 and selo_(c,'NÃO PEGA',1520,880,u-.8,rot=-6,tam=170);homem_(c,960,880,1.4)
 def rede(c,x,y,k,a=1.,cor=(240,250,255)):
     """tarrafa aberta vista de cima"""
     if k<=0 or a<=0:return

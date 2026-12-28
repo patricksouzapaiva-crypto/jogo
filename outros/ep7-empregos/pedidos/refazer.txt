@@ -1,0 +1,4 @@
+g_fiscais: castor com corpo quebrado -> nova semente
+g_equipe: castores sem rabo -> desenhar rabos
+g_papelada: relógio com números errados -> refazer mostrador; moldura -> zoom
+g_soldados: 4º soldado com cabo sem pá -> retocar
