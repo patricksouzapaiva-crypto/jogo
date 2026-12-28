@@ -2,7 +2,7 @@
 import sys,os,shutil;sys.argv,A=[sys.argv[0]],sys.argv[1:]
 from retoca import abre,fecha,P,_pol,B,skia
 import math
-P2=skia.Point
+P2=skia.Point;B0=os.path.dirname(os.path.abspath(__file__))
 def rabo(c,x,y,cx,cy,comp,larg,ang,corpo):
     """rabo de castor (pá escamada) atrás do corpo; corpo = polígono que fica na frente"""
     c.save();c.clipPath(_pol(corpo),skia.ClipOp.kDifference,True);c.translate(cx,cy);c.rotate(ang);p=skia.Path();p.moveTo(-10,-larg*.28);p.cubicTo(comp*.3,-larg*.62,comp*.9,-larg*.62,comp,0);p.cubicTo(comp*.9,larg*.62,comp*.3,larg*.62,-10,larg*.28);p.close()
@@ -37,6 +37,38 @@ def g_lado(c):# o castor tinha dois rabos: sai o de baixo
     b=skia.Path();b.moveTo(861,421);b.cubicTo(885,414,930,416,962,424);b.lineTo(962,429);b.cubicTo(930,427.5,890,426.5,861,423.5);b.close();c.drawPath(b,P((122,112,89)));a=skia.Path();a.moveTo(861,423.5);a.cubicTo(890,426.5,930,428,964,430);c.drawPath(a,P((10,10,10),1.6))
     for x,y,h in((868,419,9),(880,417,12),(897,416,8),(913,417,13),(929,418,9),(944,420,15),(953,422,10),(903,404,7),(931,398,8),(957,402,9)):
         for k,d in enumerate((-6,-3.6,-1.2,1.4,3.8,6.4)):e=h*(1-.075*abs(d))*(1 if k%2 else .8);g=skia.Path();g.moveTo(x+d*.45,y);g.quadTo(x+d*.55,y-e*.6,x+d*1.25,y-e);c.drawPath(g,P((20,30,14),1.15))
+def _enche(c,n,Q,esc=0):
+    """apaga o que está dentro do polígono e completa com o fundo em volta (média que se espalha das bordas)"""
+    import cv2,numpy as np
+    a=cv2.imread(B+f'bruto/{n}.png').astype(np.float32);m=np.zeros(a.shape[:2],np.uint8)
+    for q in Q:cv2.fillPoly(m,[np.array(q,np.float32).round().astype(np.int32)],255)
+    y,x=np.where(m);y0,y1,x0,x1=max(0,y.min()-12),min(a.shape[0],y.max()+13),max(0,x.min()-12),min(a.shape[1],x.max()+13);r=a[y0:y1,x0:x1];k=m[y0:y1,x0:x1]>0;k|=(cv2.dilate(k.astype(np.uint8),np.ones((13,13)))>0)&(cv2.erode(r.max(2),np.ones((3,3)))<esc);b=cv2.inpaint(r.astype(np.uint8),k.astype(np.uint8)*255,5,cv2.INPAINT_TELEA).astype(np.float32);K=k[...,None]
+    for _ in range(1500):b=np.where(K,cv2.blur(b,(3,3)),r)
+    b+=np.where(K,np.random.default_rng(1).normal(0,1.6,b.shape),0);a[y0:y1,x0:x1]=b;im=skia.Image.fromarray(cv2.cvtColor(np.clip(a,0,255).astype(np.uint8),cv2.COLOR_BGR2RGBA));p=skia.Path()
+    for q in Q:p.addPoly([skia.Point(*z) for z in q],True)
+    c.save();c.clipPath(p,True);c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()),skia.SamplingOptions(skia.CubicResampler.Mitchell()));c.restore()
+def _q(P_,ox,oy,e):return[(x/e+ox,y/e+oy) for x,y in P_]
+def m_bochecha(c):# dois rabos: fica só o de ponta branca
+    _enche(c,'m_bochecha',[_q([(10,598),(56,540),(84,440),(64,260),(70,150),(128,62),(190,24),(280,24),(284,92),(240,116),(176,160),(136,222),(140,330),(160,430),(154,540),(116,628),(50,686),(34,652)],750,90,1.944)],190)
+def m_recorde(c):# idem
+    _enche(c,'m_recorde',[_q([(22,185),(40,172),(110,176),(138,96),(160,96),(244,205),(254,290),(272,370),(360,455),(489,508),(660,506),(712,482),(726,500),(748,545),(790,580),(709,618),(529,618),(349,556),(209,455),(100,428),(68,335),(78,240)],210,300,3.889)],70)
+def m_parceiro(c):# rabo com duas pontas
+    _enche(c,'m_parceiro',[_q([(426,318),(520,362),(650,362),(780,270),(876,168),(928,168),(926,240),(810,392),(660,456),(560,462),(424,400)],740,280,8.75)])
+    for x0,x1,y in((790,842,320),(793,820,331),(800,838,310.5)):c.drawLine(x0,y,x1,y,P((40,44,14),.8))
+def m_comida(c):# sobra de um segundo rabo no canto
+    c.drawPath(_pol([(136,577),(150,569),(166,557),(178,541),(183,533),(189,552),(191,577)]),P((14,22,16)))
+    for a,b,d,e in((140,577,158,548),(150,577,172,540),(160,577,182,546),(170,577,188,556)):g=skia.Path();g.moveTo(a,b);g.quadTo((a+d)/2-4,(b+e)/2-4,d,e);g.quadTo((a+d)/2+4,(b+e)/2+4,a+8,b);g.close();c.drawPath(g,P((78,142,72)));c.drawPath(g,P((8,14,8),1.4))
+def j_cabine(c):# a cabine estava sobre rodas: ganha base de tábuas
+    q=_pol([(127,398),(316,408.5),(316,446),(262,442),(127,427)]);c.drawPath(q,P((84,56,34)));c.save();c.clipPath(q,True);c.drawPath(_pol([(127,398),(316,408.5),(316,417),(127,406)]),P((38,24,14)))
+    x=134
+    while x<316:c.drawLine(x,396,x,450,P((22,13,8),1.4));c.drawLine(x+5,410,x+5.6,430,P((60,38,22),.8));x+=11.5
+    c.restore();c.drawPath(q,P((14,8,5),2))
+    for i in range(24):
+        x=129+i*8;y=428+(x-127)*.098
+        for d in(-3,-1,1,3):g=skia.Path();g.moveTo(x+d*.5,y);g.quadTo(x+d*.7,y-4,x+d*1.6,y-7-(i*7%4));c.drawPath(g,P((46,30,16),1.3))
+def n_aposenta(c):# a concha desenhada saiu feia: entra o nosso mexilhão, deitado na cadeira
+    sys.path.insert(0,B0+'/../motor');import pec7
+    c.save();c.translate(442,456);c.rotate(-3);pec7.mexilhao(c,0,0,.88,.7,0.,.5);c.restore()
 if __name__=='__main__':
     for n in A:
         os.path.exists(B+f'bruto/{n}.png') or shutil.copy(B+f'imagens/{n}.png',B+f'bruto/{n}.png');im,s,c=abre(n);globals()[n](c);fecha(n,im,s);print('ok',n)
