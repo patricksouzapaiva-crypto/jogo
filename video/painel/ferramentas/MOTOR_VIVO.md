@@ -40,3 +40,7 @@ o `montar.py` só repete o clipe.
 - Próximo: balanço ao vento (galhos, capim, cabelo, mangas), com máscara SAM do material.
 - Depois: personagens por malha ARAP (respiração, piscada, cabeça, pulinho); só com LaMa onde abrir buraco.
 - Grande: cenas de ação vão para o Kaggle (Wan 2.2) quando a conta liberar.
+
+## Regra do usuário (29/12): moderação
+Animação na GPU do Kaggle só em 2 a 4 momentos-chave por episódio, onde faz diferença. Nada de pacotes de efeitos
+que mudem o visual inteiro. Cada clipe é conferido quadro a quadro; se deformar, não entra.

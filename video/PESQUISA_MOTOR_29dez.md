@@ -26,6 +26,12 @@ Máquina: 4 núcleos, 15 GB, sem placa de vídeo. Só ferramentas grátis. Antes
 | 9 | **agx-emulsion / spektrafilm** | simulação física de filme (grão, halação, cor) virando LUT: cor igual entre imagens de IA, fotos e trechos de filme |
 | 10 | Stable Audio Open Small (efeitos gerados no processador) | baixa prioridade: o canal usa gravações reais; licença comunitária a conferir |
 
+## DECISÃO DO USUÁRIO (29/12)
+- Animação na GPU (Wan 2.2, barco): **aprovada**, mas só em momentos pontuais que fazem diferença.
+- Demo WebGL de efeitos (paralaxe+névoa+raios+lente+filme queimado): **achou fraca**. Não usar como pacote.
+- Regra: melhorias com moderação, uma coisa certeira por cena-chave, sem mudar o estilo inteiro e sem abrir espaço para erro.
+  Conferir cada clipe gerado quadro a quadro (deformações) antes de entrar; na dúvida, fica a versão de sempre.
+
 ## Motor novo de efeitos (WebGL no Chromium, sem GPU) — TESTADO
 - WebGL2 roda pelo processador (SwiftShader): ~2,5 s por quadro 1080p com todos os efeitos. Demo: `previas/vigia22/demo_motor_webgl.mp4`.
 - Efeitos num shader só: câmera na mão (várias frequências, sem repetir) movendo camadas pela profundidade
