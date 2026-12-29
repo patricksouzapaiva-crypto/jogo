@@ -6,6 +6,16 @@ Fala Sério (`../canal-curiosidades/ESTUDO_FALA_SERIO.md`), um react brasileiro 
 **Grau de certeza:** [D] dado que medimos · [F] fonte técnica · [N] decisão nossa. Os números de "cortes por minuto"
 que circulam em blogs não têm estudo público por trás; usamos como ponto de partida e corrigimos pelo gráfico de retenção do canal.
 
+## Regra número um: conteúdo real primeiro
+Pedido do dono (29/12/2026): "quando tiver imagens e vídeos reais do que estamos falando disponível, use; só vamos criar animações para coisas que não temos conteúdo real".
+
+1. Logo depois do roteiro aprovado, **antes de gerar qualquer ilustração**, montar a lista de cenas com três colunas: o que a narração diz, a imagem real achada (link, autor, licença), e o que ficou sem imagem.
+2. Procurar nesta ordem: vídeo do próprio caso; foto do próprio caso; vídeo livre do mesmo bicho, lugar ou objeto; foto livre do mesmo.
+3. Só vira animação a cena que ficou sem imagem real. Anotar o motivo.
+4. Imagem real que não é do próprio indivíduo leva "ilustrativa" na tela.
+5. Continuam valendo: trecho de reportagem curto, sem som e com crédito; pessoa real sem alteração.
+6. Letreiros, setas, números e o mascote podem entrar **por cima** da imagem real.
+
 ## 1. O que faz um reacter pausar
 Lido: "Lugares que ciência nenhuma consegue explicar", Peter Jordan reagindo ao Fatos Desconhecidos
 (youtube.com/watch?v=ZxohJh7ooSI). Ele para quase sempre no fim de uma frase ou de um caso. É um react só: serve de pista, não de lei.
@@ -82,6 +92,7 @@ Os cortes dele com esse tipo de tema passam de 100 mil views num canal de 6 mil 
 - Conferir no celular, em mono, baixinho.
 
 ## 7. Lista antes de entregar
+- [ ] Toda cena desenhada passou pela busca de imagem real e não havia nenhuma (motivo anotado na lista de cenas)?
 - [ ] Sem som, dá para entender cada caso?
 - [ ] Sem imagem, a voz se sustenta?
 - [ ] Há parada de react a cada 60 a 90 s, com respiro?
@@ -102,7 +113,7 @@ air.io (análise própria de 100 canais, não verificada).
 Usar imagens reais do próprio caso, tiradas de documentários e reportagens: **curtas, sem o som original e com o crédito na tela** (`credito()` no alto à direita) e na descrição.
 
 - Cada trecho com 1 a 2 s (no máximo uns 4 s seguidos da mesma obra), sempre com a nossa narração explicando por cima. Nunca o trecho decisivo inteiro nem a sequência na ordem original.
-- Alternar: imagem real prova, ilustração explica. Real → ilustração → real.
+- Imagem real é o padrão (ver "Regra número um"). Para variar, trocar de foto, de vídeo e de ângulo; não trocar por desenho.
 - Enquadrar mais perto (`R`: z 1,32), escolher pedaço sem legenda queimada, dar um pouco de nitidez e cor.
 - Pessoa real aparece como está no documentário: nada de alterar rosto ou contexto.
 - O crédito não impede uma reivindicação de direitos do dono da obra. Trecho curto, mudo e comentado diminui o risco, mas não zera.
