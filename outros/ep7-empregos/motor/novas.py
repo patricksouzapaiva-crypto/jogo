@@ -1,4 +1,4 @@
-"""novas.py PASTA : grava as seis telas de número sem perda (ffv1), para encaixar no vídeo final"""
+"""novas.py PASTA [cenas] : grava cenas sem perda (ffv1), para encaixar no vídeo final (sem lista: as seis telas de número)"""
 import sys,os
 from multiprocessing import Pool
 def um(n):
@@ -9,4 +9,4 @@ def um(n):
     for i in range(a,b):p.stdin.write(r.quadro(T,i/24).tobytes())
     p.stdin.close();p.wait();return n,b-a
 if __name__=='__main__':
-    os.makedirs(sys.argv[1],exist_ok=True);print(Pool(4).map(um,['e6_00_titulo6','e5_00_titulo5','e4_00_titulo4','e3_00_titulo3','e2_00_titulo2','e1_00_titulo1'],1))
+    os.makedirs(sys.argv[1],exist_ok=True);print(Pool(4).map(um,sys.argv[2:] or ['e6_00_titulo6','e5_00_titulo5','e4_00_titulo4','e3_00_titulo3','e2_00_titulo2','e1_00_titulo1'],1))
