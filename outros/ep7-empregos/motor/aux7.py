@@ -73,3 +73,5 @@ def zoomc(c,z,x=W/2,y=H/2):c.translate(x,y);c.scale(z,z);c.translate(-x,-y)
 def sombra(c,x,y,w,h=26,a=.5):c.drawOval(skia.Rect.MakeLTRB(x-w,y-h,x+w,y+h),macio((8,2,20),a,14))
 def certo_(c,x,y,e,ok=True):
     c.save();c.translate(x,y);c.scale(e,e);c.drawCircle(0,0,92,tin(ESC));c.drawCircle(0,0,80,tin((40,176,96) if ok else VERM));pp=skia.Path();(pp.moveTo(-38,2),pp.lineTo(-10,32),pp.lineTo(42,-32)) if ok else (pp.moveTo(-32,-32),pp.lineTo(32,32),pp.moveTo(32,-32),pp.lineTo(-32,32));c.drawPath(pp,tin(BRA,1,22));c.restore()
+def pula(t,t0,h,d=.36):# pulinho do bicho : sobe e volta
+    k=(t-t0)/d;return h*math.sin(math.pi*k) if 0<k<1 else 0

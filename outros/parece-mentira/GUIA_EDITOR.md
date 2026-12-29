@@ -137,3 +137,7 @@ Depois de animar, conferir de novo em tamanho grande um quadro do começo, um do
 
 ## Fluxo combinado com o dono (26/12/2026)
 Roteiro aprovado = produzir a prévia (abertura + primeiro caso) na hora, sem pedir outra autorização. Só perguntar de novo se for custar dinheiro.
+
+## Tela de número (pedido do ep. 7)
+- Cada tela com número + nome do bicho dura pelo menos 4 s, com a frase inteira escrita por 2,5 s ou mais antes do corte.
+- Enquanto a frase fica na tela, o bicho faz um segundo gesto (pula, abre a concha, puxa a alavanca) com som próprio, para não parecer parado.

@@ -20,6 +20,8 @@ def barb(c,x,y,e,co=(96,118,150),a=1.):
 def _tit(T,t,g,d):
     c=T.c;grad(c,(255,206,120),(236,120,90));raios(c,W/2,700,14,(255,240,190),.22,g*.08);onda(c,820,g,((70,120,150),(20,50,90)));k=r(t,.25,1.25);x=mix(300,1620,k);y=860-430*math.sin(math.pi*k)
     if 0<k<1:bicho(c,'r_boto',x,y,430,0,rot=mix(-38,42,k))
+    k2=r(t,2.0,3.05)
+    if 0<k2<1:bicho(c,'r_boto',mix(1700,240,k2),870-470*math.sin(math.pi*k2),430,0,rot=mix(38,-42,k2),flip=True)
     onda(c,930,g+1,((60,110,146),(14,40,80)));titulo(T,t,1,'O PATRÃO',tam=210)
 def _map(T,t,g,d):
     on=mapa(T,t,(-30,0),(-50,-26),420,mix(1050,2100,suave(r(t,.5,1.5))),{'Brazil':1},ini=.0,dur=.8);x,y,z=on(-48.78,-28.48);c=T.c;t>.55 and ponto(c,x,y,t);placa(c,'LAGUNA',620,820,180,t-.20,rot=-3,sem=5,alvo=(x-18,y+14) if t>.6 else None,sub='Santa Catarina')

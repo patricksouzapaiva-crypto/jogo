@@ -3,7 +3,7 @@ from aux7 import *
 from aux6 import _f
 _k=dict
 def _tit(T,t,g,d):
-    palco(T,g,'azul');c=T.c;onda(c,985,g);dique(c,960,1040,1.05,r(t,.1,1.4));bicho(c,'r_castor',1610,770+(1-volta(r(t,.35,.7),1.3))*900,430,0);titulo(T,t,5,'OS EMPREITEIROS SEM ALVARÁ',tam=150)
+    palco(T,g,'azul');c=T.c;onda(c,985,g);dique(c,960,1040,1.05,r(t,.1,1.4));bicho(c,'r_castor',1620,722+(1-volta(r(t,.35,.7),1.3))*900-pula(t,2.2,46)-pula(t,2.62,30),430,0,rot=2.2*math.sin(g*3.1)*r(t,1.,1.6));titulo(T,t,5,'OS EMPREITEIROS SEM ALVARÁ',tam=150)
 def _map(T,t,g,d):
     on=mapa(T,t,(-30,0),(13.6,49.6),420,mix(1150,2100,suave(r(t,.6,1.7))),{'Czechia':1},ini=.0,dur=.9);x,y,z=on(13.87,49.70);c=T.c;t>.75 and ponto(c,x,y,t);placa(c,'REPÚBLICA TCHECA',620,900,140,t-.35,rot=-3,sem=5,alvo=(x-18,y+14) if t>.75 else None)
 def _agua(T,t,g,m,d):

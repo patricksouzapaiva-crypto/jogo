@@ -20,9 +20,9 @@ def prego(c,x,y,e,rot=20,a=1.):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);[(c.drawLine(0,-46,0,46,tin(co,a,w)),c.drawLine(-22,-48,22,-48,tin(co,a,w))) for co,w in((ESC,24),((176,180,204),11))];c.restore()
 def tampa(c,x,y,e,a=1.):
     c.save();c.translate(x,y);c.scale(e,e);p=skia.Path();[(p.moveTo if i==0 else p.lineTo)(math.cos(i*math.pi/16)*(48 if i%2 else 40),math.sin(i*math.pi/16)*(48 if i%2 else 40)) for i in range(32)];p.close();c.drawPath(p,tin(ESC,a,14));c.drawPath(p,tin(VERM,a));c.drawCircle(0,0,28,tin(BRA,.85*a));c.restore()
-def rato(c,x,y,alt,g,flip=False,anda=True):sombra(c,x,y+4,alt*.62,14,.5);bicho(c,'r_rato',x,y-(7*abs(math.sin(g*8)) if anda else 0),alt,0,flip=flip,rot=(1.6*math.sin(g*8) if anda else 0))
+def rato(c,x,y,alt,g,flip=False,anda=True,alto=0):sombra(c,x,y+4,alt*.62,14,.5);bicho(c,'r_rato',x,y-alto-(7*abs(math.sin(g*8)) if anda else 0),alt,0,flip=flip,rot=(1.6*math.sin(g*8) if anda else 0))
 def _tit(T,t,g,d):
-    c=T.c;_solo(c,g,560);[disco(c,x,y,1.) for x,y in((250,960),(1130,985),(1700,720))];rato(c,mix(-260,330,sai(r(t,.15,.95))),566,400,g,anda=t<.95);titulo(T,t,3,'O FISCAL DE BOMBA',tam=170)
+    c=T.c;_solo(c,g,560);[disco(c,x,y,1.) for x,y in((250,960),(1130,985),(1700,720))];rato(c,mix(-260,330,sai(r(t,.15,.95))),566,400,g,anda=t<.95 or 3.0<t,alto=pula(t,2.1,60)+pula(t,2.5,38));titulo(T,t,3,'O FISCAL DE BOMBA',tam=170)
 def _map(T,t,g,d):
     on=mapa(T,t,(60,20),(105,12.5),420,mix(1100,1900,suave(r(t,.55,1.6))),{'Cambodia':1},ini=.0,dur=.8);x,y,z=on(104.9,12.6);c=T.c;t>.6 and ponto(c,x,y,t);placa(c,'CAMBOJA',560,860,170,t-.25,rot=-3,sem=5,alvo=(x-18,y+14) if t>.6 else None)
 def _ent(T,t,g,d):# mas ficou enterrada : a câmera desce para a terra

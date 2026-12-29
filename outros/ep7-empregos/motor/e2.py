@@ -5,7 +5,7 @@ _k=dict
 from g7 import garrafa
 QUE=(255,214,140)
 def _tit(T,t,g,d):
-    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,140,960,.76,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5)) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800,560,0);titulo(T,t,2,'O SINALEIRO',tam=172)
+    c=T.c;grad(c,(255,176,90),(120,50,70));raios(c,W/2,620,14,(255,230,150),.18,g*.1);c.drawRect(skia.Rect.MakeLTRB(-10,900,W+10,H+10),tin((70,34,40)));alav(c,140,960,.76,[mix(-1,1,volta(r(t,.45+i*.2,.65+i*.2),1.5))-2*volta(r(t,2.0+i*.32,2.2+i*.32),1.5) for i in range(3)]);bicho(c,'r_babuino',1560,1030+(1-volta(r(t,.2,.5),1.3))*800-pula(t,2.95,40),560,0);titulo(T,t,2,'O SINALEIRO',tam=172)
 def alav(c,x,y,e,pos,sel=None,num=True):
     """fila de alavancas de ferro; pos = -1 (para trás) .. 1 (puxada)"""
     c.save();c.translate(x,y);c.scale(e,e);n=len(pos);L_=200

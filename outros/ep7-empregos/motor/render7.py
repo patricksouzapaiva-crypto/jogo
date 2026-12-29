@@ -1,14 +1,14 @@
 """render5.py folha SAIDA t... | video SAIDA a b | lista | tudo PASTA [cenas] : motor do episódio 7"""
 import sys,os
 _A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,_A)
-import g7
+import g7,estica
 from pec7 import *
 C5=[]
 for _n in('e6','e5','e4','ei','e3','e2','e1','ef'):
     if os.path.exists(f'{_A}/{_n}.py'):
         _L=getattr(__import__(_n),'CENAS')
         def _nome(f,n):h=lambda T,t,g:f(T,t,g);h.__name__=n;return h
-        C5+=[(a,b,_nome(f,f'{_n}_{i:02d}_{f.__name__}')) for i,(a,b,f) in enumerate(_L)]
+        C5+=[(*estica.cena(a,b),_nome(f,f'{_n}_{i:02d}_{f.__name__}')) for i,(a,b,f) in enumerate(_L)]
 import importlib.util as IU,atexit,json,inspect
 CENAS=[(a,f) for a,b,f in g7.CENAS_H+C5];FIM=(g7.CENAS_H+C5)[-1][1]
 _AG=[0.];EV={}

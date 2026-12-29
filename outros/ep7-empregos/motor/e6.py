@@ -5,7 +5,7 @@ def L(s,x,y,tam,q,cor=AMAR,rot=-2):return lambda T,t,g,m,d:letreiro(T.c,s,x,y,ta
 def junta(*fs):return lambda *a:[f(*a) for f in fs]
 # ---- título e mapa
 def _tit(T,t,g,d):
-    palco(T,g,'azul');c=T.c;cano(c,-40,W+40,985,66,g,dentro=lambda c:corre(c,'r_corre',mix(-300,2300,r(t,.55,2.9)),1044,120,g));titulo(T,t,6,'A FAXINEIRA DO ÁTOMO',tam=170)
+    palco(T,g,'azul');c=T.c;cano(c,-40,W+40,985,66,g,dentro=lambda c:corre(c,'r_corre',mix(-300,2300,r(t,.55,4.2)),1044,120,g));titulo(T,t,6,'A FAXINEIRA DO ÁTOMO',tam=170)
 def _map(T,t,g,d):
     on=mapa(T,t,(-60,-10),(-90,41),420,mix(900,1500,suave(r(t,2.5,3.7))),{'United States of America':1},ini=.0,dur=1.0);x,y,z=on(-88.26,41.83);c=T.c
     if t<2.55:letreiro(c,'ESTADOS UNIDOS',560,960,150,BRA,t=t-.42,rot=-3)

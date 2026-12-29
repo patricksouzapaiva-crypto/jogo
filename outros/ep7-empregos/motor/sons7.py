@@ -3,6 +3,7 @@ import json,glob
 N={'letreiro':('estampa',-4),'placa':('placa',-1),'selo_':('selo',1),'folhinha':('carta',0),'laco':('risca',-3)};Q=[];E=[];ult={}
 for f in glob.glob('/dev/shm/ep7/ev/*.json'):Q+=json.load(open(f))
 MUDO=[(136.0,140.44),(465.9,467.0),(624.8,649.2),(769.0,801.4)]
+from estica import f as _f;MUDO=[(_f(a),_f(b)) for a,b in MUDO]
 for t,n in sorted((t,n) for t,n,_ in Q if n in N):
     if t-ult.get('x',-9)<.14 or t-ult.get(n,-9)<.35 or any(a<t<b for a,b in MUDO):continue
     ult[n]=ult['x']=t;E.append([round(t+.02,3),*N[n],{}])
@@ -36,4 +37,9 @@ B+=[(649.4,'valendo',0),(649.75,'jato',2),(651.15,'desliza',1),(652.1,'pop',0),(
 B+=[(708.7,'jato',1),(711.2,'rede_cai',1),(713.9,'peixe',1),(715.5,'peixe',0),(717.3,'folha',1),(719.0,'maquina',2),(720.8,'carimbo_mesa',1),(722.4,'maquina',2),(724.0,'carimbo_mesa',1),(725.4,'maquina',2),(727.2,'carimbo_mesa',2),(729.0,'gira_',1),(730.2,'boing',1),(731.3,'plim',1),(732.2,'pano',1),(733.6,'folha',0),(735.0,'remada',0),(736.6,'rede_cai',-1),(738.8,'mergulho',0),(740.2,'mergulho',-1)]+[(743.55+i*.09,'pop2',-2) for i in range(16)]+[(745.9,'plim',0),(747.6,'boing',-1),(749.6,'erro',-1),(752.7,'carta',0),(754.0,'pop',1),(755.2,'pop',1),(756.4,'pop',1),(757.6,'pop',1),(761.6,'carta',0),(763.95,'respiro_boto',1),(818.8,'respiro_boto',1),(820.6,'calmo',0),(822.6,'coracao',-1),(825.1,'rede_cai',1),(827.3,'peixe',1),(830.1,'agua_sobe',1),(831.2,'lampada',2)]
 # final
 B+=[(832.2,'carta_',1)]+[(833.6+i*2.05,'carta',1) for i in range(6)]+[(846.6,'jato',0),(848.9,'mergulho',2),(849.5,'pano',0),(852.6,'pop',1),(855.2,'pop',1),(857.0,'carimbo_mesa',3),(857.9,'expira',-4),(859.6,'plim',1),(861.5,'patinhas_',-1),(866.4,'passos_',-2),(872.0,'patinhas_',-2)]
+from estica import f,INS,TOTAL
+B=[(f(t),n,v) for t,n,v in B]
+# segundo gesto do bicho nas telas de número (já no tempo novo)
+_t0=[42.5,172.417,262.542,407.208,519.333,649.333];_t0=[f(t,.02) for t in _t0]
+B+=[(_t0[1]+2.2,'galho_cai',-3),(_t0[1]+2.62,'galho_cai',-4),(_t0[2]+2.3,'concha_fecha',-3),(_t0[2]+2.9,'bolhas',-2),(_t0[3]+2.1,'patinhas_',0),(_t0[4]+2.0,'alavanca',-1),(_t0[4]+2.32,'alavanca',-1),(_t0[4]+2.64,'alavanca',0),(_t0[5]+2.0,'jato',1),(_t0[5]+2.95,'mergulho',0)]
 E+=[[t,n,v,{}] for t,n,v in B];E.sort(key=lambda e:e[0]);json.dump(E,open('/dev/shm/ep7/sons.json','w'));print(len(E),'sons')
