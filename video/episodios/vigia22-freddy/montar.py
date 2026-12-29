@@ -18,8 +18,8 @@ sys.path.insert(0, str(AQUI.parents[1] / "painel" / "ferramentas"))
 import terror as T  # noqa
 
 RAIZ = AQUI.parents[2]
-V = Path("/tmp/claude-0/vigia22"); IMG = V / "drive"; NF = V / "narr_f"
-NAR = RAIZ / "previas" / "vigia22" / "narracao"; ANIM = RAIZ / "previas" / "vigia22" / "anim"
+V = Path("/tmp/claude-0/vigia22"); IMG = V / "drive"; NF = V / "narr_f2"
+NAR = RAIZ / "previas" / "vigia22" / "narracao_v2"; ANIM = RAIZ / "previas" / "vigia22" / "anim"
 W, H, FPS, SR = T.W, T.H, T.FPS, T.SR
 FON = AQUI.parents[1] / "painel" / "fontes"
 ANTON, ELITE, MAO, STENCIL = (str(FON / f) for f in ("Anton-400-latin.ttf", "SpecialElite-Regular.ttf", "ReenieBeanie.ttf", "StardosStencil-Bold.ttf"))
@@ -226,7 +226,7 @@ def etiqueta(t0, n, h):
 
 # ---------------------------------------------------------------- PROVAS (feitas por nós)
 def cab_prova(im, n, nome, tl):
-    s = f"PROVA {n:02d} · {nome}"; k = int(len(s) * min(1, tl / 1.2))
+    s = f"PROVA {n:02d} · {nome}" if isinstance(n, int) else f"PROVA {n} · {nome}"; k = int(len(s) * min(1, tl / 1.2))
     if k: rotulo(im, s[:k], 48, 40, 30, (0.8, 0.86, 0.95), ELITE)
     return im
 
@@ -289,21 +289,21 @@ def prova_jornais(t0, n, tempos):
     plano(t0, fn, "fusao")
 
 
-def prova_telefone(t0, n, frase=None, t_frase=None):
+def prova_telefone(t0, n, frase=None, t_frase=None, tit="LIGAÇÃO GRAVADA · NOITE 1", nome="LIGAÇÃO GRAVADA (FILTRO DE TELEFONE)"):
     """PROVA 04 — ligação gravada: secretária eletrônica sobre o escritório, onda da voz andando"""
     fundo = cv2.GaussianBlur(img("F09"), (0, 0), 6) * 0.2
 
     def fn(tl, f, t, d):
         im = T.camera(fundo, tl / max(d, 4), 1.05, 1.1)
         cv2.rectangle(im, (260, 330), (W - 260, 760), (0.08, 0.08, 0.08), -1); cv2.rectangle(im, (260, 330), (W - 260, 760), (0.35, 0.4, 0.42), 2)
-        rotulo(im, "LIGAÇÃO GRAVADA · NOITE 1", 300, 360, 34, (0.75, 0.8, 0.8), ELITE)
+        rotulo(im, tit, 300, 360, 34, (0.75, 0.8, 0.8), ELITE)
         rotulo(im, f"▶ {int(tl // 60):02d}:{int(tl % 60):02d}", W - 470, 360, 34, (0.4, 0.85, 0.4), MONO)
         xs = np.arange(300, W - 300, 9); amp = ENV_VOZ(t + (xs - W / 2) / 900.0)
         for x, av in zip(xs, amp): hh = int(8 + av * 150); cv2.line(im, (int(x), 560 - hh), (int(x), 560 + hh), (0.35, 0.8, 0.45), 4)
         if frase and t >= t_frase:
             rgb, al = texto_rgba(frase, ELITE, 40, (240, 230, 190, 255), W, 200, 1.25)
             im[780:980] = sobre(im[780:980], rgb, al, min(1, (t - t_frase) / 0.5))
-        cab_prova(im, n, "LIGAÇÃO GRAVADA (FILTRO DE TELEFONE)", tl)
+        cab_prova(im, n, nome, tl)
         return T.grao(T.vinheta(im, 0.5), f, 0.02)
     plano(t0, fn, "chiado")
 
@@ -329,6 +329,46 @@ def prova_8bits(t0, n, t_palavras):
         cab_prova(im, n, "TELA DE 8 BITS (DESENHO NOSSO)", tl)
         return T.grao(T.vinheta(im, 0.4), f, 0.02)
     plano(t0, fn, "chiado")
+
+
+def bolo_8bits(t0, t_carro):
+    """o joguinho do bolo (desenho NOSSO, 8 bits): o urso entrega bolo; lá fora, na chuva, uma menina chora; o carro roxo"""
+    r = np.random.default_rng(5)
+
+    def fn(tl, f, t, d):
+        lo = np.zeros((90, 160, 3), np.float32)
+        cv2.rectangle(lo, (0, 0), (104, 89), (0.07, 0.05, 0.05), -1)                       # salão
+        cv2.rectangle(lo, (104, 0), (106, 89), (0.3, 0.3, 0.3), -1)                         # parede
+        for k in range(6):                                                                  # crianças felizes nas mesas
+            cx = 14 + (k % 3) * 30; cy = 30 + (k // 3) * 30; c = [(0.2, 0.7, 0.9), (0.8, 0.5, 0.2), (0.3, 0.8, 0.3)][k % 3]
+            cv2.rectangle(lo, (cx, cy), (cx + 4, cy + 7), c, -1)
+        x = int(20 + 50 * (0.5 + 0.5 * np.sin(tl * 0.9)))                                   # o urso andando devagar
+        ub = (0.12, 0.28, 0.5); cv2.rectangle(lo, (x, 50), (x + 7, 64), ub, -1); cv2.rectangle(lo, (x + 1, 43), (x + 6, 49), ub, -1)
+        cv2.rectangle(lo, (x + 1, 39), (x + 6, 41), (0.05, 0.05, 0.05), -1)
+        for _ in range(25):                                                                 # chuva lá fora
+            rx, ry = r.integers(107, 160), int((r.integers(0, 90) + t * 40) % 90); lo[ry:ry + 2, rx] = (0.5, 0.45, 0.4)
+        cv2.rectangle(lo, (128, 58), (132, 68), (0.55, 0.55, 0.55), -1); cv2.rectangle(lo, (129, 53), (131, 57), (0.55, 0.55, 0.55), -1)  # a menina
+        if t >= t_carro:
+            k = min(1, (t - t_carro) / 1.5); cx = int(165 - 40 * k)
+            cv2.rectangle(lo, (cx, 60), (cx + 24, 70), (0.5, 0.12, 0.42), -1); cv2.rectangle(lo, (cx + 5, 54), (cx + 18, 60), (0.5, 0.12, 0.42), -1)
+        im = cv2.resize(lo, (W, H), interpolation=cv2.INTER_NEAREST)
+        cab_prova(im, "06-B", "O JOGUINHO DO BOLO (DESENHO NOSSO)", tl)
+        return T.grao(T.vinheta(im, 0.4), f, 0.02)
+    plano(t0, fn, "chiado")
+
+
+def ficha(t0, cab, linhas, fundo=None, escuro=0.18, trans="fusao"):
+    """cartão do documentário: cabeçalho e linhas datilografadas sobre uma imagem bem escura"""
+    base = (cv2.GaussianBlur(img(fundo), (0, 0), 5) * escuro) if fundo else np.zeros((H, W, 3), np.float32)
+    rgb, al = texto_rgba(linhas, ELITE, 52, (235, 228, 210, 255), W, 520, 1.35)
+
+    def fn(tl, f, t, d):
+        im = T.camera(base, tl / max(d, 4), 1.02, 1.08)
+        s = cab[:int(len(cab) * min(1, tl / 1.0))]
+        if s: rotulo(im, s, 120, 220, 40, (0.55, 0.8, 0.95), ELITE)
+        im[300:820] = sobre(im[300:820], rgb, al, min(1, max(0, tl - 0.5) / 0.8))
+        return T.grao(T.vinheta(im, 0.55), f, 0.025)
+    plano(t0, fn, trans)
 
 
 def prova_foto(t0, n, nome_p, img_n, z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, escuro=1.0):
@@ -401,18 +441,23 @@ def ENV_VOZ(ts):
 
 def montar():
     preto(0)
-    letreiro(0.6, ["As gravações a seguir são uma dramatização", "baseada nos jogos Five Nights at Freddy's."], 40)
+    letreiro(0.6, ["Baseado nos jogos Five Nights at Freddy's,", "de Scott Cawthon."], 40)
     # ======================= 00h · abertura
     B = "AFTON_00h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     cam(T0[B] - 0.9, "F01", (1.0, 1.06), trans="chiado")
-    cam(A("Vão falar muita coisa"), "F12", (1.0, 1.08))
+    cam(A("Cada vez que eu encho"), "F12", (1.0, 1.1))
+    cam(A("Vão falar muita coisa"), "F05", (1.0, 1.08))
+    cam(A("Monstro é a palavra"), "F06", (1.0, 1.15), (0.6, 0.4))
+    cam(A("Então eu vou contar"), "F01", (1.0, 1.08))
     cam(A("Meu nome é William"), "F01", (1.06, 1.18), (0.42, 0.5), (0.4, 0.55))
     preto(DURB[B] + T0[B] + 0.1)
     B = "VIGIA_00h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 0.3, "F36", (1.0, 1.12), trans="corte")
-    foto(A("Dentro dos jogos"), "F34", (1.0, 1.1))
-    foto(A("Hoje ele conta"), "F14", (1.0, 1.12))
-    titulo(A("E a cada fita"), "fusao")
+    cam(A("Em ligações gravadas"), "F09", (1.0, 1.08))
+    foto(A("Ele nunca escreveu"), "F34", (1.0, 1.1))
+    titulo(A("Hoje ele conta"), "fusao")
+    foto(A("Uma coisa antes"), "F14", (1.0, 1.12))
+    foto(A("Então presta atenção"), "F14", (1.15, 1.3), (0.5, 0.4), escuro=0.85)
     cam(A("Você é o vigia"), "F09", (1.0, 1.1))
 
     # ======================= 01h · fita 2
@@ -421,6 +466,7 @@ def montar():
     cam(T0[B] - 0.3, "F02", (1.0, 1.08))
     cam(A("E a melhor ideia"), "F12", (1.05, 1.15), (0.3, 0.4))
     cam(A("De noite, as travas"), "F08", (1.0, 1.1))
+    cam(A("Sabe o que é mais bonito"), "F12", (1.15, 1.3), (0.35, 0.45))
     cam(A("seguro desde que ninguém", ant=1.0), "F02", (1.12, 1.22), (0.55, 0.55))
     B = "VIGIA_01h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 0.4, "F15", (1.0, 1.1), trans="corte")
@@ -429,26 +475,36 @@ def montar():
                                                 (A("Lembre-se de sorrir"), "“Lembre-se de sorrir.”")])
     selo(A("O que a fita do William", ant=1.6), "CONFERIDO")
     foto(A("O que a fita do William"), "F16", (1.0, 1.12))
-    foto(A("Tudo aquilo que estava"), "F17", (1.0, 1.1))
-    foto(A("E no centro tem uma pessoa"), "F17", (1.15, 1.3), (0.5, 0.55), escuro=0.85)
+    foto(A("E quando uma trava solta"), "F17", (1.0, 1.1))
+    foto(A("e no centro tem uma pessoa"), "F17", (1.15, 1.3), (0.5, 0.55), escuro=0.85)
+    foto(A("Agora pensa no que isso"), "F15", (1.1, 1.25), (0.5, 0.45), escuro=0.8)
+    foto(A("Respira devagar. Não"), "F16", (1.15, 1.35), (0.5, 0.5), escuro=0.8)
+    foto(A("O funcionário passa o dia"), "F20", (1.0, 1.1), escuro=0.9)
     foto(A("Ele chamou isso de seguro"), "F15", (1.1, 1.2), escuro=0.8)
     selo(fim(B, "Ele chamou isso de seguro") + 0.25, "OMITIDO")
+    foto(A("Guarda essa regra"), "F16", (1.3, 1.5), (0.5, 0.5), escuro=0.6)
 
     # ======================= 02h · fita 3
     B = "AFTON_02h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     etiqueta(T0[B] - 2.6, 3, 2)
     cam(T0[B] - 0.3, "F04", (1.0, 1.08))
     cam(A("O mais velho achava"), "F05", (1.0, 1.1))
-    cam(A("No aniversário os meninos"), "F04", (1.1, 1.25), (0.45, 0.6))
+    cam(A("Eu nunca proibi"), "F05", (1.12, 1.25), (0.5, 0.45))
+    cam(A("os meninos maiores levantaram"), "F04", (1.1, 1.25), (0.45, 0.6))
     B = "VIGIA_02h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 0.4, "F18", (1.0, 1.1), trans="corte")
+    foto(A("Se tem alguma coisa respirando"), "F18", (1.15, 1.3), (0.5, 0.45), escuro=0.8)
+    foto(A("E entre uma noite e outra"), "F19", (1.0, 1.12))
+    foto(A("Ninguém vem quando ele chora"), "F18", (1.2, 1.4), (0.5, 0.4), escuro=0.85)
     foto(A("No último dia"), "F20", (1.0, 1.1))
     prova_foto(A("encostam a cabeça dele", ant=0.4), 2, "A MORDIDA", "F21", (1.0, 1.06))
     preto(A("A boca fecha", ant=-0.55))
-    foto(A("Os jogos nunca dizem"), "F19", (1.0, 1.12), trans="fusao")
+    foto(A("Os jogos nunca dizem"), "F19", (1.0, 1.12))
     foto(A("Quase todos chegam"), "F14", (1.05, 1.15))
     selo(A("Agora repara", ant=1.3), "CONFERIDO", "COM RESSALVA")
     foto(A("Agora repara"), "F22", (1.0, 1.1))
+    foto(A("E quando a lição termina"), "F21", (1.1, 1.2), escuro=0.7)
+    foto(A("Ele não disse que foi"), "F22", (1.1, 1.2))
     foto(A("Ele fala da própria"), "F22", (1.15, 1.3), (0.5, 0.65), escuro=0.85)
     selo(fim(B, "Como uma peça que deu defeito") + 0.25, "OMITIDO")
 
@@ -458,7 +514,9 @@ def montar():
     cam(T0[B] - 0.3, "F09", (1.0, 1.08))
     cam(A("E aí começaram os boatos"), "F05", (1.0, 1.1))
     cam(A("Umas crianças sumiram"), "F06", (1.0, 1.1))
-    cam(A("Eu nunca toquei"), "F06", (1.15, 1.35), (0.62, 0.35))
+    cam(A("Sabe o que as pessoas"), "F04", (1.05, 1.15))
+    cam(A("A pizzaria fechou"), "F06", (1.1, 1.2), (0.62, 0.38))
+    cam(A("Eu nunca toquei"), "F06", (1.2, 1.4), (0.62, 0.35))
     B = "VIGIA_03h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     cam(T0[B] - 0.4, "F09", (1.0, 1.1), (0.6, 0.35), trans="corte")
     prova_jornais(A("E nele, recortes"), 3, [A("Primeiro: duas crianças"), A("Depois: são cinco"), A("E então o recorte")])
@@ -466,8 +524,15 @@ def montar():
     foto(A("Os pais reclamavam"), "F25", (1.0, 1.1))
     foto(A("E que havia sangue"), "F26", (1.0, 1.08))
     foto(A("Os corpos nunca foram encontrados", 2), "F26", (1.1, 1.3), (0.5, 0.42))
+    foto(A("E as crianças continuaram"), "F20", (1.0, 1.1), escuro=0.9)
+    prova_telefone(A("Agora escuta o que a empresa"), "03-B", ["“...um aviso de pessoa desaparecida será feito em até 90 dias,", "ou assim que o local tiver sido totalmente limpo,", "alvejado, e os carpetes trocados.”"],
+                   A("Ao descobrir que houve"), "GRAVAÇÃO DE BOAS-VINDAS · NOITE 1", "MENSAGEM DA EMPRESA AO VIGIA")
+    selo(A("Primeiro se troca", ant=1.2), "CONFERIDO")
+    foto(A("Primeiro se troca"), "F23", (1.0, 1.1))
+    foto(A("O William não estava sozinho"), "F23", (1.12, 1.25), (0.5, 0.45), escuro=0.85)
     foto(A("Ele disse"), "F24", (1.0, 1.1))
-    foto(A("Ele não disse que não"), "F24", (1.15, 1.3), (0.55, 0.45), escuro=0.85)
+    foto(A("Ele não precisou tocar"), "F24", (1.12, 1.25), (0.55, 0.45))
+    foto(A("Ele não disse que não sabia"), "F24", (1.25, 1.4), (0.55, 0.45), escuro=0.8)
     selo(fim(B, "onde elas estavam") + 0.25, "OMITIDO")
 
     # ======================= 04h · fita 5
@@ -478,18 +543,28 @@ def montar():
     cam(A("São só máquinas"), "F10", (1.05, 1.2), (0.25, 0.45))
     B = "VIGIA_04h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     cam(T0[B] - 0.4, "F09", (1.0, 1.1), trans="corte")
+    cam(A("Os robôs ficam soltos"), "F02", (1.0, 1.1))
     prova_telefone(A("Se um deles te encontrar"), 4, ["“As únicas partes de você que voltariam a ver a luz do dia", "seriam os seus olhos e os seus dentes.”"], A("As únicas partes"))
-    selo(A("Na quarta noite", ant=1.4), "CONFERIDO")
+    selo(A("Na segunda noite", ant=1.0), "CONFERIDO")
+    prova_telefone(A("Na segunda noite"), 4, ["“É impressionante como o corpo humano", "consegue viver sem o lobo frontal, né?”"], A("É impressionante"), "LIGAÇÃO GRAVADA · NOITE 2")
     cam(A("Na quarta noite"), "F10", (1.0, 1.1))
     cam(A("As batidas ficam"), "F10", (1.15, 1.35), (0.22, 0.4))
     preto(fim(B, "E a linha cai") + 0.05)
     foto(A("Agora o que o William"), "F23", (1.0, 1.1), trans="corte")
-    prova_8bits(A("No segundo jogo"), 5, A("E aparecem duas palavras", ant=-1.8))
-    anim(A("Em outro, um boneco"), "F33_marionete.mp4")
-    foto(A("O nome do jogo"), "F33", (1.05, 1.2), (0.52, 0.35))
+    foto(A("No segundo jogo, tem uma caixinha"), "F33", (1.0, 1.1))
+    anim(A("Se a música parar"), "F33_marionete.mp4")
+    prova_8bits(A("Quando um robô te pega"), 5, A("E aparecem duas palavras", ant=-1.8))
+    foto(A("Em outro, a marionete"), "F33", (1.05, 1.2), (0.52, 0.35))
     selo(A("Eles não andam à noite", ant=1.2), "FALSO", "“SÓ MÁQUINAS”")
     cam(A("Eles não andam à noite"), "F07", (1.0, 1.12))
     foto(A("E todo adulto"), "F14", (1.05, 1.2), escuro=0.85)
+    cam(A("Inclusive você"), "F09", (1.1, 1.3), (0.5, 0.6))
+    preto(A("E tem uma parte disso", ant=0.4), "fusao")
+    ficha(A("um engenheiro japonês chamado", ant=1.4), "FORA DO JOGO · 1970", ["Masahiro Mori, engenheiro de robôs.", "“O vale da estranheza”:", "quase humano demais, o carinho vira medo."])
+    foto(A("Nos anos 80 as pizzarias"), "F02", (1.0, 1.1), escuro=0.85)
+    ficha(A("E por volta de 1990 numa"), "FORA DO JOGO · c. 1990", ["Bandas de robôs das pizzarias", "despidas até o esqueleto de metal", "e vestidas com a pele de outros personagens."], "F16", 0.25)
+    foto(A("Aconteceu de verdade"), "F16", (1.05, 1.2), (0.5, 0.45))
+    cam(A("É exatamente do que"), "F09", (1.0, 1.08))
 
     # ======================= 05h · fita 6
     B = "AFTON_05h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
@@ -498,36 +573,47 @@ def montar():
     cam(A("Aí a sala ficou fria"), "F07", (1.05, 1.15))
     cam(A("Eu corri pra sala segura"), "F01", (1.0, 1.1))
     cam(A("Eu achei que dava"), "F01", (1.12, 1.3), (0.62, 0.5))
+    cam(A("Lá dentro é apertado"), "F01", (1.3, 1.5), (0.64, 0.5))
     B = "VIGIA_05h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 0.4, "F27", (1.0, 1.1), trans="corte")
     foto(A("Ele veste a fantasia"), "F28", (1.0, 1.1))
     foto(A("E as travas soltam"), "F28", (1.15, 1.3), (0.5, 0.45), escuro=0.85)
+    foto(A("O homem que inventou"), "F28", (1.3, 1.45), (0.5, 0.4), escuro=0.7)
     foto(A("Ele não morreu ali"), "F29", (1.0, 1.1), trans="corte")
-    cam(A("A sala foi fechada"), "F01", (1.05, 1.12))
+    cam(A("A sala segura"), "F01", (1.05, 1.12))
     foto(A("Até que uma atração"), "F30", (1.0, 1.1))
     foto(A("quebra a parede"), "F37", (1.0, 1.12))
     foto(A("E encontra um coelho"), "F29", (1.05, 1.15))
     foto(A("Ele estava vivo"), "F29", (1.25, 1.45), (0.52, 0.3))
-    selo(A("Na sexta noite", ant=1.3), "CONFERIDO")
-    foto(A("Na sexta noite"), "F31", (1.0, 1.1))
+    selo(A("E agora o vigia", ant=1.2), "CONFERIDO")
+    cam(A("E agora o vigia"), "F05", (1.0, 1.1))
+    cam(A("Devagar. Pelos dutos"), "F07", (1.05, 1.18))
+    foto(A("Ele aprendeu, em trinta"), "F29", (1.3, 1.6), (0.52, 0.28), escuro=0.85)
+    foto(A("No fim da última noite"), "F31", (1.0, 1.1))
     foto(A("Ele disse"), "F29", (1.1, 1.2), escuro=0.7)
     foto(A("Ele voltou para destruir"), "F31", (1.1, 1.25), escuro=0.85)
+    selo(fim(B, "o que ele fez") + 0.25, "FALSO")
 
     # ======================= 06h · o fim do turno
     B = "VIGIA_06h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     foto(T0[B] - 0.4, "F30", (1.0, 1.1), escuro=0.8, trans="corte")
-    foto(A("A filha dele"), "F33", (1.0, 1.12))
+    ficha(A("antes, ele tinha aberto", ant=0.6), "OUTRA EMPRESA · OUTROS ROBÔS", ["Um robô feito para atrair crianças", "com sorvete."], "F23", 0.2)
+    foto(A("A filha dele foi a primeira"), "F20", (1.15, 1.3), (0.5, 0.45), escuro=0.7)
     foto(A("O filho mais velho"), "F19", (1.05, 1.15))
+    ficha(A("No fim, ele diz"), "O FILHO MAIS VELHO", ["“Pai, sou eu.", "Eu vou te encontrar.”"], "F19", 0.2)
     foto(A("E o sócio"), "F34", (1.0, 1.1))
-    foto(A("o Henry construiu"), "F34", (1.12, 1.25), (0.4, 0.5))
-    anim(A("e a ter o fogo entrou"), "F35_incendio.mp4")
+    foto(A("construiu uma pizzaria inteira"), "F34", (1.12, 1.25), (0.4, 0.5))
+    anim(A("ia ter o fogo em tudo"), "F35_incendio.mp4")
     prova_foto(A("Na gravação"), 6, "GRAVAÇÃO FINAL", "F36", (1.0, 1.12))
-    anim(A("Ela foi morta do lado"), "F32_carro_chuva_corte.mp4")
+    bolo_8bits(A("No segundo jogo, existe"), A("Um carro roxo"))
+    anim(A("Um carro roxo", ant=-1.2), "F32_carro_chuva_corte.mp4")
     selo(A("O William nunca diz", ant=1.3), "CONFERIDO")
     foto(A("O William nunca diz"), "F32", (1.15, 1.35), (0.37, 0.72), escuro=0.85)
     preto(DURB[B] + T0[B] + 0.6)
     B = "AFTON_06h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     cam(T0[B] - 1.2, "F01", (1.0, 1.05), trans="chiado")
+    cam(A("Só uma coisa"), "F10", (1.0, 1.08), (0.25, 0.45))
+    cam(A("Ela tava assim"), "F10", (1.2, 1.45), (0.22, 0.42))
     cam(A("Eu não vou a lugar"), "F01", (1.08, 1.2), (0.62, 0.5))
     preto(DURB[B] + T0[B] + 0.15)
     letreiro(DURB[B] + T0[B] + 0.9, ["FITA 7 — DATA: HOJE."], 54, MAO, (220, 215, 200, 255))
@@ -604,7 +690,7 @@ def som():
         t_m = a("VIGIA_05h", "E as travas soltam", ant=-1.2)
         for k in range(6): por(ef, T.clique_camera(0.9), t_m + 0.5 * k, 0.45)       # as molas, uma de cada vez
         por(ef, T.chuva(DURB["AFTON_05h"] + 4, 0.6), T0["AFTON_05h"] - 1, 0.09)
-        por(ef, T.chuva(8, 0.6), a("VIGIA_06h", "Ela foi morta do lado"), 0.12)
+        por(ef, T.chuva(8, 0.6), a("VIGIA_06h", "Do lado de fora, na chuva"), 0.12)
     except KeyError as e: print("aviso som:", e)
     tri = V / "Vigia22_trilha.wav"
     if not tri.exists() or os.environ.get("REFAZ_TRILHA"):

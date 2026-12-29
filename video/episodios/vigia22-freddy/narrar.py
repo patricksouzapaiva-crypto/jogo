@@ -6,7 +6,7 @@ Cota grátis ~10 pedidos/dia, então os trechos vão agrupados:
   - AFTON: 2 gravações (fitas 1–4 e 5–7);
   - VIGIA: 4 blocos; do 2º em diante o TTS recebe as 3 últimas frases do bloco anterior (QUALIDADE.md › Voz).
 Depois o Whisper acha o começo de cada trecho e corta. Saída: previas/vigia22/narracao/<voz>_<hora>.wav (+ .json palavras)
-Uso: python3 narrar.py [grupo ...]   grupos: A1 A2 V1 V2 V3 V4 (sem argumento: os que faltam)"""
+Uso: python3 narrar.py [grupo ...]   grupos: A1 A2 V1 V2 V3 V4 V5 (sem argumento: os que faltam)"""
 import difflib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 import numpy as np
@@ -16,8 +16,8 @@ N = Path(os.environ.get("V22_NARR", AQUI.parents[2] / "previas" / "vigia22" / "n
 FERR = AQUI.parents[1] / "painel" / "ferramentas" / "narrar_fluxo.py"
 VOZ = {"AFTON": "Orus", "VIGIA": "Algenib"}
 GRUPOS = {"A1": ("AFTON", ["00h", "01h", "02h", "03h"]), "A2": ("AFTON", ["04h", "05h", "06h"]),
-          "V1": ("VIGIA", ["00h", "01h"]), "V2": ("VIGIA", ["02h", "03h"]),
-          "V3": ("VIGIA", ["04h"]), "V4": ("VIGIA", ["05h", "06h"])}
+          "V1": ("VIGIA", ["00h", "01h"]), "V2": ("VIGIA", ["02h"]), "V3": ("VIGIA", ["03h"]),
+          "V4": ("VIGIA", ["04h"]), "V5": ("VIGIA", ["05h", "06h"])}   # v2 (29/12): roteiro maior, blocos menores
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode())
 TROCAS = {"8 bits": "oito bits"}
 
