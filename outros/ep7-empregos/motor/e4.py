@@ -89,7 +89,7 @@ def celular(c,x,y,e,rot,tela):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e);q=skia.Rect.MakeLTRB(-300,-560,300,560);c.drawRoundRect(q.makeOffset(16,28),70,70,macio(ESC,.6,24));c.drawRoundRect(q.makeOutset(14,14),78,78,tin(ESC));c.drawRoundRect(q,66,66,tin((60,60,84)));t_=skia.Rect.MakeLTRB(-272,-532,272,532);p=skia.Path();p.addRoundRect(t_,46,46);c.save();c.clipPath(p,True);tela(c,t_);c.restore();c.drawPath(p,tin(ESC,1,8));c.drawRoundRect(skia.Rect.MakeLTRB(-70,-520,70,-492),14,14,tin(ESC));c.restore()
 def post(t,g,cur=0):
     def f(c,q):
-        c.drawRect(q,tin((250,248,255)));c.drawCircle(-210,-440,34,tin((150,130,190)));texto(c,'Fatos Incríveis',-160,-430,42,ESC,'Outfit','e');texto(c,'há 2 horas',-160,-390,28,(130,120,150),'Outfit','e');r_=skia.Rect.MakeLTRB(-272,-360,272,150);c.save();c.clipRect(r_);foto_em('n_seca',.45,.5,1.05+.05*t)(c,r_);c.restore();c.drawRect(r_,tin(ESC,1,5));[texto(c,s,-244,214+i*50,40,ESC,'Outfit','e') for i,s in enumerate(('Os mexilhões se fecham','e a cidade INTEIRA','fica sem água!!!'))]
+        c.drawRect(q,tin((250,248,255)));c.drawCircle(-210,-440,34,tin((150,130,190)));texto(c,'Fatos Incríveis',-160,-430,42,ESC,'Outfit','e');texto(c,'há 2 horas',-160,-390,28,(130,120,150),'Outfit','e');r_=skia.Rect.MakeLTRB(-272,-360,272,150);c.save();c.clipRect(r_);foto_em('q_torn',.45,.5,1.05+.05*t)(c,r_);c.restore();c.drawRect(r_,tin(ESC,1,5));[texto(c,s,-244,214+i*50,40,ESC,'Outfit','e') for i,s in enumerate(('Os mexilhões se fecham','e a cidade INTEIRA','fica sem água!!!'))]
         x=skia.Path();x.moveTo(0,20);x.cubicTo(-56,-20,-34,-56,0,-28);x.cubicTo(34,-56,56,-20,0,20);x.close();c.save();c.translate(-210,430);c.scale(1.2+.15*math.sin(g*8),1.2+.15*math.sin(g*8));c.drawPath(x,tin((255,60,90)));c.restore();n=int(1200+84000*suave(r(t,.2,2.4)));texto(c,f'{n//1000}.{n%1000:03d}',-150,446,52,ESC,'Bangers','e')
     return f
 def _post(T,t,g,d):
@@ -97,6 +97,12 @@ def _post(T,t,g,d):
 def _filme(T,t,g,m,d):
     c=T.c;motas(c,g,30,(255,190,120),a=.6)
     for y0,y1 in((-10,110),(970,H+10)):c.drawRect(skia.Rect.MakeLTRB(-10,y0,W+10,y1),tin((0,0,0)))
+    credito(c,FC[_filme.n],t)
+def _imar(T,t,g,m,d):# o ímã (desenhado) pousa na concha de verdade
+    k=sai(r(t,.25,.55))
+    if k<=0:return
+    c=T.c;x,y=m(.462,.40);c.save();c.translate(x,mix(-200,y,k));c.rotate(-14);R=skia.Rect.MakeLTRB(-95,-34,95,34);c.drawRoundRect(R.makeOffset(8,16*k),20,20,macio((8,4,16),.6,10));c.drawRoundRect(R.makeOutset(8,8),26,26,tin(ESC));c.drawRoundRect(R,20,20,tin((214,40,52)));c.save();c.clipRect(skia.Rect.MakeLTRB(0,-40,100,40));c.drawRoundRect(R,20,20,tin((226,230,238)));c.restore();c.drawRoundRect(skia.Rect.MakeLTRB(-82,-26,82,-12),7,7,tin((255,255,255),.45));c.restore()
+def _fil(n):return lambda T,t,g,m,d:(setattr(_filme,'n',n),_filme(T,t,g,m,d))
 def _mentira(T,t,g,d):c=T.c;celular(c,W/2,560,mix(.95,1.25,suave(r(t,0,d))),-3,post(3+t,g));selo_(c,'É MENTIRA',W/2,560,t-.05,rot=-9,tam=300);bate(T,t,.15,24)
 def _valv(T,t,g,d):# mexilhão não fecha torneira
     c=T.c;grad(c,(120,206,214),(30,104,140));reticula(c,0,0,W,380,(190,246,240),.4,26);cano(c,-40,W+40,600,140,g);f=math.sin(t*22)*4*(t>.25)*(t<1.4);c.save();c.translate(1180,400);c.drawRect(skia.Rect.MakeLTRB(-34,40,34,120),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-24,40,24,120),tin((170,176,206)));c.rotate(f*.5);[c.drawLine(0,0,math.cos(a)*190,math.sin(a)*60,tin(ESC,1,34)) for a in(i*math.pi/3 for i in range(6))];[c.drawLine(0,0,math.cos(a)*190,math.sin(a)*60,tin(VERM,1,18)) for a in(i*math.pi/3 for i in range(6))];q=skia.Rect.MakeLTRB(-200,-66,200,66);c.drawOval(q,tin(ESC,1,50));c.drawOval(q,tin(VERM,1,32));c.drawOval(q.makeOffset(0,-6),tin((255,130,120),.8,7));c.restore();mexilhao(c,790+f*2,430,1.05,.12+.08*math.sin(t*20),g,ox=1.);[c.drawLine(640-j*22,240+j*34,600-j*26,226+j*34,tin(BRA,.8*(t>.3),8)) for j in range(3)]
@@ -113,7 +119,7 @@ def _nenhuma(T,t,g,d):c=T.c;placar(c,'0',W/2,440,1.28+.06*r(t,0,d),g);letreiro(c
 def _17(T,t,g,d):# dezessete anos
     c=T.c;_aq(c,g);bolhas_(c,g);a=min(2026,2009+int(17.99*suave(r(t,.15,2.3))));placar(c,'0',560,520,.95,g);k=(t*6)%1 if a<2026 else 1;folhinha(c,(str(a-1),str(a)) if a>2009 and a<2026 else str(a),1390,470,1.75,9,sub='ANO',vira=k if a<2026 else 1,rot=4);letreiro(c,'17 ANOS',1390,1000,200,t=t-.35,rot=-2)
 def _nada(T,t,g,m,d):
-    halo(T.c,*m(.5,.3),300,(255,210,120),.2+.05*math.sin(g*2));letreiro(T.c,'NÃO ACONTECER NADA',W/2,985,175,t=t-.9,rot=-2)
+    letreiro(T.c,'NÃO ACONTECER NADA',W/2,985,175,t=t-.9,rot=-2)
 def _acost(T,t,g,d):# acostuma com a água e para de estranhar
     c=T.c;k=suave(r(t,.4,1.8));_aq(c,g,.75);fumo(c,W/2,620,t+2,n=12,sem=5,R=180,cor=(96,74,34),a=.4,sobe=-60,abre=900,larg_=800);bolhas_(c,g);c.save();c.translate(W/2,850);c.scale(1.9,1.9);mexilhao(c,0,0,1.,mix(.02,.8,k)+.08*math.sin(g*3)*k,g,ox=0,pisca=1. if t<.6 or t>1.9 and (g%1.6)<.5 else 0.);c.restore();letreiro(c,'ACOSTUMOU',W/2,230,220,t=t-1.15,rot=-2);u=t-2.0;[letreiro(c,'Z',1330+j*80,620-j*80-20*math.sin(g*2+j),120+j*24,BRA,t=u-j*.18,rot=8) for j in range(3)]
 def _outros(T,t,g,d):# entram outros oito : esteira
@@ -122,29 +128,29 @@ def _outros(T,t,g,d):# entram outros oito : esteira
     letreiro(c,'PRÓXIMOS 8!',W/2,300,210,t=t-.10,rot=-2)
 def _cra(T,t,g,d):
     k=sai(r(t,0,.34))
-    def ret(c,q):_aq(c,g);c.save();c.translate(q.centerX(),q.centerY()+130);c.scale(1.02,1.02);mexilhao(c,0,0,1.,.6+.3*math.sin(g*3),g);c.restore()
+    ret=retrato('q_unio377',1.25,.46,.42)
     cracha(T.c,W/2,mix(-500,585,k),4,'MEXILHÃO',[('CARGO','CONTROLE DE QUALIDADE',t-.40),('SALÁRIO','CASA E ÁGUA',t-1.0),('PATRÃO','COMPANHIA DE ÁGUA',t-1.6)],ret,7*math.exp(-t*2.)*math.cos(t*6)-1.5,1.08,g)
 def _curr(T,t,g,d):# mandei o meu currículo : ele estende a folha para o poço
     c=T.c;_aq(c,g);bolhas_(c,g);sombra(c,1390,1010,360);onda(c,1080,g);cy=780;c.drawOval(skia.Rect.MakeLTRB(1070,cy-70,1710,cy+90),tin(ESC));q=skia.Path();q.addPoly([P2(1080,cy),P2(1700,cy),P2(1680,1010),P2(1100,1010)],True);c.drawPath(q,tin(ESC,1,18));c.drawPath(q,G_((1080,0),(1700,0),(196,200,220),(110,112,146)));[c.drawRoundRect(skia.Rect.MakeLTRB(1110+(j%2)*50+i*116,cy+40+j*62,1204+(j%2)*50+i*116,cy+90+j*62),8,8,tin((90,90,124),.55,5)) for j in range(3) for i in range(5)];c.drawOval(skia.Rect.MakeLTRB(1080,cy-62,1700,cy+62),tin((226,230,244)));c.drawOval(skia.Rect.MakeLTRB(1126,cy-42,1654,cy+44),tin(ESC));c.drawOval(skia.Rect.MakeLTRB(1134,cy-30,1646,cy+44),tin((40,130,170)));mexilhao(c,1390,cy+20,.75,.6+.35*math.sin(g*4),g,ox=-1)
     P=ator('e4cur',3,[(0,P_(**COMUM)),(.3,dict(te='punho',td='segura',mdx=150,mdy=10,mdr=60,mex=-90,mey=90,tomba=8,vira=.6,ox=.9,luz=1,lampy=-30,pisca=0)),(1.3,_k(tomba=12,pisca=1,mdx=168))],[(.2,'y',-200)],semente=112,pisca=False)(t);chefe(c,P,560,1056,1.02);k=volta(r(t,.35,.6),1.3)
     if k>0:c.save();c.translate(mix(900,985,suave(r(t,1.2,1.6))),650);c.rotate(8+3*math.sin(g*3));c.scale(k,k);q=skia.Rect.MakeLTRB(-120,-160,120,160);c.drawRect(q.makeOutset(8,8),tin(ESC));c.drawRect(q,tin((252,250,240)));texto(c,'CURRÍCULO',0,-100,54,(74,38,140),'Bangers');c.drawRect(skia.Rect.MakeLTRB(-96,-76,-30,6),tin((206,190,236)));__import__('pec7')._linhas(c,-14,-70,104,4,20,3);__import__('pec7')._linhas(c,-96,30,190,6,20,4);c.restore()
 def _concha(T,t,g,d):# uma concha se fecha; quando abre, é a porta preta
-    c=T.c;_aq(c,g);k1=entra(r(t,.0,.55));k2=suave(r(t,.85,1.75));z=1.12+.03*k2;c.save();ab=mix(1,0,k1) if t<.85 else k2;foto_em('l_porta',.5,.5,z)(c,skia.Rect.MakeLTRB(0,0,W,H)) if t>=.7 else None
+    c=T.c;_aq(c,g);k1=entra(r(t,.0,.55));k2=suave(r(t,.85,1.75));z=1.12+.03*k2;c.save();ab=mix(1,0,k1) if t<.85 else k2;foto_em('q_lar21',.5,.5,z)(c,skia.Rect.MakeLTRB(0,0,W,H)) if t>=.7 else None
     if t<.85:c.drawPaint(tin((250,176,150)));mexilhao(c,W/2,980,3.0,.7*(1-k1),g)
     h=620*(1-ab) if t<.85 else 640*(1-k2)
     for s in(-1,1):
         y=H/2+s*(H/2+30-h) if 0 else (H/2-(H/2+60)*ab if s<0 else H/2+(H/2+60)*ab);p=skia.Path();p.moveTo(-60,y);p.cubicTo(400,y+s*0-s*-30,1500,y+s*40,W+60,y);p.lineTo(W+60,y+s*1300);p.lineTo(-60,y+s*1300);p.close();c.drawPath(p,G_((0,y),(0,y+s*620),(150,142,70),(48,40,34)));[c.drawArc(skia.Rect.MakeLTRB(-300,y-R*.62,W+300,y+R*.62),0 if s>0 else 180,180,False,tin((40,34,24),.6,12)) for R in(220,420,640,860)];c.drawPath(p,tin(ESC,1,18))
     c.restore();bate(T,t,.55,14)
-_T=[(262.56,pal('titulo4',_tit,None,.3)),(264.18,_f('mapa4',_map)),(266.02,vid('vist','varsovia',.5,(1.02,1.10,.5,.5))),(267.40,des('torre','n_torre',(.5,.5,1.05,1.25,.5,.46),PL('UMA TORRE NO RIO',W/2,940,130,.55))),(269.35,des('kaska','n_torre',(.5,.42,1.65,1.45,.5,.45),_kaska)),
+_T=[(262.56,pal('titulo4',_tit,None,.3)),(264.18,_f('mapa4',_map)),(266.02,vid('vist','varsovia',.5,(1.02,1.10,.5,.5))),(267.40,fto('torre','q_kas3',(.5,.4,1.04,1.24,.5,.35),PL('UMA TORRE NO RIO',W/2,940,130,.55))),(269.35,fto('kaska','q_kas17',(.5,.5,1.24,1.04,.5,.4),_kaska)),
 (271.46,_f('bombeia',_bombeia)),(274.66,pal('turno',_turno,None)),(279.92,pal('oito4',_oito,None)),
-(281.84,_f('filtra',_filtra)),(283.86,vid('mexreal','mexmar',.6,(1.03,1.18,.5,.5),B('DE CONCHA ABERTA',.75,180))),(286.45,pal('fecha4',_fecha,None)),(289.90,des('reun','n_reuniao',(.5,.5,1.04,1.16),_reun)),
-(292.34,des('ideia4','n_ideia',(.5,.45,1.05,1.3,.55,.42),junta(MO(),B('UMA IDEIA',.75,190)))),(294.25,des('ima','n_ima',(.5,.5,1.05,1.3,.5,.48),B('ÍMÃ NA CONCHA',.75,190))),(297.25,_f('sensor',_sensor)),(299.75,des('central','n_central',(.5,.5,1.04,1.18,.5,.42))),(301.45,pal('vigia',_vigia,None)),
+(281.84,_f('filtra',_filtra)),(283.86,vid('mexreal','mexmar',.6,(1.03,1.18,.5,.5),B('DE CONCHA ABERTA',.75,180))),(286.45,pal('fecha4',_fecha,None)),(289.90,fto('reun','q_reun',(.75,.75,1.50,1.62,.72,.75),_reun)),
+(292.34,fto('ideia4','q_mexmao',(.5,.5,1.05,1.3,.52,.45),B('UMA IDEIA',.75,190))),(294.25,fto('ima','q_unio377',(.5,.5,1.05,1.25,.48,.40),junta(_imar,B('ÍMÃ NA CONCHA',.75,190)))),(297.25,_f('sensor',_sensor)),(299.75,fto('central','q_monit',(.5,.5,1.04,1.18,.5,.45))),(301.45,pal('vigia',_vigia,None)),
 (304.14,pal('umf',_umf,None)),(306.38,pal('ruim',_ruim,None)),(308.02,pal('seis4',_seis,None)),(312.86,pal('alarme',_alarme,None,.3)),
-(313.98,pal('post',_post,'azul')),(316.55,des('seca','n_seca',(.4,.45,1.10,1.35,.35,.35),_filme)),(318.50,des('seca2','n_seca',(.65,.75,1.6,1.4,.6,.7),junta(_filme,L('SEM ÁGUA!',W/2,930,200,.35,VERM,c2=(150,10,40))))),(320.68,pal('mentira',_mentira,'verm')),
-(322.15,des('corre4','n_corre',(.4,.5,1.2,1.08,.55,.5),B('CHAMA GENTE',.45,200))),(323.95,des('colhe','n_colhe',(.5,.42,1.04,1.18,.52,.30),B('COLHE E TESTA',1.1,190))),(326.85,pal('valv',_valv,None)),
+(313.98,pal('post',_post,'azul')),(316.55,fto('seca','q_torn',(.4,.5,1.04,1.24,.32,.5),_fil('q_torn'))),(318.50,fto('seca2','q_torn2',(.5,.5,1.24,1.06,.5,.5),junta(_fil('q_torn2'),L('SEM ÁGUA!',W/2,900,200,.35,VERM,c2=(150,10,40))))),(320.68,pal('mentira',_mentira,'verm')),
+(322.15,fto('corre4','q_kas2',(.6,.4,1.04,1.24,.6,.45),B('CHAMA GENTE',.45,200))),(323.95,fto('colhe','q_amostra',(.5,.5,1.02,1.12,.55,.45),L('COLHE E TESTA',430,1000,130,1.1))),(326.85,pal('valv',_valv,None)),
 (329.05,func('conta',[(0,P_(**COMUM)),(.2,P_(te='punho',td='aberta',mdx=70,mdy=-70,mdr=-20,mex=-90,mey=90,tomba=10,vira=.2,ox=0,crot=10,boca=.35,se=-12,sd=-12)),(1.2,_k(pisca=1))],[(.2,'y',-200)],x=620,e=1.25,y=1120,esq='azul',linhas=[('NINGUÉM CONTA',1420,560,140,.75)],sem=113,dur=2.5)),
-(331.58,pal('2009',_2009,None)),(333.72,pal('quantas',_quantas,None)),(337.04,pal('nenhuma',_nenhuma,'verm')),(338.85,pal('17anos',_17,None)),(341.62,des('tedio','n_tedio',(.5,.5,1.04,1.24,.5,.5),_nada)),
+(331.58,pal('2009',_2009,None)),(333.72,pal('quantas',_quantas,None)),(337.04,pal('nenhuma',_nenhuma,'verm')),(338.85,pal('17anos',_17,None)),(341.62,fto('tedio','q_kas14',(.5,.5,1.04,1.20,.5,.55),_nada)),
 (344.68,vid('mexreal2','mexmar',2.9,(1.10,1.02,.5,.5),junta(FO('3',420,400,1.3,.35,'MESES'),B('APOSENTADORIA',1.2,190)))),(347.70,func('premio',[(0,P_(**COMUM)),(.1,dict(APONTA,td='punho',crot=-8,pisca=0,abe=.8,abd=.8))],[],x=560,e=1.1,esq='roxo',linhas=[('NÃO É PRÊMIO',1330,600,190,.10,BRA)],sem=114,dur=1.6)),(349.08,pal('acost',_acost,None)),
-(353.05,des('lago','n_lago',(.5,.45,1.05,1.24,.5,.55),B('DE VOLTA PRO LAGO',.55,175))),(355.12,pal('outros',_outros,None)),(356.88,des('praia','n_aposenta',(.5,.5,1.25,1.05),junta(MO(),B('3 MESES E PRAIA',.6,180)))),(358.75,pal('cracha4',_cra,'azul')),
+(353.05,fto('lago','q_lago',(.5,.45,1.05,1.24,.5,.5),B('DE VOLTA PRO LAGO',.55,175))),(355.12,pal('outros',_outros,None)),(356.88,fto('praia','q_praia',(.55,.6,1.25,1.05,.5,.5),B('3 MESES E PRAIA',.6,180))),(358.75,pal('cracha4',_cra,'azul')),
 (361.30,pal('curriculo',_curr,None)),(363.80,pal('concha',_concha,None,.3)),(365.68,None)]
 CENAS=fecha(_T)

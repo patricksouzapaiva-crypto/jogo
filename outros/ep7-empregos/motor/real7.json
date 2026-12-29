@@ -1,0 +1,906 @@
+{
+"obra": {
+"arquivo": "anel",
+"autor": "formulanone",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/30552029@N00/50943671806/",
+"il": 0
+},
+"anel2": {
+"arquivo": "anel2",
+"autor": "Doc Searls",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52614599@N00/2491253912/",
+"il": 0
+},
+"tunel": {
+"arquivo": "tunel",
+"autor": "U.S. Department of Energy",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/37916456@N02/15099958753/",
+"il": 0
+},
+"cano": {
+"arquivo": "cano",
+"autor": "U.S. Department of Energy",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/37916456@N02/17578564233/",
+"il": 1
+},
+"acel": {
+"arquivo": "acel2",
+"autor": "Jefferson Lab",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/53950384@N02/52800649225/",
+"il": 1
+},
+"crio": {
+"arquivo": "crio",
+"autor": "U.S. Department of Energy",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/37916456@N02/48120796862/",
+"il": 1
+},
+"vacuo": {
+"arquivo": "vacuo",
+"autor": "U.S. Department of Energy",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/37916456@N02/9788455025/",
+"il": 0
+},
+"cient": {
+"arquivo": "cient",
+"autor": "U.S. Department of Energy",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/37916456@N02/10693137083/",
+"il": 0
+},
+"vass": {
+"arquivo": "vass",
+"autor": "My work for your viewing pleasure",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/75872066@N06/50780174307/",
+"il": 1
+},
+"coelho": {
+"arquivo": "coelho",
+"autor": "rawdonfox",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/34739556@N04/14550572871/",
+"il": 1
+},
+"tocab": {
+"arquivo": "tocab",
+"autor": "Lee Haywood",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/45034206@N06/4285992318/",
+"il": 1
+},
+"furtubo": {
+"arquivo": "furtubo",
+"autor": "Amanda Kae's Photoz",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/27477227@N02/2562465464/",
+"il": 1
+},
+"furcava": {
+"arquivo": "furcava",
+"autor": "Max Moreau",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9426349@N07/6910437682/",
+"il": 1
+},
+"furcil": {
+"arquivo": "furcil",
+"autor": "Lindsey Turner",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/91252560@N00/438903974/",
+"il": 1
+},
+"furcol": {
+"arquivo": "furcol",
+"autor": "S. J. Pyrotechnic",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/80778878@N00/430914886/",
+"il": 1
+},
+"fur672": {
+"arquivo": "fur672",
+"autor": "Wallace Carneiro Almeida",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/346685574",
+"il": 1
+},
+"furfora": {
+"arquivo": "furfora",
+"autor": "Wallace Carneiro Almeida",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/346685574",
+"il": 1
+},
+"furgrama": {
+"arquivo": "furgrama",
+"autor": "Max Moreau",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9426349@N07/6085137133/",
+"il": 1
+},
+"furcara": {
+"arquivo": "furcara",
+"autor": "sylvar",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/44124401501@N01/180057/",
+"il": 1
+},
+"furrede": {
+"arquivo": "furrede",
+"autor": "Micah Sittig",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/35468134321@N01/226165629/",
+"il": 1
+},
+"fursono": {
+"arquivo": "fursono",
+"autor": "antimatterbee",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/297116993",
+"il": 1
+},
+"pano": {
+"arquivo": "pano",
+"autor": "Rosmarie Voegtli",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/94212497@N00/49487581616/",
+"il": 1
+},
+"carne": {
+"arquivo": "carne",
+"autor": "Jane Charlesworth",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/144118787@N03/31452333343/",
+"il": 1
+},
+"robo": {
+"arquivo": "robo",
+"autor": "Arthur Chapman",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/32005048@N06/3925456879/",
+"il": 1
+},
+"fermi": {
+"arquivo": "fermi",
+"autor": "Chris Baranski",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/68552389@N00/5558306947/",
+"il": 0
+},
+"vala": {
+"arquivo": "vala",
+"autor": "Joshua Mayer",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/8584048@N05/8908056716/",
+"il": 1
+},
+"papel": {
+"arquivo": "papel",
+"autor": "Toms Baugis",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/35342879@N00/94441116/",
+"il": 1
+},
+"papel2": {
+"arquivo": "papel2",
+"autor": "David Stewart",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/141436406@N04/49661375853/",
+"il": 1
+},
+"arq": {
+"arquivo": "arq",
+"autor": "USFWS Mountain-Prairie",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/51986662@N05/51339083153/",
+"il": 1
+},
+"fisc": {
+"arquivo": "fisc",
+"autor": "U.S. Forest Service- Pacific Northwest Region",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/135886671@N08/51417094422/",
+"il": 1
+},
+"fisc3": {
+"arquivo": "fisc3",
+"autor": "U.S. Forest Service- Pacific Northwest Region",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/135886671@N08/51417839191/",
+"il": 1
+},
+"cast125": {
+"arquivo": "cast125",
+"autor": "Mikhail Malyshev",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/76918110",
+"il": 1
+},
+"cast123": {
+"arquivo": "cast123",
+"autor": "Nicolás Tamargo",
+"lic": "CC0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/75209326",
+"il": 1
+},
+"cast274": {
+"arquivo": "cast274",
+"autor": "Lyudmila Alimova",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/158649972",
+"il": 1
+},
+"cast606": {
+"arquivo": "cast606",
+"autor": "Johannes S.",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/334194695",
+"il": 1
+},
+"cast118": {
+"arquivo": "cast118",
+"autor": "Nicolás Tamargo",
+"lic": "CC0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/72709528",
+"il": 1
+},
+"cast120": {
+"arquivo": "cast120",
+"autor": "Nicolás Tamargo",
+"lic": "CC0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/73873038",
+"il": 1
+},
+"cast131": {
+"arquivo": "cast131",
+"autor": "Nicolás Tamargo",
+"lic": "CC0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/80513264",
+"il": 1
+},
+"aerc": {
+"arquivo": "aerc",
+"autor": "Sam Beebe",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/28585409@N04/3716940637/",
+"il": 1
+},
+"kas17": {
+"arquivo": "kas17",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833394499/",
+"il": 0
+},
+"kas1": {
+"arquivo": "kas1",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833887222/",
+"il": 0
+},
+"kas10": {
+"arquivo": "kas10",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833382151/",
+"il": 0
+},
+"kas2": {
+"arquivo": "kas2",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833967264/",
+"il": 0
+},
+"kas3": {
+"arquivo": "kas3",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833281275/",
+"il": 0
+},
+"kas5": {
+"arquivo": "kas5",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833855324/",
+"il": 0
+},
+"kas13": {
+"arquivo": "kas13",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833931742/",
+"il": 0
+},
+"kas14": {
+"arquivo": "kas14",
+"autor": "Krzysztof Belczyński",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9958204@N07/5833862562/",
+"il": 0
+},
+"reun": {
+"arquivo": "reun",
+"autor": "Mercedes-Benz of Encino",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/60008550@N08/8346973570/",
+"il": 1
+},
+"monit": {
+"arquivo": "monit",
+"autor": "Tobin",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/71239428@N00/155360163/",
+"il": 1
+},
+"monit2": {
+"arquivo": "monit2",
+"autor": "Keenan Pepper",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/7349212@N05/893684030/",
+"il": 1
+},
+"torn": {
+"arquivo": "torn",
+"autor": "Ivan Radic",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/26344495@N05/51175909326/",
+"il": 1
+},
+"torn2": {
+"arquivo": "torn2",
+"autor": "Jan Smith",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/26085795@N02/3620905299/",
+"il": 1
+},
+"amostra": {
+"arquivo": "amostra",
+"autor": "Bureau of Land Management California",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/50976304@N07/24278330397/",
+"il": 1
+},
+"praia": {
+"arquivo": "praia",
+"autor": "Riihele",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52325059@N00/3892837430/",
+"il": 1
+},
+"lago": {
+"arquivo": "lago",
+"autor": "Joanna Pędzich-Opioła",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/149610072@N06/23474903928/",
+"il": 1
+},
+"mexmao": {
+"arquivo": "mexmao",
+"autor": "U.S. Fish and Wildlife Service Headquarters",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/50838842@N06/53057182354/",
+"il": 1
+},
+"unio138": {
+"arquivo": "unio138",
+"autor": "Gabriel Mayrhofer",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/84232932",
+"il": 1
+},
+"unio377": {
+"arquivo": "unio377",
+"autor": "Cassidy Best",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/213859708",
+"il": 1
+},
+"lar15": {
+"arquivo": "lar15",
+"autor": "Andy Thornley",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/62954923@N03/14095510790/",
+"il": 0
+},
+"lar16": {
+"arquivo": "lar16",
+"autor": "Andy Thornley",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/62954923@N03/14259013806/",
+"il": 0
+},
+"lar4": {
+"arquivo": "lar4",
+"autor": "Obama White House Archived",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/35591378@N03/5836468528/",
+"il": 0
+},
+"lar21": {
+"arquivo": "lar21",
+"autor": "Biden White House Archived",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/191819781@N02/53234998513/",
+"il": 0
+},
+"camund": {
+"arquivo": "camund",
+"autor": "Alice Popkorn",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/14111752@N07/5254159199/",
+"il": 1
+},
+"arroz": {
+"arquivo": "arroz",
+"autor": "Gary Todd",
+"lic": "CC0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/101561334@N08/9728044881/",
+"il": 0
+},
+"roca": {
+"arquivo": "roca",
+"autor": "Arian Zwegers",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/67769030@N07/6224431058/",
+"il": 1
+},
+"roca2": {
+"arquivo": "roca2",
+"autor": "Gary Todd",
+"lic": "CC0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/101561334@N08/9731272222/",
+"il": 0
+},
+"trilha": {
+"arquivo": "trilha",
+"autor": "shankar s.",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/77742560@N06/7302660526/",
+"il": 0
+},
+"escola": {
+"arquivo": "escola",
+"autor": "bvi4092",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/13445173@N06/26850153433/",
+"il": 0
+},
+"perigo": {
+"arquivo": "perigo",
+"autor": "Clear Path International",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/65514341@N00/16962513/",
+"il": 0
+},
+"jones": {
+"arquivo": "jones",
+"autor": "Hotel Kaesong",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/68240136@N02/32378096787/",
+"il": 0
+},
+"apcorda": {
+"arquivo": "apcorda",
+"autor": "Hotel Kaesong",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/68240136@N02/47267541432/",
+"il": 0
+},
+"apcampo": {
+"arquivo": "apcampo",
+"autor": "Hotel Kaesong",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/68240136@N02/40354920963/",
+"il": 0
+},
+"abac": {
+"arquivo": "abac",
+"autor": "olle svensson",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/8070429@N06/3114503026/",
+"il": 1
+},
+"amend": {
+"arquivo": "amend",
+"autor": "Choo Yut Shing",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/25802865@N08/55258303970/",
+"il": 1
+},
+"banana": {
+"arquivo": "banana",
+"autor": "oatsy40",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/68089229@N06/8462993806/",
+"il": 1
+},
+"rat34": {
+"arquivo": "rat34",
+"autor": "Jan Ebr & Ivana Ebrová",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/195594056",
+"il": 1
+},
+"vagao": {
+"arquivo": "vagao",
+"autor": "Jim Linwood",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/54238124@N00/6120423045/",
+"il": 1
+},
+"vagao2": {
+"arquivo": "vagao2",
+"autor": "Andrew Bone",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/65344061@N06/21913021116/",
+"il": 1
+},
+"vagao3": {
+"arquivo": "vagao3",
+"autor": "Ross Hawkes",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52768784@N07/5599696073/",
+"il": 1
+},
+"comp": {
+"arquivo": "comp",
+"autor": "James Petts",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/14730981@N08/8768621519/",
+"il": 1
+},
+"comp2": {
+"arquivo": "comp2",
+"autor": "LHOON",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/12814307@N00/4740253390/",
+"il": 1
+},
+"trem18": {
+"arquivo": "trem18",
+"autor": "National Library of Ireland on The Commons",
+"lic": "sem restrição conhecida",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/47290943@N03/37599109282/",
+"il": 1
+},
+"estac": {
+"arquivo": "estac",
+"autor": "Michel Huhardeaux",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52086447@N00/7568329228/",
+"il": 0
+},
+"estac2": {
+"arquivo": "estac2",
+"autor": "Michel Huhardeaux",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52086447@N00/7568318720/",
+"il": 0
+},
+"sinal2": {
+"arquivo": "sinal2",
+"autor": "Smabs Sputzer (1956-2017)",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/10413717@N08/21268479973/",
+"il": 1
+},
+"sinal3": {
+"arquivo": "sinal3",
+"autor": "Bernard Spragg. NZ",
+"lic": "CC0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/88123769@N02/15926238483/",
+"il": 1
+},
+"sinal5": {
+"arquivo": "sinal5",
+"autor": "Kecko",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/70981241@N00/4557484497/",
+"il": 1
+},
+"sinal14": {
+"arquivo": "sinal14",
+"autor": "Tom Parnell",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/97595808@N00/3716805245/",
+"il": 1
+},
+"sinal16": {
+"arquivo": "sinal16",
+"autor": "Michael Coghlan",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/89165847@N00/11564700284/",
+"il": 1
+},
+"sinal0": {
+"arquivo": "sinal0",
+"autor": "J K Thorne",
+"lic": "domínio público",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/89918055@N05/52386183003/",
+"il": 1
+},
+"boi": {
+"arquivo": "boi",
+"autor": "The National Archives UK",
+"lic": "sem restrição conhecida",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/31575009@N05/5425161525/",
+"il": 1
+},
+"chave": {
+"arquivo": "chave",
+"autor": "Dean Sas",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/66127269@N00/6244476367/",
+"il": 1
+},
+"carta": {
+"arquivo": "carta",
+"autor": "Jude Bird",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/58024877@N00/3364907771/",
+"il": 1
+},
+"caneta": {
+"arquivo": "caneta",
+"autor": "Dave Herrmann",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/58196847@N07/7049220823/",
+"il": 1
+},
+"contr": {
+"arquivo": "contr",
+"autor": "Dan Moyle",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/56844027@N05/9237786653/",
+"il": 1
+},
+"trilho": {
+"arquivo": "trilho",
+"autor": "bossco",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/43521640@N00/8428155599/",
+"il": 1
+},
+"perna": {
+"arquivo": "perna3",
+"autor": "The Library of Congress",
+"lic": "sem restrição conhecida",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/8623220@N02/30502162292/",
+"il": 1
+},
+"vazio": {
+"arquivo": "vazio0",
+"autor": "SV1XV",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/159902937@N06/45653790571/",
+"il": 1
+},
+"bab62": {
+"arquivo": "bab62",
+"autor": "datadan",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/39560987",
+"il": 1
+},
+"bab431": {
+"arquivo": "bab431",
+"autor": "Ryan van Huyssteen",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/241903634",
+"il": 1
+},
+"bab464": {
+"arquivo": "bab464",
+"autor": "rBirdy",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/258782267",
+"il": 1
+},
+"bab484": {
+"arquivo": "bab484",
+"autor": "Philipp Hoenle",
+"lic": "CC0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/269660922",
+"il": 1
+},
+"bab270": {
+"arquivo": "bab270",
+"autor": "amantedarmanin",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/156607878",
+"il": 1
+},
+"bb5": {
+"arquivo": "bb5",
+"autor": "Per Arne Slotte",
+"lic": "CC BY-SA 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/59333081@N07/16201925124/",
+"il": 1
+},
+"bb10": {
+"arquivo": "bb10",
+"autor": "Judy Gallagher",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/52450054@N04/45018987924/",
+"il": 1
+},
+"r_furao": {
+"arquivo": "furgrama",
+"autor": "Max Moreau",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/9426349@N07/6085137133/",
+"il": 1
+},
+"r_corre": {
+"arquivo": "fur215",
+"autor": "Jacobus Retief",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/127111912",
+"il": 1
+},
+"r_castor": {
+"arquivo": "cast125",
+"autor": "Mikhail Malyshev",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/76918110",
+"il": 1
+},
+"r_rato": {
+"arquivo": "rat43",
+"autor": "Carrie Seltzer",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "http://www.inaturalist.org/observations/3707363",
+"il": 1
+},
+"r_babuino": {
+"arquivo": "bab431b",
+"autor": "Ryan van Huyssteen",
+"lic": "CC BY 4.0",
+"fonte": "iNaturalist",
+"url": "https://www.inaturalist.org/observations/241903634",
+"il": 1
+},
+"mexn1": {
+"arquivo": "mexn1",
+"autor": "Smithsonian Environmental Research Center",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/117184384@N07/36849623904/",
+"il": 1
+},
+"limalha": {
+"arquivo": "limalha",
+"autor": "Emily Allen",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/99453901@N00/5783952658/",
+"il": 1
+},
+"r_larry": {
+"arquivo": "lar16",
+"autor": "Andy Thornley",
+"lic": "CC BY 2.0",
+"fonte": "Flickr",
+"url": "https://www.flickr.com/photos/62954923@N03/14259013806/",
+"il": 0
+}
+}

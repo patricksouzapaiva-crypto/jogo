@@ -14,6 +14,10 @@ for _n in 'mexmar varsovia vistula castorag castorneve tremalto tremverde babrea
 FC.update(jack='domínio público, c. 1885',felicia='Tim Fielding, Fermilab')
 _LS='Luciano Silveira (litoral do RS), CC BY-SA 4.0';_JE='Jonathan L. Ehlert, CC BY-SA 4.0';_FO='Fábio Olmos, CC BY 4.0'
 FC.update(p_revela=_LS,p_corre=_FO,p_cabeca=_LS,p_come=_JE,p_mae=_FO,p_turista='Vinicius S. Domingues, CC BY 4.0',p_caroba='Alessandher Piva, CC BY 4.0 (outro boto da região)',p_rio='William G. Borges, CC BY 4.0 (ilustrativa)',p_novo=_LS,p_vazio=_JE,p_feliz=_LS,p_volta=_LS,p_laguna=_JE,p_turva=_LS)
+import functools
+import json as _js
+_CURTO={'U.S. Department of Energy':'Dep. de Energia dos EUA','SV1XV':'SV1XV'}
+for _n,_v in _js.load(open(__file__.rsplit('/',1)[0]+'/real7.json')).items():FC['q_'+_n]=_CURTO.get(_v['autor'],_v['autor'])+', '+_v['lic']+(' (ilustrativa)' if _v['il'] else '')
 MAD=(196,122,66)
 # ---------------------------------------------------------------- gravata: desenhada depois do corpo e antes da cabeça
 def gravata(c,P,cor=(214,34,60),lado=0.):
@@ -206,13 +210,18 @@ def televisor(c,x,y,e,n,g,z=1.):
     c.restore()
 
 # ---------------------------------------------------------------- mexilhão que abre a boca (desenhado)
+@functools.lru_cache(1)
+def _casca_real():
+    """a concha é foto de um mexilhão de água doce de verdade (c/mexn1.npy)"""
+    return skia.Image.fromarray(np.ascontiguousarray(np.load('/dev/shm/ep7/c/r_concha.rgba.npy')),skia.ColorType.kRGBA_8888_ColorType)
 def mexilhao(c,x,y,e,abre=.5,g=0.,ox=0.,pisca=0.):
     """(x,y) = base. concha deitada, de perfil; a metade de cima levanta e mostra o bicho com dois olhos"""
     c.save();c.translate(x,y);c.scale(e,e);G=skia.GradientShader.MakeLinear;a=-26*abre
     def casca(cima):
         p=skia.Path();s=-1 if cima else 1;p.moveTo(-165,0);p.cubicTo(-150,s*70,-70,s*112,30,s*104);p.cubicTo(118,s*96,172,s*52,176,0);p.cubicTo(110,s*14,-90,s*14,-165,0);p.close();return p
     def pinta(cima):
-        p=casca(cima);s=-1 if cima else 1;c.drawPath(p,tin(ESC,1,20));c.drawPath(p,skia.Paint(AntiAlias=True,Shader=G([P2(0,s*110),P2(0,0)],[skia.Color(72,60,44) if cima else skia.Color(48,40,34),skia.Color(150,142,70)])));c.save();c.clipPath(p,True)
+        p=casca(cima);s=-1 if cima else 1;c.drawPath(p,tin(ESC,1,20));c.save();c.clipPath(p,True);im=_casca_real();c.save();c.scale(1,s*(-1 if cima else 1) if 0 else (1 if cima else -1));c.drawImageRect(im,skia.Rect.MakeWH(im.width(),im.height()*.80),skia.Rect.MakeLTRB(-172,-112,184,8),skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear),skia.Paint(AntiAlias=True));c.restore();c.drawPath(p,G([P2(0,s*112),P2(0,0)],[skia.Color(10,6,20,70 if cima else 190),skia.Color(10,6,20,0 if cima else 110)]) if 0 else skia.Paint(AntiAlias=True,Shader=G([P2(0,s*112),P2(0,0)],[skia.Color(10,6,20,60 if cima else 170),skia.Color(10,6,20,0 if cima else 90)])));c.restore();c.drawPath(p,tin(ESC,1,6));return
+        c.save();c.clipPath(p,True)
         for i in range(1,6):q=skia.Path();f=i/6;q.moveTo(-165,0);q.cubicTo(-150+40*(1-f),s*70*f,-70,s*112*f,30,s*104*f);q.cubicTo(118*(.6+.4*f),s*96*f,176*(.7+.3*f),s*52*f,176*(.72+.28*f),0);c.drawPath(q,tin((40,34,24),.55,5));q.offset(0,-s*5);c.drawPath(q,tin((206,200,130),.35,3))
         c.restore();c.drawPath(p,tin(ESC,1,6))
     c.translate(0,-96)

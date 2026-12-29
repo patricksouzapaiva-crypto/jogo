@@ -70,7 +70,7 @@ def h_oito(T,t,g):# 24.72 -> 26.62 : tem oito que passam o dia de boca aberta
         k=elast(u,3,9);a=.5+.5*math.sin(g*4.4+i*1.3);c.drawOval(skia.Rect.MakeLTRB(x-170,y+118,x+170,y+158),macio((4,20,40),.45,10));_mesinha(c,x,y,.95);mexilhao(c,x-34,y-14,.86*k,.25+.75*a,g+i,0,pisca=float((g+i*.37)%2.3<.10));c.save();c.translate(x+118,y-14);c.drawRect(skia.Rect.MakeLTRB(-34,-62,34,-6),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(-27,-55,27,-13),tin((190,240,255) if a>.3 else (120,200,230)));c.drawRect(skia.Rect.MakeLTRB(-8,-8,8,4),tin(ESC));c.restore()
     letreiro(c,'8 DE BOCA ABERTA',W/2,190,190,t=t-.55,rot=-2);vinheta(T.a,.4);corte(T,t,0,60,.1)
 def h_cidade(T,t,g):# 26.62 -> 29.45 : e uma cidade inteira agradece
-    m=img4(T,'f_cidade',t,.5,.52,1.04,1.18,2.9,cx1=.5,cy1=.47);motas(T.c,g,22,(255,220,140),a=.5)
+    filme(T,'vistula',t,.3,2.9,1.,1.03,1.14,.5,.4)
     for i,(x,y,s_) in enumerate(((430,330,0),(1010,230,.18),(1540,360,.34))):
         u=t-1.25-s_
         if u>0:k=elast(u,3,8);c=T.c;q=skia.Path();e=k*(1+.07*math.sin(g*6+i));q.moveTo(0,44);q.cubicTo(-110,-30,-60,-104,0,-52);q.cubicTo(60,-104,110,-30,0,44);q.close();c.save();c.translate(x,y-26*sai(r(u,0,1.2)));c.scale(e*1.25,e*1.25);c.drawPath(q,tin(ESC,1,20));c.drawPath(q,tin((255,70,96)));c.drawCircle(-34,-46,10,tin(BRA,.8));c.restore()

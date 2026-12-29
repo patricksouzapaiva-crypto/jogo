@@ -35,7 +35,7 @@ def _tri(x):p=skia.Path();p.addPoly([P2(x-50,-20),P2(x+50,-20),P2(x+170,1040),P2
 def _jack(T,t,g,d):c=T.c;raios(c,1330,600,14,AMAR,.14,g*.2);bicho(c,'r_babuino',1350,1050+(1-volta(r(t,.15,.42),1.4))*800,820+6*math.sin(g*4),0);t>.62 and selo_(c,'CONTRATADO',1350,840,t-.66,cor=VERDE_,rot=-7,tam=140)
 def _larry(T,t,g,d):
     from pec7 import sala
-    c=T.c;c.save();zoomc(c,1.04+.06*r(t,0,d),W/2,700);sala(c,None,g,.4,relogio=False);mesa_(c,g);b=1+.02*math.sin(g*2.4);c.save();c.translate(1300,770);c.scale(1,b);bicho(c,'r_larry',0,0,330,0);c.restore();[letreiro(c,'Z',1440+j*66,470-j*70-16*math.sin(g*2+j),90+j*22,BRA,t=t-.3-j*.2,rot=8) for j in range(3)];c.restore();letreiro(c,'VOU PENSAR...',1290,1010,150,t=t-.55,rot=-2)
+    c=T.c;c.save();zoomc(c,1.04+.06*r(t,0,d),W/2,700);sala(c,None,g,.4,relogio=False);mesa_(c,g);b=1+.02*math.sin(g*2.4);c.save();c.translate(1300,770);c.scale(1,b);bicho(c,'r_larry',0,4,430,0);c.restore();c.restore();letreiro(c,'VOU PENSAR...',1290,1010,150,t=t-.55,rot=-2)
 def mesa_(c,g):
     c.drawRoundRect(skia.Rect.MakeLTRB(860,760,1760,830),16,16,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(870,770,1750,820),10,10,tin((176,108,62)))
     for x in(920,1690):c.drawRect(skia.Rect.MakeLTRB(x-26,828,x+26,1040),tin(ESC));c.drawRect(skia.Rect.MakeLTRB(x-17,828,x+17,1032),tin((130,76,46)))

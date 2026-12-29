@@ -11,11 +11,11 @@ def _map(T,t,g,d):
     if t<2.55:letreiro(c,'ESTADOS UNIDOS',560,960,150,BRA,t=t-.42,rot=-3)
     folhinha(c,'1971',1500,430,1.25,t-.80,sub='ANO',rot=4)
     if t>2.55:ponto(c,x,y,t);placa(c,'PERTO DE CHICAGO',570,900,130,t-2.75,rot=-3,sem=5,alvo=(x-18,y+14))
-ANEL=(.510,.602,.354,.179)
+ANEL=(.462,.367,.414,.177)
 def _anel(T,m,k,a=1.,cor=(120,240,255),larg_=16,u0=0.):
     """arco aceso por cima do anel da obra"""
     if k<=0 or a<=0:return
-    cx,cy=m(ANEL[0],ANEL[1]);rx=abs(m(ANEL[0]+ANEL[2],ANEL[1])[0]-cx);ry=abs(m(ANEL[0],ANEL[1]+ANEL[3])[1]-cy);q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry);p=skia.Path();p.addArc(q,-90+u0,359.9*min(1,k));c=T.c;c.save();a0,b0=m(.576,.20);a1,b1=m(.678,.62);c.clipRect(skia.Rect.MakeLTRB(a0,b0,a1,b1),skia.ClipOp.kDifference,True);b=tin(cor,.75*a,larg_*2.4);b.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));b.setBlendMode(skia.BlendMode.kScreen);c.drawPath(p,b);c.drawPath(p,tin((240,255,255),a,larg_*.5));c.restore()
+    cx,cy=m(ANEL[0],ANEL[1]);rx=abs(m(ANEL[0]+ANEL[2],ANEL[1])[0]-cx);ry=abs(m(ANEL[0],ANEL[1]+ANEL[3])[1]-cy);q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry);p=skia.Path();p.addArc(q,-90+u0,359.9*min(1,k));c=T.c;c.save();b=tin(cor,.75*a,larg_*2.4);b.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16));b.setBlendMode(skia.BlendMode.kScreen);c.drawPath(p,b);c.drawPath(p,tin((240,255,255),a,larg_*.5));c.restore()
 def _obra(T,t,g,m,d):_anel(T,m,suave(r(t,1.1,2.5)));letreiro(T.c,'MÁQUINA GIGANTE',W/2,975,190,t=t-1.42,rot=-2)
 def _colide(T,t,g,d):# para jogar partícula contra partícula
     c=T.c;c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(P2(W/2,500),1200,[skia.Color(44,26,104),skia.Color(8,4,26)])));tb=1.72;cx,cy,rx,ry=W/2,520,720,290;q=skia.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry)
@@ -32,7 +32,7 @@ def _colide(T,t,g,d):# para jogar partícula contra partícula
     letreiro(c,'PARTÍCULA × PARTÍCULA',W/2,1010,150,BRA,t=t-.70,rot=-2)
 def _km(T,t,g,m,d):k=suave(r(t,.15,1.4));letreiro(T.c,f'{int(round(6*k))} KM DE CANO',W/2,970,200,t=9 if t>.12 else -1,rot=-2)
 def _suj(T,t,g,m,d):
-    c=T.c;x,y=m(.50,.86);laco(c,x,y+10,640,215,t-1.55);letreiro(c,'SUJEIRA!',W/2,230,220,t=t-1.70,rot=-3)
+    c=T.c;letreiro(c,'SUJEIRA!',W/2,960,220,t=t-1.70,rot=-3)
 def _nada(T,t,g,m,d):
     motas(T.c,g,30,(200,240,255),a=.5);u=t-1.0;letreiro(T.c,'NÃO PODE TER NADA',W/2,960,180,BRA,t=t-.75,rot=-2)
 def lupa(c,x,y,R,rot=0):
@@ -50,16 +50,16 @@ def _atomo(c,x,y,e,g,a=1.):
         c.save();c.rotate(i*60+g*12);q=skia.Rect.MakeLTRB(-170,-62,170,62);c.drawOval(q,tin(ESC,a,16));c.drawOval(q,tin((130,240,255),a,8));w=g*4+i*2;c.drawCircle(math.cos(w)*170,math.sin(w)*62,20,tin(ESC,a));c.drawCircle(math.cos(w)*170,math.sin(w)*62,13,tin(AMAR,a));c.restore()
     c.drawCircle(0,0,44,tin(ESC,a));c.drawCircle(0,0,34,tin(VERM,a));c.drawCircle(-10,-10,10,tin(BRA,.8*a));c.restore()
 def _entende(T,t,g,m,d):
-    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.385,.165);k and _atomo(T.c,x,y,.62*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
+    k=elast(t-1.55,2.6,7) if t>1.55 else 0;x,y=m(.40,.17);k and _atomo(T.c,x,y,.62*k,g);letreiro(T.c,'DE ÁTOMO: TUDO',W/2,985,170,t=t-1.75,rot=-2)
 def _vass(T,t,g,m,d):
-    x,y=m(*VASS);laco(T.c,x,y,92,372,t-1.05);letreiro(T.c,'DE CANO: NADA',760,985,170,t=t-1.35,rot=-2)
-VASS=(.938,.655)
-def _ideia(T,t,g,m,d):x,y=m(.5,.14);halo(T.c,x,y,360,(255,226,120),.55*r(t,1.0,1.3)*(.85+.15*math.sin(g*7)));letreiro(T.c,'DA TERRA DELE...',W/2,980,160,BRA,t=t-2.0,rot=-2)
-def _toca(T,t,g,m,d):placa(T.c,'INGLATERRA',1120,130,120,t-.15,rot=-2,sem=5);letreiro(T.c,'CAÇADOR DE TOCA',1120,1015,150,t=t-1.95,rot=-2)
+    x,y=m(*VASS);laco(T.c,x,y,270,400,t-1.05);letreiro(T.c,'DE CANO: NADA',760,985,170,t=t-1.35,rot=-2)
+VASS=(.80,.52)
+def _ideia(T,t,g,m,d):letreiro(T.c,'DA TERRA DELE...',W/2,980,160,BRA,t=t-2.0,rot=-2)
+def _toca(T,t,g,m,d):placa(T.c,'INGLATERRA',380,140,120,t-.15,rot=-2,sem=5);letreiro(T.c,'CAÇADOR DE TOCA',1120,1015,150,t=t-1.95,rot=-2)
 def _qual(T,t,g,m,d):
     for i,(q,s) in enumerate(((.85,'COMPRIDO'),(1.65,'CURIOSO'))):letreiro(T.c,s,(520,1380)[i],(950,950)[i],180,t=t-q,rot=(-3,2)[i])
-def _furao(T,t,g,m,d):letreiro(T.c,'1 FURÃO',W/2,985,200,t=t-1.95,rot=-2)
-def _femea(T,t,g,m,d):letreiro(T.c,'FÊMEA',W/2,985,210,t=t-.28,rot=-3)
+def _furao(T,t,g,m,d):letreiro(T.c,'1 FURÃO',480,985,200,t=t-1.95,rot=-2)
+def _femea(T,t,g,m,d):letreiro(T.c,'FÊMEA',360,985,190,t=t-.28,rot=-3)
 def _preco(T,t,g,d):
     c=T.c;raios(c,640,560,12,AMAR,.10,g*.2);bicho(c,'r_furao',640,1020,860*volta(r(t,0,.26),1.4)+6*math.sin(g*3),0);u=t-.20;k=volta(r(u,0,.34),1.3) if u>0 else 0;c.save();c.translate(1000,250);c.drawLine(-190,250,140,130,tin(ESC,k,11));c.drawLine(-190,250,140,130,tin((250,240,214),k,5));c.translate(420,220);c.rotate(4+10*math.exp(-max(0,u)*2.5)*math.cos(u*8));c.scale(k,k);q=skia.Path();q.addPoly([P2(-330,0),P2(-210,-170),P2(330,-170),P2(330,170),P2(-210,170)],True);c.save();c.translate(10,20);c.drawPath(q,macio(ESC,.5,16));c.restore();c.drawPath(q,tin(ESC,1,26));c.drawPath(q,tin(AMAR));c.drawCircle(-236,0,30,tin(ESC));c.drawCircle(-236,0,19,tin((250,240,214)));texto(c,'US$ 35',58,68,210,ESC,'Bangers');c.restore()
 def _nome(T,t,g,d):
@@ -69,7 +69,9 @@ def _equip(T,t,g,d):# ela usava uma coleira, com um cordão amarrado
     c=T.c;fundo_rx(c,g);x,y=W/2+80,850;sz=520;cy=corre(c,'r_corre',x,y,sz,g*.35,amp=.03,rx=1.);cx,py=x+COL[0]*sz,cy-COL[1]*sz
     k=sai(r(t,1.30,1.9));k>0 and cordao(c,mix(cx,-60,k),cx,py,g,rx=True,larg_=12)
     laco(c,cx,py,86,110,t-.55);placa(c,'COLEIRA',1500,170,130,t-.65,rot=2,sem=4,alvo=(cx+40,py-86));placa(c,'CORDÃO',300,1000,130,t-1.55,rot=-2,sem=5,alvo=(300,py+16))
-COL=(.60,.70)
+def _equipr(T,t,g,m,d):# de verdade: o furão de guia
+    c=T.c;x,y=m(.325,.40);laco(c,x,y,190,215,t-.55);placa(c,'COLEIRA',1420,170,130,t-.65,rot=2,sem=4,alvo=(x+150,y-130));placa(c,'CORDÃO',420,985,130,t-1.55,rot=-2,sem=5,alvo=m(.385,.88))
+COL=(.55,.52)
 def _corrida(T,t,g,d):# entrava por uma ponta e saía pela outra, uns cem metros depois
     c=T.c;fundo_rx(c,g);k=suave(r(t,.05,4.1));X=mix(-160,W+260,r(t,.15,1.9)) if 0 else mix(180,1390,suave(r(t,.1,3.0)));an=1500*suave(r(t,.4,3.4));q=[0]
     def dentro(c):q[0]=corre(c,'r_corre',X,650,300,g,rx=1.);cordao(c,-60,X+COL[0]*300,q[0]-COL[1]*300,g,rx=True,larg_=10)
@@ -97,7 +99,7 @@ def _limpo(T,t,g,d):
 def _carne(T,t,g,m,d):letreiro(T.c,'SALÁRIO: CARNE',W/2,985,190,t=t-1.30,rot=-2)
 def _frd(T,t,g,d):
     c=T.c;z=1+.09*suave(r(t,.2,d));c.save();c.translate(W/2,600);c.scale(z,z);c.translate(-W/2,-600);c.drawOval(skia.Rect.MakeLTRB(500,880,1440,950),macio((8,2,20),.5,18));bicho(c,'r_fralda',W/2,920,660*volta(r(t,0,.28),1.4),0,rot=1.2*math.sin(g*3));c.restore();letreiro(c,'E A FRALDA?',W/2,1040,190,t=t-.72,rot=-2)
-def _mais(T,t,g,m,d):motas(T.c,g,24,(200,240,255),a=.5);letreiro(T.c,'MAIS LIMPO',W/2,230,220,t=t-1.05,rot=-2)
+def _mais(T,t,g,m,d):motas(T.c,g,24,(200,240,255),a=.5);letreiro(T.c,'MAIS LIMPO',W/2,985,200,t=t-1.05,rot=-2)
 def _menos(T,t,g,d):
     c=T.c;k=.12*suave(r(t,.3,2));z=1.9+k;c.save();c.translate(W/2,540);c.scale(z,z);c.translate(-FACE[0],-FACE[1]);bicho(c,'r_fralda',W/2,920,660,0);c.restore();letreiro(c,'NÃO MENOS.',W/2,1000,200,BRA,t=t-.12,rot=-2)
 FACE=(900,392)
@@ -125,7 +127,7 @@ def _barra(T,t,g,d):# seis quilômetros de túnel : a mesma régua para os dois
     for i in range(1,60):xx=200+i*(1520/60);xx<x1 and c.drawLine(xx,680,xx,820,tin(ESC,.35,3))
     letreiro(c,'6 KM',210,640,210,t=t-.45,rot=0,al='e');t>1.35 and texto(c,'60 VEZES MAIOR',1720,920,100,BRA,'Bangers','d',a=r(t,1.35,1.5))
 def _fog(T,t,g,m,d):fumo(T.c,*m(.5,.72),t+3,n=10,sem=4,R=150,cor=(170,214,226),a=.22,sobe=90,abre=700,larg_=300)
-def _carreira(T,t,g,m,d):_fog(T,t,g,m,d);letreiro(T.c,'O MAIOR TRABALHO DA CARREIRA',W/2,1000,140,t=t-.75,rot=-1)
+def _carreira(T,t,g,m,d):letreiro(T.c,'O MAIOR TRABALHO DA CARREIRA',W/2,1000,140,t=t-.75,rot=-1)
 def _implora(T,t,g,m,d):letreiro(T.c,'NEM POR CARNE',W/2,985,200,t=t-.72,rot=-2)
 def _menores(T,t,g,d):# ela só aceitou os canos menores
     c=T.c;raios(c,W/2,500,12,BRA,.05,g*.2)
@@ -143,14 +145,14 @@ def _apos(T,t,g,m,d):selo_(T.c,'APOSENTADA',470,880,t-.75,cor=(30,150,84),rot=-6
 def _maq(T,t,g,m,d):letreiro(T.c,'UMA MÁQUINA',W/2,985,200,t=t-1.75,rot=-2)
 def _furm(T,t,g,m,d):
     x,y=m(*ROBO);halo(T.c,x,y,420+30*math.sin(g*8),(255,170,60),.35);letreiro(T.c,'FURÃO MAGNÉTICO',W/2,975,200,t=t-.12,rot=-2);bate(T,t,.2,10)
-ROBO=(.45,.62)
+ROBO=(.5,.46)
 def _perdeu(T,t,g,d):
     c=T.c;folhinha(c,'1971',520,520,1.75,t-1.22,sub='ANO',rot=-5);raios(c,1350,560,12,AMAR,.08,g*.2);h=math.sin(math.pi*r(t,2.75,3.05));bicho(c,'r_furao',mix(960,1350,suave(r(t,.95,1.35))),1010+(1-volta(r(t,.05,.35),1.3))*900-60*h,800+6*math.sin(g*3)+34*h,0)
 def _sub(T,t,g,m,d):selo_(T.c,'SUBSTITUÍDA',W/2-420,200,t-1.02,rot=-5,tam=170)
 def _cracha(T,t,g,d):# e o robô ainda ficou com o nome dela : a foto do crachá vira o robô
     c=T.c;k=sai(r(t,0,.38));rt=8*math.exp(-t*2.)*math.cos(t*6)-1.5;tv=1.05
     def ret(c,q):
-        v=suave(r(t,tv,tv+.30));c.save();c.translate(q.centerX(),0);w=abs(math.cos(v*math.pi));c.scale(max(.02,w),1);c.translate(-q.centerX(),0);fotinha('r_furao',430)(c,q) if v<.5 else foto_em('f_robo',*ROBOZ)(c,q);c.restore()
+        v=suave(r(t,tv,tv+.30));c.save();c.translate(q.centerX(),0);w=abs(math.cos(v*math.pi));c.scale(max(.02,w),1);c.translate(-q.centerX(),0);fotinha('r_furao',430)(c,q) if v<.5 else foto_em('q_robo',*ROBOZ)(c,q);c.restore()
     cracha(c,W/2,mix(-500,585,k),6,'FELICIA',[('CARGO','LIMPEZA DE CANO',t-1.75),('SALÁRIO','CARNE',t-2.45),('PATRÃO','FÍSICOS',t-3.15)],ret,rt,1.08,g)
 def _pisca(T,t,g,m,d):# uma piscada bem lenta, de quem não está nem um pouco impressionado
     c=T.c;k=min(suave(r(t,.62,.86)),1-suave(r(t,1.12,1.42)))
@@ -158,22 +160,22 @@ def _pisca(T,t,g,m,d):# uma piscada bem lenta, de quem não está nem um pouco i
     x0,y0=m(0,0);e=(m(1,0)[0]-x0)/1024
     for ux,uy,s,co in((408,224,1,(30,22,22)),(609,223,-1,(66,40,26))):
         x,y=m(ux/1024,uy/576);c.save();c.translate(x,y);c.rotate(s*13);q=skia.Path();q.addOval(skia.Rect.MakeLTRB(-27*e,-18*e,27*e,18*e));c.clipPath(q,True);c.drawRect(skia.Rect.MakeLTRB(-40*e,-30*e,40*e,(-18+31*k)*e),tin(co));l=skia.Path();yy=(-18+31*k)*e;l.moveTo(-28*e,yy-10*e);l.quadTo(0,yy+6*e,28*e,yy-10*e);c.drawPath(l,tin((8,4,4),1,4.5*e));c.restore()
-ROBOZ=(.42,.62,1.5)
-def _saida(T,t,g,m,d):neveca(T.c,t+4,50,120,40,sem=6);fecha_preto(T,t,d-.75,d-.10);abre_preto(T,t,.4)
+ROBOZ=(.45,.46,1.35)
+def _saida(T,t,g,m,d):fecha_preto(T,t,d-.75,d-.10);abre_preto(T,t,.4)
 P_=lambda **k:dict(NEUTRO,**k)
-_T=[(42.50,pal('titulo6',_tit,None,.3)),(45.62,_f('mapa',_map)),(49.78,des('obra','f_obra',(.5,.5,1.03,1.14),_obra)),(52.48,pal('colide',_colide,None,.3)),(55.06,des('kms','f_anel',(.5,.55,1.30,1.05,.5,.5),_km)),
-(57.48,des('sujo','f_sujo',(.5,.6,1.04,1.26,.5,.72),_suj)),(60.74,des('nada','f_sujo',(.5,.5,1.9,1.45,.5,.5),_nada,b=1.1)),(63.18,pal('farelo',_farelo,'azul')),
-(65.02,des('atomo','f_cientistas',(.52,.32,1.45,1.30,.52,.30),_entende)),(68.24,des('vassoura','f_cientistas',(.5,.5,1.10,1.0,.5,.5),_vass)),(71.42,des('ideia','f_ideia',(.5,.5,1.04,1.24,.5,.42),_ideia)),
-(74.66,des('toca','f_toca',(.5,.44,1.10,1.0,.5,.5),_toca)),(78.14,vid('real1','furaoreal',.4,(1.05,1.30,.5,.45),_qual)),(80.66,des('escuro','f_toca',(.42,.62,1.7,2.2,.42,.64),L('LOUCO POR TÚNEL',1180,190,180,.12))),
-(82.68,des('caixa','f_caixa',(.5,.5,1.04,1.18,.5,.52),_furao)),(85.46,des('femea','f_caixa',(.5,.6,1.75,2.0,.5,.58),_femea)),(87.00,pal('preco',_preco,'verm')),(89.02,pal('nome',_nome,'roxo')),
+_T=[(42.50,pal('titulo6',_tit,None,.3)),(45.62,_f('mapa',_map)),(49.78,fto('obra','q_obra',(.5,.5,1.03,1.14,.47,.42),_obra)),(52.48,pal('colide',_colide,None,.3)),(55.06,fto('kms','q_cano',(.6,.5,1.30,1.05,.5,.5),_km)),
+(57.48,fto('sujo','q_limalha',(.5,.5,1.04,1.30,.45,.55),_suj)),(60.74,fto('nada','q_vacuo',(.5,.5,1.05,1.5,.55,.45),_nada)),(63.18,pal('farelo',_farelo,'azul')),
+(65.02,fto('atomo','q_cient',(.40,.40,1.25,1.05,.45,.45),_entende)),(68.24,fto('vassoura','q_vass',(.55,.5,1.04,1.18,.62,.45),_vass)),(71.42,fto('ideia','q_coelho',(.5,.5,1.04,1.24,.48,.45),_ideia)),
+(74.66,fto('toca','q_tocab',(.5,.44,1.04,1.24,.52,.45),_toca)),(78.14,vid('real1','furaoreal',.4,(1.05,1.30,.5,.45),_qual)),(80.66,fto('escuro','q_furtubo',(.42,.55,1.04,1.22,.42,.55),L('LOUCO POR TÚNEL',W/2,985,180,.12))),
+(82.68,fto('caixa','q_furcil',(.5,.5,1.04,1.22,.55,.5),_furao)),(85.46,fto('femea','q_furcara',(.5,.5,1.04,1.16,.48,.45),_femea)),(87.00,pal('preco',_preco,'verm')),(89.02,pal('nome',_nome,'roxo')),
 (93.30,func('como6',[(0,P_(te='punho',td='punho',mex=-90,mey=90,mdx=100,mdy=90)),(.22,dict(APONTA,pisca=1,crot=6))],[(.22,'y',-300)],x=520,e=1.08,esq='azul',linhas=[('COMO FUNCIONA',1370,600,165,.18)],sem=73,dur=1.6)),
-(94.72,_f('equip',_equip)),(97.40,_f('corrida',_corrida)),(101.98,des('pano','f_pano',(.5,.5,1.04,1.24),L('UM PANO NO CORDÃO',W/2,985,170,.75))),(104.24,pal('puxa',_puxa,None)),(105.94,pal('limpo',_limpo,None)),
-(107.40,des('carne','f_carne',(.5,.5,1.05,1.24,.5,.46),_carne)),(110.60,pal('fralda6',_frd,'verm')),(112.90,des('mais','f_sujolimpo',(.5,.5,1.3,1.08),_mais,b=1.12)),(115.34,pal('menos',_menos,'verm')),
+(94.72,fto('equip','q_furcol',(.36,.5,1.03,1.12,.42,.5),_equipr)),(97.40,_f('corrida',_corrida)),(101.98,fto('pano','q_pano',(.5,.4,1.04,1.24,.55,.45),L('UM PANO NO CORDÃO',W/2,985,170,.75))),(104.24,pal('puxa',_puxa,None)),(105.94,pal('limpo',_limpo,None)),
+(107.40,fto('carne','q_carne',(.5,.5,1.05,1.24,.5,.46),_carne)),(110.60,pal('fralda6',_frd,'verm')),(112.90,fto('mais','q_acel',(.5,.5,1.24,1.05),_mais)),(115.34,pal('menos',_menos,'verm')),
 (117.55,pal('fama',_fama,None)),(119.48,pal('midia',_midia,'roxo')),
 (123.42,func('dia',[(0,P_(te='punho',td='punho')),(.25,P_(te='aberta',td='punho',mex=20,mey=70,mer=30,crot=5,vira=.3,abe=1.1,abd=1.1)),(1.0,P_(te='punho',td='aponta',mdx=150,mdy=-40,mdr=70,mex=-90,mey=90,vira=.5,ox=.7,luz=1,lampy=-30))],[(.9,'y',-260)],x=540,y=1010,e=1.0,esq='azul',sem=74,dur=3.2,frente=_dia)),
-(126.30,des('princ','f_obra',(.5,.54,1.35,1.16),_princ)),(128.24,_f('barra',_barra)),(130.18,des('carreira','f_encara',(.5,.5,1.02,1.12),_carreira)),(133.42,des('olhou','f_encara',(.5,.62,1.5,1.95,.5,.60),_fog)),
-(136.12,des('recusa','f_recusa',(.5,.45,1.18,1.06,.5,.48),_pisca)),(138.62,des('silencio','f_encara',(.5,.5,1.10,1.06),_fog,b=.92)),(140.46,des('implora','f_implora',(.52,.5,1.04,1.11),_implora)),(143.42,pal('menores',_menores,'azul')),
-(145.48,pal('doze',_doze,None)),(147.02,des('rede','f_rede',(.5,.5,1.06,1.22),_apos)),(149.24,des('maquina','f_robo',(.5,.46,1.0,1.09,.5,.30),_maq)),
+(126.30,fto('princ','q_obra',(.46,.40,1.30,1.05,.47,.42),_princ)),(128.24,_f('barra',_barra)),(130.18,fto('carreira','q_tunel',(.5,.5,1.02,1.30,.85,.5),_carreira)),(133.42,fto('olhou','q_fur672',(.5,.6,1.06,1.5,.38,.62),None)),
+(136.12,fto('recusa','q_furfora',(.5,.45,1.32,1.10,.5,.5),None)),(138.62,fto('silencio','q_tunel',(.9,.5,1.5,1.4,.9,.5),None)),(140.46,fto('implora','q_furgrama',(.45,.6,1.04,1.10,.45,.66),_implora)),(143.42,pal('menores',_menores,'azul')),
+(145.48,pal('doze',_doze,None)),(147.02,fto('rede','q_furrede',(.5,.5,1.06,1.22,.45,.52),_apos)),(149.24,fto('maquina','q_robo',(.5,.5,1.02,1.16,.5,.48),_maq)),
 (152.62,func('batizou',[(0,P_(te='punho',td='punho')),(.3,dict(PENSA)),(1.1,P_(te='aberta',td='aberta',mex=-130,mey=-30,mer=-40,mdx=130,mdy=-30,mdr=40,abe=1.2,abd=1.2,se=-12,sd=-12,luz=1,lampy=-30))],[(1.05,'y',-260)],x=560,e=1.08,esq='roxo',linhas=[('QUAL O NOME?',1330,620,180,.65)],sem=75,dur=2.6)),
-(155.02,des('magnetico','f_robo',(.52,.30,1.14,1.02,.5,.42),_furm)),(158.24,pal('perdeu',_perdeu,'verm')),(161.90,des('adeus','f_adeus',(.5,.5,1.0,1.09),_sub)),(164.82,pal('cracha6',_cracha,'azul')),(169.95,des('saida','f_saida',(.5,.5,1.0,1.35,.5,.52),_saida)),(172.42,None)]
+(155.02,fto('magnetico','q_robo',(.45,.45,1.60,1.40,.52,.45),_furm)),(158.24,pal('perdeu',_perdeu,'verm')),(161.90,fto('adeus','q_fursono',(.4,.5,1.04,1.18,.38,.55),_sub)),(164.82,pal('cracha6',_cracha,'azul')),(169.95,fto('saida','q_fermi',(.5,.5,1.0,1.30,.5,.45),_saida)),(172.42,None)]
 CENAS=fecha(_T)

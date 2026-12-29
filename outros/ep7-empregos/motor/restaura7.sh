@@ -6,5 +6,7 @@ M=$(cd "$(dirname "$0")" && pwd);cd $M;mkdir -p /dev/shm/ep7/{t,c,v,sfx,ev,cenas
 bash ../../ep3-sobreviveria/motor/restaura.sh sons > /dev/shm/ep7/t/rs.log 2>&1 &
 bash clipes.sh > /dev/shm/ep7/t/clipes.log 2>&1 &
 python3 fotos7.py > /dev/shm/ep7/t/fotos.log 2>&1 &
+# fotos livres dos casos 6 a 2: motor/rebaixa.py lê real/fotos.json ; depois real7.py faz as fotos e os recortes
+[ -e /dev/shm/ep7/c/q_obra.npy ]||(python3 rebaixa.py;python3 real7.py;python3 boto7.py) > /dev/shm/ep7/t/real.log 2>&1 &
 [ $# -gt 0 ] && python3 prepara.py "$@" > /dev/shm/ep7/t/prep.log 2>&1
 wait;echo restaurado
