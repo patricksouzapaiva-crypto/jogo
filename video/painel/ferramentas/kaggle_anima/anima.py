@@ -25,7 +25,7 @@ with torch.no_grad():
         EMB[p["nome"]] = (pe.to("cuda:0", dt), ne.to("cuda:0", dt))
 pipe.text_encoder = None
 gc.collect(); torch.cuda.empty_cache()
-pipe.to("cuda:0")
+pipe.enable_model_cpu_offload(gpu_id=0)  # animação e imagem se revezam na placa (720p não cabe junto)
 pipe.vae.enable_tiling()
 W, H = int(os.environ.get("W", 832)), int(os.environ.get("H", 480))
 for p in PED:
