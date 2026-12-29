@@ -8,7 +8,8 @@ from diffusers.utils import export_to_video
 from PIL import Image
 
 NEG = ("camera movement, zoom, pan, shake, morphing, deformed face, extra limbs, melting, "
-       "flicker, text, watermark, snow, modern objects, blurry, low quality")
+       "flicker, text, watermark, snow, modern objects, blurry, low quality, new objects appearing, "
+       "objects changing shape, warping, distorted architecture, people appearing")
 PED = json.loads(r"""__PEDIDOS__""")
 M = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 dt = torch.float16 if torch.cuda.get_device_capability()[0] < 8 else torch.bfloat16
@@ -33,10 +34,11 @@ for p in PED:
     t = time.time()
     src = f"/kaggle/working/{p['nome']}.png"
     urllib.request.urlretrieve(f"https://drive.usercontent.google.com/download?id={p['id']}&export=download", src)
-    img = Image.open(src).convert("RGB").resize((W, H), Image.LANCZOS)
+    w, h = p.get("w", W), p.get("h", H)
+    img = Image.open(src).convert("RGB").resize((w, h), Image.LANCZOS)
     pe, ne = EMB[p["nome"]]
-    v = pipe(image=img, prompt_embeds=pe, negative_prompt_embeds=ne, height=H, width=W,
-             num_frames=p.get("frames", 121), guidance_scale=5.0, num_inference_steps=p.get("passos", 30)).frames[0]
+    v = pipe(image=img, prompt_embeds=pe, negative_prompt_embeds=ne, height=h, width=w,
+             num_frames=p.get("frames", 121), guidance_scale=p.get("guia", 5.0), num_inference_steps=p.get("passos", 30)).frames[0]
     export_to_video(v, out, fps=24)
     os.remove(src)
     print("OK", p["nome"], round(time.time() - t), "s", flush=True)
