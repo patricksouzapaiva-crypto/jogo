@@ -1,6 +1,7 @@
 # Roda no Kaggle (GPU grátis): anima imagens com Wan 2.2 TI2V-5B.
 # Lê pedidos.json (id do Drive, nome, prompt) e grava /kaggle/working/<nome>.mp4
 import json, os, subprocess, sys, time, urllib.request
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate", "ftfy", "imageio-ffmpeg"], check=True)
 import torch
 from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
