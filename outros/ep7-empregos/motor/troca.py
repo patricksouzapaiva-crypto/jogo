@@ -1,11 +1,11 @@
-"""troca.py FINAL.mp4 PASTA_NOVAS SAI.mp4 cena... : troca cenas (mesma duração) dentro do vídeo pronto sem regravar o resto.
+"""troca.py FINAL.mp4 PASTA_NOVAS SAI.mp4 cena... : troca cenas (mesma duração; PESO=1.0 grava mais leve, padrão 1.8) dentro do vídeo pronto sem regravar o resto.
 As cenas vêm de novas.py. Do quadro-chave anterior até o seguinte é regravado; o que não é da cena sai do próprio vídeo final."""
 import sys,os,av,subprocess as sp,bisect
 F,P,S=sys.argv[1:4];NM=sys.argv[4:];sys.argv=['x'];import render7 as r
 C=sorted((round(a*24),round(b*24),f.__name__) for i,a,b,f in r.R.cortes() if f.__name__ in NM);assert len(C)==len(NM)
 i0=av.open(F);v=i0.streams.video[0];tb=v.time_base;st=round(1/24/tb);pk=[p for p in i0.demux(v) if p.dts is not None];base=min(p.pts for p in pk)
 q=lambda p:round((p.pts-base)/st);pk=[(q(p),p) for p in pk];K=sorted(n for n,p in pk if p.is_keyframe);tot=len(pk);dly=base-pk[0][1].dts
-X=['-c:v','libx264','-preset','medium','-pix_fmt','yuv420p','-crf','22','-x264-params','zones=0,9999,b=1.8','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-threads','2']
+X=['-c:v','libx264','-preset','medium','-pix_fmt','yuv420p','-crf','22','-x264-params',f"zones=0,9999,b={os.environ.get('PESO','1.8')}",'-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-threads','2']
 G=[]  # grupos de cenas que dividem o mesmo trecho entre quadros-chave
 for a,b,n in C:
     b=min(b,tot);k=K[bisect.bisect_right(K,a)-1];j=bisect.bisect_left(K,b);e=K[j] if j<len(K) else tot
