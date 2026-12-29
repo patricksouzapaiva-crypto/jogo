@@ -110,8 +110,14 @@ class Clip:
             self.q.append(q)
         self.fps = cap.get(cv2.CAP_PROP_FPS) or 24
 
-    def quadro(self, tl):
-        return self.q[min(len(self.q) - 1, int(max(0, tl) * self.fps))]
+    def quadro(self, tl, laco=False, vel=1.0):
+        """laco: repete com fusão de 0,5 s entre o fim e o começo (chuva); vel < 1: câmera lenta"""
+        n = len(self.q); i = int(max(0, tl) * self.fps * vel)
+        if not laco: return self.q[min(n - 1, i)]
+        x = int(0.5 * self.fps); per = n - x; k = i % per
+        if k < x and i >= per:                                   # emenda: o fim se dissolve no começo
+            a_ = k / x; return (self.q[per + k].astype(np.float32) * (1 - a_) + self.q[k].astype(np.float32) * a_).astype(np.uint8)
+        return self.q[k]
 
 
 _FT = {}
@@ -190,11 +196,11 @@ def foto(t0, nome, z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, escuro=1.0, trans="fusa
     plano(t0, fn, trans)
 
 
-def anim(t0, arq, recorte=None, escuro=1.0, trans="fusao", z=(1.0, 1.05)):
+def anim(t0, arq, recorte=None, escuro=1.0, trans="fusao", z=(1.0, 1.05), laco=False, vel=1.0):
     """animação da GPU: só a imagem, ampliada, com o mesmo grão das fotos"""
     def fn(tl, f, t, d):
         if "clip" not in fn.__dict__: fn.clip = Clip(ANIM / arq)
-        q = fn.clip.quadro(tl).astype(np.float32) / 255
+        q = fn.clip.quadro(tl, laco, vel).astype(np.float32) / 255
         q = cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC)
         q = T.camera(q, tl / max(d, 4), z[0], z[1])
         return T.grao(T.vinheta(q * escuro, 0.55), f, 0.03)
@@ -552,7 +558,7 @@ def montar():
     preto(fim(B, "E a linha cai") + 0.05)
     foto(A("Agora o que o William"), "F23", (1.0, 1.1), trans="corte")
     foto(A("No segundo jogo, tem uma caixinha"), "F33", (1.0, 1.1))
-    anim(A("Se a música parar"), "F33_marionete.mp4")
+    anim(A("Se a música parar"), "F33_marionete_v2.mp4", vel=0.75)
     prova_8bits(A("Quando um robô te pega"), 5, A("E aparecem duas palavras", ant=-1.8))
     foto(A("Em outro, a marionete"), "F33", (1.05, 1.2), (0.52, 0.35))
     selo(A("Eles não andam à noite", ant=1.2), "FALSO", "“SÓ MÁQUINAS”")
@@ -606,9 +612,8 @@ def montar():
     anim(A("ia ter o fogo em tudo"), "F35_incendio.mp4")
     prova_foto(A("Na gravação"), 6, "GRAVAÇÃO FINAL", "F36", (1.0, 1.12))
     bolo_8bits(A("No segundo jogo, existe"), A("Um carro roxo"))
-    anim(A("Um carro roxo", ant=-1.2), "F32_carro_chuva_corte.mp4")
+    anim(A("Um carro roxo", ant=-0.9), "F32_chuva_v2.mp4", laco=True, z=(1.0, 1.12))
     selo(A("O William nunca diz", ant=1.3), "CONFERIDO")
-    foto(A("O William nunca diz"), "F32", (1.15, 1.35), (0.37, 0.72), escuro=0.85)
     preto(DURB[B] + T0[B] + 0.6)
     B = "AFTON_06h"; A = lambda fr, n=1, ant=0.25: a(B, fr, n, ant)
     cam(T0[B] - 1.2, "F01", (1.0, 1.05), trans="chiado")
