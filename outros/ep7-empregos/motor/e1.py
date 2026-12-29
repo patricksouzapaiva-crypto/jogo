@@ -1,6 +1,7 @@
 """Caso 1: o boto de Laguna, o patrão (tempos da narração; t = tempo dentro da cena). Da Caroba em diante: quieto, água e luz de fim de tarde."""
 from aux7 import *
 from aux6 import _f
+import pec6 as _P
 _k=dict
 TURVA=((112,132,70),(44,60,36))
 def _agua(c,g,cor=TURVA,raio=.10):
@@ -15,13 +16,15 @@ def cardume(c,x,y,n,g,R=(260,130),e=.8,sem=4,flip=False,a=1.):
     rg=np.random.default_rng(sem)
     for i in range(n):
         an=float(rg.uniform(0,6.28));q=math.sqrt(float(rg.uniform(0,1)));px=x+R[0]*q*math.cos(an)+10*math.sin(g*2+i);py=y+R[1]*q*math.sin(an)+8*math.cos(g*2.6+i);peixe(c,px,py,e*float(rg.uniform(.8,1.15)),(180 if flip else 0)+6*math.sin(g*5+i),a=a)
-def barb(c,x,y,e,co=(96,118,150),a=1.):
-    p=skia.Path();p.moveTo(-52,0);p.cubicTo(-34,-44,-6,-84,40,-90);p.cubicTo(52,-88,46,-72,38,-60);p.cubicTo(28,-40,30,-16,46,0);p.close();c.save();c.translate(x,y);c.scale(e,e);c.drawPath(p,tin(ESC,a,13));c.drawPath(p,tin(co,a));c.restore()
+def barb(c,x,y,e,co=(110,132,160),a=1.,flip=True):# nadadeira de verdade (recorte de foto); flip: nadando para a esquerda
+    f=skia.ColorFilters.Matrix([1.3*co[0]/118,0,0,0,.02, 0,1.3*co[1]/124,0,0,.02, 0,0,1.3*co[2]/140,0,.02, 0,0,0,1,0]);n='r_barb'
+    if n not in _P._SL:_P._SL[n]=skia.Image.fromarray(np.ascontiguousarray(rec(n)),skia.ColorType.kRGBA_8888_ColorType,skia.AlphaType.kPremul_AlphaType)
+    s=_P._SL[n];k=92*e/s.height();c.save();c.translate(x,y);c.scale(-k if flip else k,k);c.drawImage(s,-s.width()*.5,-s.height(),skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear),skia.Paint(Alphaf=a,ColorFilter=f));c.restore()
 def _tit(T,t,g,d):
-    c=T.c;grad(c,(255,206,120),(236,120,90));raios(c,W/2,700,14,(255,240,190),.22,g*.08);onda(c,820,g,((70,120,150),(20,50,90)));k=r(t,.25,1.25);x=mix(300,1620,k);y=860-430*math.sin(math.pi*k)
-    if 0<k<1:bicho(c,'r_boto',x,y,430,0,rot=mix(-38,42,k))
-    k2=r(t,2.0,3.05)
-    if 0<k2<1:bicho(c,'r_boto',mix(1700,240,k2),870-470*math.sin(math.pi*k2),430,0,rot=mix(38,-42,k2),flip=True)
+    c=T.c;grad(c,(255,206,120),(236,120,90));raios(c,W/2,700,14,(255,240,190),.22,g*.08);onda(c,820,g,((70,120,150),(20,50,90)));k=r(t,.25,1.35);h=math.sin(math.pi*k)
+    if 0<k<1:bicho(c,'r_salta',1500+60*k,1330-440*h,470,0,rot=mix(-32,14,k))
+    k2=r(t,2.0,3.10);h=math.sin(math.pi*k2)
+    if 0<k2<1:bicho(c,'r_salta',420-60*k2,1330-440*h,470,0,rot=mix(32,-14,k2),flip=True)
     onda(c,930,g+1,((60,110,146),(14,40,80)));titulo(T,t,1,'O PATRÃO',tam=210)
 def _map(T,t,g,d):
     on=mapa(T,t,(-30,0),(-50,-26),420,mix(1050,2100,suave(r(t,.5,1.5))),{'Brazil':1},ini=.0,dur=.8);x,y,z=on(-48.78,-28.48);c=T.c;t>.55 and ponto(c,x,y,t);placa(c,'LAGUNA',620,820,180,t-.20,rot=-3,sem=5,alvo=(x-18,y+14) if t>.6 else None,sub='Santa Catarina')
@@ -29,12 +32,12 @@ def _chefe(T,t,g,d):
     from pec7 import poltrona,sala
     c=T.c;c.save();zoomc(c,1.04+.08*r(t,0,d),W/2,430);sala(c,'01',g,.45);poltrona(c,W/2,1010,.93,.4*math.sin(t*2.2),0);c.restore();letreiro(c,'CADÊ O CHEFE?',W/2,1010,190,t=t-.30,rot=-2)
 def _naoprende(T,t,g,m,d):letreiro(T.c,'NINGUÉM PRENDEU',W/2,215,150,BRA,t=t-.20,rot=-2);letreiro(T.c,'NINGUÉM TREINOU',W/2,440,150,t=t-1.05,rot=-2)
-def _sonar(T,t,g,d):# o boto enxerga com o som : a varredura revela o cardume
-    c=T.c;_agua(c,g);bx,by=420,690;boto(c,bx,by,360,g);k=(t*.62)%1;vis=r(t,.45,1.1)
+def _sonar(T,t,g,m,d):# o boto (vídeo real) enxerga com o som : a varredura revela o cardume
+    c=T.c;bx=float(np.interp(t,[0,.8,1.6,2.4,3.2],[1400,1370,1180,900,760]));by=float(np.interp(t,[0,1.6,2.4,3.2],[735,732,775,800]));vis=r(t,.45,1.1)
     for j in range(4):
-        u=((t*.8+j/4)%1);R=140+1500*u
-        if t>j*.18:q=skia.Rect.MakeLTRB(bx+130-R,by-130-R,bx+130+R,by-130+R);c.drawArc(q,-34,58,False,tin((150,250,255),.9*(1-u),13))
-    c.saveLayerAlpha(skia.Rect.MakeLTRB(0,0,W,H),int(255*vis));[c.drawPath(_halo(1440,520,360,200),macio((150,250,255),.32,40))];cardume(c,1440,520,26,g,(300,150),.95,flip=False);c.restore();letreiro(c,'ENXERGA COM O SOM',W/2,980,175,(170,246,255),t=t-.95,rot=-2)
+        u=((t*.8+j/4)%1);R=60+1200*u
+        if t>j*.18:q=skia.Rect.MakeLTRB(bx-R,by-R,bx+R,by+R);c.drawArc(q,-62,64,False,tin(ESC,.5*(1-u),22));c.drawArc(q,-62,64,False,tin((150,250,255),.95*(1-u),13))
+    c.saveLayerAlpha(skia.Rect.MakeLTRB(0,0,W,H),int(255*vis));[c.drawPath(_halo(1470,470,360,190),macio((150,250,255),.32,40))];cardume(c,1470,470,26,g,(290,140),.95,flip=False);c.restore();letreiro(c,'ENXERGA COM O SOM',690,185,150,(170,246,255),t=t-.95,rot=-2)
 def _halo(x,y,a,b):p=skia.Path();p.addOval(skia.Rect.MakeLTRB(x-a,y-b,x+a,y+b));return p
 def homem_(c,x,y,e,cor=(236,206,120)):# pescador visto de cima: chapéu de palha e ombros
     c.save();c.translate(x,y);c.scale(e,e);c.drawOval(skia.Rect.MakeLTRB(-62,-30,62,34),tin(ESC));c.drawOval(skia.Rect.MakeLTRB(-53,-22,53,26),tin((60,96,130)));c.drawCircle(0,0,46,tin(ESC));c.drawCircle(0,0,38,tin(cor));c.drawCircle(0,0,20,tin(tuple(int(v*.84) for v in cor)));c.drawCircle(0,0,38,tin(ESC,.35,4));c.restore()
@@ -54,8 +57,8 @@ def botocima(c,x,y,e,rot,g):# boto visto de cima, indo para +x
     f.moveTo(-10,0)
     for sy in(-1,1):f.moveTo(30,sy*26);f.cubicTo(10,sy*70,-24,sy*92,-44,sy*92);f.cubicTo(-34,sy*66,-22,sy*46,-10,sy*28);f.close()
     f.moveTo(-150,s);f.cubicTo(-176,s-20,-196,s-60,-214,s-66);f.cubicTo(-206,s-30,-196,s-10,-190,s);f.cubicTo(-196,s+10,-206,s+30,-214,s+66);f.cubicTo(-196,s+60,-176,s+20,-150,s);f.close()
-    b=skia.Path();b.moveTo(176,0);b.cubicTo(150,-14,130,-16,112,-20);b.cubicTo(70,-58,-60,-50,-160,s-6);b.lineTo(-160,s+6);b.cubicTo(-60,50,70,58,112,20);b.cubicTo(130,16,150,14,176,0);b.close()
-    c.drawPath(f,tin(ESC,1,16));c.drawPath(b,tin(ESC,1,16));c.drawPath(f,tin((84,104,134)));c.drawPath(b,G_((0,-50),(0,50),(140,162,190),(84,104,134)));q=skia.Path();q.moveTo(20,0);q.lineTo(-50,-7);q.lineTo(-50,7);q.close();c.drawPath(q,tin(ESC));c.restore()
+    b=skia.Path();b.moveTo(160,-9);b.cubicTo(146,-17,134,-18,122,-22);b.cubicTo(88,-66,-60,-56,-160,s-6);b.lineTo(-160,s+6);b.cubicTo(-60,56,88,66,122,22);b.cubicTo(134,18,146,17,160,9);b.cubicTo(167,5,167,-5,160,-9);b.close()
+    c.drawPath(f,tin(ESC,1,16));c.drawPath(b,tin(ESC,1,16));c.drawPath(f,tin((104,98,114)));c.drawPath(b,G_((0,-56),(0,56),(168,160,176),(108,102,118)));q=skia.Path();q.moveTo(20,0);q.lineTo(-50,-7);q.lineTo(-50,7);q.close();c.drawPath(q,tin(ESC));c.restore()
 def _gesto(T,t,g,m,d):pass
 def _antes(T,t,g,d):# jogou antes, não pega; jogou depois, não pega : três posições na mesma água
     c=T.c;_agua(c,g,((120,140,86),(76,104,70)),.0);Q=1.72;f=t>Q;u=t-(Q if f else 0);cardume(c,mix(1700,1150,u/1.7) if not f else mix(860,150,u/1.7),560,18,g,(200,110),.72,flip=True);rede(c,960,560,min(1,u/.5),.95 if u>.02 else 0);letreiro(c,'DEPOIS' if f else 'ANTES',W/2,170,190,t=u-.05,rot=-2);u>.8 and selo_(c,'NÃO PEGA',1520,880,u-.8,rot=-6,tam=170);homem_(c,960,880,1.4)
@@ -77,8 +80,8 @@ def _123(T,t,g,d):# mostra uma, duas, três vezes; o cara não joga; larga o pei
     bicho(c,'r_pescador',1500,1090,760,0) if 0 else None
     c.save();c.clipRect(skia.Rect.MakeLTRB(1100,0,W+10,y0+240));bicho(c,'r_pescador',1500,y0+500,900,0);c.restore()
     if fora<0:
-        u=max([-9]+[t-q for q in Q if t>q]);h=(math.sin(math.pi*min(1,u/.62)) if 0<u<.62 else 0) if n<3 else (1 if 0 else math.sin(math.pi*min(1,u/.62)) if u<.62 else 0);yb=y0+300-250*h;c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,1080,H));bicho(c,'r_boto',560,yb+30,440,0,rot=-26*h);peixe(c,760,yb-250,1.5,-70);c.restore()
-    else:k=suave(r(fora,.15,1.6));peixe(c,760+20*math.sin(t*5),mix(y0-60,H+80,entra(r(fora,0,1.1))),1.5,-70+160*r(fora,0,1.));c.save();c.clipRect(skia.Rect.MakeLTRB(-400,0,W,y0+6));barb(c,mix(520,-160,k),y0+20,1.5);c.restore()
+        u=max([-9]+[t-q for q in Q if t>q]);h=(math.sin(math.pi*min(1,u/.62)) if 0<u<.62 else 0) if n<3 else (1 if 0 else math.sin(math.pi*min(1,u/.62)) if u<.62 else 0);yb=y0+300-250*h;c.save();c.clipRect(skia.Rect.MakeLTRB(0,0,1080,H));h=max(h,.46+.03*math.sin(t*3)) if n else .46+.05*math.sin(t*3);h*=sai(r(t,.15,.7));yb=1330-520*h;bicho(c,'r_espia',520,yb,600,0,flip=True,rot=3*math.sin(t*4));peixe(c,775,yb-650-30*math.sin(t*4),1.5,-62);c.restore()
+    else:k=suave(r(fora,.15,1.6));peixe(c,775+20*math.sin(t*5),mix(y0-20,H+80,entra(r(fora,0,1.1))),1.5,-62+150*r(fora,0,1.));c.save();c.clipRect(skia.Rect.MakeLTRB(-400,0,W,y0+6));barb(c,mix(520,-260,k),y0+30,1.7);c.restore()
     onda(c,y0+190,g+1.2,((72,112,120),(14,44,58)));
     if 0<n and t<4.3:letreiro(c,str(n),1010,330,300,t=t-Q[n-1],rot=-4)
     elif 4.45<t<6.6:
@@ -93,7 +96,7 @@ def _confere(T,t,g,d):# prancheta com as três perguntas
         c.drawLine(-650,y+70,650,y+70,tin((120,100,140),.4,4));v>0 and selo_(c,'O BOTO',480,y,v,cor=VERDE_,rot=-5,tam=110)
     c.restore();[bate(T,t,q+.1,9) for q in(3.50,6.47,10.42)]
 def _vira(T,t,g,d):# o crachá vira: a foto agora é a do pescador, e o patrão é o boto
-    c=T.c;palco(T,g,'azul');k=sai(r(t,0,.3));v=r(t,1.0,1.42);lado=math.cos(math.pi*v);b=lado<0;c.save();c.translate(W/2,mix(-500,585,k));c.scale(max(.02,abs(lado)),1);c.translate(-W/2,0);f1=fotinha('r_boto',330,-60);f2=fotinha('r_pescador',520,30)
+    c=T.c;palco(T,g,'azul');k=sai(r(t,0,.3));v=r(t,1.0,1.42);lado=math.cos(math.pi*v);b=lado<0;c.save();c.translate(W/2,mix(-500,585,k));c.scale(max(.02,abs(lado)),1);c.translate(-W/2,0);f1=retrato('p_b1',1.,.40,.45);f2=fotinha('r_pescador',520,30)
     cracha(c,W/2,0,1,'O PESCADOR' if b else '????',[('CARGO','FUNCIONÁRIO',9),('SALÁRIO','TAINHA',9)] if b else [('CARGO','FUNCIONÁRIO',t-.25)],f2 if b else f1,3*math.exp(-t*2)*math.cos(t*6)-1,1.08,g,patrao=t-1.5 if b else None)
     if b and t>1.95:c.save();c.translate(0,0);selo_(c,'O BOTO',W/2+230,322,t-1.95,rot=-5,tam=150);c.restore()
     c.restore();bate(T,t,2.05,20)
@@ -102,20 +105,21 @@ def _60(T,t,g,d):# vivem uns sessenta ali, e só uns vinte e cinco pescam com a 
     for i in range(60):
         x=150+(i%12)*148+(i//12%2)*50;y=400+(i//12)*138+7*math.sin(g*2+i);e=volta(r(t,.1+i*.018,.35+i*.018),1.4)*.86
         if e<=0:continue
-        o=(i*37)%60;on=o<25 and k>o/25*.9;ap=k>0 and not on and o>=25;c.drawOval(skia.Rect.MakeLTRB(x-60*e,y-6,x+60*e,y+12),tin(BRA,.4));barb(c,x,y,e*(1.15 if on else 1),AMAR if on else (110,132,160),.45 if ap else 1.)
+        o=(i*37)%60;on=o<25 and k>o/25*.9;ap=k>0 and not on and o>=25;c.drawOval(skia.Rect.MakeLTRB(x-60*e,y-6,x+60*e,y+12),tin(BRA,.4));barb(c,x,y+4,e*(.92 if on else .80),AMAR if on else (110,132,160),.45 if ap else 1.)
     if t<2.0:letreiro(c,'UNS 60 BOTOS',W/2,215,190,BRA,t=t-.4,rot=-2)
     else:letreiro(c,'UNS 25 PESCAM COM A GENTE',W/2,215,150,t=t-2.05,rot=-2)
-def _vad(T,t,g,m,d):placa(T.c,'VADIO',1560,190,180,t-2.25,rot=-5,sem=5);placa(T.c,'TURISTA',1480,930,180,t-3.35,rot=4,sem=6,cor=(130,226,255))
+def _vad(T,t,g,m,d):placa(T.c,'VADIO',430,250,180,t-2.25,rot=-5,sem=5);placa(T.c,'TURISTA',500,560,180,t-3.35,rot=4,sem=6,cor=(130,226,255))
 def _nomes(T,t,g,d):# os bons têm nome : três retratos
     c=T.c;palco(T,g,'azul')
     for i,(n,q0,co,ro) in enumerate((('SCOOBY',1.50,(150,214,226),-3),('BATMAN',2.55,(255,214,120),2),('FIGUEIREDO',3.85,(255,170,190),-2))):
         u=t-q0+.25
         if u<=0:continue
-        x=370+i*590;k=volta(r(u,0,.25),1.3);c.save();c.translate(x,540+(1-k)*700);c.rotate(ro+1*math.sin(g*2+i));q=skia.Rect.MakeLTRB(-260,-340,260,340);c.drawRect(q.makeOffset(10,22),macio(ESC,.6,16));c.drawRect(q.makeOutset(9,9),tin(ESC));c.drawRect(q,tin((250,248,240)));f=skia.Rect.MakeLTRB(-230,-310,230,190);c.save();c.clipRect(f);c.drawRect(f,G_((0,-310),(0,190),co,tuple(int(v*.7) for v in co)));bicho(c,'r_boto',0,150+8*math.sin(g*2+i),330,0,rot=-6+4*i,flip=i==1);c.restore();c.drawRect(f,tin(ESC,1,6));tm=120
+        x=370+i*590;k=volta(r(u,0,.25),1.3);c.save();c.translate(x,540+(1-k)*700);c.rotate(ro+1*math.sin(g*2+i));q=skia.Rect.MakeLTRB(-260,-340,260,340);c.drawRect(q.makeOffset(10,22),macio(ESC,.6,16));c.drawRect(q.makeOutset(9,9),tin(ESC));c.drawRect(q,tin((250,248,240)));f=skia.Rect.MakeLTRB(-230,-310,230,190);c.save();c.clipRect(f);c.drawRect(f,G_((0,-310),(0,190),co,tuple(int(v*.7) for v in co)));retrato(('p_b1','p_b2','p_b3')[i],1.04+.05*math.sin(g*.8+i),(.40,.36,.38)[i],(.45,.5,.5)[i])(c,f);c.restore();c.drawRect(f,tin(ESC,1,6));tm=120
         while base.larg(n,tm,'Bangers',0)>470:tm-=4
         texto(c,n,0,302,tm,ESC,'Bangers')
         if i==2 and t>5.6:v=volta(r(t,5.6,5.85),1.4);c.save();c.translate(0,-250);c.scale(v,v);c.rotate(-6);w=base.larg('ERA FÊMEA!',92,'Bangers',0)/2+30;c.drawRoundRect(skia.Rect.MakeLTRB(-w,-70,w,40),14,14,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(-w+9,-61,w-9,31),10,10,tin((255,96,140)));texto(c,'ERA FÊMEA!',0,18,92,BRA,'Bangers');c.restore()
         c.restore()
+    t>1.3 and texto(c,'Fotos ilustrativas: Luciano Silveira, CC BY-SA 4.0',W/2,1040,30,BRA,'Outfit',a=min(1,(t-1.3)*4))
     t<1.3 and letreiro(c,'OS BONS TÊM NOME',W/2,600,210,t=t-.2,rot=-2)
 CAL=(255,226,160)
 def _quieto(T,t,g,m,d):motas(T.c,g,24,CAL,a=.45)
@@ -128,11 +132,10 @@ def _placac(T,t,g,m,d):# a placa da Caroba, letra por letra na hora da fala
         if u<=0:continue
         x,y=m(.5,.30+(0,.12,.22,.32,.40)[i]);z=(m(1,.5)[0]-m(0,.5)[0])/W;n='Bangers' if i==0 else 'Outfit';a=min(1,u*2.2);texto(c,s,x+2*z,y+3*z,tm*z*.62,(30,16,10),n,a=a);texto(c,s,x,y,tm*z*.62,(255,226,160),n,a=a)
     motas(c,g,20,CAL,a=.4)
-def _vaziof(T,t,g,d):# o boto novo dá o sinal; não tem peixe nenhum ali
-    c=T.c;_agua(c,g);u=t;k=suave(r(t,.1,1.));boto(c,mix(-200,560,k),700,300,g)
-    for j in range(3):w=((t*.7+j/3)%1);R=120+1400*w;c.drawArc(skia.Rect.MakeLTRB(700-R,590-R,700+R,590+R),-34,58,False,tin((150,250,255),.8*(1-w)*(t>.6),11))
-    if t>1.2:letreiro(c,'?',1400,650,420,(170,246,255),t=t-1.25,rot=6)
-    t>1.7 and letreiro(c,'NENHUM PEIXE',W/2,985,190,BRA,t=t-1.95,rot=-2)
+def _vaziof(T,t,g,m,d):# o boto novo dá o sinal; não tem peixe nenhum ali (foto real)
+    c=T.c;x,y=m(.785,.415)
+    for j in range(3):w=((t*.8+j/3)%1);R=60+620*w;q=skia.Rect.MakeLTRB(x-R,y-R,x+R,y+R);c.drawArc(q,-22,64,False,tin(ESC,.45*(1-w),20));c.drawArc(q,-22,64,False,tin((150,250,255),.95*(1-w),12))
+    t>.45 and letreiro(c,'NENHUM PEIXE',W/2,975,190,BRA,t=t-.55,rot=-2)
 def _anel(T,t,g,d):# a rede redonda na água vira a borda da lâmpada do personagem
     c=T.c;k=suave(r(t,.5,1.9));c.drawPaint(tin((255,206,20)));_co=((mix(120,250,k),mix(140,206,k),mix(86,60,k)),(mix(76,236,k),mix(104,150,k),mix(70,30,k)));c.drawPaint(G_((0,0),(0,H),*[tuple(int(v) for v in q) for q in _co]))
     for i in range(3):u=(t*.45+i/3)%1;c.drawCircle(W/2,540,300+500*u,tin(BRA,.4*(1-u)*(1-k),8))
@@ -141,17 +144,17 @@ def _anel(T,t,g,d):# a rede redonda na água vira a borda da lâmpada do persona
     if k>0:
         halo(c,W/2,y,520*k,(255,250,200),.9*k);b=skia.Path();b.addCircle(W/2,y,R);n=skia.Path();n.addPoly([P2(W/2-90,y+R*.80),P2(W/2+90,y+R*.80),P2(W/2+80,y+R*1.36),P2(W/2-80,y+R*1.36)],True);q=une(b,n);c.drawPath(q,tin(ESC,k,34));c.drawPath(q,tin((255,226,70),k));c.drawCircle(W/2-R*.35,y-R*.35,R*.2,tin(BRA,.8*k));k>.5 and [(c.drawRoundRect(skia.Rect.MakeLTRB(W/2-100,y+R*1.32+j*36,W/2+100,y+R*1.32+j*36+30),12,12,tin(ESC,r(k,.5,1))),c.drawRoundRect(skia.Rect.MakeLTRB(W/2-90,y+R*1.32+j*36+6,W/2+90,y+R*1.32+j*36+25),8,8,tin((190,194,216),r(k,.5,1)))) for j in range(3)];z=skia.Path();z.moveTo(W/2-60,y+30);[z.lineTo(W/2-60+j*30,y+(-30 if j%2 else 30)) for j in range(1,5)];c.drawPath(z,tin((200,110,10),k,13))
 _T=[(649.33,pal('titulo1',_tit,None,.3)),(650.95,_f('mapa1',_map)),(652.95,vid('manha','bave',.05,(1.02,1.10,.5,.5))),(654.75,vid('cintura','bhom',.1,(1.02,1.14,.55,.5))),(657.20,vid('lado','baer6',.1,(1.02,1.12,.4,.5),L('UM DO LADO DO OUTRO',1240,520,150,.25))),(658.62,vid('tarrafa','bprep',.1,(1.02,1.12,.5,.5),None)),(660.0,vid('ninguem','blin2',.1,(1.04,1.12,.5,.6),L('E NINGUÉM JOGA',1230,620,175,.15))),
-(661.60,pal('cadeira',_chefe,None)),(664.55,des('boto1','b_chefe',(.5,.45,1.05,1.25,.5,.42),B('É UM BOTO!',.20,230))),(666.02,vid('selvagem','bpulo',.15,(1.02,1.10,.5,.5),B('SELVAGEM E LIVRE',.15,190))),(668.45,vid('naopr','bbot',.4,(1.02,1.14,.5,.55),_naoprende)),
-(670.95,des('turva','b_turva',(.5,.5,1.04,1.10,.5,.44),L('NÃO SE VÊ NADA',W/2,985,180,1.9))),(675.10,pal('sonar',_sonar,None)),(678.25,des('cardume','b_cardume',(.42,.5,1.14,1.05,.58,.5),None)),(679.95 if 0 else 679.70,pal('cerca',_cerca,None)),
-(683.95,vid('gesto','bsalto',.1,(1.02,1.12,.5,.5),B('UM GESTO',.25,190))),(685.95,vid('salto','bpulo',.1,(1.10,1.22,.5,.5),B('UM SALTO DIFERENTE',.15,170))),(687.52,des('cabeca','b_cabeca',(.5,.5,1.05,1.30,.45,.55),B('CABEÇADA NA ÁGUA',.15,175))),(689.45,des('olho','b_olho',(.5,.45,1.05,1.35,.52,.42),None)),(691.60,vid('agora','baerea',.25,(1.02,1.12,.5,.5),B('AGORA!',.10,240,y=275),1.0)),
-(693.38,pal('antes',_antes,None)),(697.20,pal('4x',_4x,None)),(701.15,des('ganha','b_ganha',(.50,.5,1.04,1.12,.44,.5),None)),(703.55,des('ganha2','b_ganha',(.40,.5,1.35,1.62,.27,.52),B('OS QUE SE PERDEM',.35,170))),
+(661.60,pal('cadeira',_chefe,None)),(664.55,fto('boto1','p_revela',(.42,.55,1.0,1.17,.40,.54),L('É UM BOTO!',1290,985,230,.20))),(666.02,vid('selvagem','bpulo',.15,(1.02,1.10,.5,.5),B('SELVAGEM E LIVRE',.15,190))),(668.45,vid('naopr','bbot',.4,(1.02,1.14,.5,.55),_naoprende)),
+(670.95,fto('turva','p_turva',(.42,.45,1.0,1.10,.40,.44),L('NÃO SE VÊ NADA',W/2,985,180,1.9))),(675.10,vid('sonar','bsonar',.0,(1.02,1.06,.5,.5),_sonar,.5)),(678.25,fto('cardume','p_corre',(.45,.5,1.12,1.40,.58,.52),None)),(679.95 if 0 else 679.70,pal('cerca',_cerca,None)),
+(683.95,vid('gesto','bsalto',.1,(1.02,1.12,.5,.5),B('UM GESTO',.25,190))),(685.95,vid('salto','bpulo',.1,(1.10,1.22,.5,.5),B('UM SALTO DIFERENTE',.15,170))),(687.52,fto('cabeca','p_cabeca',(.42,.45,1.02,1.25,.38,.46),L('CABEÇADA NA ÁGUA',1130,985,165,.15))),(689.45,des('olho','b_olho',(.5,.45,1.05,1.35,.52,.42),None)),(691.60,vid('agora','baerea',.25,(1.02,1.12,.5,.5),B('AGORA!',.10,240,y=275),1.0)),
+(693.38,pal('antes',_antes,None)),(697.20,pal('4x',_4x,None)),(701.15,vid('ganha','bsplash',.02,(1.02,1.10,.5,.5),None,.63)),(703.55,fto('ganha2','p_come',(.52,.45,1.10,1.75,.56,.42),B('OS QUE SE PERDEM',.35,170))),
 (706.25,func('relacao',[(0,P_(**COMUM)),(.1,dict(MOSTRA,boca=.3))],[(.1,'y',-240)],x=560,e=1.08,esq='azul',linhas=[('OLHA SÓ',1360,600,260,.20)],sem=141,dur=1.8)),(708.05,pal('123',_123,None)),(717.20,pal('confere',_confere,None)),(728.75,pal('vira',_vira,None)),
-(732.02,vid('ontem','baer1',.2,(1.02,1.10,.5,.5),None)),(733.45,des('1847','b_1847',(.5,.5,1.05,1.12,.54,.5),FO('1847',1735,235,.82,.55,sub='REGISTRO DE',cor=(150,96,50)))),(736.45,des('pai','b_pai',(.5,.45,1.05,1.15,.5,.38),B('APRENDE COM O PAI',.45,170))),(738.55,des('mae','b_mae',(.5,.5,1.05,1.20,.52,.5),B('APRENDE COM A MÃE',.55,170))),
-(741.75,vid('nemtodo','bbot',2.2,(1.10,1.20,.5,.55),B('NEM TODO BOTO QUER',.20,165,y=250))),(743.45,pal('60',_60,None)),(747.35,des('turista','b_turista',(.5,.5,1.05,1.24,.5,.52),_vad)),(752.50,pal('nomes',_nomes,None)),
-(759.55,des('caroba','b_caroba',(.5,.45,1.20,1.05,.5,.45),junta(_quieto,L('CAROBA',W/2,985,220,.55,CAL)))),(761.45,des('57','b_caroba',(.55,.42,1.25,1.40,.58,.40),_57)),(763.85,vid('antiga','bbelo',.05,(1.02,1.10,.5,.5),_quieto,.8)),
-(765.95,vid('velho69','brosto',.1,(1.02,1.10,.5,.5),None)),(768.10,des('menino','b_menino',(.5,.5,1.04,1.18,.5,.5),_quieto)),(770.95,vid('cit69','bdin',.3,(1.02,1.12,.5,.5),_cit69)),(775.0 if 0 else 775.10,vid('fio','banda',5.6,(1.02,1.08,.5,.5),_quieto)),
-(776.20,des('rio','b_rio',(.5,.5,1.04,1.20,.5,.48),junta(_quieto,FO('2022',330,330,1.1,.35,rot=-3,cor=(90,80,130))))),(781.60,des('cemit','b_cemiterio',(.5,.5,1.24,1.04,.5,.5),_quieto)),(786.10,des('cruz','b_cemiterio',(.35,.6,1.6,1.5,.65,.6),_quieto)),(789.25,des('placa1','b_placa',(.5,.5,1.05,1.22,.5,.48),_placac)),
-(801.55,vid('luta','baer5',.2,(1.02,1.10,.5,.5),None)),(803.10,des('menos','b_velho',(.5,.5,1.04,1.20,.45,.5),None)),(807.10,des('cient','b_cient',(.5,.5,1.02,1.10,.5,.5),None)),(809.0,vid('acabar','bfin5',.05,(1.02,1.10,.5,.5),B('ISSO PODE ACABAR',.45,180),.6)),
-(811.10,func('cabeca1',[(0,P_(**COMUM)),(.15,dict(PENSA))],[(.15,'y',-160)],x=W/2,e=1.12,esq='azul',sem=142,dur=3.3,linhas=[])),(814.45,des('novo','b_novo',(.5,.5,1.05,1.24,.45,.55),junta(_quieto,L('UM BOTO NOVO',1330,1000,165,.75)))),(818.55,vid('errado','bperto',.4,(1.04,1.14,.5,.55),L('SINAL NA HORA ERRADA',W/2,265,160,.55))),(820.45,pal('vaziof',_vaziof,None)),(822.45,des('sabe','b_sabe',(.5,.42,1.05,1.25,.5,.40),_quieto)),
-(824.95,des('joga','b_joga',(.5,.5,1.24,1.04,.5,.45),_quieto)),(827.15,des('feliz','b_feliz',(.5,.5,1.05,1.14,.53,.47),_quieto)),(829.95,pal('anel1',_anel,None,.3)),(832.09,None)]
+(732.02,vid('ontem','baer1',.2,(1.02,1.10,.5,.5),None)),(733.45,fto('1847','p_laguna',(.45,.42,1.02,1.16,.58,.45),FO('1847',330,300,.82,.55,sub='REGISTRO DE',cor=(150,96,50)))),(736.45,des('pai','b_pai',(.5,.45,1.05,1.15,.5,.38),B('APRENDE COM O PAI',.45,170))),(738.55,fto('mae','p_mae',(.48,.5,1.02,1.30,.52,.46),B('APRENDE COM A MÃE',.55,170))),
+(741.75,vid('nemtodo','bbot',2.2,(1.10,1.20,.5,.55),B('NEM TODO BOTO QUER',.20,165,y=250))),(743.45,pal('60',_60,None)),(747.35,fto('turista','p_turista',(.5,.42,1.0,1.30,.55,.45),_vad)),(752.50,pal('nomes',_nomes,None)),
+(759.55,fto('caroba','p_caroba',(.52,.42,1.22,1.04,.5,.40),junta(_quieto,L('CAROBA',W/2,985,220,.55,CAL)))),(761.45,fto('57','p_caroba',(.50,.36,1.40,1.62,.52,.36),_57)),(763.85,vid('antiga','bbelo',.05,(1.02,1.10,.5,.5),_quieto,.8)),
+(765.95,vid('velho69','brosto',.1,(1.02,1.10,.5,.5),None)),(768.10,des('menino','b_menino',(.85,.285,2.34,2.50,.85,.275),_quieto)),(770.95,vid('cit69','bdin',.3,(1.02,1.12,.5,.5),_cit69)),(775.0 if 0 else 775.10,vid('fio','banda',5.6,(1.02,1.08,.5,.5),_quieto)),
+(776.20,fto('rio','p_rio',(.5,.45,1.02,1.28,.60,.50),junta(_quieto,FO('2022',330,330,1.1,.35,rot=-3,cor=(90,80,130))))),(781.60,des('cemit','b_cemiterio',(.5,.5,1.24,1.04,.5,.5),_quieto)),(786.10,des('cruz','b_cemiterio',(.35,.6,1.6,1.5,.65,.6),_quieto)),(789.25,des('placa1','b_placa',(.5,.5,1.05,1.22,.5,.48),_placac)),
+(801.55,vid('luta','baer5',.2,(1.02,1.10,.5,.5),None)),(803.10,des('menos','b_velho',(.5,.5,1.04,1.20,.45,.5),None)),(807.10,des('cient','b_cient',(.5,.38,1.30,1.38,.5,.37),None)),(809.0,vid('acabar','bfin5',.05,(1.02,1.10,.5,.5),B('ISSO PODE ACABAR',.45,180),.6)),
+(811.10,func('cabeca1',[(0,P_(**COMUM)),(.15,dict(PENSA))],[(.15,'y',-160)],x=W/2,e=1.12,esq='azul',sem=142,dur=3.3,linhas=[])),(814.45,fto('novo','p_novo',(.62,.74,1.28,1.50,.64,.73),_quieto)),(816.45,fto('novo2','p_novo',(.66,.73,2.1,2.45,.66,.74),junta(_quieto,L('SEM EXPERIÊNCIA',W/2,985,165,.75)))),(818.55,vid('errado','bperto',.4,(1.04,1.14,.5,.55),L('SINAL NA HORA ERRADA',W/2,265,160,.55))),(820.45,fto('vaziof','p_vazio',(.5,.55,1.04,1.16,.56,.58),_vaziof)),(822.45,des('sabe','b_sabe',(.5,.42,1.05,1.25,.5,.40),_quieto)),
+(824.95,vid('joga','baer7',.75,(1.02,1.10,.5,.5),_quieto)),(827.15,fto('feliz','p_feliz',(.46,.46,1.02,1.12,.44,.44),_quieto)),(829.95,pal('anel1',_anel,None,.3)),(832.09,None)]
 CENAS=fecha(_T)

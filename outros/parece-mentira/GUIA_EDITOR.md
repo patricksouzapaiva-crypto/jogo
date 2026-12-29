@@ -141,3 +141,12 @@ Roteiro aprovado = produzir a prévia (abertura + primeiro caso) na hora, sem pe
 ## Tela de número (pedido do ep. 7)
 - Cada tela com número + nome do bicho dura pelo menos 4 s, com a frase inteira escrita por 2,5 s ou mais antes do corte.
 - Enquanto a frase fica na tela, o bicho faz um segundo gesto (pula, abre a concha, puxa a alavanca) com som próprio, para não parecer parado.
+
+## Imagem real sempre que existir (regra do dono, ep. 7)
+"Sempre usamos imagens reais quando disponível."
+- Antes de desenhar um bicho, lugar ou objeto, procurar foto e vídeo reais **da espécie e do lugar do caso**. Desenho só quando não existe imagem real, em piada ou para explicar por dentro.
+- Se a narração diz um nome, a imagem tem que ser daquele bicho, com o rosto e a cor dele. Desenho genérico parecido conta como erro.
+- Onde achar: trechos curtos de documentário com crédito e fotos do iNaturalist com licença CC BY, CC BY-SA ou CC0 (nunca NC nem "todos os direitos"): `https://api.inaturalist.org/v1/observations?taxon_id=...&photo_license=cc-by`.
+- Crédito na tela e na descrição com autor e licença. Se a foto não é do indivíduo citado, escrever "ilustrativa".
+- Até nas cenas de brincadeira (crachá, título, sala de espera) usar foto ou recorte do bicho real: `ep7-empregos/motor/boto7.py`.
+- Depois de escolher o zoom, conferir começo e fim: nenhuma cabeça cortada, nenhuma placa em cima do bicho nem do crédito.

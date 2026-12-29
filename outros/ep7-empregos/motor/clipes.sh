@@ -21,6 +21,6 @@ k rfabraco rfa 9.2 6 .10 .01 .74;k rfadet rfa 17.15 5.8 .47 .0 .53;k rfaplaca rf
 b(){ k $1 bbc$2 $3 $4 ${5:-.1} ${6:-.01} ${7:-.79}; }
 b bsobe 60 24.98 2.1 .3 .22 .58;b baerea 60 28.36 2.3;b bpulo 60 34.16 2.9 .32 .18 .55;b baves 120 10.4 1.8;b bave 120 12.32 2.15;b baer1 120 14.64 2.5;b baer2 120 17.32 2.2;b bfin 120 19.7 2 .0 .18 .60;b bhom 120 45.42 3.2;b bhom2 120 48.86 4.1;b bprep 120 53.12 2.6 .36 .0 .64
 b bbot 180 7.86 4.7 .16 .14 .64;b blinha 180 22.95 3.7;b bperto 180 33.5 4.5;b blin2 240 13.3 2.3;b brosto 240 15.8 2.3;b bbelo 240 18.3 1.7;b bsalto 240 24.55 3.9 .30 .16 .56;b bfin3 240 49.6 1.9;b bsplash 240 53.95 1.6
-b baer3 300 2.6 3.4;b bpuxa 300 6.3 2.8;b banda 300 11.25 9.6;b baer4 300 31.35 3.2;b baer5 300 38.5 6;b babre 360 7.7 5.2;b bdin 360 50.95 4.6 .13 .170 .695;b baer6 360 55.5 2.8;b banel 420 4.9 5.6;b bjoga 420 24.35 3.5 .02 .20 .58;b brede 420 44.2 6.7;b bfin5 420 51.2 1.8 .0 .14 .60;b baer7 420 55.15 3.6
+b baer3 300 2.6 3.4;b bpuxa 300 6.3 2.8;b banda 300 11.25 9.6;b baer4 300 31.35 3.2;b baer5 300 38.5 6;b babre 360 7.7 5.2;b bdin 360 50.95 4.6 .13 .170 .695;b baer6 360 55.5 2.8;b banel 420 4.9 5.6;b bjoga 420 24.35 3.5 .02 .20 .58;b brede 420 44.2 6.7;b bfin5 420 51.2 1.8 .0 .14 .60;b baer7 420 55.15 3.6;b bsonar 180 3.00 1.66 .24 .20 .66
 # Pixabay
 c mexmar px153849 0 6;c varsovia px91060 0 6;c vistula px90062 0 6;c castorag px47602 0 6;c castorneve px161299 0 6;c tremalto px262334 0 9;c tremverde px163900 0 9;c babreal px174260 0 6

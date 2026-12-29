@@ -9,9 +9,11 @@ for _n in 'dwplano dwbar dwaer dwcastor dwcome dwbarr dwbarr2 dwriacho dwnada dw
 for _n in 'larporta larpasso larsenta larfoto larpreta lartapete larcara'.split():CR[_n]='LRT, 2026'
 for _n in 'larmuro lardez larsono larpol larfach larnoite laranda'.split():CR[_n]='TVP Info, 2026'
 for _n in 'rfabraco rfadet rfaplaca rfalinha rfaarr rfabota rfarato'.split():CR[_n]='Radio Free Asia'
-for _n in 'bsobe baerea bpulo baves bave baer1 baer2 bfin bhom bhom2 bprep bbot blinha bperto blin2 brosto bbelo bsalto bfin3 bsplash baer3 bpuxa banda baer4 baer5 babre bdin baer6 banel bjoga brede bfin5 baer7'.split():CR[_n]='The Travel Show, BBC, 2026'
+for _n in 'bsobe baerea bpulo baves bave baer1 baer2 bfin bhom bhom2 bprep bbot blinha bperto blin2 brosto bbelo bsalto bfin3 bsplash baer3 bpuxa banda baer4 baer5 babre bdin baer6 banel bjoga brede bfin5 baer7 bsonar'.split():CR[_n]='The Travel Show, BBC, 2026'
 for _n in 'mexmar varsovia vistula castorag castorneve tremalto tremverde babreal'.split():CR[_n]='Pixabay'
 FC.update(jack='domínio público, c. 1885',felicia='Tim Fielding, Fermilab')
+_LS='Luciano Silveira (litoral do RS), CC BY-SA 4.0';_JE='Jonathan L. Ehlert, CC BY-SA 4.0';_FO='Fábio Olmos, CC BY 4.0'
+FC.update(p_revela=_LS,p_corre=_FO,p_cabeca=_LS,p_come=_JE,p_mae=_FO,p_turista='Vinicius S. Domingues, CC BY 4.0',p_caroba='Alessandher Piva, CC BY 4.0 (outro boto da região)',p_rio='William G. Borges, CC BY 4.0 (ilustrativa)',p_novo=_LS,p_vazio=_JE,p_feliz=_LS,p_volta=_LS,p_laguna=_JE,p_turva=_LS)
 MAD=(196,122,66)
 # ---------------------------------------------------------------- gravata: desenhada depois do corpo e antes da cabeça
 def gravata(c,P,cor=(214,34,60),lado=0.):
@@ -124,6 +126,12 @@ def cracha(c,x,y,num,nome,linhas,retrato=None,rot=0.,e=1.,g=0.,cordao=True,cor=A
     c.restore()
 def fotinha(n,alt=430,dy=8.,cor=((150,214,226),(86,150,190))):
     def f(c,q):c.drawRect(q,skia.Paint(Shader=skia.GradientShader.MakeLinear([P2(0,q.top()),P2(0,q.bottom())],[skia.Color(*cor[0]),skia.Color(*cor[1])])));bicho(c,n,q.centerX(),q.bottom()+dy,alt,0)
+    return f
+def retrato(n,z=1.,cx=.5,cy=.5):
+    """foto real enchendo o quadrinho (crachá, moldura)"""
+    def f(c,q):
+        if ('ret',n) not in _P._SL:_P._SL['ret',n]=skia.Image.fromarray(np.ascontiguousarray(np.dstack([img(n),np.full(img(n).shape[:2],255,np.uint8)])),skia.ColorType.kRGBA_8888_ColorType)
+        s=_P._SL['ret',n];e=max(q.width()/s.width(),q.height()/s.height())*z;w,h=q.width()/e,q.height()/e;x=min(max(cx*s.width()-w/2,0),s.width()-w);y=min(max(cy*s.height()-h/2,0),s.height()-h);c.drawImageRect(s,skia.Rect.MakeXYWH(x,y,w,h),q,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear))
     return f
 # ---------------------------------------------------------------- bicho que ondula ao correr (malha)
 _RX=skia.ColorFilters.Matrix([-.10,-.18,-.04,0,.42, -.22,-.42,-.08,0,.92, -.24,-.46,-.09,0,1.10, 0,0,0,1,0])
