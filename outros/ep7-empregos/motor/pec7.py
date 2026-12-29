@@ -67,7 +67,7 @@ def sala(c,senha=None,g=0.,esc_=0.,relogio=True):
         for a_,s_ in((.55,14),(1,0)):p=tin((255,70,50),a_);s_ and p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s_));f=fonte(150,'Bangers');b=str(senha);c.drawString(b,870-f.measureText(b)/2,296,f,p)
     if esc_:c.drawRect(skia.Rect.MakeLTRB(-300,-200,W+300,H+300),tin((14,6,40),esc_))
 CAND=['r_furao','r_castor','mexilhao','r_rato','r_babuino']
-ALTC=dict(r_furao=440,r_castor=470,mexilhao=330,r_rato=470,r_babuino=600);XC=[215,545,865,1165,1470]
+ALTC=dict(r_furao=440,r_castor=470,mexilhao=330,r_rato=350,r_babuino=600);XC=[215,545,850,1130,1475]
 def luzteto(c,x,k,R=180):
     if k<=0:return
     q=skia.Path();q.addPoly([P2(x-50,-120),P2(x+50,-120),P2(x+R,PISO+40),P2(x-R,PISO+40)],True);c.drawPath(q,macio((255,240,170),.36*k,24));c.drawOval(skia.Rect.MakeLTRB(x-R,PISO+4,x+R,PISO+84),macio((255,240,170),.55*k,16))
@@ -77,7 +77,7 @@ def _cand(c,n,x,y,alt,esc_,rot,g):
     c.saveLayer(paint=p) if p else c.save();c.drawRoundRect(skia.Rect.MakeLTRB(x-120,y-150,x+120,y),10,10,tin(ESC));c.drawRoundRect(skia.Rect.MakeLTRB(x-111,y-141,x+111,y),6,6,tin((196,122,66)));[c.drawLine(x-111,y-i*47,x+111,y-i*47,tin(ESC,.6,5)) for i in(1,2)];mexilhao(c,x,y-146,.92,.55+.35*math.sin(g*3),g);c.restore()
 def candidatos(c,ent=lambda i:9.,luz=lambda i:1.,vis=range(5),num=True,g=0.):
     for i in vis:luzteto(c,XC[i],luz(i),150)
-    for i in vis:
+    for i in sorted(vis,key=lambda i:i==3):# o rato por último: o focinho não some atrás do babuíno
         u=ent(i)
         if u<=0:continue
         k=lim(u/.42);n=CAND[i];x=mix(-300,XC[i],suave(k)) if k<1 else XC[i];pul=abs(math.sin(k*math.pi*3))*36*(1-k*.3) if k<1 else 0;b=1+(.05*math.exp(-(u-.42)*9)*math.sin((u-.42)*30) if u>.42 else 0)+.010*math.sin(g*3+i*1.7);l=luz(i)

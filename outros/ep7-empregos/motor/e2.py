@@ -36,7 +36,7 @@ def _apitos(T,t,g,d):# o número de apitos dizia qual alavanca puxar
         if a>0:pos[k-1]=mix(-1,1,volta(r(a,0,.16),1.5))*(1 if a<.75 or k==3 else 1-0)
     alav(c,1010,990,1.5,pos,sel=n-1 if n else None);
     if n:letreiro(c,'PIUÍ! '*1 if 0 else ('1 APITO' if n==1 else f'{n} APITOS'),420,240,170,t=t-[q for q,k in P if k==n][0],rot=-3);letreiro(c,f'ALAVANCA {n}',1270,240,170,BRA,t=t-[q for q,k in P if k==n][0]-n*.26,rot=-2)
-def _comprou(T,t,g,m,d):selo_(T.c,'COMPROU',W/2,920,t-.05,cor=VERDE_,rot=-3,tam=175);bate(T,t,.15,18)
+def _comprou(T,t,g,m,d):selo_(T.c,'COMPROU',400,890,t-.05,cor=VERDE_,rot=-3,tam=175);bate(T,t,.15,18)
 def _eele(T,t,g,m,d):
     x,y=m(.49,.24);laco(T.c,x,y,270,300,t-.70);letreiro(T.c,'É ELE!',400,900,230,t=t-1.05,rot=-2)
 def _teste(T,t,g,d):# um apito atrás do outro, rápido, para ver se ele se confundia
@@ -64,8 +64,8 @@ _T=[(519.35,pal('titulo2',_tit,None,.3)),(520.95,fto('lembra','jack',(.30,.62,2.
 (541.95,fto('cabine','q_sinal0',(.5,.5,1.05,1.24,.45,.45),B('CABINE DE SINAIS',.75,180))),(544.10,pal('apitos',_apitos,None)),
 (548.30,fto('caminho','q_trilho',(.5,.6,1.30,1.05,.5,.5),None)),(552.05,vid('trem2','tremverde',.6,(1.03,1.12,.5,.5),FO('1881',420,420,1.45,.55))),(554.60,fto('feira','q_boi',(.45,.5,1.10,1.34,.65,.5),None)),(558.75,fto('eele','q_bb5',(.5,.4,1.04,1.20,.5,.35),_eele)),(561.42,fto('comprou','q_bab62',(.45,.5,1.04,1.10,.45,.45),_comprou)),
 (562.70,des('carrinho','j_carrinho',(.45,.0,1.02,1.10,.55,.0),B('EMPURRA O CARRINHO',.95,165))),(566.10,fto('chave2','q_chave',(.5,.5,1.05,1.28,.5,.5),B('BUSCA A CHAVE',.75,185))),
-(569.15,fto('olha','jack',(.45,.6,1.15,1.35,.42,.58),None)),(571.35,fto('olha2','q_bab431',(.5,.4,1.04,1.16,.5,.35),B('SÓ OLHANDO',.45,180))),(573.72,fto('puxa','jack',(.34,.70,1.9,2.15,.32,.68),None)),(576.38,fto('certa','q_sinal2',(.5,.5,1.20,1.45,.5,.45),B('A ALAVANCA CERTA',.12,180))),
-(578.70,vid('trem3','tremverde',6.,(1.10,1.22,.5,.5),None)),(580.10,fto('passag','q_comp',(.5,.5,1.05,1.40,.52,.35),None)),(581.92,fto('viu','jack',(.27,.70,2.5,2.8,.26,.70),None)),(583.78,fto('viu2','q_bab484',(.5,.4,1.05,1.30,.5,.30),None)),
+(569.15,fto('olha','jack',(.45,.6,1.15,1.35,.42,.58),None)),(571.35,fto('olha2','q_bab431',(.5,.4,1.04,1.16,.5,.35),B('SÓ OLHANDO',.45,180))),(573.72,fto('puxa','jack',(.34,.70,1.75,1.95,.34,.68),None)),(576.38,fto('certa','q_sinal2',(.5,.5,1.20,1.45,.5,.45),B('A ALAVANCA CERTA',.12,180))),
+(578.70,vid('trem3','tremverde',6.,(1.10,1.22,.5,.5),None)),(580.10,fto('passag','q_comp',(.5,.5,1.05,1.40,.52,.35),None)),(581.92,fto('viu','jack',(.36,.66,1.55,1.75,.30,.66),None)),(583.78,fto('viu2','q_bab484',(.5,.4,1.05,1.30,.5,.30),None)),
 (585.25,fto('reclama','q_carta',(.6,.5,1.05,1.24,.7,.45),SE('RECLAMAÇÃO',W/2,900,.10,rot=-4,tam=180))),(586.95 if 0 else 586.72,func('razao',[(0,P_(**COMUM)),(.1,dict(OPA,boca=.3,abe=1.,abd=1.,crot=8))],[(.1,'y',-220)],x=560,e=1.08,esq='roxo',linhas=[('COM RAZÃO',1360,600,210,.15,BRA)],sem=131,dur=2.)),
 (588.55,fto('investiga','q_trem18',(.55,.5,1.16,1.03,.5,.5),B('A INVESTIGAÇÃO',.55,185))),(590.75,fto('investiga2','q_sinal3',(.5,.5,1.04,1.28,.6,.5),B('UM TESTE',1.75,210))),(593.90,pal('teste',_teste,None)),(599.15,pal('tudo',_tudo,'roxo')),
 (601.55,fto('contrato','q_contr',(.5,.5,1.05,1.22,.5,.4),None)),(605.75,fto('contratado','jack',(.42,.66,1.7,1.85,.44,.64),SE('CONTRATADO',1330,880,.20,cor=VERDE_,rot=-6,tam=230))),(607.90,pal('cracha2',_cra,'azul')),
