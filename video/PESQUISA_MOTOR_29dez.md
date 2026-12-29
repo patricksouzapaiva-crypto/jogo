@@ -26,7 +26,20 @@ Máquina: 4 núcleos, 15 GB, sem placa de vídeo. Só ferramentas grátis. Antes
 | 9 | **agx-emulsion / spektrafilm** | simulação física de filme (grão, halação, cor) virando LUT: cor igual entre imagens de IA, fotos e trechos de filme |
 | 10 | Stable Audio Open Small (efeitos gerados no processador) | baixa prioridade: o canal usa gravações reais; licença comunitária a conferir |
 
+## Motor novo de efeitos (WebGL no Chromium, sem GPU) — TESTADO
+- WebGL2 roda pelo processador (SwiftShader): ~2,5 s por quadro 1080p com todos os efeitos. Demo: `previas/vigia22/demo_motor_webgl.mp4`.
+- Efeitos num shader só: câmera na mão (várias frequências, sem repetir) movendo camadas pela profundidade
+  (paralaxe com busca iterativa: sem duplicar contornos), névoa que corre (mais densa longe), raios de luz saindo
+  do sol com poeira no feixe, lente (aberração nas bordas, halação nos claros, vinheta, grão por quadro).
+- Transições: biblioteca **gl-transitions** (npm, MIT por transição, 125 efeitos). Testada: FilmBurn (filme queimado).
+- Próximos: GSAP (agora grátis, todos os plugins) para texto e carimbos animados; chuva/fogo/brasas no mesmo shader.
+
 ## Placa de vídeo virtual (GPU grátis)
+- **FUNCIONANDO (29/12)**: Kaggle com 2× Tesla T4, internet ligada, torch com CUDA. Limite 30 h/semana.
+  Wan 2.2 TI2V-5B anima uma imagem: 3,4 s em 832×480 levaram 13 min (`previas/vigia22/teste_gpu_barco.mp4`).
+  Ajuste: o leitor de texto roda na 2ª placa e sai antes da animação (não cabe tudo em 15 GB).
+  Uso: `kaggle_anima/enviar.py pedidos.json SLUG` (imagem pública no Drive). Melhor para 1 a 4 cenas-chave por episódio.
+- Histórico:
 - **Kaggle** (GPU grátis ~30 h/semana): a conta já está ligada e a API funciona daqui. Problema: nos testes de 26/12
   o notebook rodou **sem internet** (não acha pypi.org nem huggingface.co), então não baixa modelo nem biblioteca.
   Novo teste em 29/12 (`abrigo-net-teste2`) deu erro; o log ficou preso no limite de consultas do Kaggle. Conferir.

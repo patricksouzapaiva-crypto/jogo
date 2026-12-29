@@ -21,7 +21,7 @@ else:
     d = tempfile.mkdtemp()
     open(f"{d}/anima.py", "w").write(open(f"{AQUI}/anima.py").read().replace("__PEDIDOS__", ped))
     json.dump({"id": f"{USER}/{slug}", "title": slug, "code_file": "anima.py", "language": "python",
-               "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+               "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
                "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
               open(f"{d}/kernel-metadata.json", "w"))
     k("push", "-p", d)
