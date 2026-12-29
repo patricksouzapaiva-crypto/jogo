@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 AQUI = Path(__file__).parent
-N = Path(os.environ.get("V22_NARR", AQUI.parents[3] / "previas" / "vigia22" / "narracao")); N.mkdir(parents=True, exist_ok=True)
+N = Path(os.environ.get("V22_NARR", AQUI.parents[2] / "previas" / "vigia22" / "narracao")); N.mkdir(parents=True, exist_ok=True)
 FERR = AQUI.parents[1] / "painel" / "ferramentas" / "narrar_fluxo.py"
 VOZ = {"AFTON": "Orus", "VIGIA": "Algenib"}
 GRUPOS = {"A1": ("AFTON", ["00h", "01h", "02h", "03h"]), "A2": ("AFTON", ["04h", "05h", "06h"]),
