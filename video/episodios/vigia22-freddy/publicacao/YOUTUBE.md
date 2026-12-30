@@ -7,7 +7,7 @@ Vídeo final: 15:10 (910,1 s). Estreia: QUI 08/01 18h.
 2. O homem que construiu o Freddy gravou uma confissão... e mentiu
 3. Five Nights at Freddy's: a fita que o assassino deixou na parede
 
-## Capas — ESCOLHIDA: B `Vigia22_capa_B_urso.jpg` (29/12, rosto em close). Rascunho vidIQ postId 3c76a1e5-13e6-45df-925b-1806b843313d, qui 08/01 18h, público, cat. 24, conteúdo sintético: sim — `gerar_capas.py` → `previas/vigia22/capas/`
+## Capas — ESCOLHIDA: B `Vigia22_capa_B_urso.jpg` (29/12, rosto em close). Rascunho vidIQ postId 3c76a1e5-13e6-45df-925b-1806b843313d, qui 08/01 18h, público, cat. 24, conteúdo sintético: sim. AGENDADO (30/12): https://www.youtube.com/watch?v=FBstJShAS7M — `gerar_capas.py` → `previas/vigia22/capas/`
 - A `Vigia22_capa_A_coelho.jpg`: "ELE AINDA ESTÁ LÁ DENTRO" (o coelho apodrecido inteiro)
 - B `Vigia22_capa_B_urso.jpg`: "NÃO OLHE DENTRO DA FANTASIA" (o urso com manchas nos olhos e na boca)
 - C `Vigia22_capa_C_fita.jpg`: "A FITA QUE ELE GRAVOU" (o gravador + o coelho)
