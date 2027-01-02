@@ -1,44 +1,47 @@
-# O VIGIA #23: HUGGY WUGGY (Poppy Playtime): pauta v1 (02/01)
-**Sai:** TER 12/01 18h · **Duração-alvo:** ~14–15 min (≈2.300 palavras) · **Regra do Freddy:** subir em 3 camadas
-(físico, psicológico e além do jogo) e nunca dizer que é "de mentira".
+# O VIGIA #23: HUGGY WUGGY: pauta v2 (02/01): "A HORA DE DORMIR"
+**Sai:** TER 12/01 18h · ~15 min · A v1 ("recall") foi recusada por leve. Esta é sobre as crianças.
 
-## A ideia única: "RECALL Nº 1170"
-Em 2022, o governo britânico publicou recalls de verdade de pelúcias do Huggy (costura solta, peças pequenas, sem selo).
-Na Itália, a polícia apreendeu 500. A Turquia proibiu a venda. Na Inglaterra, a polícia mandou aviso aos pais.
-**O episódio inteiro é um recall.** O Vigia lê o dossiê de devolução do produto 1170 como se fosse de verdade: a ficha do
-produto, o defeito, os incidentes, a apreensão. Cada seção abre com um carimbo (PRODUTO · DEFEITO · INCIDENTE ·
-APREENDIDO · DEVOLVA) e termina com uma fita da fábrica. E o defeito, descobrimos, não é na costura. É no que está dentro.
+## A virada
+Embaixo da fábrica de brinquedos tinha um orfanato: o **Playcare**. A própria empresa criava as crianças.
+Elas dormiam com gás vermelho, acordavam sem lembrar da noite e esperavam uma coisa só: **ser adotadas.**
+Ser adotado, na Playtime, era ir para o laboratório. Os brinquedos gigantes que matam no jogo são o que sobrou de quem foi
+escolhido. O Huggy Wuggy ficava parado na entrada da fábrica. Todo dia as crianças passavam por ele.
+**O episódio é contado em segunda pessoa: VOCÊ é uma criança do Playcare.** Nada é mostrado, tudo é insinuado.
 
-Entre as seções entra a **voz da fábrica**: o narrador alegre dos comerciais e das fitas de orientação da Playtime Co.
-("Na Playtime, todo brinquedo tem um coração!"), sempre sorrindo, cada vez mais errado. É o contraste do episódio.
-Voz nova, a testar e aprovar antes de narrar (ideia: Puck ou Achird, animado, anos 80).
+## As vozes
+- **A CUIDADORA** (voz nova, a testar antes): o alto-falante do orfanato. Doce, calma, maternal. Nunca levanta a voz.
+  Dá os avisos da rotina. É a voz mais assustadora do episódio justamente porque ama você.
+- **O VIGIA** (Algenib): confere as fichas, as fitas do jogo, e no fim os fatos reais.
 
-## Estrutura
-1. **PRODUTO** (1984): o brinquedo mais vendido da fábrica. Um bicho azul de braços longos feito pra abraçar. O comercial.
-   O Vigia: "todo brinquedo promete uma coisa. Esse prometia que nunca ia te soltar."
-2. **DEFEITO**: a Iniciativa Corpos Maiores. Pessoas dentro de brinquedos. Os órfãos do Playcare, o orfanato da própria
-   fábrica. **Físico:** o que é ficar preso num corpo que sorri por você (sem nada gráfico com crianças: tudo pela ficha
-   técnica, números, "pacientes" e "voluntários").
-3. **INCIDENTE** (1992 / Hora da Alegria, 1995): o 1170 escapa; 5 funcionários mortos. Vira segurança, parado como estátua na
-   entrada. **Psicológico:** ele não te persegue. Ele espera. E um abraço é a única coisa da qual uma criança não foge.
-4. **APREENDIDO** (o real, 2022): o jogo sai da tela. O aviso da polícia de Dorset, o exagero (o Snopes não achou o vídeo
-   "que mandava matar"), mas o que foi real: crianças brincando de Huggy no recreio, abraçando e cochichando coisas ruins no
-   ouvido. As apreensões (Itália, Hull, Turquia). **Além do jogo:** o vale da estranheza das pelúcias, e a Cayla, a boneca
-   que a Alemanha mandou os pais DESTRUÍREM em 2017 porque ouvia as crianças.
-5. **DEVOLVA**: o protótipo 1006, o que montou os outros, ainda está solto (cap. 4–5). O recall final fala com quem assiste:
-   "Se você tem um desses em casa, não tente consertar. Não tente abrir. Verifique se ele está onde você deixou."
+## A rotina (cada bloco abre com o sino do orfanato e o relógio)
+1. **06h · ACORDAR.** "Bom dia, crianças. Contem as camas." Tem uma cama vazia. Ninguém pergunta. O Vigia: quem perguntava
+   era adotado primeiro.
+2. **08h · BRINCAR.** Os brinquedos de verdade, o Huggy de pelúcia (1984), a música da fábrica. As crianças brincam de
+   abraço. **Psicológico:** na Playtime, o abraço é treinamento. Um brinquedo feito pra nunca te soltar.
+3. **12h · O REMÉDIO.** As fichas: "voluntários", números no lugar de nomes, a Iniciativa Corpos Maiores. **Físico**, pela
+   lógica da máquina e nunca pelo corpo: o corpo não cabe no brinquedo, então ajustam o brinquedo... e depois ajustam o
+   corpo. Braços compridos "pra abraçar mais longe". Uma boca "pra sorrir sempre". O 1170 acorda e não consegue fechar os olhos.
+4. **18h · A ADOÇÃO.** A cuidadora chama um nome. A criança sai feliz. O caminho do laboratório passa pela entrada, pelo
+   Huggy parado como estátua. O Vigia: ele não guardava a porta de fora pra dentro. Guardava de dentro pra fora.
+5. **21h · HORA DE DORMIR.** O gás vermelho. O gato que sopra o sono. Você dorme e sonha o que eles querem. Você não lembra
+   da noite. Mas acorda cansado, com marcas de dedos compridos no braço.
+6. **08/08/1995 · A HORA DA ALEGRIA.** Os adotados voltam. Todos ao mesmo tempo. A cuidadora continua dando os avisos
+   enquanto tudo acontece ("Fiquem nas suas camas"). E o protótipo, o 1006, o primeiro de todos, é o filho do próprio
+   dono da fábrica. O pai colocou o filho num brinquedo.
+7. **FORA DO JOGO (o real).** Em 2022 a brincadeira saiu da tela: escolas e polícia no Reino Unido avisaram que crianças
+   brincavam de Huggy no recreio, abraçavam e cochichavam coisas horríveis no ouvido da outra, cantando uma música de fã
+   que nem era do jogo. Parte foi exagero (o vídeo "que mandava matar" nunca foi achado). Mas o Vigia lembra o que acontece
+   quando uma criança acredita de verdade num monstro da internet: **Waukesha, 2014**, duas meninas de 12 anos atacaram uma
+   amiga no bosque para agradar o Slender Man. Ela sobreviveu. (Contado com respeito, sem detalhes, sem nomes das meninas.)
+   E a Cayla: a boneca que a Alemanha mandou os pais destruírem em 2017 porque ela ouvia as crianças no quarto.
+8. **FIM · CONTA AS CAMAS.** A cuidadora fala com quem está assistindo, na hora de dormir: "Antes de apagar a luz, conta os
+   bichos de pelúcia do seu quarto. Conta de novo. Se der um a mais... não abraça."
 
 ## Cuidados
-- Nada gráfico com crianças. Poppy Playtime é da Mob Entertainment; crédito no letreiro e na descrição.
-- Fatos do jogo conferidos nos wikis e na imprensa de games; datas que divergem entre fontes ficam sem número.
-- O pânico de 2022 contado com as duas metades: o que foi real e o que foi exagero.
+Nada gráfico com crianças: o horror está nas camas vazias, nas fichas e no que a cuidadora não diz. Waukesha sem nomes das
+agressoras e sem detalhe da violência. Poppy Playtime é da Mob Entertainment (crédito no letreiro e na descrição).
 
-## Imagens (pedido a fazer depois da aprovação, ~35)
-A fábrica anos 80 / a pelúcia nova na caixa / o comercial em VHS / a ficha do 1170 / o Playcare / a estátua na entrada /
-a mão longa num duto / o recreio / pelúcias apreendidas numa mesa da polícia / a boneca / o quarto de uma criança à noite.
-
-## Fontes
-pockettactics.com/poppy-playtime/story-explained · dotesports.com (linha do tempo) · poppyplaytime.wiki.gg (Playtime Co./History)
-· destructoid.com e insider-gaming.com (cap. 5) · snopes.com/fact-check/huggy-wuggy-police-warning · africacheck.org ·
-rollingstone.com (pânico 2022) · gov.uk product safety recalls 2204-0312, 2205-0233, 2403-0086 · comune.milano.it (500
-apreendidos) · news.hull.gov.uk (Hull Fair) · dailysabah.com (Turquia) · npr.org (Cayla, 2017)
+## Fontes (além da v1)
+poppy-playtime.fandom.com (Chapter 3: Deep Sleep, Playcare, gás vermelho) · knowyourmeme.com e fanlore.org ("Free Hugs",
+música de fã de 2021) · gbnews.com e gamerant.com (recreio, 2022) · Forbes, 15/04/2022 (desmentido) · Waukesha 2014:
+cobertura da AP/NYT, a confirmar antes do roteiro
